@@ -1,0 +1,173 @@
+{
+ "id": "tteok",
+ "label": {
+  "ko": "떡볶이",
+  "en": "Tteokbokki",
+  "ja": "トッポッキ",
+  "zh": "辣炒年糕",
+  "fr": "Tteokbokki"
+ },
+ "intro": {
+  "ko": "각기 다른 소스에 떡과 파르팔레를 함께 볶아 매콤하게 완성하고, 반숙 달걀을 곁들인 브런치나인의 떡볶이.",
+  "en": "Chewy rice cakes and farfalle tossed in your choice of spicy sauce, served with a soft-boiled egg.",
+  "ja": "それぞれのソースで餅とファルファッレを炒めて辛く仕上げ、半熟卵を添えたトッポッキ。",
+  "zh": "年糕与蝴蝶面按不同酱汁炒制，香辣收尾，配半熟蛋。",
+  "fr": "Le tteokbokki de Brunch Nine : tteok et farfalle sautés ensemble dans différentes sauces relevées, servis avec un œuf mollet."
+ },
+ "notes": [
+  "lunch2600",
+  "tteokNote",
+  "drink",
+  "drinkSwap1500"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "알리오 올리오",
+      "en": "Aglio e Olio Tteokbokki",
+      "ja": "アーリオ・オーリオ",
+      "zh": "蒜香橄榄油",
+      "fr": "Aglio e olio"
+     },
+     "p": "15,900",
+     "d": {
+      "ko": "마늘과 엑스트라버진 올리브오일의 알싸한 맛을 살렸습니다.",
+      "en": "Punchy garlic and extra-virgin olive oil.",
+      "ja": "にんにくとエキストラバージンオリーブオイルの刺激を生かしました。",
+      "zh": "突出大蒜与橄榄油的辛香。",
+      "fr": "Le piquant de l'ail et de l'huile d'olive vierge extra."
+     },
+     "id": "aglio-olio-tteokbokki"
+    },
+    {
+     "n": {
+      "ko": "베이컨 크림",
+      "en": "Bacon Cream Tteokbokki",
+      "ja": "ベーコンクリーム",
+      "zh": "培根奶油",
+      "fr": "Crème au bacon"
+     },
+     "p": "16,900",
+     "d": {
+      "ko": "베이컨의 짭조름한 맛과 부드러운 크림 소스가 매콤한 맛과 어우러집니다.",
+      "en": "Savory bacon and a smooth cream sauce with a spicy kick.",
+      "ja": "ベーコンの塩気とまろやかなクリームソースに辛みを合わせました。",
+      "zh": "培根咸香与柔滑奶油酱，带出辣味。",
+      "fr": "Le bacon et une crème douce rencontrent une note relevée."
+     },
+     "id": "bacon-cream-tteokbokki"
+    },
+    {
+     "n": {
+      "ko": "바질 오일",
+      "en": "Basil Oil Tteokbokki",
+      "ja": "バジルオイル",
+      "zh": "罗勒油",
+      "fr": "Huile au basilic"
+     },
+     "p": "16,900",
+     "d": {
+      "ko": "바질페스토와 엑스트라버진 올리브오일의 향긋함에 매콤한 맛이 어우러집니다.",
+      "en": "Fragrant basil pesto and extra-virgin olive oil with a spicy kick.",
+      "ja": "バジルペーストとオリーブオイルの香りに辛みを合わせました。",
+      "zh": "罗勒青酱与橄榄油的清香中带辣。",
+      "fr": "Le parfum du pesto de basilic et de l'huile d'olive vierge extra, relevé d'une pointe d'épices."
+     },
+     "id": "basil-oil-tteokbokki"
+    },
+    {
+     "n": {
+      "ko": "명란 버터 갈릭",
+      "en": "Pollock Roe, Butter & Garlic Tteokbokki",
+      "ja": "明太子バターガーリック",
+      "zh": "明太子黄油蒜香",
+      "fr": "Filet de colin, beurre et ail"
+     },
+     "p": "17,900",
+     "d": {
+      "ko": "명란의 짭조름한 감칠맛이 매콤한 맛과 어우러집니다.",
+      "en": "Salty, savory pollock roe with a spicy kick.",
+      "ja": "明太子の塩気と旨みに辛みを合わせました。",
+      "zh": "明太子的咸鲜与辣味相融。",
+      "fr": "L'umami salé du filet de colin rencontre une note relevée."
+     },
+     "id": "pollock-roe-tteokbokki"
+    },
+    {
+     "n": {
+      "ko": "토마토 볼로네제",
+      "en": "Tomato Bolognese Tteokbokki",
+      "ja": "トマトボロネーゼ",
+      "zh": "番茄肉酱",
+      "fr": "Bolognaise à la tomate"
+     },
+     "p": "17,900",
+     "d": {
+      "ko": "토마토 볼로네제 소스의 진한 맛을 매콤하게 즐길 수 있습니다.",
+      "en": "A rich, spicy tomato Bolognese sauce.",
+      "ja": "トマトボロネーゼソースの濃厚な味わいを辛く楽しめます。",
+      "zh": "番茄肉酱的浓郁，带辣更开胃。",
+      "fr": "Le goût profond de notre sauce bolognaise à la tomate, relevé."
+     },
+     "id": "tomato-bolognese-tteokbokki"
+    },
+    {
+     "n": {
+      "ko": "바질 크림",
+      "en": "Basil Cream Tteokbokki",
+      "ja": "バジルクリーム",
+      "zh": "罗勒奶油",
+      "fr": "Crème au basilic"
+     },
+     "p": "17,900",
+     "d": {
+      "ko": "향긋한 바질과 부드러운 크림 소스에 매콤한 맛을 살렸습니다.",
+      "en": "Fragrant basil and smooth cream with a spicy kick.",
+      "ja": "香り高いバジルとまろやかなクリームに辛みを加えました。",
+      "zh": "清香罗勒与柔滑奶油中带辣。",
+      "fr": "Basilic frais et sauce crémeuse douce, relevés d'une pointe d'épices."
+     },
+     "id": "basil-cream-tteokbokki"
+    },
+    {
+     "n": {
+      "ko": "스파이시 로제",
+      "en": "Spicy Rosé Tteokbokki",
+      "ja": "スパイシーロゼ",
+      "zh": "香辣玫瑰",
+      "fr": "Rosée relevée"
+     },
+     "p": "17,900",
+     "d": {
+      "ko": "부드러운 로제 소스에 매콤한 맛을 살렸습니다.",
+      "en": "A smooth rosé sauce with a spicy kick.",
+      "ja": "まろやかなロゼソースに辛みを加えました。",
+      "zh": "柔滑玫瑰酱中带辣。",
+      "fr": "Une sauce rosée douce, relevée d'une pointe d'épices."
+     },
+     "id": "spicy-rose-tteokbokki"
+    },
+    {
+     "n": {
+      "ko": "트러플 머쉬룸",
+      "en": "Truffle Mushroom Tteokbokki",
+      "ja": "トリュフマッシュルーム",
+      "zh": "松露蘑菇",
+      "fr": "Champignons à la truffe"
+     },
+     "p": "18,900",
+     "d": {
+      "ko": "트러플 오일을 더해 버섯의 깊은 풍미를 살리고 매콤하게 완성한 떡볶이.",
+      "en": "Spicy tteokbokki with mushrooms and truffle oil.",
+      "ja": "トリュフオイルできのこの深い風味を引き出し、辛く仕上げました。",
+      "zh": "松露油突出蘑菇风味，香辣可口。",
+      "fr": "Tteokbokki relevé à l'huile de truffe, qui souligne le goût profond des champignons."
+     },
+     "id": "truffle-mushroom-tteokbokki"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "id": "omelet",
+ "label": {
+  "ko": "오믈렛 토스트",
+  "en": "Omelet Toast",
+  "ja": "オムレツトースト",
+  "zh": "蛋卷吐司",
+  "fr": "Toasts à l'omelette"
+ },
+ "intro": {
+  "ko": "슬라이스햄과 슬라이스치즈, 양파와 양배추에 선택한 재료를 더하고, 달콤 또는 매콤 소스를 골라 부드러운 에그스크램블로 감싼 토스트. 직접 만든 유자양배추를 곁들입니다.",
+  "en": "Toast with sliced ham, cheese, onion and cabbage plus your chosen filling, wrapped in a soft omelet with sweet or spicy sauce. Served with house-made yuzu cabbage.",
+  "ja": "スライスハムとチーズ、玉ねぎ、キャベツに選んだ具材を加え、甘口または辛口ソースを選んでふんわりスクランブルエッグで包んだトースト。手作りゆずキャベツを添えます。",
+  "zh": "火腿片、芝士片、洋葱与卷心菜，加上自选配料，选甜味或辣味酱，用松软炒蛋包起的吐司。配自制柚子卷心菜。",
+  "fr": "Pain de mie garni de jambon, de fromage en tranches, d'oignon et de chou, avec l'ingrédient de votre choix, enveloppé d'œufs brouillés fondants et d'une sauce douce ou relevée. Servi avec notre chou au yuzu maison."
+ },
+ "notes": [
+  "toastSet",
+  "drink",
+  "drinkSwap1500",
+  "sauceSweetSpicy"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "해시브라운",
+      "en": "Hash Brown Omelet Toast",
+      "ja": "ハッシュブラウン",
+      "zh": "薯饼",
+      "fr": "Hash brown"
+     },
+     "p": "13,500",
+     "d": {
+      "ko": "바삭하게 튀긴 해시브라운을 더해, 부드러운 에그스크램블과 대비되는 식감을 살린 토스트.",
+      "en": "Crisp fried hash brown wrapped in a soft omelet.",
+      "ja": "カリッと揚げたハッシュブラウンを加え、ふんわり卵との食感の違いを楽しむトースト。",
+      "zh": "加入炸得酥脆的薯饼，与松软炒蛋形成口感对比。",
+      "fr": "Un toast garni de hash brown croustillant, pour un contraste de textures avec les œufs brouillés fondants."
+     },
+     "id": "hash-brown-omelet-toast"
+    },
+    {
+     "n": {
+      "ko": "페퍼로니",
+      "en": "Pepperoni Omelet Toast",
+      "ja": "ペパロニ",
+      "zh": "意式香肠",
+      "fr": "Pepperoni"
+     },
+     "p": "13,500",
+     "d": {
+      "ko": "페퍼로니를 더해 짭조름한 맛을 살린 토스트.",
+      "en": "Savory toast with pepperoni.",
+      "ja": "ペパロニを加え、塩気のある味わいに。",
+      "zh": "加入意式香肠，咸香有味。",
+      "fr": "Toast au pepperoni, salé et savoureux."
+     },
+     "id": "pepperoni-omelet-toast"
+    },
+    {
+     "n": {
+      "ko": "풀드포크",
+      "en": "Pulled Pork Omelet Toast",
+      "ja": "プルドポーク",
+      "zh": "手撕猪肉",
+      "fr": "Pulled pork"
+     },
+     "p": "14,500",
+     "d": {
+      "ko": "결대로 부드럽게 풀어진 풀드포크를 더해 풍성한 식감을 살린 토스트.",
+      "en": "Toast with tender shredded pork.",
+      "ja": "ほぐしたプルドポークを加え、豊かな食感に。",
+      "zh": "加入软嫩的手撕猪肉，口感更丰富。",
+      "fr": "Un toast garni de pulled pork effiloché, moelleux et généreux en bouche."
+     },
+     "id": "pulled-pork-omelet-toast"
+    },
+    {
+     "n": {
+      "ko": "베이컨",
+      "en": "Bacon Omelet Toast",
+      "ja": "ベーコン",
+      "zh": "培根",
+      "fr": "Bacon"
+     },
+     "p": "14,500",
+     "d": {
+      "ko": "베이컨의 짭조름한 맛과 고소함이 에그스크램블과 어우러지는 토스트.",
+      "en": "Savory bacon with soft eggs.",
+      "ja": "ベーコンの塩気とコクがスクランブルエッグと合わさります。",
+      "zh": "培根的咸香与松软炒蛋相得益彰。",
+      "fr": "Toast où le bacon, salé et gourmand, s'accorde aux œufs brouillés."
+     },
+     "id": "bacon-omelet-toast"
+    },
+    {
+     "n": {
+      "ko": "스팸",
+      "en": "Spam Omelet Toast",
+      "ja": "スパム",
+      "zh": "午餐肉",
+      "fr": "Spam"
+     },
+     "p": "15,500",
+     "d": {
+      "ko": "스팸을 더해 짭조름하고 든든하게 즐기는 토스트.",
+      "en": "A hearty toast with savory Spam.",
+      "ja": "スパムを加えた、塩気があって食べごたえのあるトースト。",
+      "zh": "加入午餐肉，咸香又实在。",
+      "fr": "Toast garni de Spam, salé et consistant."
+     },
+     "id": "spam-omelet-toast"
+    },
+    {
+     "n": {
+      "ko": "수비드 닭가슴살",
+      "en": "Sous Vide Chicken Breast Omelet Toast",
+      "ja": "低温調理の鶏むね肉",
+      "zh": "低温鸡胸肉",
+      "fr": "Blanc de poulet sous-vide"
+     },
+     "p": "15,500",
+     "d": {
+      "ko": "부드럽게 익힌 수비드 닭가슴살을 더해 담백하면서도 든든하게 즐기는 토스트.",
+      "en": "Tender, gently cooked sous vide chicken breast.",
+      "ja": "やわらかく調理した鶏むね肉を加え、あっさりしながら満足感のあるトースト。",
+      "zh": "加入低温慢煮的嫩鸡胸，清淡又满足。",
+      "fr": "Toast garni de blanc de poulet sous-vide moelleux, léger et consistant."
+     },
+     "id": "chicken-omelet-toast"
+    },
+    {
+     "n": {
+      "ko": "연어",
+      "en": "Salmon Omelet Toast",
+      "ja": "サーモン",
+      "zh": "三文鱼",
+      "fr": "Saumon"
+     },
+     "p": "16,500",
+     "d": {
+      "ko": "진하고 고소한 감칠맛이 특징인 연어를 더해, 부드러운 에그스크램블과 함께 즐기는 오믈렛 토스트.",
+      "en": "Rich, savory salmon with soft eggs.",
+      "ja": "濃厚で旨みのあるサーモンを、ふんわり卵と一緒に。",
+      "zh": "加入浓郁鲜香的三文鱼，配松软炒蛋。",
+      "fr": "Toast garni de saumon au goût riche et savoureux, avec des œufs brouillés fondants."
+     },
+     "id": "salmon-omelet-toast"
+    },
+    {
+     "n": {
+      "ko": "쉬림프",
+      "en": "Shrimp Omelet Toast",
+      "ja": "シュリンプ",
+      "zh": "鲜虾",
+      "fr": "Crevettes"
+     },
+     "p": "18,500",
+     "d": {
+      "ko": "탱글한 새우의 감칠맛과 부드러운 에그스크램블이 어우러지는 오믈렛 토스트.",
+      "en": "Plump, savory shrimp with soft eggs.",
+      "ja": "ぷりっとしたえびの旨みとふんわり卵が合わさります。",
+      "zh": "弹嫩的鲜虾与松软炒蛋相互衬托。",
+      "fr": "Toast aux crevettes et aux œufs brouillés fondants."
+     },
+     "id": "shrimp-omelet-toast"
+    }
+   ]
+  }
+ ]
+}

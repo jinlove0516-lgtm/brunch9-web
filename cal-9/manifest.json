@@ -1,0 +1,20 @@
+{
+  "name": "브런치나인 캘린더",
+  "short_name": "브런치나인 캘린더",
+  "description": "브런치나인 마곡 — 공모전·체험단·지원사업·채무 통합 캘린더",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/cal-9/",
+  "scope": "/cal-9/",
+  "id": "/cal-9/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#faf8f4",
+  "theme_color": "#1d4e5a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

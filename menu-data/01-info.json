@@ -1,0 +1,170 @@
+{
+ "id": "info",
+ "label": {
+  "ko": "이용안내",
+  "en": "Guest Info",
+  "ja": "ご案内",
+  "zh": "用餐指南",
+  "fr": "Informations"
+ },
+ "intro": {
+  "ko": "Good food, a better day. 즐거운 식사를 위해 아래 안내를 잠깐 읽어 주세요.",
+  "en": "Good food, a better day. Please take a moment to read the notes below.",
+  "ja": "Good food, a better day. 気持ちよくお過ごしいただくために、下のご案内をご覧ください。",
+  "zh": "Good food, a better day. 为让每位客人用餐愉快，请先阅读以下说明。",
+  "fr": "Good food, a better day. Prenez un instant pour lire les informations ci-dessous avant de commander."
+ },
+ "sections": [
+  {
+   "title": {
+    "ko": "주문",
+    "en": "Ordering",
+    "ja": "ご注文",
+    "zh": "点餐",
+    "fr": "Commande"
+   },
+   "lines": [
+    {
+     "ko": "브런치나인의 음식은 주문과 함께 조리를 시작합니다. 메뉴마다 조리 과정과 시간이 달라, 주문이 몰리는 시간에는 평소보다 조금 더 걸릴 수 있습니다. 조금만 여유 있게 기다려 주시면 정성껏 준비해 드리겠습니다.",
+     "en": "We start cooking when you order. Each dish takes a different amount of time, and orders may take a little longer during busy periods. Thank you for giving us time to prepare your meal with care.",
+     "ja": "ご注文と同時に調理を始めます。料理ごとに所要時間が異なり、混み合う時間帯は少しお時間をいただく場合があります。心を込めてご用意しますので、少し余裕をもってお待ちください。",
+     "zh": "点餐后即开始制作。每道菜的烹饪时间不同，繁忙时段可能稍久。请给我们一点时间，用心为您准备。",
+     "fr": "Chez Brunch Nine, la cuisson commence à la commande. Chaque plat a son propre temps de préparation : aux heures d'affluence, comptez un peu plus que d'habitude. Merci de nous accorder un peu de temps, nous préparons tout avec soin."
+    }
+   ]
+  },
+  {
+   "title": {
+    "ko": "영업시간",
+    "en": "Hours",
+    "ja": "営業時間",
+    "zh": "营业时间",
+    "fr": "Horaires"
+   },
+   "lines": [
+    {
+     "ko": "오픈 10:00 · 마감 21:00 · 마지막 주문 20:00",
+     "en": "Open 10:00 · Close 21:00 · Last orders 20:00",
+     "ja": "オープン 10:00 · 閉店 21:00 · ラストオーダー 20:00",
+     "zh": "开门 10:00 · 打烊 21:00 · 最后点单 20:00",
+     "fr": "Ouverture 10h00 · Fermeture 21h00 · Dernière commande 20h00"
+    },
+    {
+     "ko": "화요일 · 마지막 주문 15:00 · 마감 16:00",
+     "en": "Tuesdays · Last orders 15:00 · Close 16:00",
+     "ja": "火曜日 · ラストオーダー 15:00 · 閉店 16:00",
+     "zh": "周二 · 最后点单 15:00 · 打烊 16:00",
+     "fr": "Mardi · Dernière commande 15h00 · Fermeture 16h00"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ko": "주차",
+    "en": "Parking",
+    "ja": "駐車場",
+    "zh": "停车",
+    "fr": "Parking"
+   },
+   "lines": [
+    {
+     "ko": "매장 이용 시 주차 1시간 무료에 건물 기본 무료주차 15분을 더해 총 1시간 15분 무료입니다. 테이블당 최대 2대까지 등록할 수 있습니다.",
+     "en": "One hour of free parking with a café purchase, plus the building's first 15 minutes — 75 minutes in total. Up to two cars per table.",
+     "ja": "ご利用で駐車1時間無料に、ビルの基本無料駐車15分を加えて合計1時間15分無料です。1テーブルにつき最大2台まで登録できます。",
+     "zh": "到店消费可免费停车1小时，加上大楼基本免费15分钟，共1小时15分钟。每桌最多登记2辆车。",
+     "fr": "Avec une consommation sur place : 1 heure de parking offerte, plus 15 minutes offertes par l'immeuble, soit 1 heure 15 au total. Jusqu'à 2 véhicules par table."
+    }
+   ]
+  },
+  {
+   "title": {
+    "ko": "와이파이",
+    "en": "Wi-Fi",
+    "ja": "Wi-Fi",
+    "zh": "Wi-Fi",
+    "fr": "Wi-Fi"
+   },
+   "lines": [
+    {
+     "ko": "네트워크 Brunch9 · 비밀번호 0263734123",
+     "en": "Network Brunch9 · Password 0263734123",
+     "ja": "ネットワーク Brunch9 · パスワード 0263734123",
+     "zh": "网络 Brunch9 · 密码 0263734123",
+     "fr": "Réseau Brunch9 · Mot de passe 0263734123"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ko": "화장실",
+    "en": "Restroom",
+    "ja": "お手洗い",
+    "zh": "洗手间",
+    "fr": "Toilettes"
+   },
+   "lines": [
+    {
+     "ko": "비밀번호 1098* · 남녀공용",
+     "en": "Door code 1098* · All-gender restroom",
+     "ja": "暗証番号 1098* · 男女共用",
+     "zh": "门锁密码 1098* · 男女通用",
+     "fr": "Code 1098* · mixte"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ko": "식기 반납",
+    "en": "Dish Return",
+    "ja": "食器の返却",
+    "zh": "餐具回收",
+    "fr": "Retour des plateaux"
+   },
+   "lines": [
+    {
+     "ko": "즐거운 시간 보내시고, 사용하신 식기는 RETURN으로 부탁드려요.",
+     "en": "Enjoy your visit, and please bring your used dishes to the RETURN station.",
+     "ja": "楽しいひとときをお過ごしください。使用済みの食器は RETURN へお願いします。",
+     "zh": "祝您用餐愉快。用完的餐具请送到 RETURN 处。",
+     "fr": "Merci de votre visite : merci de déposer vos plateaux au RETURN."
+    }
+   ]
+  },
+  {
+   "title": {
+    "ko": "알레르기",
+    "en": "Allergies",
+    "ja": "アレルギー",
+    "zh": "过敏提示",
+    "fr": "Allergies"
+   },
+   "lines": [
+    {
+     "ko": "특정 식재료에 알레르기가 있으신 경우, 주문 전에 직원에게 꼭 말씀해 주세요.",
+     "en": "If you have a food allergy, please tell a member of staff before ordering.",
+     "ja": "食物アレルギーがある場合は、ご注文前にスタッフへ必ずお伝えください。",
+     "zh": "如有食物过敏，请务必在点餐前告知店员。",
+     "fr": "En cas d'allergie à un ingrédient, merci de le signaler au personnel avant de commander."
+    }
+   ]
+  },
+  {
+   "title": {
+    "ko": "리뷰 이벤트",
+    "en": "Review Event",
+    "ja": "レビューイベント",
+    "zh": "评价活动",
+    "fr": "Avis en ligne"
+   },
+   "lines": [
+    {
+     "ko": "1. 브런치나인에서 찍은 사진과 함께 리뷰를 작성해 주세요. 2. 별점 5점을 눌러주세요. 3. 저장·알림받기를 눌러주세요. 4. 직원에게 보여주세요.",
+     "en": "1. Leave a review with a photo taken at Brunch Nine. 2. Give 5 stars. 3. Save and turn on notifications. 4. Show it to a member of staff.",
+     "ja": "1. ブランチナインで撮った写真と一緒にレビューを書いてください。2. 星5つを押してください。3. 保存・通知を受け取るを押してください。4. スタッフにお見せください。",
+     "zh": "1. 请附上在早午餐9拍摄的照片写下评价。2. 请点5星。3. 请点击收藏·接收提醒。4. 请出示给店员。",
+     "fr": "1. Rédigez un avis avec une photo prise chez Brunch Nine. 2. Mettez 5 étoiles. 3. Appuyez sur Enregistrer et Recevoir les notifications. 4. Montrez l'écran au personnel."
+    }
+   ]
+  }
+ ]
+}

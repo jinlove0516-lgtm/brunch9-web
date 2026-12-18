@@ -1,0 +1,437 @@
+{
+ "id": "addons",
+ "label": {
+  "ko": "추가 메뉴",
+  "en": "Add-Ons",
+  "ja": "追加メニュー",
+  "zh": "加料单点",
+  "fr": "Suppléments"
+ },
+ "intro": {
+  "ko": "사이드부터 계란과 고기, 해산물, 빵과 스프레드까지 원하는 메뉴에 필요한 만큼 추가할 수 있습니다.",
+  "en": "Customise your meal with sides, eggs, meat, seafood, bread and spreads.",
+  "ja": "サイドから卵、肉、シーフード、パン、スプレッドまで、必要な分だけ追加できます。",
+  "zh": "从配菜到鸡蛋、肉类、海鲜、面包与抹酱，按需加点。",
+  "fr": "Des accompagnements aux œufs, viandes, fruits de mer, pains et tartinables : ajoutez ce qu'il vous faut."
+ },
+ "groups": [
+  {
+   "label": {
+    "ko": "해산물",
+    "en": "Seafood",
+    "ja": "シーフード",
+    "zh": "海鲜",
+    "fr": "Fruits de mer"
+   },
+   "items": [
+    {
+     "n": {
+      "ko": "새우 2마리",
+      "en": "Shrimp, 2 pieces",
+      "ja": "えび2尾",
+      "zh": "虾2只",
+      "fr": "2 crevettes"
+     },
+     "p": "3,000",
+     "id": "addon-0"
+    },
+    {
+     "n": {
+      "ko": "새우 4마리",
+      "en": "Shrimp, 4 pieces",
+      "ja": "えび4尾",
+      "zh": "虾4只",
+      "fr": "4 crevettes"
+     },
+     "p": "5,000",
+     "id": "addon-1"
+    }
+   ]
+  },
+  {
+   "label": {
+    "ko": "계란 · 고기",
+    "en": "Eggs & Meat",
+    "ja": "卵・肉",
+    "zh": "蛋·肉",
+    "fr": "Œufs & viandes"
+   },
+   "items": [
+    {
+     "n": {
+      "ko": "삶은 계란 1개",
+      "en": "Boiled egg, 1",
+      "ja": "ゆで卵1個",
+      "zh": "水煮蛋1个",
+      "fr": "1 œuf dur"
+     },
+     "p": "1,500",
+     "id": "addon-0"
+    },
+    {
+     "n": {
+      "ko": "계란후라이 1개",
+      "en": "Fried egg, 1",
+      "ja": "目玉焼き1個",
+      "zh": "煎蛋1个",
+      "fr": "1 œuf au plat"
+     },
+     "p": "1,500",
+     "id": "addon-1"
+    },
+    {
+     "n": {
+      "ko": "소시지 1/2",
+      "en": "Half a sausage",
+      "ja": "ソーセージ1/2",
+      "zh": "半根香肠",
+      "fr": "1/2 saucisse"
+     },
+     "p": "1,500",
+     "id": "addon-2"
+    },
+    {
+     "n": {
+      "ko": "베이컨 2장",
+      "en": "Bacon, 2 slices",
+      "ja": "ベーコン2枚",
+      "zh": "培根2片",
+      "fr": "2 tranches de bacon"
+     },
+     "p": "2,500",
+     "id": "addon-3"
+    },
+    {
+     "n": {
+      "ko": "목살 100g",
+      "en": "Pork neck, 100 g",
+      "ja": "肩ロース100g",
+      "zh": "猪颈肉100g",
+      "fr": "Échine 100 g"
+     },
+     "p": "9,000",
+     "id": "addon-4"
+    },
+    {
+     "n": {
+      "ko": "삼겹살 100g",
+      "en": "Pork belly, 100 g",
+      "ja": "バラ肉100g",
+      "zh": "五花肉100g",
+      "fr": "Poitrine de porc 100 g"
+     },
+     "p": "10,000",
+     "id": "addon-5"
+    },
+    {
+     "n": {
+      "ko": "항정살 100g",
+      "en": "Pork jowl, 100 g",
+      "ja": "えら肉100g",
+      "zh": "猪颊肉100g",
+      "fr": "Gorge de porc 100 g"
+     },
+     "p": "12,000",
+     "id": "addon-6"
+    }
+   ]
+  },
+  {
+   "label": {
+    "ko": "크림 · 스프레드",
+    "en": "Creams & Spreads",
+    "ja": "クリーム・スプレッド",
+    "zh": "奶油·抹酱",
+    "fr": "Crèmes & tartinables"
+   },
+   "items": [
+    {
+     "n": {
+      "ko": "말차버터",
+      "en": "Matcha butter",
+      "ja": "抹茶バター",
+      "zh": "抹茶黄油",
+      "fr": "Beurre au matcha"
+     },
+     "p": "2,000",
+     "id": "addon-0"
+    },
+    {
+     "n": {
+      "ko": "버터",
+      "en": "Butter",
+      "ja": "バター",
+      "zh": "黄油",
+      "fr": "Beurre"
+     },
+     "p": "1,500",
+     "id": "addon-1"
+    },
+    {
+     "n": {
+      "ko": "생크림",
+      "en": "Whipped cream",
+      "ja": "生クリーム",
+      "zh": "鲜奶油",
+      "fr": "Crème fouettée"
+     },
+     "p": "1,500",
+     "id": "addon-2"
+    },
+    {
+     "n": {
+      "ko": "얼그레이크림",
+      "en": "Earl Grey cream",
+      "ja": "アールグレイクリーム",
+      "zh": "伯爵奶油",
+      "fr": "Crème Earl Grey"
+     },
+     "p": "2,000",
+     "id": "addon-3"
+    },
+    {
+     "n": {
+      "ko": "둘세 데 레체",
+      "en": "Dulce de leche",
+      "ja": "ドゥルセデレチェ",
+      "zh": "焦糖牛奶酱",
+      "fr": "Dulce de leche"
+     },
+     "p": "2,000",
+     "id": "addon-4"
+    },
+    {
+     "n": {
+      "ko": "누텔라",
+      "en": "Nutella",
+      "ja": "ヌテラ",
+      "zh": "能多益",
+      "fr": "Nutella"
+     },
+     "p": "2,000",
+     "id": "addon-5"
+    },
+    {
+     "n": {
+      "ko": "딸기잼",
+      "en": "Strawberry jam",
+      "ja": "いちごジャム",
+      "zh": "草莓酱",
+      "fr": "Confiture de fraises"
+     },
+     "p": "1,000",
+     "id": "addon-6"
+    },
+    {
+     "n": {
+      "ko": "카야잼",
+      "en": "Kaya coconut jam",
+      "ja": "カヤジャム",
+      "zh": "咖椰酱",
+      "fr": "Confiture de kaya"
+     },
+     "p": "2,000",
+     "id": "addon-7"
+    },
+    {
+     "n": {
+      "ko": "연유",
+      "en": "Condensed milk",
+      "ja": "練乳",
+      "zh": "炼乳",
+      "fr": "Lait concentré sucré"
+     },
+     "p": "2,000",
+     "id": "addon-8"
+    },
+    {
+     "n": {
+      "ko": "특제소스",
+      "en": "House sauce",
+      "ja": "特製ソース",
+      "zh": "特制酱",
+      "fr": "Sauce maison"
+     },
+     "p": "1,500",
+     "id": "addon-9"
+    },
+    {
+     "n": {
+      "ko": "체다치즈",
+      "en": "Cheddar cheese",
+      "ja": "チェダーチーズ",
+      "zh": "切达芝士",
+      "fr": "Cheddar"
+     },
+     "p": "1,500",
+     "id": "addon-10"
+    },
+    {
+     "n": {
+      "ko": "리코타",
+      "en": "Ricotta",
+      "ja": "リコッタ",
+      "zh": "里科塔",
+      "fr": "Ricotta"
+     },
+     "p": "2,000",
+     "id": "addon-11"
+    }
+   ]
+  },
+  {
+   "label": {
+    "ko": "사이드",
+    "en": "Sides",
+    "ja": "サイド",
+    "zh": "配菜",
+    "fr": "Accompagnements"
+   },
+   "items": [
+    {
+     "n": {
+      "ko": "프렌치 후라이",
+      "en": "French fries",
+      "ja": "フライドポテト",
+      "zh": "薯条",
+      "fr": "Frites"
+     },
+     "p": "4,500",
+     "id": "addon-0"
+    },
+    {
+     "n": {
+      "ko": "해시브라운 1개",
+      "en": "Hash brown, 1",
+      "ja": "ハッシュブラウン1個",
+      "zh": "薯饼1个",
+      "fr": "1 hash brown"
+     },
+     "p": "2,000",
+     "id": "addon-1"
+    },
+    {
+     "n": {
+      "ko": "미니 매운카레",
+      "en": "Small spicy curry",
+      "ja": "ミニ辛口カレー",
+      "zh": "小份辣咖喱",
+      "fr": "Mini curry relevé"
+     },
+     "p": "3,000",
+     "id": "addon-2"
+    },
+    {
+     "n": {
+      "ko": "흑미밥",
+      "en": "Black rice",
+      "ja": "黒米ご飯",
+      "zh": "黑米饭",
+      "fr": "Riz noir"
+     },
+     "p": "1,000",
+     "id": "addon-3"
+    }
+   ]
+  },
+  {
+   "label": {
+    "ko": "토핑",
+    "en": "Toppings",
+    "ja": "トッピング",
+    "zh": "加料",
+    "fr": "Garnitures"
+   },
+   "items": [
+    {
+     "n": {
+      "ko": "아보카도 1/2",
+      "en": "Half an avocado",
+      "ja": "アボカド1/2",
+      "zh": "半个牛油果",
+      "fr": "1/2 avocat"
+     },
+     "p": "2,500",
+     "id": "addon-0"
+    },
+    {
+     "n": {
+      "ko": "방울토마토",
+      "en": "Cherry tomatoes",
+      "ja": "ミニトマト",
+      "zh": "小番茄",
+      "fr": "Tomates cerises"
+     },
+     "p": "2,000",
+     "id": "addon-1"
+    },
+    {
+     "n": {
+      "ko": "파인애플",
+      "en": "Pineapple",
+      "ja": "パイナップル",
+      "zh": "菠萝",
+      "fr": "Ananas"
+     },
+     "p": "1,500",
+     "id": "addon-2"
+    },
+    {
+     "n": {
+      "ko": "구운양파",
+      "en": "Grilled onion",
+      "ja": "焼き玉ねぎ",
+      "zh": "烤洋葱",
+      "fr": "Oignons grillés"
+     },
+     "p": "1,000",
+     "id": "addon-3"
+    }
+   ]
+  },
+  {
+   "label": {
+    "ko": "빵",
+    "en": "Bread",
+    "ja": "パン",
+    "zh": "面包",
+    "fr": "Pains"
+   },
+   "items": [
+    {
+     "n": {
+      "ko": "모닝롤 1개",
+      "en": "Bread roll, 1",
+      "ja": "モーニングロール1個",
+      "zh": "小圆面包1个",
+      "fr": "1 petit pain au lait"
+     },
+     "p": "1,000",
+     "id": "addon-0"
+    },
+    {
+     "n": {
+      "ko": "바게트 2조각",
+      "en": "Baguette, 2 slices",
+      "ja": "バゲット2切れ",
+      "zh": "法棍2片",
+      "fr": "2 tranches de baguette"
+     },
+     "p": "1,000",
+     "id": "addon-1"
+    },
+    {
+     "n": {
+      "ko": "호밀빵 1조각",
+      "en": "Rye bread, 1 slice",
+      "ja": "ライ麦パン1切れ",
+      "zh": "黑麦面包1片",
+      "fr": "1 tranche de pain de seigle"
+     },
+     "p": "2,000",
+     "id": "addon-2"
+    }
+   ]
+  }
+ ]
+}

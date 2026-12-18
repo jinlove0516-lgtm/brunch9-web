@@ -1,0 +1,173 @@
+{
+ "id": "pasta",
+ "label": {
+  "ko": "파스타",
+  "en": "Pasta",
+  "ja": "パスタ",
+  "zh": "意面",
+  "fr": "Pâtes"
+ },
+ "intro": {
+  "ko": "각기 다른 매력의 소스와 잘 어우러지는 링귀니면으로 브런치나인의 여덟 가지 파스타를 완성합니다.",
+  "en": "Linguine paired with eight different sauces, each with its own character.",
+  "ja": "それぞれ違うソースとよく合うリングイネで、ブランチナインの8種類のパスタに仕上げます。",
+  "zh": "用适合各种酱汁的扁意面，做早午餐9 的八款意面。",
+  "fr": "Huit pâtes Brunch Nine, sur des linguine qui s'accordent au caractère de chaque sauce."
+ },
+ "notes": [
+  "lunch2600",
+  "pastaNote",
+  "drink",
+  "drinkSwap1500"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "알리오 올리오",
+      "en": "Aglio e Olio Linguine",
+      "ja": "アーリオ・オーリオ",
+      "zh": "蒜香橄榄油",
+      "fr": "Aglio e olio"
+     },
+     "p": "16,900",
+     "d": {
+      "ko": "마늘과 엑스트라버진 올리브오일로 조리한 매콤하고 알싸한 오일 파스타.",
+      "en": "Linguine with punchy garlic, extra-virgin olive oil and a spicy kick.",
+      "ja": "にんにくとエキストラバージンオリーブオイルの、辛く香ばしいオイルパスタ。",
+      "zh": "大蒜与特级初榨橄榄油炒出的香辣清炒意面。",
+      "fr": "Pâtes à l'huile, relevées et parfumées à l'ail, à l'huile d'olive vierge extra."
+     },
+     "id": "aglio-e-olio-linguine"
+    },
+    {
+     "n": {
+      "ko": "베이컨 크림",
+      "en": "Bacon Cream Linguine",
+      "ja": "ベーコンクリーム",
+      "zh": "培根奶油",
+      "fr": "Crème au bacon"
+     },
+     "p": "17,900",
+     "d": {
+      "ko": "베이컨을 더해 고소하고 크리미한 맛을 살린 크림 파스타.",
+      "en": "Linguine in a rich cream sauce with bacon.",
+      "ja": "ベーコンを加えた、コクのあるクリーミーなパスタ。",
+      "zh": "加入培根，香浓顺滑的奶油意面。",
+      "fr": "Pâtes à la crème au bacon, gourmandes et onctueuses."
+     },
+     "id": "bacon-cream-linguine"
+    },
+    {
+     "n": {
+      "ko": "바질 오일",
+      "en": "Basil Oil Linguine",
+      "ja": "バジルオイル",
+      "zh": "罗勒油",
+      "fr": "Huile au basilic"
+     },
+     "p": "17,900",
+     "d": {
+      "ko": "바질의 깊은 향을 살려 완성한 오일 파스타.",
+      "en": "Oil-based linguine with the fragrant flavour of basil.",
+      "ja": "バジルの深い香りを生かしたオイルパスタ。",
+      "zh": "突出罗勒清香的清炒意面。",
+      "fr": "Pâtes à l'huile au profond parfum de basilic."
+     },
+     "id": "basil-oil-linguine"
+    },
+    {
+     "n": {
+      "ko": "명란 버터 갈릭",
+      "en": "Pollock Roe, Butter & Garlic Linguine",
+      "ja": "明太子バターガーリック",
+      "zh": "明太子黄油蒜香",
+      "fr": "Filet de colin, beurre et ail"
+     },
+     "p": "18,900",
+     "d": {
+      "ko": "명란과 버터에 마늘을 더해 짭조름하고 고소하게 완성한 오일 파스타.",
+      "en": "Oil-based linguine with salty pollock roe, butter and garlic.",
+      "ja": "明太子とバターににんにくを加えた、塩気とコクのオイルパスタ。",
+      "zh": "明太子、黄油与大蒜，咸香浓郁。",
+      "fr": "Pâtes à l'huile, filet de colin et beurre relevés d'ail, salées et gourmandes."
+     },
+     "id": "pollock-roe-garlic-linguine"
+    },
+    {
+     "n": {
+      "ko": "토마토 볼로네제",
+      "en": "Tomato Bolognese Linguine",
+      "ja": "トマトボロネーゼ",
+      "zh": "番茄肉酱",
+      "fr": "Bolognaise à la tomate"
+     },
+     "p": "18,900",
+     "d": {
+      "ko": "브런치나인만의 방식으로 만든 토마토 볼로네제 소스로 완성한 토마토 파스타.",
+      "en": "Linguine tossed in Brunch Nine's own tomato Bolognese sauce.",
+      "ja": "ブランチナイン独自のトマトボロネーゼソースで仕上げたトマトパスタ。",
+      "zh": "用早午餐9 自家番茄肉酱拌成的意面。",
+      "fr": "Pâtes à la tomate, préparées avec notre sauce bolognaise maison."
+     },
+     "id": "tomato-bolognese-linguine"
+    },
+    {
+     "n": {
+      "ko": "바질 크림",
+      "en": "Basil Cream Linguine",
+      "ja": "バジルクリーム",
+      "zh": "罗勒奶油",
+      "fr": "Crème au basilic"
+     },
+     "p": "18,900",
+     "d": {
+      "ko": "바질의 향과 크림의 고소함이 어우러진 크림 파스타.",
+      "en": "Linguine in a rich, fragrant basil cream sauce.",
+      "ja": "バジルの香りとクリームのコクが合わさるクリームパスタ。",
+      "zh": "罗勒香气与奶油香浓相融。",
+      "fr": "Pâtes à la crème au basilic, douces et parfumées."
+     },
+     "id": "basil-cream-linguine"
+    },
+    {
+     "n": {
+      "ko": "스파이시 로제 크림",
+      "en": "Spicy Rosé Cream Linguine",
+      "ja": "スパイシーロゼクリーム",
+      "zh": "香辣玫瑰奶油",
+      "fr": "Crème rosée relevée"
+     },
+     "p": "18,900",
+     "d": {
+      "ko": "토마토와 크림을 베이스로 매콤하게 완성한 로제 크림 파스타.",
+      "en": "Linguine in a spicy tomato cream sauce.",
+      "ja": "トマトとクリームをベースに辛く仕上げたロゼクリームパスタ。",
+      "zh": "番茄与奶油为底，香辣浓郁。",
+      "fr": "Pâtes à la crème rosée relevée, à base de tomate et de crème."
+     },
+     "id": "spicy-rose-linguine"
+    },
+    {
+     "n": {
+      "ko": "트러플 머쉬룸 크림",
+      "en": "Truffle Mushroom Cream Linguine",
+      "ja": "トリュフマッシュルームクリーム",
+      "zh": "松露蘑菇奶油",
+      "fr": "Crème de champignons à la truffe"
+     },
+     "p": "19,900",
+     "d": {
+      "ko": "트러플 오일을 더해 버섯의 깊은 풍미를 살리고, 고소하고 진한 크림이 어우러지는 크림 파스타.",
+      "en": "Linguine with mushrooms in a rich cream sauce finished with truffle oil.",
+      "ja": "トリュフオイルできのこの深い風味を引き出し、コク深いクリームと合わせました。",
+      "zh": "加入松露油，突出蘑菇的深厚风味，奶油香浓。",
+      "fr": "Pâtes à la crème onctueuse à l'huile de truffe, avec le goût profond des champignons."
+     },
+     "id": "truffle-mushroom-linguine"
+    }
+   ]
+  }
+ ]
+}

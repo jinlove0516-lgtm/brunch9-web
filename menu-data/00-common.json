@@ -1,0 +1,188 @@
+{
+ "notes": {
+  "drink": {
+   "ko": "음료 선택 · 커피 / 디카페인(+1,000원) · 차: 캐모마일, 자스민, 잉글리쉬 브렉퍼스트, 루이보스, 페퍼민트, 얼그레이",
+   "en": "Drinks · Coffee / decaf (+₩1,000) · Tea: chamomile, jasmine, English Breakfast, rooibos, peppermint, Earl Grey",
+   "ja": "ドリンク · コーヒー／デカフェ（+₩1,000）· 紅茶：カモミール、ジャスミン、イングリッシュブレックファスト、ルイボス、ペパーミント、アールグレイ",
+   "zh": "饮品 · 咖啡／低因（+₩1,000）· 茶：洋甘菊、茉莉、英式早餐、路易波士、薄荷、伯爵",
+   "fr": "Boissons · Café / déca (+1 000 ₩) · Thé : camomille, jasmin, English Breakfast, rooibos, menthe poivrée, Earl Grey"
+  },
+  "drinkSwap1000": {
+   "ko": "다른 음료로 변경 시 · 선택한 메뉴 단품 가격 합계에서 1,000원 할인",
+   "en": "Choosing a different drink · ₩1,000 off the combined à la carte price",
+   "ja": "別のドリンクに変更 · 選んだメニューの単品価格合計から₩1,000割引",
+   "zh": "更换其他饮品 · 所选单品价格合计减 ₩1,000",
+   "fr": "Pour une autre boisson · 1 000 ₩ de remise sur le total des plats à la carte choisis"
+  },
+  "drinkSwap1500": {
+   "ko": "다른 음료로 변경 시 · 선택한 메뉴 단품 가격 합계에서 1,500원 할인",
+   "en": "Choosing a different drink · ₩1,500 off the combined à la carte price",
+   "ja": "別のドリンクに変更 · 選んだメニューの単品価格合計から₩1,500割引",
+   "zh": "更换其他饮品 · 所选单品价格合计减 ₩1,500",
+   "fr": "Pour une autre boisson · 1 500 ₩ de remise sur le total des plats à la carte choisis"
+  },
+  "lunch2500": {
+   "ko": "런치 세트 11:00~14:00 · 세트로 변경 시 음료 1잔 +2,500원",
+   "en": "Lunch set 11:00–14:00 · Add one drink for ₩2,500",
+   "ja": "ランチセット 11:00〜14:00 · セット変更でドリンク1杯 +₩2,500",
+   "zh": "午餐套餐 11:00–14:00 · 升级套餐含1杯饮品 +₩2,500",
+   "fr": "Formule déjeuner 11h00–14h00 · En formule : une boisson +2 500 ₩"
+  },
+  "lunch2600": {
+   "ko": "런치 세트 11:00~14:00 · 세트로 변경 시 음료 1잔 +2,600원",
+   "en": "Lunch set 11:00–14:00 · Add one drink for ₩2,600",
+   "ja": "ランチセット 11:00〜14:00 · セット変更でドリンク1杯 +₩2,600",
+   "zh": "午餐套餐 11:00–14:00 · 升级套餐含1杯饮品 +₩2,600",
+   "fr": "Formule déjeuner 11h00–14h00 · En formule : une boisson +2 600 ₩"
+  },
+  "toastSet": {
+   "ko": "세트로 변경 시 · 해시브라운 1개 + 음료 1잔 +4,400원",
+   "en": "Make it a set · Add a hash brown and a drink for ₩4,400",
+   "ja": "セット変更 · ハッシュブラウン1個＋ドリンク1杯 +₩4,400",
+   "zh": "升级套餐 · 薯饼1个＋饮品1杯 +₩4,400",
+   "fr": "En formule · un hash brown + une boisson +4 400 ₩"
+  },
+  "allDay": {
+   "ko": "올데이 세트 (시간 제한 없는 할인) · 세트로 변경 시 스프(S) 1종 + 음료 1잔 +8,000원",
+   "en": "All-day set (no time limit) · Add a small soup and a drink for ₩8,000",
+   "ja": "オールデイセット（時間制限なし）· セット変更でスープ(S)1種＋ドリンク1杯 +₩8,000",
+   "zh": "全天套餐（不限时段）· 升级套餐含小份汤1份＋饮品1杯 +₩8,000",
+   "fr": "Formule all day (sans limite d'heure) · En formule : une soupe (S) + une boisson +8 000 ₩"
+  },
+  "soupChoice": {
+   "ko": "수프 선택 · 아톨레 데 엘로테 / 초르바 오드 카르피올라",
+   "en": "Soup · Atole de Elote / Čorba od Karfiola",
+   "ja": "スープ · アトーレ・デ・エローテ／チョルバ・オド・カルフィオラ",
+   "zh": "汤品 · 阿托莱玉米浓汤／花椰菜汤",
+   "fr": "Soupe au choix · Atole de elote / Čorba od karfiola"
+  },
+  "soupSwap": {
+   "ko": "다른 수프로 변경 · 쿠마리 +500 / 비시수아즈 +1,500 / 호박 +2,500 / 양송이 +2,500 / 굴라시 +3,000 · (S)에서 (L)로 +2,000",
+   "en": "Soup swap · Kūmara +₩500 / Vichyssoise +₩1,500 / Kabocha +₩2,500 / Button mushroom +₩2,500 / Goulash +₩3,000 · S to L +₩2,000",
+   "ja": "スープ変更 · クマラ +₩500／ヴィシソワーズ +₩1,500／かぼちゃ +₩2,500／マッシュルーム +₩2,500／グヤーシュ +₩3,000 · (S)→(L) +₩2,000",
+   "zh": "更换汤品 · 库马拉红薯 +₩500／维希冷汤 +₩1,500／南瓜 +₩2,500／白蘑菇 +₩2,500／牛肉汤 +₩3,000 · (S)升(L) +₩2,000",
+   "fr": "Autre soupe · Kūmara +500 / Vichyssoise +1 500 / Potiron +2 500 / Champignons de Paris +2 500 / Goulash +3 000 · de (S) à (L) +2 000"
+  },
+  "baguette": {
+   "ko": "(S)에는 바게트 1조각, (L)에는 바게트 2조각을 함께 제공합니다.",
+   "en": "Small soups come with one slice of baguette, large soups with two.",
+   "ja": "(S)はバゲット1切れ、(L)はバゲット2切れを添えます。",
+   "zh": "(S) 配1片法棍，(L) 配2片法棍。",
+   "fr": "Les soupes (S) sont servies avec une tranche de baguette, les (L) avec deux tranches."
+  },
+  "sauceSweetSpicy": {
+   "ko": "소스 선택 · 달콤 / 매콤",
+   "en": "Sauce · Sweet / Spicy",
+   "ja": "ソース · 甘口／辛口",
+   "zh": "酱汁 · 甜味／辣味",
+   "fr": "Sauce au choix · Douce / Relevée"
+  },
+  "sauceSoySpicy": {
+   "ko": "소스 선택 · SOY 달큰하고 짭조름한 특제 소이 소스 / SPICY 달큰한 맛에 매콤함과 감칠맛을 더한 특제 스파이시 소스",
+   "en": "Sauce · SOY (sweet, savory house soy) / SPICY (sweet, spicy, savory house sauce)",
+   "ja": "ソース · SOY（甘辛い特製醤油）／SPICY（甘さに辛みと旨みを加えた特製ソース）",
+   "zh": "酱汁 · SOY（甜咸特制酱油）／SPICY（甜中带辣与鲜味的特制酱）",
+   "fr": "Sauce au choix · SOY (sauce soja maison douce et salée) / SPICY (sauce maison sucrée, relevée et savoureuse)"
+  },
+  "beerSet": {
+   "ko": "맥주 세트 · 버드와이저 2병 +12,000원",
+   "en": "Beer set · Add two Budweisers for ₩12,000",
+   "ja": "ビールセット · バドワイザー2本 +₩12,000",
+   "zh": "啤酒套餐 · 百威2瓶 +₩12,000",
+   "fr": "Formule bière · 2 Budweiser +12 000 ₩"
+  },
+  "wineSet": {
+   "ko": "화이트 와인 세트 · 롱반 캘리포니아 샤르도네 2잔 +14,800원",
+   "en": "White wine set · Add two glasses of Long Barn California Chardonnay for ₩14,800",
+   "ja": "白ワインセット · ロングバーン・カリフォルニア・シャルドネ2杯 +₩14,800",
+   "zh": "白葡萄酒套餐 · 长仓加州霞多丽2杯 +₩14,800",
+   "fr": "Formule vin blanc · 2 verres de Long Barn Chardonnay de Californie +14 800 ₩"
+  },
+  "breadSet": {
+   "ko": "세트로 변경 시 · 음료 1잔 +3,600원",
+   "en": "Make it a set · Add one drink for ₩3,600",
+   "ja": "セット変更 · ドリンク1杯 +₩3,600",
+   "zh": "升级套餐 · 饮品1杯 +₩3,600",
+   "fr": "En formule · une boisson +3 600 ₩"
+  },
+  "pastaNote": {
+   "ko": "모든 파스타에는 구운 새우 2마리가 올라가고, 바게트 1조각과 피클을 함께 제공합니다.",
+   "en": "Every pasta comes with two grilled shrimp, a slice of baguette and pickles.",
+   "ja": "すべてのパスタに焼きえび2尾、バゲット1切れとピクルスを添えます。",
+   "zh": "每份意面配2只烤虾、1片法棍与酸黄瓜。",
+   "fr": "Toutes nos pâtes sont servies avec 2 crevettes grillées, une tranche de baguette et des pickles."
+  },
+  "risottoNote": {
+   "ko": "모든 리조또에는 구운 새우 2마리가 올라가고, 피클을 함께 제공합니다.",
+   "en": "Every risotto comes with two grilled shrimp and pickles.",
+   "ja": "すべてのリゾットに焼きえび2尾とピクルスを添えます。",
+   "zh": "每份烩饭配2只烤虾与酸黄瓜。",
+   "fr": "Tous nos risottos sont servis avec 2 crevettes grillées et des pickles."
+  },
+  "gnocchiNote": {
+   "ko": "모든 뇨끼에는 관자를 넣어 조리하고, 구운 새우 2마리와 피클을 함께 제공합니다.",
+   "en": "Every gnocchi is cooked with scallop and comes with two grilled shrimp and pickles.",
+   "ja": "すべてのニョッキにホタテを加えて調理し、焼きえび2尾とピクルスを添えます。",
+   "zh": "每份玉棋加入扇贝烹制，配2只烤虾与酸黄瓜。",
+   "fr": "Tous nos gnocchi sont cuisinés avec de la coquille Saint-Jacques et servis avec 2 crevettes grillées et des pickles."
+  },
+  "tteokNote": {
+   "ko": "떡과 파르팔레를 함께 볶아 매콤하게 완성하고, 반숙 달걀과 피클을 곁들입니다.",
+   "en": "Rice cakes and farfalle stir-fried in a spicy sauce, served with a soft-boiled egg and pickles.",
+   "ja": "餅とファルファッレを炒めて辛く仕上げ、半熟卵とピクルスを添えます。",
+   "zh": "年糕与蝴蝶面同炒，香辣收尾，配半熟蛋与酸黄瓜。",
+   "fr": "Tteok et farfalle sautés ensemble dans une sauce relevée, servis avec un œuf mollet et des pickles."
+  },
+  "pizzaNote": {
+   "ko": "얇고 바삭한 씬도우에 토핑을 올렸습니다. 피클과 할라피뇨를 함께 제공합니다.",
+   "en": "Thin, crisp crust with your topping. Served with pickles and jalapeños.",
+   "ja": "薄くサクサクの生地にトッピング。ピクルスとハラペーニョを添えます。",
+   "zh": "薄脆饼底配各式配料，附酸黄瓜与墨西哥辣椒。",
+   "fr": "Pâte fine et croustillante, garnie selon votre choix. Servie avec des pickles et des jalapeños."
+  }
+ },
+ "ui": {
+  "menuBoardTitle": {
+   "ko": "3.1 전체 메뉴판",
+   "en": "Full Menu · 3.1",
+   "ja": "3.1 全メニュー",
+   "zh": "3.1 完整菜单",
+   "fr": "La carte complète 3.1"
+  },
+  "menuBoardDesc": {
+   "ko": "매장 메뉴판과 같은 구성입니다. 카테고리를 눌러 전체 메뉴와 가격을 확인하세요.",
+   "en": "The same menu as in the café. Tap a category to see every dish and price.",
+   "ja": "店内のメニューと同じ構成です。カテゴリーを押すと全メニューと価格を確認できます。",
+   "zh": "与店内菜单一致。点击分类即可查看全部菜品与价格。",
+   "fr": "La même carte qu'en boutique. Touchez une catégorie pour voir tous les plats et les prix."
+  },
+  "tabLabel": {
+   "ko": "메뉴 카테고리",
+   "en": "Menu categories",
+   "ja": "メニューカテゴリー",
+   "zh": "菜单分类",
+   "fr": "Catégories de la carte"
+  },
+  "setOne": {
+   "ko": "SET · 음료 1잔",
+   "en": "Set · 1 drink",
+   "ja": "セット・ドリンク1杯",
+   "zh": "套餐·饮品1杯",
+   "fr": "SET · 1 boisson"
+  },
+  "setDrinks": {
+   "ko": "SET · 음료 {n}잔",
+   "en": "Set · {n} drinks",
+   "ja": "セット・ドリンク{n}杯",
+   "zh": "套餐·饮品{n}杯",
+   "fr": "SET · {n} boissons"
+  },
+  "priceNote": {
+   "ko": "가격은 매장 기준이며 변동될 수 있습니다.",
+   "en": "Prices are as listed in the café and may change.",
+   "ja": "価格は店内表示によるもので、変更される場合があります。",
+   "zh": "价格以店内标示为准，可能有所变动。",
+   "fr": "Prix affichés en boutique, susceptibles de changer."
+  }
+ }
+}

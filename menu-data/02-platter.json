@@ -1,0 +1,192 @@
+{
+ "id": "platter",
+ "label": {
+  "ko": "브런치 플래터",
+  "en": "Brunch Platter",
+  "ja": "ブランチプレート",
+  "zh": "早午餐拼盘",
+  "fr": "Assiettes brunch"
+ },
+ "intro": {
+  "ko": "하나만 고르기 아쉬운 날, 브런치나인의 여러 가지 맛을 한 접시에 담았습니다. 혼자서도, 함께 나눠 먹기에도 좋습니다.",
+  "en": "When you want a little of everything, our platters bring several Brunch Nine favorites together on one plate. Enjoy one alone or share it at the table.",
+  "ja": "ひとつに絞れない日は、ブランチナインの味を一皿に。おひとりでも、みんなで分けても楽しめます。",
+  "zh": "难以只选一道的日子，就把早午餐9 的多种滋味盛在一盘里。一个人吃或大家一起分享都合适。",
+  "fr": "Les jours où choisir un seul plat est difficile, Brunch Nine réunit plusieurs saveurs sur une même assiette. Parfait seul ou à partager."
+ },
+ "notes": [
+  "drink",
+  "drinkSwap1000"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "싱글 시저 플래터",
+      "en": "Single Caesar Platter",
+      "ja": "シングルシーザープレート",
+      "zh": "单人凯撒拼盘",
+      "fr": "Assiette César"
+     },
+     "s": {
+      "ko": "1인",
+      "en": "Serves 1",
+      "ja": "1人前",
+      "zh": "1人份",
+      "fr": "1 pers."
+     },
+     "p": "16,900",
+     "set": "20,900",
+     "d": {
+      "ko": "채소와 과일 중심의 브런치 플래터. 크림 시저 드레싱을 곁들입니다. 로메인에 블랙올리브와 견과류, 그라나파다노 치즈를 더한 샐러드와 직접 만든 리코타, 호밀빵, 오렌지 슬라이스 1/2, 베이크드빈, 방울토마토, 블루베리와 반숙 달걀을 담았습니다.",
+      "en": "A fruit and vegetable brunch platter with creamy Caesar dressing: romaine with black olives, nuts and Grana Padano, house-made ricotta, rye bread, half an orange slice, baked beans, cherry tomatoes, blueberries and a soft-boiled egg.",
+      "ja": "野菜と果物中心のブランチプレート。クリーミーなシーザードレッシングを添え、ロメインレタスにブラックオリーブ・ナッツ・グラナパダーノ、手作りリコッタ、ライ麦パン、オレンジ1/2、ベイクドビーンズ、ミニトマト、ブルーベリー、半熟卵を盛りました。",
+      "zh": "以蔬菜水果为主的早午餐拼盘，配奶油凯撒酱：罗马生菜配黑橄榄、坚果与格拉纳帕达诺，加自制里科塔、黑麦面包、半片橙子、茄汁豆、小番茄、蓝莓与半熟蛋。",
+      "fr": "Une assiette brunch à base de légumes et de fruits, avec une sauce César crémeuse. Salade de romaine aux olives noires, noix et grana padano, ricotta maison, pain de seigle, une demi-tranche d'orange, baked beans, tomates cerises, myrtilles et œuf mollet."
+     },
+     "id": "single-caesar-platter"
+    },
+    {
+     "n": {
+      "ko": "프렌치 토스트",
+      "en": "French Toast",
+      "ja": "フレンチトースト",
+      "zh": "法式吐司",
+      "fr": "French toast"
+     },
+     "s": {
+      "ko": "1인",
+      "en": "Serves 1",
+      "ja": "1人前",
+      "zh": "1人份",
+      "fr": "1 pers."
+     },
+     "p": "18,900",
+     "set": "22,900",
+     "d": {
+      "ko": "브런치 스타일의 프렌치 토스트. 브런치나인 특제소스를 곁들입니다. 허니버터·말차버터·흑임자버터를 각각 두른 브레드에 바나나 브륄레와 에그스크램블, 베이컨 2장, 샐러드, 소시지 1/2, 베이크드빈을 담았습니다. 1차 초벌 후 오븐에서 한 번 더 구워 완성합니다.",
+      "en": "Brunch-style French toast with Brunch Nine's house sauce: honey, matcha and black sesame butters, caramelized banana, scrambled eggs, two slices of bacon, salad, half a sausage and baked beans. Cooked once, then finished in the oven — please allow a little extra time.",
+      "ja": "ブランチスタイルのフレンチトースト。特製ソース付き。はちみつ・抹茶・黒ごまバターを塗ったパンに、バナナブリュレ、スクランブルエッグ、ベーコン2枚、サラダ、ソーセージ1/2、ベイクドビーンズを添えています。一度焼いた後オーブンで仕上げるため、少しお時間をください。",
+      "zh": "早午餐风格法式吐司，配早午餐9 特制酱。蜂蜜、抹茶、黑芝麻三种黄油涂抹面包，加焦糖香蕉、炒蛋、培根2片、沙拉、半根香肠与茄汁豆。先煎后入烤箱完成，请稍候片刻。",
+      "fr": "French toast façon brunch, servi avec la sauce maison Brunch Nine. Pain beurré au miel, au matcha et au sésame noir, banane brûlée, œufs brouillés, 2 tranches de bacon, salade, une demi-saucisse et des baked beans. Une première cuisson, puis un passage au four."
+     },
+     "id": "french-toast"
+    },
+    {
+     "n": {
+      "ko": "크렘 브릴레 프렌치 토스트",
+      "en": "Crème Brûlée French Toast",
+      "ja": "クレームブリュレ フレンチトースト",
+      "zh": "焦糖布蕾法式吐司",
+      "fr": "French toast crème brûlée"
+     },
+     "s": {
+      "ko": "1인",
+      "en": "Serves 1",
+      "ja": "1人前",
+      "zh": "1人份",
+      "fr": "1 pers."
+     },
+     "p": "21,900",
+     "set": "25,900",
+     "d": {
+      "ko": "디저트 방식의 프렌치 토스트. 직접 만든 크렘브륄레 크림에 설탕을 토치해 바삭하게 깨지는 재미를 더했습니다. 트러플 콩포트, 레몬커드 크림, 말차버터, 얼그레이 크림, 생크림, 바나나 브륄레와 계절 과일을 곁들입니다.",
+      "en": "Dessert-style French toast with house-made crème brûlée cream, torched sugar for a crisp crackle, served with truffle compote, lemon curd cream, matcha butter, Earl Grey cream, whipped cream, caramelized banana and seasonal fruit.",
+      "ja": "デザートスタイルのフレンチトースト。手作りのクレームブリュレクリームに砂糖を炙り、パリッと砕ける食感を添えました。トリュフコンポート、レモンカードクリーム、抹茶バター、アールグレイクリーム、生クリーム、バナナブリュレ、季節のフルーツを添えています。",
+      "zh": "甜点风格法式吐司。自制焦糖布蕾奶油撒上砂糖炙烤，带来酥脆口感。配松露果酱、柠檬凝乳奶油、抹茶黄油、伯爵奶油、鲜奶油、焦糖香蕉与当季水果。",
+      "fr": "French toast façon dessert, avec une crème brûlée maison et du sucre caramélisé au chalumeau pour le croustillant. Compotée de truffe, crème au lemon curd, beurre au matcha, crème Earl Grey, crème fouettée, banane brûlée et fruits de saison."
+     },
+     "id": "creme-brulee-french-toast"
+    },
+    {
+     "n": {
+      "ko": "듀얼 샘플러",
+      "en": "Dual Sampler",
+      "ja": "デュアルサンプラー",
+      "zh": "双拼尝鲜盘",
+      "fr": "Le Duo dégustation"
+     },
+     "s": {
+      "ko": "1~2인",
+      "en": "Serves 1–2",
+      "ja": "1〜2人前",
+      "zh": "1–2人份",
+      "fr": "1 à 2 pers."
+     },
+     "p": "24,900",
+     "set": "32,900",
+     "d": {
+      "ko": "브런치나인 대표 샘플러. 특제소스를 곁들입니다. 허니버터·말차버터·흑임자버터를 두른 브레드에 직접 만든 리코타, 에그스크램블, 베이컨 2장, 소시지 1/2, 샐러드와 베이크드빈, 방울토마토, 바나나 브륄레를 한 접시에 담았습니다.",
+      "en": "Our signature sampler with house sauce: French toast with honey, matcha and black sesame butters, house-made ricotta, scrambled eggs, two slices of bacon, half a sausage, salad, baked beans, cherry tomatoes and caramelized banana.",
+      "ja": "ブランチナインの代表サンプラー。特製ソース付き。はちみつ・抹茶・黒ごまバターのパンに、手作りリコッタ、スクランブルエッグ、ベーコン2枚、ソーセージ1/2、サラダ、ベイクドビーンズ、ミニトマト、バナナブリュレを一皿に。",
+      "zh": "早午餐9 招牌拼盘，配特制酱。蜂蜜、抹茶、黑芝麻黄油面包，加自制里科塔、炒蛋、培根2片、半根香肠、沙拉、茄汁豆、小番茄与焦糖香蕉。",
+      "fr": "Le sampler signature de Brunch Nine, servi avec la sauce maison. Pain beurré au miel, au matcha et au sésame noir, ricotta maison, œufs brouillés, 2 tranches de bacon, une demi-saucisse, salade, baked beans, tomates cerises et banane brûlée sur une seule assiette."
+     },
+     "id": "dual-sampler"
+    },
+    {
+     "n": {
+      "ko": "미트 홀릭",
+      "en": "Meat Lover's Platter",
+      "ja": "ミートホリック",
+      "zh": "肉食爱好者拼盘",
+      "fr": "L'Assiette du carnivore"
+     },
+     "s": {
+      "ko": "2인",
+      "en": "Serves 2",
+      "ja": "2人前",
+      "zh": "2人份",
+      "fr": "2 pers."
+     },
+     "p": "28,900",
+     "set": "36,900",
+     "d": {
+      "ko": "고기 중심의 브런치 플래터. 듀록 목살·삼겹살·항정살과 새송이버섯을 굽고, 고기 위에 모짜렐라 치즈를 녹여 에그스크램블과 베이컨 2장, 소시지 1/2, 샐러드, 방울토마토를 담았습니다.",
+      "en": "A meat-focused platter: grilled Duroc pork neck, belly and jowl topped with melted mozzarella, grilled king oyster mushrooms, scrambled eggs, two slices of bacon, half a sausage, salad and cherry tomatoes.",
+      "ja": "肉中心のブランチプレート。デュロックの肩ロース・バラ・えら肉とエリンギを焼き、モッツァレラを溶かしてスクランブルエッグ、ベーコン2枚、ソーセージ1/2、サラダ、ミニトマトを盛りました。",
+      "zh": "以肉为主的早午餐拼盘：烤杜洛克猪颈肉、五花与猪颊肉，覆上融化马苏里拉，配炒蛋、培根2片、半根香肠、沙拉与小番茄。",
+      "fr": "L'assiette brunch à dominante carnée. Échine, poitrine et gorge de porc Duroc grillées avec des pleurotes, nappées de mozzarella fondue, avec des œufs brouillés, 2 tranches de bacon, une demi-saucisse, de la salade et des tomates cerises."
+     },
+     "id": "meat-lovers-platter"
+    },
+    {
+     "n": {
+      "ko": "올 에브리싱",
+      "en": "All Everything Platter",
+      "ja": "オールエブリシング",
+      "zh": "全都要拼盘",
+      "fr": "L'Assiette intégrale"
+     },
+     "s": {
+      "ko": "2~3인",
+      "en": "Serves 2–3",
+      "ja": "2〜3人前",
+      "zh": "2–3人份",
+      "fr": "2 à 3 pers."
+     },
+     "p": "35,900",
+     "sets": [
+      {
+       "price": "43,900",
+       "drinks": 2
+      },
+      {
+       "price": "47,900",
+       "drinks": 3
+      }
+     ],
+     "d": {
+      "ko": "브런치나인의 푸짐한 대표 플래터. 듀록 목살과 새송이버섯, 직접 만든 리코타 두 덩이, 에그스크램블과 베이컨 2장, 소시지 1/2, 호밀빵, 해시브라운 2개와 구운 양파, 방울토마토, 샐러드, 아보카도 슬라이스 1/2을 담았습니다.",
+      "en": "Our generous signature platter: Duroc pork neck, king oyster mushrooms, two scoops of house-made ricotta, scrambled eggs, two slices of bacon, half a sausage, rye bread, two hash browns, grilled onion, cherry tomatoes, salad and sliced avocado.",
+      "ja": "ブランチナインのボリュームある代表プレート。デュロック肩ロース、エリンギ、手作りリコッタ2種、スクランブルエッグ、ベーコン2枚、ソーセージ1/2、ライ麦パン、ハッシュブラウン2個、焼き玉ねぎ、ミニトマト、サラダ、アボカド1/2を盛りました。",
+      "zh": "早午餐9 丰盛招牌拼盘：杜洛克猪颈肉、杏鲍菇、两球自制里科塔、炒蛋、培根2片、半根香肠、黑麦面包、薯饼2个、烤洋葱、小番茄、沙拉与半份牛油果。",
+      "fr": "La grande assiette signature de Brunch Nine. Échine de porc Duroc et pleurotes, deux portions de ricotta maison, œufs brouillés, 2 tranches de bacon, une demi-saucisse, pain de seigle, 2 hash browns, oignons grillés, tomates cerises, salade et un demi-avocat en tranches."
+     },
+     "id": "all-everything-platter"
+    }
+   ]
+  }
+ ]
+}

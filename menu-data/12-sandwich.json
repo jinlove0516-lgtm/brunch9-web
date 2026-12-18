@@ -1,0 +1,82 @@
+{
+ "id": "sandwich",
+ "label": {
+  "ko": "오픈 샌드위치",
+  "en": "Open Sandwiches",
+  "ja": "オープンサンド",
+  "zh": "开放三明治",
+  "fr": "Sandwichs ouverts"
+ },
+ "intro": {
+  "ko": "각기 다른 재료와 소스를 빵 위에 올려, 취향에 따라 골라 즐기는 세 가지 샌드위치.",
+  "en": "Three open-faced sandwiches, each with its own toppings and sauce.",
+  "ja": "それぞれ違う具材とソースをパンにのせた、3種類のオープンサンド。",
+  "zh": "三款开放三明治，各有不同配料与酱汁。",
+  "fr": "Trois sandwichs ouverts, chacun garni d'ingrédients et de sauces différents, à choisir selon votre envie."
+ },
+ "notes": [
+  "lunch2600",
+  "drink",
+  "drinkSwap1500"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "그릴드 파인애플",
+      "en": "Grilled Pineapple Sandwich",
+      "ja": "グリルパイナップル",
+      "zh": "烤菠萝",
+      "fr": "Ananas grillé"
+     },
+     "p": "10,900",
+     "d": {
+      "ko": "그릴에 구운 달콤한 파인애플과 짭조름한 베이컨, 로메인을 요거트 드레싱과 함께 담은 잉글리시 머핀 샌드위치.",
+      "en": "Sweet grilled pineapple, savory bacon, romaine and yogurt dressing on an English muffin.",
+      "ja": "グリルした甘いパイナップル、ベーコン、ロメインをヨーグルトドレッシングと合わせたイングリッシュマフィンサンド。",
+      "zh": "烤过的甜菠萝、咸香培根与罗马生菜，配酸奶酱的英式玛芬三明治。",
+      "fr": "Muffin anglais garni d'ananas grillé sucré, de bacon savoureux et de laitue romaine, avec une sauce au yaourt."
+     },
+     "id": "grilled-pineapple-sandwich"
+    },
+    {
+     "n": {
+      "ko": "바질 루꼴라 리코타",
+      "en": "Basil, Arugula & Ricotta Sandwich",
+      "ja": "バジル・ルッコラ・リコッタ",
+      "zh": "罗勒芝麻菜里科塔",
+      "fr": "Basilic, roquette et ricotta"
+     },
+     "p": "11,900",
+     "d": {
+      "ko": "바질페스토와 와일드 루꼴라, 직접 만든 리코타를 호밀빵에 담고 발사믹을 더한 샌드위치.",
+      "en": "Basil pesto, wild arugula and house-made ricotta on rye bread, finished with balsamic.",
+      "ja": "バジルペースト、ワイルドルッコラ、手作りリコッタをライ麦パンにのせ、バルサミコで仕上げました。",
+      "zh": "罗勒青酱、野生芝麻菜与自制里科塔放在黑麦面包上，以黑醋收尾。",
+      "fr": "Sandwich de pain de seigle au pesto de basilic, roquette sauvage et ricotta maison, avec une touche de balsamique."
+     },
+     "id": "basil-arugula-sandwich"
+    },
+    {
+     "n": {
+      "ko": "쉬림프 파인애플",
+      "en": "Shrimp & Pineapple Sandwich",
+      "ja": "シュリンプ・パイナップル",
+      "zh": "鲜虾菠萝",
+      "fr": "Crevettes et ananas"
+     },
+     "p": "12,900",
+     "d": {
+      "ko": "새우 4마리와 파인애플을 스위트칠리소스로 볶아, 베이컨과 로메인을 함께 올린 잉글리시 머핀 샌드위치.",
+      "en": "Four shrimp sautéed with pineapple in sweet chilli sauce, on an English muffin with bacon and romaine.",
+      "ja": "えび4尾とパイナップルをスイートチリソースで炒め、ベーコンとロメインをのせたイングリッシュマフィンサンド。",
+      "zh": "4只虾与菠萝用甜辣酱炒香，配培根与罗马生菜的英式玛芬三明治。",
+      "fr": "Muffin anglais garni de 4 crevettes et d'ananas sautés à la sauce sweet chili, avec du bacon et de la laitue romaine."
+     },
+     "id": "shrimp-pineapple-sandwich"
+    }
+   ]
+  }
+ ]
+}

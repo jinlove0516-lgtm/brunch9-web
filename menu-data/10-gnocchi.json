@@ -1,0 +1,173 @@
+{
+ "id": "gnocchi",
+ "label": {
+  "ko": "뇨끼",
+  "en": "Gnocchi",
+  "ja": "ニョッキ",
+  "zh": "玉棋",
+  "fr": "Gnocchi"
+ },
+ "intro": {
+  "ko": "감자뇨끼를 각각 다른 소스로 조리해 여덟 가지 맛으로 완성합니다.",
+  "en": "Soft potato gnocchi in eight different sauces.",
+  "ja": "じゃがいもニョッキをそれぞれ違うソースで調理し、8つの味に仕上げます。",
+  "zh": "土豆玉棋搭配八种酱汁，做出八种口味。",
+  "fr": "Des gnocchi de pomme de terre déclinés en huit saveurs, chacun dans sa propre sauce."
+ },
+ "notes": [
+  "lunch2600",
+  "gnocchiNote",
+  "drink",
+  "drinkSwap1500"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "알리오 올리오",
+      "en": "Aglio e Olio Gnocchi",
+      "ja": "アーリオ・オーリオ",
+      "zh": "蒜香橄榄油",
+      "fr": "Aglio e olio"
+     },
+     "p": "19,900",
+     "d": {
+      "ko": "마늘과 엑스트라버진 올리브오일의 알싸한 맛을 살렸습니다.",
+      "en": "Punchy garlic and extra-virgin olive oil.",
+      "ja": "にんにくとエキストラバージンオリーブオイルの刺激を生かしました。",
+      "zh": "突出大蒜与特级初榨橄榄油的辛香。",
+      "fr": "Le piquant de l'ail et de l'huile d'olive vierge extra."
+     },
+     "id": "aglio-olio-gnocchi"
+    },
+    {
+     "n": {
+      "ko": "베이컨 크림",
+      "en": "Bacon Cream Gnocchi",
+      "ja": "ベーコンクリーム",
+      "zh": "培根奶油",
+      "fr": "Crème au bacon"
+     },
+     "p": "20,900",
+     "d": {
+      "ko": "베이컨의 짭조름한 맛과 부드러운 크림 소스가 어우러집니다.",
+      "en": "Savory bacon in a smooth cream sauce.",
+      "ja": "ベーコンの塩気とまろやかなクリームソースが合わさります。",
+      "zh": "培根的咸香与柔滑奶油酱相融。",
+      "fr": "Le bacon et la douceur d'une crème onctueuse."
+     },
+     "id": "bacon-cream-gnocchi"
+    },
+    {
+     "n": {
+      "ko": "바질 오일",
+      "en": "Basil Oil Gnocchi",
+      "ja": "バジルオイル",
+      "zh": "罗勒油",
+      "fr": "Huile au basilic"
+     },
+     "p": "20,900",
+     "d": {
+      "ko": "엑스트라버진 올리브오일과 바질페스토로 바질의 깊은 맛을 살렸습니다.",
+      "en": "Fragrant basil pesto with extra-virgin olive oil.",
+      "ja": "エキストラバージンオリーブオイルとバジルペーストで深い味わいに。",
+      "zh": "以橄榄油与罗勒青酱带出罗勒的深厚滋味。",
+      "fr": "Huile d'olive vierge extra et pesto de basilic, pour un basilic profond."
+     },
+     "id": "basil-oil-gnocchi"
+    },
+    {
+     "n": {
+      "ko": "명란 버터 갈릭",
+      "en": "Pollock Roe, Butter & Garlic Gnocchi",
+      "ja": "明太子バターガーリック",
+      "zh": "明太子黄油蒜香",
+      "fr": "Filet de colin, beurre et ail"
+     },
+     "p": "21,900",
+     "d": {
+      "ko": "버터의 풍미를 더해 명란의 짭조름한 감칠맛을 살린 오일소스로 완성했습니다.",
+      "en": "An oil-based sauce with rich butter and the salty savor of pollock roe.",
+      "ja": "バターのコクを加え、明太子の塩気と旨みを生かしたオイルソース。",
+      "zh": "黄油增香，带出明太子的咸鲜。",
+      "fr": "Une huile parfumée au beurre, qui souligne l'umami salé du filet de colin."
+     },
+     "id": "pollock-roe-gnocchi"
+    },
+    {
+     "n": {
+      "ko": "토마토 볼로네제",
+      "en": "Tomato Bolognese Gnocchi",
+      "ja": "トマトボロネーゼ",
+      "zh": "番茄肉酱",
+      "fr": "Bolognaise à la tomate"
+     },
+     "p": "21,900",
+     "d": {
+      "ko": "브런치나인만의 방식으로 만든 토마토 볼로네제 소스의 진한 맛을 살렸습니다.",
+      "en": "A rich tomato Bolognese sauce made in house.",
+      "ja": "ブランチナイン独自のトマトボロネーゼソースの濃厚な味わい。",
+      "zh": "早午餐9 自制番茄肉酱，滋味浓厚。",
+      "fr": "Le goût profond de notre sauce bolognaise maison à la tomate."
+     },
+     "id": "tomato-bolognese-gnocchi"
+    },
+    {
+     "n": {
+      "ko": "바질 크림",
+      "en": "Basil Cream Gnocchi",
+      "ja": "バジルクリーム",
+      "zh": "罗勒奶油",
+      "fr": "Crème au basilic"
+     },
+     "p": "21,900",
+     "d": {
+      "ko": "향긋한 바질과 부드러운 크림 소스가 어우러집니다.",
+      "en": "Fragrant basil in a smooth cream sauce.",
+      "ja": "香り高いバジルとまろやかなクリームソース。",
+      "zh": "清香罗勒与柔滑奶油酱。",
+      "fr": "Basilic frais et sauce crémeuse douce."
+     },
+     "id": "basil-cream-gnocchi"
+    },
+    {
+     "n": {
+      "ko": "스파이시 로제",
+      "en": "Spicy Rosé Gnocchi",
+      "ja": "スパイシーロゼ",
+      "zh": "香辣玫瑰",
+      "fr": "Rosée relevée"
+     },
+     "p": "21,900",
+     "d": {
+      "ko": "부드러운 로제 소스에 매콤한 맛을 살렸습니다.",
+      "en": "A smooth rosé sauce with a spicy kick.",
+      "ja": "まろやかなロゼソースに辛みを加えました。",
+      "zh": "柔滑玫瑰酱中带一点辣。",
+      "fr": "Une sauce rosée douce, relevée d'une pointe d'épices."
+     },
+     "id": "spicy-rose-gnocchi"
+    },
+    {
+     "n": {
+      "ko": "트러플 머쉬룸",
+      "en": "Truffle Mushroom Gnocchi",
+      "ja": "トリュフマッシュルーム",
+      "zh": "松露蘑菇",
+      "fr": "Champignons à la truffe"
+     },
+     "p": "22,900",
+     "d": {
+      "ko": "트러플 오일을 더해 버섯의 깊은 풍미와 부드러운 크림이 어우러지는 뇨끼.",
+      "en": "Mushrooms in a smooth cream sauce finished with truffle oil.",
+      "ja": "トリュフオイルで、きのこの深い風味とまろやかなクリームを合わせました。",
+      "zh": "松露油带出蘑菇风味，奶油柔和。",
+      "fr": "Gnocchi à la crème douce et à l'huile de truffe, avec le goût profond des champignons."
+     },
+     "id": "truffle-mushroom-gnocchi"
+    }
+   ]
+  }
+ ]
+}

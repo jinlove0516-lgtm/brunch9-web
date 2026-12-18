@@ -1,0 +1,175 @@
+{
+ "id": "salad",
+ "label": {
+  "ko": "샐러드",
+  "en": "Salad",
+  "ja": "サラダ",
+  "zh": "沙拉",
+  "fr": "Salades"
+ },
+ "intro": {
+  "ko": "신선한 채소에 각기 다른 재료와 드레싱을 더해, 취향에 따라 골라 즐기는 여덟 가지 샐러드.",
+  "en": "Eight salads made with fresh vegetables and a variety of toppings and dressings.",
+  "ja": "新鮮な野菜に、それぞれ違う具材とドレッシングを合わせた8種類のサラダ。",
+  "zh": "新鲜蔬菜搭配不同配料与沙拉酱，八款沙拉随口味挑选。",
+  "fr": "Huit salades fraîches, chacune avec ses ingrédients et sa vinaigrette, à choisir selon votre goût."
+ },
+ "notes": [
+  "lunch2500",
+  "allDay",
+  "soupChoice",
+  "soupSwap",
+  "drink",
+  "drinkSwap1500"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "하우스 샐러드",
+      "en": "House Salad",
+      "ja": "ハウスサラダ",
+      "zh": "招牌沙拉",
+      "fr": "Salade de la maison"
+     },
+     "p": "10,900",
+     "d": {
+      "ko": "여러 채소에 방울토마토와 견과류, 그라나파다노 치즈를 더한 기본 샐러드. 발사믹 글레이즈로 마무리하고 오리엔탈 드레싱을 곁들입니다.",
+      "en": "Mixed vegetables, cherry tomatoes, nuts and Grana Padano, finished with balsamic glaze and served with Asian-style dressing.",
+      "ja": "数種の野菜にミニトマト、ナッツ、グラナパダーノを加えた基本のサラダ。バルサミコグレーズで仕上げ、オリエンタルドレッシングを添えます。",
+      "zh": "多种蔬菜加小番茄、坚果与格拉纳帕达诺，淋黑醋酱收尾，配东方风味沙拉酱。",
+      "fr": "La salade de base : légumes variés, tomates cerises, noix et grana padano, finition au glaçage balsamique et vinaigrette orientale."
+     },
+     "id": "house-salad"
+    },
+    {
+     "n": {
+      "ko": "더블 리코타 샐러드",
+      "en": "Double Ricotta Salad",
+      "ja": "ダブルリコッタサラダ",
+      "zh": "双球里科塔沙拉",
+      "fr": "Salade double ricotta"
+     },
+     "p": "13,900",
+     "d": {
+      "ko": "직접 만든 리코타 두 덩이를 올리고 여러 채소에 방울토마토, 견과류, 그라나파다노 치즈와 발사믹 글레이즈로 마무리했습니다. 오리엔탈 드레싱을 곁들입니다.",
+      "en": "Two scoops of house-made ricotta over mixed vegetables with cherry tomatoes, nuts, Grana Padano and balsamic glaze, with Asian-style dressing.",
+      "ja": "手作りリコッタ2種をのせ、数種の野菜にミニトマト、ナッツ、グラナパダーノ、バルサミコグレーズを合わせました。オリエンタルドレッシング付き。",
+      "zh": "两球自制里科塔，配多种蔬菜、小番茄、坚果、格拉纳帕达诺与黑醋酱，附东方沙拉酱。",
+      "fr": "Deux portions de ricotta maison sur un assortiment de légumes, tomates cerises, noix et grana padano, finition au glaçage balsamique. Vinaigrette orientale."
+     },
+     "id": "double-ricotta-salad"
+    },
+    {
+     "n": {
+      "ko": "지중해식 웜 샐러드",
+      "en": "Warm Mediterranean Salad",
+      "ja": "温かい地中海風サラダ",
+      "zh": "温地中海沙拉",
+      "fr": "Salade tiède méditerranéenne"
+     },
+     "p": "16,900",
+     "d": {
+      "ko": "방울토마토와 새송이버섯, 브로콜리, 애호박, 그린빈, 파프리카를 따뜻하게 조리하고 직접 만든 머스타드 드레싱을 뿌려 완성합니다.",
+      "en": "Warm cherry tomatoes, king oyster mushrooms, broccoli, zucchini, green beans and bell pepper with house-made mustard dressing.",
+      "ja": "ミニトマト、エリンギ、ブロッコリー、ズッキーニ、いんげん、パプリカを温かく調理し、手作りマスタードドレッシングで仕上げます。",
+      "zh": "小番茄、杏鲍菇、西兰花、西葫芦、四季豆与彩椒温热烹调，淋上自制芥末酱。",
+      "fr": "Tomates cerises, pleurotes, brocoli, courgette, haricots verts et poivrons cuits chaudement, nappés d'une vinaigrette maison à la moutarde."
+     },
+     "id": "warm-mediterranean-salad"
+    },
+    {
+     "n": {
+      "ko": "바질 루꼴라 리코타 샐러드",
+      "en": "Basil, Arugula & Ricotta Salad",
+      "ja": "バジル・ルッコラ・リコッタサラダ",
+      "zh": "罗勒芝麻菜里科塔沙拉",
+      "fr": "Salade basilic, roquette et ricotta"
+     },
+     "p": "16,900",
+     "d": {
+      "ko": "바질페스토와 직접 만든 리코타, 와일드 루꼴라에 방울토마토와 블랙올리브를 더했습니다. 견과류와 그라나파다노 치즈를 뿌리고 발사믹 글레이즈로 마무리합니다.",
+      "en": "Basil pesto, house-made ricotta, wild arugula, cherry tomatoes and black olives, finished with nuts, Grana Padano and balsamic glaze.",
+      "ja": "バジルペースト、手作りリコッタ、ワイルドルッコラにミニトマトとブラックオリーブを加え、ナッツとグラナパダーノ、バルサミコグレーズで仕上げます。",
+      "zh": "罗勒青酱、自制里科塔与野生芝麻菜，加小番茄和黑橄榄，撒坚果与格拉纳帕达诺，淋黑醋酱。",
+      "fr": "Pesto de basilic, ricotta maison et roquette sauvage, avec tomates cerises et olives noires. Noix et grana padano, finition au glaçage balsamique."
+     },
+     "id": "basil-arugula-ricotta-salad"
+    },
+    {
+     "n": {
+      "ko": "듀록 큐브 샐러드",
+      "en": "Duroc Pork Salad",
+      "ja": "デュロックキューブサラダ",
+      "zh": "杜洛克猪颈肉沙拉",
+      "fr": "Salade de cubes de Duroc"
+     },
+     "p": "17,900",
+     "d": {
+      "ko": "구운 듀록 목살과 새송이버섯을 여러 채소와 함께 담은 든든한 샐러드. 오리엔탈 드레싱과 브런치나인 특제소스를 함께 제공합니다.",
+      "en": "Grilled Duroc pork neck and king oyster mushrooms with mixed vegetables, served with Asian-style dressing and house sauce.",
+      "ja": "焼いたデュロック肩ロースとエリンギを野菜と一緒に盛った食べごたえのあるサラダ。オリエンタルドレッシングと特製ソース付き。",
+      "zh": "烤杜洛克猪颈肉与杏鲍菇搭配多种蔬菜，分量实在。附东方沙拉酱与特制酱。",
+      "fr": "Une salade généreuse : échine de porc Duroc grillée et pleurotes avec un assortiment de légumes. Servie avec une vinaigrette orientale et la sauce maison Brunch Nine."
+     },
+     "id": "duroc-pork-salad"
+    },
+    {
+     "n": {
+      "ko": "트러플 베리 부라타 샐러드",
+      "en": "Truffle Berry & Burrata Salad",
+      "ja": "トリュフベリー・ブッラータサラダ",
+      "zh": "松露莓果布拉塔沙拉",
+      "fr": "Salade burrata, fruits et truffe"
+     },
+     "p": "17,900",
+     "d": {
+      "ko": "양상추와 로메인 위에 부라타 치즈를 올리고 새콤달콤한 트러플 베리 콩포트를 더했습니다. 블랙올리브와 래디시, 견과류를 더하고 그라나파다노 치즈로 마무리합니다.",
+      "en": "Lettuce and romaine topped with burrata and sweet-tart truffle berry compote, finished with black olives, radish, nuts and Grana Padano.",
+      "ja": "レタスとロメインにブッラータをのせ、甘酸っぱいトリュフベリーコンポートを加えました。ブラックオリーブ、ラディッシュ、ナッツ、グラナパダーノで仕上げます。",
+      "zh": "生菜与罗马生菜上放布拉塔，加酸甜松露莓果酱，再配黑橄榄、小萝卜、坚果与格拉纳帕达诺。",
+      "fr": "Laitue et romaine, burrata et compotée de fruits à la truffe aigre-douce. Olives noires, radis et noix, finition au grana padano."
+     },
+     "id": "truffle-berry-burrata-salad"
+    },
+    {
+     "n": {
+      "ko": "수비드 닭가슴살 샐러드",
+      "en": "Sous Vide Chicken Breast Salad",
+      "ja": "低温調理の鶏むね肉サラダ",
+      "zh": "低温鸡胸沙拉",
+      "fr": "Salade au poulet sous-vide"
+     },
+     "p": "18,900",
+     "d": {
+      "ko": "로메인에 수비드 닭가슴살과 베이컨, 반숙 달걀을 더하고 블랙올리브, 견과류, 갈아 올린 그라나파다노로 마무리했습니다. 크림 시저 드레싱을 곁들입니다.",
+      "en": "Romaine with sous vide chicken breast, bacon and a soft-boiled egg, finished with black olives, nuts and grated Grana Padano, with creamy Caesar dressing.",
+      "ja": "ロメインに低温調理の鶏むね肉、ベーコン、半熟卵、ブラックオリーブ、ナッツ、すりおろしたグラナパダーノを合わせ、クリーミーシーザードレッシングを添えます。",
+      "zh": "罗马生菜配低温鸡胸、培根与半熟蛋，加黑橄榄、坚果与刨丝格拉纳帕达诺，配奶油凯撒酱。",
+      "fr": "Romaine, blanc de poulet sous-vide, bacon et œuf mollet, avec olives noires, noix et grana padano râpé. Servie avec une sauce César crémeuse."
+     },
+     "id": "chicken-salad"
+    },
+    {
+     "n": {
+      "ko": "루꼴라 바질 부라타 샐러드",
+      "en": "Arugula & Basil Burrata Salad",
+      "ja": "ルッコラ・バジル・ブッラータサラダ",
+      "zh": "芝麻菜罗勒布拉塔沙拉",
+      "fr": "Salade roquette, basilic et burrata"
+     },
+     "p": "20,900",
+     "d": {
+      "ko": "와일드 루꼴라에 직접 만든 화이트 드레싱을 더하고, 속을 바질페스토로 채운 부라타를 올렸습니다. 블랙올리브와 래디시, 견과류, 그라나파다노, 엑스트라버진 올리브오일과 발사믹 글레이즈로 마무리합니다.",
+      "en": "Wild arugula with house-made white dressing and burrata filled with basil pesto, finished with black olives, radish, nuts, Grana Padano, extra-virgin olive oil and balsamic glaze.",
+      "ja": "ワイルドルッコラに手作りホワイトドレッシング、バジルペーストを詰めたブッラータをのせ、ブラックオリーブ、ラディッシュ、ナッツ、グラナパダーノ、オリーブオイル、バルサミコグレーズで仕上げます。",
+      "zh": "野生芝麻菜配自制白酱，加上填入罗勒青酱的布拉塔，再配黑橄榄、小萝卜、坚果、格拉纳帕达诺、橄榄油与黑醋酱。",
+      "fr": "Roquette sauvage et vinaigrette blanche maison, surmontée d'une burrata fourrée au pesto de basilic. Olives noires, radis, noix, grana padano, huile d'olive vierge extra et glaçage balsamique."
+     },
+     "id": "arugula-burrata-salad"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "id": "alcohol",
+ "label": {
+  "ko": "와인 · 맥주",
+  "en": "Wine & Beer",
+  "ja": "ワイン・ビール",
+  "zh": "葡萄酒·啤酒",
+  "fr": "Vins & bières"
+ },
+ "intro": {
+  "ko": "와인부터 맥주까지, 오늘의 메뉴와 취향에 맞는 한 잔을 골라보세요.",
+  "en": "Choose a glass of wine or a beer to go with your meal.",
+  "ja": "ワインからビールまで、今日のメニューと気分に合う一杯を。",
+  "zh": "从葡萄酒到啤酒，挑一杯适合今天餐点的。",
+  "fr": "Du vin à la bière, choisissez le verre qui accompagne votre plat du moment."
+ },
+ "groups": [
+  {
+   "label": {
+    "ko": "레드 와인",
+    "en": "Red Wine",
+    "ja": "赤ワイン",
+    "zh": "红葡萄酒",
+    "fr": "Vin rouge"
+   },
+   "items": [
+    {
+     "n": {
+      "ko": "파시스 불독",
+      "en": "Paxis Bulldog",
+      "ja": "パクシス・ブルドッグ",
+      "zh": "帕克西斯斗牛犬",
+      "fr": "Paxis Bulldog"
+     },
+     "s": {
+      "ko": "12.5% · 포르투갈 · 드라이",
+      "en": "12.5% · Portugal · Dry",
+      "ja": "12.5%・ポルトガル・ドライ",
+      "zh": "12.5% · 葡萄牙 · 干型",
+      "fr": "12,5 % · Portugal · Sec"
+     },
+     "prices": [
+      {
+       "k": "Glass",
+       "v": "7,900"
+      },
+      {
+       "k": "Bottle 750ml",
+       "v": "45,000"
+      }
+     ],
+     "d": {
+      "ko": "잘 익은 블랙베리, 딸기, 블루베리, 체리 사탕 같은 진한 과일향 뒤로 감초의 느낌과 부드러운 피니시가 인상적인 와인.",
+      "en": "Ripe blackberry, strawberry, blueberry and cherry candy, followed by a hint of licorice and a smooth finish.",
+      "ja": "熟したブラックベリー、いちご、ブルーベリー、チェリーキャンディのような濃い果実香のあとに、甘草のニュアンスと滑らかな余韻。",
+      "zh": "熟黑莓、草莓、蓝莓与樱桃糖般的浓郁果香，尾韵带甘草与柔顺收尾。",
+      "fr": "Un vin aux arômes intenses de mûre, de fraise, de myrtille et de cerise confite, avec une note de réglisse et une finale tout en douceur."
+     },
+     "id": "paxis-bulldog"
+    },
+    {
+     "n": {
+      "ko": "코스타베라 멜롯",
+      "en": "Costa Vera Merlot",
+      "ja": "コスタベラ・メルロー",
+      "zh": "科斯塔维拉梅洛",
+      "fr": "Costa Vera Merlot"
+     },
+     "s": {
+      "ko": "13% · 칠레 · 미디엄",
+      "en": "13% · Chile · Medium",
+      "ja": "13%・チリ・ミディアム",
+      "zh": "13% · 智利 · 中等",
+      "fr": "13 % · Chili · Mi-corsé"
+     },
+     "prices": [
+      {
+       "k": "Glass",
+       "v": "7,900"
+      },
+      {
+       "k": "Bottle 750ml",
+       "v": "45,000"
+      }
+     ],
+     "d": {
+      "ko": "야생 블랙베리와 블랙 페퍼의 맛을 느낄 수 있으며, 부드러운 탄닌이 특징인 와인.",
+      "en": "Wild blackberry and black pepper with soft tannins.",
+      "ja": "野生のブラックベリーと黒こしょうの味わい、柔らかなタンニンが特徴。",
+      "zh": "野生黑莓与黑胡椒风味，单宁柔顺。",
+      "fr": "Un vin aux arômes de mûre sauvage et de poivre noir, aux tanins souples."
+     },
+     "id": "costa-vera-merlot"
+    },
+    {
+     "n": {
+      "ko": "아브라치오",
+      "en": "Abbraccio",
+      "ja": "アブラッチオ",
+      "zh": "阿布拉乔",
+      "fr": "Abbraccio"
+     },
+     "s": {
+      "ko": "10% · 이탈리아 · 스위트",
+      "en": "10% · Italy · Sweet",
+      "ja": "10%・イタリア・スイート",
+      "zh": "10% · 意大利 · 甜型",
+      "fr": "10 % · Italie · Moelleux"
+     },
+     "prices": [
+      {
+       "k": "Glass",
+       "v": "7,900"
+      },
+      {
+       "k": "Bottle 750ml",
+       "v": "45,000"
+      }
+     ],
+     "d": {
+      "ko": "풍부한 과일향의 멜롯 향과 람브루스코 특유의 은은한 딸기향이 어우러진 스위트 와인.",
+      "en": "Fruity Merlot notes with the subtle strawberry aroma of Lambrusco.",
+      "ja": "豊かな果実香のメルローに、ランブルスコ特有のほのかないちごの香りが重なるスイートワイン。",
+      "zh": "梅洛的丰富果香与蓝布鲁斯科特有的淡淡草莓香，甜美顺口。",
+      "fr": "Un vin moelleux aux arômes fruités de merlot et à la note délicate de fraise du lambrusco."
+     },
+     "id": "abbraccio"
+    }
+   ]
+  },
+  {
+   "label": {
+    "ko": "화이트 와인",
+    "en": "White Wine",
+    "ja": "白ワイン",
+    "zh": "白葡萄酒",
+    "fr": "Vin blanc"
+   },
+   "items": [
+    {
+     "n": {
+      "ko": "롱반 캘리포니아 샤르도네",
+      "en": "Long Barn California Chardonnay",
+      "ja": "ロングバーン・カリフォルニア・シャルドネ",
+      "zh": "长仓加州霞多丽",
+      "fr": "Long Barn Chardonnay de Californie"
+     },
+     "s": {
+      "ko": "13.5% · 미국 · 드라이",
+      "en": "13.5% · USA · Dry",
+      "ja": "13.5%・アメリカ・ドライ",
+      "zh": "13.5% · 美国 · 干型",
+      "fr": "13,5 % · États-Unis · Sec"
+     },
+     "prices": [
+      {
+       "k": "Glass",
+       "v": "7,900"
+      },
+      {
+       "k": "Bottle 750ml",
+       "v": "45,000"
+      }
+     ],
+     "d": {
+      "ko": "사과와 시트러스의 상큼한 아로마로 시작해, 프렌치 오크 숙성에서 오는 크리미한 버터, 바닐라, 구운 아몬드의 풍미가 부드럽고 진한 화이트 와인.",
+      "en": "Fresh apple and citrus aromas, followed by creamy butter, vanilla and toasted almond notes from French oak.",
+      "ja": "りんごと柑橘の爽やかな香りから始まり、フレンチオーク由来のクリーミーなバター、バニラ、焼きアーモンドの風味が広がる白ワイン。",
+      "zh": "苹果与柑橘的清爽香气开场，法国橡木桶带来奶油黄油、香草与烤杏仁风味，柔顺而有层次。",
+      "fr": "Un vin blanc doux et intense : arômes frais de pomme et d'agrumes, puis notes crémeuses de beurre, de vanille et d'amande grillée issues de son élevage en fût de chêne français."
+     },
+     "id": "long-barn-chardonnay"
+    }
+   ]
+  },
+  {
+   "label": {
+    "ko": "맥주",
+    "en": "Beer",
+    "ja": "ビール",
+    "zh": "啤酒",
+    "fr": "Bière"
+   },
+   "items": [
+    {
+     "n": {
+      "ko": "버드와이저",
+      "en": "Budweiser",
+      "ja": "バドワイザー",
+      "zh": "百威",
+      "fr": "Budweiser"
+     },
+     "s": {
+      "ko": "330ml",
+      "en": "330 ml",
+      "ja": "330ml",
+      "zh": "330ml",
+      "fr": "330 ml"
+     },
+     "p": "6,500",
+     "id": "budweiser"
+    }
+   ]
+  }
+ ]
+}

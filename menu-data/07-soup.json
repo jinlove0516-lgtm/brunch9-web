@@ -1,0 +1,264 @@
+{
+ "id": "soup",
+ "label": {
+  "ko": "수프",
+  "en": "Soup",
+  "ja": "スープ",
+  "zh": "汤",
+  "fr": "Soupes"
+ },
+ "intro": {
+  "ko": "일곱 나라, 일곱 가지 맛. 익숙한 스프부터 조금은 새로운 한 그릇까지, 취향에 맞게 골라 보세요.",
+  "en": "Seven countries, seven flavors. Choose a familiar favourite or a bowl of something new.",
+  "ja": "七つの国、七つの味。馴染みのスープから少し新しい一杯まで、お好みでどうぞ。",
+  "zh": "七个国家，七种味道。从熟悉的汤到尝鲜的一碗，随口味挑选。",
+  "fr": "Sept pays, sept saveurs. Des soupes familières à quelques découvertes, choisissez selon votre envie."
+ },
+ "notes": [
+  "baguette"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "아틀레 데 엘로테",
+      "en": "Atole de Elote",
+      "ja": "アトーレ・デ・エローテ",
+      "zh": "阿托莱玉米浓汤",
+      "fr": "Atole de elote"
+     },
+     "s": {
+      "ko": "온두라스",
+      "en": "Honduras",
+      "ja": "ホンジュラス",
+      "zh": "洪都拉斯",
+      "fr": "Honduras"
+     },
+     "prices": [
+      {
+       "k": "S",
+       "v": "6,500"
+      },
+      {
+       "k": "L",
+       "v": "8,500"
+      }
+     ],
+     "d": {
+      "ko": "옥수수의 달큰하고 고소한 맛을 부드럽게 담아낸 온두라스식 스프.",
+      "en": "A smooth Honduran soup with the mellow sweetness of corn.",
+      "ja": "とうもろこしの甘く香ばしい味わいをやさしく包んだホンジュラス風スープ。",
+      "zh": "柔滑的洪都拉斯风味汤，带着玉米的甜香。",
+      "fr": "Soupe hondurienne au maïs, douce et légèrement sucrée."
+     },
+     "id": "atole-de-elote"
+    },
+    {
+     "n": {
+      "ko": "초르바 오드 카르피올라",
+      "en": "Čorba od Karfiola",
+      "ja": "チョルバ・オド・カルフィオラ",
+      "zh": "花椰菜汤",
+      "fr": "Čorba od karfiola"
+     },
+     "s": {
+      "ko": "세르비아",
+      "en": "Serbia",
+      "ja": "セルビア",
+      "zh": "塞尔维亚",
+      "fr": "Serbie"
+     },
+     "prices": [
+      {
+       "k": "S",
+       "v": "6,500"
+      },
+      {
+       "k": "L",
+       "v": "8,500"
+      }
+     ],
+     "d": {
+      "ko": "콜리플라워에 당근을 더해 노란빛으로 끓여낸 세르비아식 스프.",
+      "en": "A golden Serbian soup made with cauliflower and carrots.",
+      "ja": "カリフラワーににんじんを加え、黄色く仕上げたセルビア風スープ。",
+      "zh": "花椰菜加胡萝卜煮出的金黄色塞尔维亚风味汤。",
+      "fr": "Soupe serbe au chou-fleur et à la carotte, mijotée jusqu'à une teinte dorée."
+     },
+     "id": "corba-od-karfiola"
+    },
+    {
+     "n": {
+      "ko": "쿠마리",
+      "en": "Kūmara",
+      "ja": "クマラ",
+      "zh": "库马拉红薯汤",
+      "fr": "Kūmara"
+     },
+     "s": {
+      "ko": "뉴질랜드",
+      "en": "New Zealand",
+      "ja": "ニュージーランド",
+      "zh": "新西兰",
+      "fr": "Nouvelle-Zélande"
+     },
+     "prices": [
+      {
+       "k": "S",
+       "v": "6,900"
+      },
+      {
+       "k": "L",
+       "v": "8,900"
+      }
+     ],
+     "d": {
+      "ko": "잘 익은 고구마를 부드럽게 끓여낸 뉴질랜드식 스프.",
+      "en": "A smooth New Zealand-style sweet potato soup.",
+      "ja": "よく熟したさつまいもをやわらかく煮込んだニュージーランド風スープ。",
+      "zh": "熟成红薯慢煮的浓滑新西兰风味汤。",
+      "fr": "Soupe néo-zélandaise à la patate douce bien mûre, doucement mijotée."
+     },
+     "id": "kumara"
+    },
+    {
+     "n": {
+      "ko": "비시수아즈",
+      "en": "Vichyssoise",
+      "ja": "ヴィシソワーズ",
+      "zh": "维希冷汤",
+      "fr": "Vichyssoise"
+     },
+     "s": {
+      "ko": "프랑스 · 크림",
+      "en": "France · Cream",
+      "ja": "フランス・クリーム",
+      "zh": "法国 · 奶油",
+      "fr": "France · Crème"
+     },
+     "prices": [
+      {
+       "k": "S",
+       "v": "7,900"
+      },
+      {
+       "k": "L",
+       "v": "9,900"
+      }
+     ],
+     "d": {
+      "ko": "감자를 프랑스식으로 부드럽게 끓여낸 크림 스프.",
+      "en": "A smooth French-style potato cream soup.",
+      "ja": "じゃがいもをフランス風にやわらかく煮込んだクリームスープ。",
+      "zh": "法式马铃薯奶油浓汤，细腻顺滑。",
+      "fr": "Velouté de pommes de terre à la française, doux et onctueux."
+     },
+     "id": "vichyssoise"
+    },
+    {
+     "n": {
+      "ko": "호박",
+      "en": "Kabocha Squash",
+      "ja": "かぼちゃ",
+      "zh": "南瓜浓汤",
+      "fr": "Potiron"
+     },
+     "s": {
+      "ko": "한국 · 크림",
+      "en": "Korea · Cream",
+      "ja": "韓国・クリーム",
+      "zh": "韩国 · 奶油",
+      "fr": "Corée · Crème"
+     },
+     "prices": [
+      {
+       "k": "S",
+       "v": "8,900"
+      },
+      {
+       "k": "L",
+       "v": "10,900"
+      }
+     ],
+     "d": {
+      "ko": "단호박을 부드럽게 끓여낸 고소하고 달큰한 크림 스프.",
+      "en": "A smooth, gently sweet cream soup made with kabocha squash.",
+      "ja": "かぼちゃをやわらかく煮込んだ、香ばしく甘いクリームスープ。",
+      "zh": "南瓜慢煮的香浓奶油汤，甜而不腻。",
+      "fr": "Velouté de potiron, doux et légèrement sucré, aux notes de noisette."
+     },
+     "id": "kabocha-squash"
+    },
+    {
+     "n": {
+      "ko": "양송이",
+      "en": "Button Mushroom",
+      "ja": "マッシュルーム",
+      "zh": "白蘑菇浓汤",
+      "fr": "Champignons de Paris"
+     },
+     "s": {
+      "ko": "이탈리아 · 크림",
+      "en": "Italy · Cream",
+      "ja": "イタリア・クリーム",
+      "zh": "意大利 · 奶油",
+      "fr": "Italie · Crème"
+     },
+     "prices": [
+      {
+       "k": "S",
+       "v": "8,900"
+      },
+      {
+       "k": "L",
+       "v": "10,900"
+      }
+     ],
+     "d": {
+      "ko": "신선한 양송이버섯을 듬뿍 넣어 고소하고 진하게 끓여낸 스프.",
+      "en": "A rich, savory cream soup with plenty of fresh button mushrooms.",
+      "ja": "新鮮なマッシュルームをたっぷり使った、コク深いクリームスープ。",
+      "zh": "放入大量新鲜白蘑菇，香浓醇厚。",
+      "fr": "Une soupe onctueuse et intense, généreusement garnie de champignons de Paris frais."
+     },
+     "id": "button-mushroom"
+    },
+    {
+     "n": {
+      "ko": "굴라시",
+      "en": "Goulash",
+      "ja": "グヤーシュ",
+      "zh": "牛肉汤",
+      "fr": "Goulash"
+     },
+     "s": {
+      "ko": "헝가리",
+      "en": "Hungary",
+      "ja": "ハンガリー",
+      "zh": "匈牙利",
+      "fr": "Hongrie"
+     },
+     "prices": [
+      {
+       "k": "S",
+       "v": "9,500"
+      },
+      {
+       "k": "L",
+       "v": "11,500"
+      }
+     ],
+     "d": {
+      "ko": "오래 끓인 소고기와 양파에 파프리카를 더해, 특유의 붉은빛과 깊은 풍미를 낸 헝가리식 스프.",
+      "en": "A Hungarian soup of slow-cooked beef and onions with paprika for its deep red colour and rich flavour.",
+      "ja": "じっくり煮込んだ牛肉と玉ねぎにパプリカを加え、赤い色と深いコクを出したハンガリー風スープ。",
+      "zh": "慢炖牛肉与洋葱加入红椒粉，色泽红亮、风味深厚。",
+      "fr": "Soupe hongroise au bœuf longuement mijoté et aux oignons, relevée de paprika : sa couleur rouge et son goût profond."
+     },
+     "id": "goulash"
+    }
+   ]
+  }
+ ]
+}

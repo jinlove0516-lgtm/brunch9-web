@@ -1,0 +1,42 @@
+/* =========================================================
+   브런치나인 게임 1·2·3탄 공통 — 게임별 BGM 알약 버튼
+   홈페이지(index.html)의 .bgm-toggle 과 같은 톤: 알약 · 음표 아이콘 · 'BGM ON/OFF'
+   각 게임 페이지의 색 변수(--paper · --ink-2 · --line · --terra-2)를 그대로 쓴다.
+   ========================================================= */
+
+.game-bgm{
+  position:fixed; z-index:40;
+  left:clamp(12px,2.6vw,22px);
+  bottom:calc(14px + env(safe-area-inset-bottom, 0px));
+  display:inline-flex; align-items:center; gap:6px;
+  height:34px; padding:0 12px 0 10px;
+  border-radius:999px;
+  border:1px solid var(--line, rgba(38,48,42,.12));
+  background:var(--paper, #FFFDF8);
+  color:var(--ink-2, #6F7A70);
+  font-family:var(--font-body, system-ui, -apple-system, 'Segoe UI', sans-serif);
+  font-size:10.5px; font-weight:800; letter-spacing:.1em; line-height:1;
+  white-space:nowrap; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:var(--shadow-sm, 0 4px 12px rgba(0,0,0,.10));
+  transition:color .3s, border-color .3s, box-shadow .3s, transform .18s, opacity .25s;
+}
+.game-bgm:active{ transform:scale(.95); }
+.game-bgm:focus-visible{ outline:2px solid var(--terra, #D96B43); outline-offset:3px; }
+
+.game-bgm .bgm-ico{ display:inline-flex; width:15px; height:15px; color:inherit; }
+.game-bgm .bgm-ico svg{ display:block; width:15px; height:15px; }
+.game-bgm .bgm-ico .bgm-ico-on{ display:none; }
+.game-bgm.is-on .bgm-ico .bgm-ico-on{ display:block; }
+.game-bgm.is-on .bgm-ico .bgm-ico-off{ display:none; }
+
+.game-bgm .bgm-txt{ color:inherit; }
+.game-bgm .bgm-txt b{ color:inherit; font-weight:900; margin-left:2px; }
+
+.game-bgm.is-on{ color:var(--terra-2, #B94F2B); border-color:rgba(217,107,67,.42); }
+
+/* 모달(결과·이력·안내)이 떠 있을 때는 가리지 않도록 잠시 숨긴다 */
+body:has(.modal:not([hidden])) .game-bgm{ opacity:0; pointer-events:none; }
+
+/* 토스트는 버튼 위쪽에 뜨게 해서 겹치지 않게 (game1·3: .toast / game2: #toast) */
+.toast, #toast{ bottom:calc(58px + env(safe-area-inset-bottom, 0px)); }

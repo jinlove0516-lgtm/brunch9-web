@@ -1,0 +1,175 @@
+{
+ "id": "pilaf",
+ "label": {
+  "ko": "오믈렛 필라프",
+  "en": "Omelet Pilaf",
+  "ja": "オムレツピラフ",
+  "zh": "蛋卷抓饭",
+  "fr": "Pilafs à l'omelette"
+ },
+ "intro": {
+  "ko": "좋아하는 재료를 골라 맛있는 한 끼로. 선택한 재료와 밥을 함께 볶아 부드러운 오믈렛을 올리고, 데미글라스 소스를 더해 완성합니다. 직접 만든 유자양배추를 곁들입니다.",
+  "en": "Choose your favourite ingredient: we stir-fry it with rice, top it with a soft omelet and finish it with demi-glace. Served with house-made yuzu cabbage.",
+  "ja": "好きな具材を選んで、おいしい一食に。選んだ具材とご飯を炒め、ふんわりオムレツをのせてデミグラスソースで仕上げます。手作りゆずキャベツを添えます。",
+  "zh": "选喜欢的配料，做满足的一餐。配料与米饭同炒，盖上松软蛋皮，淋上多蜜酱。配自制柚子卷心菜。",
+  "fr": "Choisissez vos ingrédients pour un vrai repas. Riz et ingrédients sautés ensemble, surmontés d'une omelette moelleuse et d'une sauce demi-glace. Servi avec notre chou au yuzu maison."
+ },
+ "notes": [
+  "lunch2500",
+  "allDay",
+  "soupChoice",
+  "soupSwap",
+  "drink",
+  "drinkSwap1500"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "김치",
+      "en": "Kimchi Omelet Pilaf",
+      "ja": "キムチ",
+      "zh": "泡菜",
+      "fr": "Kimchi"
+     },
+     "p": "12,400",
+     "d": {
+      "ko": "잘 익은 김치를 밥과 함께 볶아 매콤하고 감칠맛 있게 즐기는 오믈렛 필라프.",
+      "en": "Rice stir-fried with well-fermented kimchi for a spicy, savory pilaf.",
+      "ja": "よく熟成したキムチをご飯と炒め、辛く旨みのあるピラフに。",
+      "zh": "熟成泡菜与米饭同炒，香辣鲜美。",
+      "fr": "Pilaf à l'omelette : riz sauté au kimchi bien fermenté, relevé et savoureux."
+     },
+     "id": "kimchi-omelet-pilaf"
+    },
+    {
+     "n": {
+      "ko": "베이컨",
+      "en": "Bacon Omelet Pilaf",
+      "ja": "ベーコン",
+      "zh": "培根",
+      "fr": "Bacon"
+     },
+     "p": "13,400",
+     "d": {
+      "ko": "베이컨을 밥과 함께 볶아 짭조름한 맛과 고소함을 더한 오믈렛 필라프.",
+      "en": "Rice stir-fried with rich, savory bacon.",
+      "ja": "ベーコンをご飯と炒め、塩気とコクを加えました。",
+      "zh": "培根与米饭同炒，咸香浓郁。",
+      "fr": "Pilaf à l'omelette : riz sauté au bacon, savoureux et généreux."
+     },
+     "id": "bacon-omelet-pilaf"
+    },
+    {
+     "n": {
+      "ko": "목살",
+      "en": "Pork Neck Omelet Pilaf",
+      "ja": "肩ロース",
+      "zh": "猪颈肉",
+      "fr": "Échine"
+     },
+     "p": "13,400",
+     "d": {
+      "ko": "목살을 밥과 함께 볶아 고기의 씹는 맛과 든든함을 살린 오믈렛 필라프.",
+      "en": "A hearty omelet pilaf with pork neck stir-fried into the rice.",
+      "ja": "肩ロースをご飯と炒め、噛みごたえと満足感を出しました。",
+      "zh": "猪颈肉与米饭同炒，有嚼劲又实在。",
+      "fr": "Pilaf à l'omelette : riz sauté avec de l'échine de porc, moelleux et consistant."
+     },
+     "id": "pork-neck-omelet-pilaf"
+    },
+    {
+     "n": {
+      "ko": "풀드포크",
+      "en": "Pulled Pork Omelet Pilaf",
+      "ja": "プルドポーク",
+      "zh": "手撕猪肉",
+      "fr": "Pulled pork"
+     },
+     "p": "14,500",
+     "d": {
+      "ko": "결대로 부드럽게 풀어진 풀드포크를 밥과 함께 볶아 풍성한 식감을 더한 오믈렛 필라프.",
+      "en": "Fried rice with tender shredded pork.",
+      "ja": "ほぐしたプルドポークをご飯と炒め、豊かな食感に。",
+      "zh": "软嫩手撕猪肉与米饭同炒，口感丰富。",
+      "fr": "Pilaf à l'omelette : riz sauté avec du pulled pork effiloché, pour une texture généreuse."
+     },
+     "id": "pulled-pork-omelet-pilaf"
+    },
+    {
+     "n": {
+      "ko": "수비드 닭가슴살",
+      "en": "Sous Vide Chicken Breast Omelet Pilaf",
+      "ja": "低温調理の鶏むね肉",
+      "zh": "低温鸡胸肉",
+      "fr": "Blanc de poulet sous-vide"
+     },
+     "p": "14,500",
+     "d": {
+      "ko": "부드럽게 익힌 수비드 닭가슴살을 밥과 함께 볶아 담백하고 든든하게 즐기는 오믈렛 필라프.",
+      "en": "Fried rice with tender sous vide chicken breast.",
+      "ja": "やわらかな鶏むね肉をご飯と炒め、あっさりと満足感のある一皿に。",
+      "zh": "嫩鸡胸与米饭同炒，清淡又满足。",
+      "fr": "Pilaf à l'omelette : riz sauté avec du blanc de poulet sous-vide, léger et nourrissant."
+     },
+     "id": "chicken-omelet-pilaf"
+    },
+    {
+     "n": {
+      "ko": "스팸",
+      "en": "Spam Omelet Pilaf",
+      "ja": "スパム",
+      "zh": "午餐肉",
+      "fr": "Spam"
+     },
+     "p": "15,500",
+     "d": {
+      "ko": "스팸을 밥과 함께 볶아 짭조름하고 든든하게 즐기는 오믈렛 필라프.",
+      "en": "Hearty fried rice with savory Spam.",
+      "ja": "スパムをご飯と炒めた、塩気があり食べごたえのあるピラフ。",
+      "zh": "午餐肉与米饭同炒，咸香实在。",
+      "fr": "Pilaf à l'omelette : riz sauté au Spam, salé et nourrissant."
+     },
+     "id": "spam-omelet-pilaf"
+    },
+    {
+     "n": {
+      "ko": "연어",
+      "en": "Salmon Omelet Pilaf",
+      "ja": "サーモン",
+      "zh": "三文鱼",
+      "fr": "Saumon"
+     },
+     "p": "16,500",
+     "d": {
+      "ko": "진하고 고소한 감칠맛의 연어를 밥과 함께 볶아 부드러운 오믈렛과 함께 즐기는 오믈렛 필라프.",
+      "en": "Fried rice with rich, savory salmon, topped with a soft omelet.",
+      "ja": "濃厚なサーモンをご飯と炒め、ふんわりオムレツをのせました。",
+      "zh": "浓郁三文鱼与米饭同炒，盖上松软蛋皮。",
+      "fr": "Pilaf à l'omelette : riz sauté au saumon au goût riche et savoureux, avec une omelette fondante."
+     },
+     "id": "salmon-omelet-pilaf"
+    },
+    {
+     "n": {
+      "ko": "쉬림프",
+      "en": "Shrimp Omelet Pilaf",
+      "ja": "シュリンプ",
+      "zh": "鲜虾",
+      "fr": "Crevettes"
+     },
+     "p": "18,500",
+     "d": {
+      "ko": "탱글한 새우를 밥과 함께 볶아 새우의 감칠맛과 부드러운 오믈렛이 어우러지는 오믈렛 필라프.",
+      "en": "Plump, savory shrimp stir-fried with rice and topped with a soft omelet.",
+      "ja": "ぷりっとしたえびをご飯と炒め、ふんわりオムレツと合わせました。",
+      "zh": "弹嫩鲜虾与米饭同炒，配松软蛋皮。",
+      "fr": "Pilaf à l'omelette : riz sauté aux crevettes, avec une omelette fondante."
+     },
+     "id": "shrimp-omelet-pilaf"
+    }
+   ]
+  }
+ ]
+}

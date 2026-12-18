@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="브런치나인 캘린더">
+  <rect width="512" height="512" fill="#1d4e5a"/>
+  <rect x="108" y="132" width="296" height="280" rx="43" fill="#122f38"/>
+  <rect x="108" y="125" width="296" height="280" rx="43" fill="#faf8f4"/>
+  <path d="M108 168 a43 43 0 0 1 43-43 h210 a43 43 0 0 1 43 43 v16 H108 z" fill="#c89b3c"/>
+  <circle cx="192" cy="126" r="17" fill="#1d4e5a"/><circle cx="192" cy="126" r="9" fill="#c89b3c"/>
+  <circle cx="320" cy="126" r="17" fill="#1d4e5a"/><circle cx="320" cy="126" r="9" fill="#c89b3c"/>
+  <text x="256" y="366" text-anchor="middle" font-family="FreeSans, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="200" fill="#1d4e5a">9</text>
+</svg>

@@ -1,0 +1,130 @@
+{
+ "id": "special",
+ "label": {
+  "ko": "스페셜",
+  "en": "Special Dishes",
+  "ja": "スペシャル",
+  "zh": "特色菜",
+  "fr": "Spécialités"
+ },
+ "intro": {
+  "ko": "함께 나누기 좋은 한 접시부터 든든하게 즐기는 한 끼까지. 오늘의 테이블에 맞게 골라보세요.",
+  "en": "From a plate to share to a hearty meal of your own — pick what suits your table today.",
+  "ja": "分け合う一皿から、しっかり楽しむ一食まで。今日のテーブルに合わせてどうぞ。",
+  "zh": "从适合分享的一盘到吃得满足的一餐，按今天的餐桌来选。",
+  "fr": "D'une assiette à partager à un vrai repas copieux : choisissez selon votre table du jour."
+ },
+ "notes": [
+  "beerSet"
+ ],
+ "groups": [
+  {
+   "label": {
+    "ko": "감바스 세 가지 맛 · 새우 8마리와 감자뇨끼, 브로콜리, 마늘, 방울토마토를 함께 조리하고 바게트를 곁들입니다.",
+    "en": "Garlic Shrimp in Three Flavors · Eight shrimp with potato gnocchi, broccoli, garlic and cherry tomatoes, served with baguette.",
+    "ja": "ガンバスの3つの味 · えび8尾とじゃがいもニョッキ、ブロッコリー、にんにく、ミニトマトを一緒に調理し、バゲットを添えます。",
+    "zh": "蒜香虾三种口味 · 8只虾与土豆玉棋、西兰花、大蒜、小番茄同炒，配法棍。",
+    "fr": "Gambas en trois versions · 8 crevettes cuisinées avec des gnocchi de pomme de terre, du brocoli, de l'ail et des tomates cerises, servies avec de la baguette."
+   },
+   "items": [
+    {
+     "n": {
+      "ko": "클래식 감바스",
+      "en": "Classic Garlic Shrimp",
+      "ja": "クラシック・ガンバス",
+      "zh": "经典蒜香虾",
+      "fr": "Gambas classiques"
+     },
+     "p": "21,900",
+     "d": {
+      "ko": "엑스트라버진 올리브오일과 마늘의 알싸함에 기분 좋은 매콤함.",
+      "en": "Extra-virgin olive oil and punchy garlic with a pleasant kick of heat.",
+      "ja": "エキストラバージンオリーブオイルとにんにくの刺激に、心地よい辛さ。",
+      "zh": "特级初榨橄榄油与大蒜的辛香，带一点舒服的辣。",
+      "fr": "Huile d'olive vierge extra et ail, avec une agréable note relevée."
+     },
+     "id": "classic-garlic-shrimp"
+    },
+    {
+     "n": {
+      "ko": "명란 버터 갈릭 감바스",
+      "en": "Garlic Butter Shrimp with Pollock Roe",
+      "ja": "明太子バターガーリック・ガンバス",
+      "zh": "明太子黄油蒜香虾",
+      "fr": "Gambas au filet de colin, beurre et ail"
+     },
+     "p": "22,900",
+     "d": {
+      "ko": "명란의 짭조름한 감칠맛과 버터의 고소함.",
+      "en": "Salty, savory pollock roe with rich garlic butter.",
+      "ja": "明太子の塩気と旨みに、バターのコク。",
+      "zh": "明太子的咸鲜与黄油的香浓。",
+      "fr": "L'umami salé du filet de colin et la douceur du beurre."
+     },
+     "id": "pollock-roe-garlic-shrimp"
+    },
+    {
+     "n": {
+      "ko": "바질 오일 감바스",
+      "en": "Basil Oil Shrimp",
+      "ja": "バジルオイル・ガンバス",
+      "zh": "罗勒油蒜香虾",
+      "fr": "Gambas à l'huile de basilic"
+     },
+     "p": "22,900",
+     "d": {
+      "ko": "엑스트라버진 올리브오일과 바질페스토의 깊은 바질 향.",
+      "en": "Extra-virgin olive oil and fragrant basil pesto.",
+      "ja": "エキストラバージンオリーブオイルとバジルペーストの深い香り。",
+      "zh": "特级初榨橄榄油与罗勒青酱的浓郁香气。",
+      "fr": "Le profond parfum du basilic, avec l'huile d'olive vierge extra et le pesto."
+     },
+     "id": "basil-oil-shrimp"
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "폭립 샘플러",
+      "en": "BBQ Pork Rib Sampler",
+      "ja": "ポークリブ・サンプラー",
+      "zh": "烤排骨拼盘",
+      "fr": "Sampler de travers de porc"
+     },
+     "p": "33,900",
+     "d": {
+      "ko": "오븐에 구운 폭립에 바비큐 소스를 더하고 사워크라우트와 감자튀김, 샐러드, 베이크드빈을 담았습니다. 주문 후 조리되어 약 20~30분 걸립니다.",
+      "en": "Oven-baked pork ribs with barbecue sauce, sauerkraut, fries, salad and baked beans. Cooked to order — about 20–30 minutes.",
+      "ja": "オーブンで焼いたポークリブにBBQソース、ザワークラウト、フライドポテト、サラダ、ベイクドビーンズを添えました。ご注文後にお作りするため約20〜30分かかります。",
+      "zh": "烤排骨淋BBQ酱，配酸菜、薯条、沙拉与茄汁豆。点餐后制作，约需20–30分钟。",
+      "fr": "Travers de porc rôtis au four et nappés de sauce barbecue, avec choucroute, frites, salade et baked beans. Préparation à la commande : environ 20 à 30 minutes."
+     },
+     "id": "bbq-pork-rib-sampler"
+    },
+    {
+     "n": {
+      "ko": "연어 파피요트",
+      "en": "Salmon en Papillote",
+      "ja": "サーモン・パピヨット",
+      "zh": "纸包三文鱼",
+      "fr": "Saumon en papillote"
+     },
+     "p": "41,900",
+     "d": {
+      "ko": "직접 만든 드레싱을 따로 제공합니다. 연어와 새우, 감자와 버섯, 여러 채소와 레몬을 함께 담아 오븐에서 익혀냅니다. 주문 후 조리되어 약 40분 걸립니다.",
+      "en": "Salmon and shrimp baked in a parcel with potatoes, mushrooms, vegetables and lemon, with house-made dressing on the side. Cooked to order — about 40 minutes.",
+      "ja": "手作りドレッシングを別添え。サーモンとえび、じゃがいも、きのこ、野菜、レモンを包んでオーブンで焼き上げます。ご注文後にお作りするため約40分かかります。",
+      "zh": "另附自制沙拉酱。三文鱼与虾、土豆、蘑菇、蔬菜和柠檬包入纸中烘烤。点餐后制作，约需40分钟。",
+      "fr": "Vinaigrette maison servie à part. Saumon, crevettes, pommes de terre et champignons, légumes variés et citron cuits ensemble au four. Préparation à la commande : environ 40 minutes."
+     },
+     "id": "salmon-en-papillote"
+    }
+   ]
+  }
+ ],
+ "footerNotes": [
+  "wineSet"
+ ]
+}

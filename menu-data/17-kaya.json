@@ -1,0 +1,151 @@
+{
+ "id": "kaya",
+ "label": {
+  "ko": "카야 · 요거트",
+  "en": "Kaya & Yogurt",
+  "ja": "カヤ・ヨーグルト",
+  "zh": "咖椰·酸奶",
+  "fr": "Kaya & yaourts"
+ },
+ "intro": {
+  "ko": "카야와 누텔라를 활용한 메뉴부터 플레인·그릭 요거트까지, 취향에 맞게 즐겨보세요.",
+  "en": "Choose from kaya and Nutella toast, or a bowl of plain or Greek yogurt.",
+  "ja": "カヤとヌテラのメニューから、プレーン・ギリシャヨーグルトまでお好みで。",
+  "zh": "从咖椰与能多益吐司，到原味·希腊酸奶，随口味选择。",
+  "fr": "Des recettes à la kaya et au Nutella aux yaourts nature ou grecs : à chacun son plaisir."
+ },
+ "notes": [
+  "breadSet",
+  "drink",
+  "drinkSwap1000"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "카야 코코 앙버터",
+      "en": "Kaya Coconut Butter Toast",
+      "ja": "カヤココナッツ・アンバター",
+      "zh": "咖椰椰子黄油吐司",
+      "fr": "Kaya-coco, an et beurre"
+     },
+     "p": "6,900",
+     "d": {
+      "ko": "빵에 카야잼을 바르고 버터를 더해, 바삭한 코코넛칩을 곁들인 앙버터.",
+      "en": "Toast with kaya coconut jam, butter and crisp coconut chips.",
+      "ja": "パンにカヤジャムとバターを塗り、サクサクのココナッツチップを添えたアンバター。",
+      "zh": "面包抹咖椰酱加黄油，配酥脆椰子片。",
+      "fr": "Pain à la confiture de kaya et au beurre, avec de la pâte de haricot rouge (an) et des copeaux de noix de coco croustillants."
+     },
+     "id": "kaya-coconut-butter-toast"
+    },
+    {
+     "n": {
+      "ko": "누텔라 코코 앙버터",
+      "en": "Nutella Coconut Butter Toast",
+      "ja": "ヌテラココナッツ・アンバター",
+      "zh": "能多益椰子黄油吐司",
+      "fr": "Nutella-coco, an et beurre"
+     },
+     "p": "6,900",
+     "d": {
+      "ko": "빵에 누텔라를 바르고 버터를 더해, 바삭한 코코넛칩을 곁들인 앙버터.",
+      "en": "Toast with Nutella, butter and crisp coconut chips.",
+      "ja": "パンにヌテラとバターを塗り、サクサクのココナッツチップを添えたアンバター。",
+      "zh": "面包抹能多益加黄油，配酥脆椰子片。",
+      "fr": "Pain au Nutella et au beurre, avec de la pâte de haricot rouge (an), accompagné de copeaux de noix de coco croustillants."
+     },
+     "id": "nutella-coconut-butter-toast"
+    },
+    {
+     "n": {
+      "ko": "카야 코코 햄치즈",
+      "en": "Kaya Coconut Ham & Cheese Toast",
+      "ja": "カヤココ・ハムチーズ",
+      "zh": "咖椰椰子火腿芝士吐司",
+      "fr": "Kaya-coco jambon et fromage"
+     },
+     "p": "6,900",
+     "d": {
+      "ko": "빵에 카야잼과 슬라이스햄, 슬라이스치즈를 함께 담고 바삭한 코코넛칩을 곁들인 메뉴.",
+      "en": "Kaya coconut jam, sliced ham and sliced cheese on toast, with crisp coconut chips.",
+      "ja": "カヤジャム、スライスハム、スライスチーズを合わせ、サクサクのココナッツチップを添えました。",
+      "zh": "咖椰酱配火腿片与芝士片，加酥脆椰子片。",
+      "fr": "Pain à la confiture de kaya, au jambon et au fromage en tranches, avec des copeaux de noix de coco croustillants."
+     },
+     "id": "kaya-ham-cheese-toast"
+    }
+   ]
+  },
+  {
+   "label": {
+    "ko": "요거트 · 토핑 추가",
+    "en": "Yogurt & Toppings",
+    "ja": "ヨーグルト・トッピング",
+    "zh": "酸奶·加料",
+    "fr": "Yaourts & garnitures"
+   },
+   "items": [
+    {
+     "n": {
+      "ko": "플레인 요거트",
+      "en": "Plain Yogurt",
+      "ja": "プレーンヨーグルト",
+      "zh": "原味酸奶",
+      "fr": "Yaourt nature"
+     },
+     "prices": [
+      {
+       "k": "M",
+       "v": "4,400"
+      },
+      {
+       "k": "L",
+       "v": "5,500"
+      }
+     ],
+     "id": "plain-yogurt"
+    },
+    {
+     "n": {
+      "ko": "그릭 요거트",
+      "en": "Greek Yogurt",
+      "ja": "ギリシャヨーグルト",
+      "zh": "希腊酸奶",
+      "fr": "Yaourt grec"
+     },
+     "prices": [
+      {
+       "k": "M",
+       "v": "5,400"
+      },
+      {
+       "k": "L",
+       "v": "6,500"
+      }
+     ],
+     "id": "greek-yogurt"
+    },
+    {
+     "n": {
+      "ko": "토핑 추가",
+      "en": "Add a topping",
+      "ja": "トッピング追加",
+      "zh": "加点配料",
+      "fr": "Garnitures en supplément"
+     },
+     "s": {
+      "ko": "오늘의 과일청 · 블루베리 · 그래놀라",
+      "en": "Fruit preserve of the day · blueberries · granola",
+      "ja": "本日のフルーツソース・ブルーベリー・グラノーラ",
+      "zh": "当日果酱 · 蓝莓 · 格兰诺拉",
+      "fr": "Confiture de fruits du jour · myrtilles · granola"
+     },
+     "p": "1,500",
+     "id": "yogurt-topping"
+    }
+   ]
+  }
+ ]
+}

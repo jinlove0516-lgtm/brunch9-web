@@ -1,0 +1,135 @@
+{
+ "id": "pizza",
+ "label": {
+  "ko": "피자",
+  "en": "Pizza",
+  "ja": "ピザ",
+  "zh": "披萨",
+  "fr": "Pizzas"
+ },
+ "intro": {
+  "ko": "얇고 바삭하게 구운 씬도우에 각기 다른 토핑을 올려 완성합니다.",
+  "en": "Thin, crisp pizzas with a choice of toppings.",
+  "ja": "薄くサクサクに焼いた生地に、それぞれのトッピングをのせます。",
+  "zh": "薄脆饼底配各式配料。",
+  "fr": "Une pâte fine et croustillante, garnie de toppings variés."
+ },
+ "notes": [
+  "pizzaNote",
+  "beerSet"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "베이컨 파인애플",
+      "en": "Bacon & Pineapple Pizza",
+      "ja": "ベーコン・パイナップル",
+      "zh": "培根菠萝",
+      "fr": "Bacon et ananas"
+     },
+     "p": "19,900",
+     "d": {
+      "ko": "짭조름한 베이컨에 달콤한 파인애플을 더해 단짠의 맛을 살렸습니다.",
+      "en": "Savory bacon and sweet pineapple.",
+      "ja": "塩気のあるベーコンに甘いパイナップルを合わせた甘じょっぱい味。",
+      "zh": "咸香培根配甜菠萝，甜咸交织。",
+      "fr": "Du bacon salé et de l'ananas sucré, pour un contraste sucré-salé."
+     },
+     "id": "bacon-pineapple-pizza"
+    },
+    {
+     "n": {
+      "ko": "페퍼로니",
+      "en": "Pepperoni Pizza",
+      "ja": "ペパロニ",
+      "zh": "意式香肠",
+      "fr": "Pepperoni"
+     },
+     "p": "19,900",
+     "d": {
+      "ko": "페퍼로니와 모짜렐라 치즈를 올린 짭조름하고 익숙한 클래식한 조합.",
+      "en": "A classic combination of savory pepperoni and mozzarella.",
+      "ja": "ペパロニとモッツァレラの、塩気があって親しみやすい定番の組み合わせ。",
+      "zh": "意式香肠与马苏里拉的经典搭配。",
+      "fr": "Pepperoni et mozzarella : la combinaison classique, salée et familière."
+     },
+     "id": "pepperoni-pizza"
+    },
+    {
+     "n": {
+      "ko": "갈릭 고르곤졸라",
+      "en": "Garlic Gorgonzola Pizza",
+      "ja": "ガーリックゴルゴンゾーラ",
+      "zh": "蒜香戈贡佐拉",
+      "fr": "Gorgonzola à l'ail"
+     },
+     "p": "20,900",
+     "d": {
+      "ko": "풍미 깊은 고르곤졸라 치즈를 올려 구워내고, 꿀과 함께 제공합니다.",
+      "en": "Baked with full-flavoured Gorgonzola and served with honey.",
+      "ja": "風味豊かなゴルゴンゾーラをのせて焼き、はちみつを添えます。",
+      "zh": "铺上风味浓郁的戈贡佐拉烘烤，配蜂蜜。",
+      "fr": "Gorgonzola affiné gratiné, servi avec du miel."
+     },
+     "id": "garlic-gorgonzola-pizza"
+    },
+    {
+     "n": {
+      "ko": "포테이토",
+      "en": "Potato Pizza",
+      "ja": "ポテト",
+      "zh": "土豆",
+      "fr": "Pommes de terre"
+     },
+     "p": "20,900",
+     "d": {
+      "ko": "모짜렐라 치즈 위에 고소한 포테이토를 얹어 구운 뒤, 요거트 드레싱으로 맛을 더했습니다.",
+      "en": "Baked with mozzarella and potato, then finished with house yogurt dressing.",
+      "ja": "モッツァレラの上にじゃがいもをのせて焼き、ヨーグルトドレッシングで仕上げました。",
+      "zh": "马苏里拉上铺土豆烘烤，再以酸奶酱提味。",
+      "fr": "Mozzarella garnie de pommes de terre rôties au four, relevée d'une sauce au yaourt."
+     },
+     "id": "potato-pizza"
+    },
+    {
+     "n": {
+      "ko": "마르게리타",
+      "en": "Margherita Pizza",
+      "ja": "マルゲリータ",
+      "zh": "玛格丽特",
+      "fr": "Margherita"
+     },
+     "p": "21,900",
+     "d": {
+      "ko": "토마토소스 위에 모짜렐라는 가볍게, 보코치니 치즈는 포인트로. 방울토마토와 바질을 더해 담백하게 조리합니다.",
+      "en": "Tomato sauce with a light layer of mozzarella, bocconcini, cherry tomatoes and basil.",
+      "ja": "トマトソースにモッツァレラを軽く、ボッコンチーニをアクセントに。ミニトマトとバジルを加えたあっさりとした味わい。",
+      "zh": "番茄酱上轻铺马苏里拉，以小芝士球点缀，加小番茄与罗勒，清爽不腻。",
+      "fr": "Sauce tomate, mozzarella légère et bocconcini en touche, tomates cerises et basilic : une pizza toute en fraîcheur."
+     },
+     "id": "margherita-pizza"
+    },
+    {
+     "n": {
+      "ko": "루꼴라 수제 리코타",
+      "en": "Wild Arugula & House-Made Ricotta Pizza",
+      "ja": "ルッコラ・手作りリコッタ",
+      "zh": "芝麻菜自制里科塔",
+      "fr": "Roquette et ricotta maison"
+     },
+     "p": "22,900",
+     "d": {
+      "ko": "바질페스토를 바른 씬도우에 와일드 루꼴라와 직접 만든 리코타, 슬라이스햄과 방울토마토를 올리고 견과류와 발사믹 글레이즈로 마무리합니다.",
+      "en": "Thin crust spread with basil pesto and topped with wild arugula, house-made ricotta, sliced ham and cherry tomatoes, finished with nuts and balsamic glaze.",
+      "ja": "バジルペーストを塗った生地に、ワイルドルッコラ、手作りリコッタ、スライスハム、ミニトマトをのせ、ナッツとバルサミコグレーズで仕上げます。",
+      "zh": "饼底抹罗勒青酱，放野生芝麻菜、自制里科塔、火腿片与小番茄，撒坚果并淋黑醋酱。",
+      "fr": "Pâte fine au pesto de basilic, garnie de roquette sauvage, de ricotta maison, de jambon et de tomates cerises, avec des noix et un glaçage balsamique."
+     },
+     "id": "arugula-ricotta-pizza"
+    }
+   ]
+  }
+ ]
+}

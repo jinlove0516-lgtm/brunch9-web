@@ -1,0 +1,149 @@
+{
+ "id": "bbq",
+ "label": {
+  "ko": "코리안 BBQ",
+  "en": "Korean BBQ",
+  "ja": "コリアンBBQ",
+  "zh": "韩式烤肉",
+  "fr": "BBQ coréen"
+ },
+ "intro": {
+  "ko": "3대 돈육 중 하나인 듀록의 목살·삼겹살·항정살 중 원하는 부위를 골라 양파, 새송이버섯, 통마늘과 함께 볶고 선택한 소스로 맛을 낸 한국 스타일 BBQ. 흑미밥과 직접 만든 유자양배추를 곁들입니다.",
+  "en": "Choose neck, belly or jowl from Duroc pork and we stir-fry it with onion, king oyster mushrooms and whole garlic in your choice of sauce. Served with black rice and house-made yuzu cabbage.",
+  "ja": "デュロックの肩ロース・バラ・えら肉から選び、玉ねぎ、エリンギ、にんにく丸ごとと炒めてソースで味を決める韓国風BBQ。黒米ご飯と手作りゆずキャベツを添えます。",
+  "zh": "从杜洛克猪颈肉、五花与猪颊肉中选一种，与洋葱、杏鲍菇、整颗大蒜同炒，按所选酱汁调味。配黑米饭与自制柚子卷心菜。",
+  "fr": "Un BBQ à la coréenne : choisissez votre morceau de porc Duroc — échine, poitrine ou gorge — sauté avec oignons, pleurotes et gousses d'ail, relevé de la sauce de votre choix. Servi avec du riz noir et notre chou au yuzu maison."
+ },
+ "notes": [
+  "lunch2600",
+  "sauceSoySpicy",
+  "drink",
+  "drinkSwap1500"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "목살",
+      "en": "Duroc Pork Neck BBQ",
+      "ja": "肩ロース",
+      "zh": "猪颈肉",
+      "fr": "Échine"
+     },
+     "p": "15,900",
+     "d": {
+      "ko": "듀록 목살을 선택하신 소스로 양파, 새송이버섯, 통마늘과 함께 볶아 흑미밥과 함께 냅니다.",
+      "en": "Duroc pork neck stir-fried with onion, king oyster mushrooms and whole garlic in your choice of sauce, with black rice.",
+      "ja": "デュロック肩ロースを選んだソースで玉ねぎ、エリンギ、にんにく丸ごとと炒め、黒米ご飯と一緒に。",
+      "zh": "杜洛克猪颈肉与洋葱、杏鲍菇、整颗大蒜按所选酱汁炒制，配黑米饭。",
+      "fr": "Échine de porc Duroc sautée avec oignons, pleurotes et gousses d'ail dans la sauce de votre choix, servie avec du riz noir."
+     },
+     "id": "pork-neck-bbq"
+    },
+    {
+     "n": {
+      "ko": "삼겹살",
+      "en": "Duroc Pork Belly BBQ",
+      "ja": "バラ肉",
+      "zh": "五花肉",
+      "fr": "Poitrine de porc"
+     },
+     "p": "16,900",
+     "d": {
+      "ko": "듀록 삼겹살을 선택하신 소스로 양파, 새송이버섯, 통마늘과 함께 볶아 흑미밥과 함께 냅니다.",
+      "en": "Duroc pork belly stir-fried with onion, king oyster mushrooms and whole garlic in your choice of sauce, with black rice.",
+      "ja": "デュロックバラ肉を選んだソースで玉ねぎ、エリンギ、にんにく丸ごとと炒め、黒米ご飯と一緒に。",
+      "zh": "杜洛克五花肉与洋葱、杏鲍菇、整颗大蒜按所选酱汁炒制，配黑米饭。",
+      "fr": "Poitrine de porc Duroc sautée avec oignons, pleurotes et gousses d'ail dans la sauce de votre choix, servie avec du riz noir."
+     },
+     "id": "pork-belly-bbq"
+    },
+    {
+     "n": {
+      "ko": "항정살",
+      "en": "Duroc Pork Jowl BBQ",
+      "ja": "えら肉",
+      "zh": "猪颊肉",
+      "fr": "Gorge de porc"
+     },
+     "p": "18,900",
+     "d": {
+      "ko": "듀록 항정살을 선택하신 소스로 양파, 새송이버섯, 통마늘과 함께 볶아 흑미밥과 함께 냅니다.",
+      "en": "Duroc pork jowl stir-fried with onion, king oyster mushrooms and whole garlic in your choice of sauce, with black rice.",
+      "ja": "デュロックえら肉を選んだソースで玉ねぎ、エリンギ、にんにく丸ごとと炒め、黒米ご飯と一緒に。",
+      "zh": "杜洛克猪颊肉与洋葱、杏鲍菇、整颗大蒜按所选酱汁炒制，配黑米饭。",
+      "fr": "Gorge de porc Duroc sautée avec oignons, pleurotes et gousses d'ail dans la sauce de votre choix, servie avec du riz noir."
+     },
+     "id": "pork-jowl-bbq"
+    }
+   ]
+  },
+  {
+   "label": {
+    "ko": "고기 추가 · 100g 기준",
+    "en": "Extra meat · per 100 g",
+    "ja": "お肉の追加 · 100g単位",
+    "zh": "加肉 · 每100g",
+    "fr": "Viande en supplément · pour 100 g"
+   },
+   "compact": true,
+   "items": [
+    {
+     "n": {
+      "ko": "목살 추가",
+      "en": "Extra pork neck",
+      "ja": "肩ロース追加",
+      "zh": "加猪颈肉",
+      "fr": "Échine en supplément"
+     },
+     "s": {
+      "ko": "100g",
+      "en": "100 g",
+      "ja": "100g",
+      "zh": "100g",
+      "fr": "100 g"
+     },
+     "p": "9,000",
+     "id": "pork-neck-extra"
+    },
+    {
+     "n": {
+      "ko": "삼겹살 추가",
+      "en": "Extra pork belly",
+      "ja": "バラ肉追加",
+      "zh": "加五花肉",
+      "fr": "Poitrine de porc en supplément"
+     },
+     "s": {
+      "ko": "100g",
+      "en": "100 g",
+      "ja": "100g",
+      "zh": "100g",
+      "fr": "100 g"
+     },
+     "p": "10,000",
+     "id": "pork-belly-extra"
+    },
+    {
+     "n": {
+      "ko": "항정살 추가",
+      "en": "Extra pork jowl",
+      "ja": "えら肉追加",
+      "zh": "加猪颊肉",
+      "fr": "Gorge de porc en supplément"
+     },
+     "s": {
+      "ko": "100g",
+      "en": "100 g",
+      "ja": "100g",
+      "zh": "100g",
+      "fr": "100 g"
+     },
+     "p": "12,000",
+     "id": "pork-jowl-extra"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "id": "bread",
+ "label": {
+  "ko": "브레드 · 디저트",
+  "en": "Bread & Dessert",
+  "ja": "ブレッド・デザート",
+  "zh": "面包·甜点",
+  "fr": "Pains & desserts"
+ },
+ "intro": {
+  "ko": "찍어 먹고, 발라 먹고. 각기 다른 재료와 어우러지는 브런치나인의 네 가지 브레드 메뉴.",
+  "en": "Four bread dishes with different dips, spreads and toppings.",
+  "ja": "つけて食べる、塗って食べる。それぞれの具材と合う4つのブレッドメニュー。",
+  "zh": "蘸着吃、抹着吃，四款搭配不同配料的面包。",
+  "fr": "À tremper, à tartiner : quatre pains Brunch Nine à marier avec des ingrédients différents."
+ },
+ "notes": [
+  "breadSet",
+  "drink",
+  "drinkSwap1000"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "브레드 바스켓",
+      "en": "Bread Basket",
+      "ja": "ブレッドバスケット",
+      "zh": "面包篮",
+      "fr": "Panier de pains"
+     },
+     "p": "6,900",
+     "d": {
+      "ko": "모닝롤, 바게트, 호밀빵, 퀴노아, 치아바타를 작은 바스켓에 담아 엑스트라버진 올리브오일에 찍어 먹는 메뉴. 제공되는 빵의 종류는 변경될 수 있습니다.",
+      "en": "A small basket of rolls, baguette, rye bread, quinoa bread and ciabatta, with extra-virgin olive oil for dipping. The selection may vary.",
+      "ja": "モーニングロール、バゲット、ライ麦パン、キヌアパン、チャバタを小さなバスケットに盛り、オリーブオイルにつけていただきます。パンの種類は変わる場合があります。",
+      "zh": "小圆面包、法棍、黑麦面包、藜麦面包与恰巴塔装在小篮中，蘸特级初榨橄榄油享用。面包种类可能变动。",
+      "fr": "Petits pains au lait, baguette, pain de seigle, quinoa et ciabatta dans un petit panier, à tremper dans l'huile d'olive vierge extra. La sélection de pains peut varier."
+     },
+     "id": "bread-basket"
+    },
+    {
+     "n": {
+      "ko": "크림 치즈 라운즈",
+      "en": "Cream Cheese Rounds",
+      "ja": "クリームチーズラウンズ",
+      "zh": "奶油芝士球",
+      "fr": "Billes de cream cheese"
+     },
+     "p": "6,900",
+     "d": {
+      "ko": "은은한 트러플 향을 더하고 견과류를 입힌 크림 치즈볼을 빵에 발라 먹는 메뉴.",
+      "en": "Lightly truffle-scented cream cheese rounds coated in nuts, served with bread.",
+      "ja": "ほのかなトリュフの香りとナッツをまとわせたクリームチーズボールをパンに塗っていただきます。",
+      "zh": "淡淡松露香、裹上坚果的奶油芝士球，抹面包吃。",
+      "fr": "Pain à tartiner de billes de fromage frais au parfum délicat de truffe, roulées dans les noix."
+     },
+     "id": "cream-cheese-rounds"
+    },
+    {
+     "n": {
+      "ko": "리코타 크림 크리스티니",
+      "en": "Ricotta Cream Crostini",
+      "ja": "リコッタクリーム・クロスティーニ",
+      "zh": "里科塔奶油脆面包",
+      "fr": "Crostini à la crème de ricotta"
+     },
+     "p": "10,900",
+     "d": {
+      "ko": "직접 만든 리코타에 생크림을 더해 만든 달콤하고 크리미한 리코타 크림을 호밀빵 위에 모양내어 올린 크리스티니.",
+      "en": "Sweet, creamy house-made ricotta blended with fresh cream and piped onto rye toast.",
+      "ja": "手作りリコッタに生クリームを加えた甘くクリーミーなリコッタクリームを、ライ麦パンに絞って仕上げました。",
+      "zh": "自制里科塔加鲜奶油调成香甜顺滑的奶油，挤在黑麦面包上。",
+      "fr": "Crostini de pain de seigle garnis d'une crème de ricotta maison, sucrée et crémeuse, montée en pointe."
+     },
+     "id": "ricotta-cream-crostini"
+    },
+    {
+     "n": {
+      "ko": "바질 오일 브레드 딥",
+      "en": "Basil Oil Bread Dip",
+      "ja": "バジルオイル・ブレッドディップ",
+      "zh": "罗勒油面包蘸酱",
+      "fr": "Trempette de pain à l'huile de basilic"
+     },
+     "p": "12,900",
+     "d": {
+      "ko": "엑스트라버진 올리브오일에 바질페스토와 다진 마늘을 더하고 발사믹 글레이즈와 그라나파다노 치즈를 곁들인 브레드 딥. 퀴노아, 호밀빵, 치아바타를 찍어 먹습니다.",
+      "en": "Extra-virgin olive oil, basil pesto, minced garlic, balsamic glaze and Grana Padano. Stir and dip quinoa bread, rye bread and ciabatta.",
+      "ja": "オリーブオイルにバジルペースト、にんにく、バルサミコグレーズ、グラナパダーノを合わせたディップ。キヌアパン、ライ麦パン、チャバタにつけていただきます。",
+      "zh": "橄榄油加罗勒青酱、蒜末，配黑醋酱与格拉纳帕达诺。搅匀后蘸藜麦面包、黑麦面包与恰巴塔。",
+      "fr": "Trempette de pain à l'huile d'olive vierge extra, pesto de basilic et ail haché, avec glaçage balsamique et grana padano. À déguster avec du quinoa, du pain de seigle et de la ciabatta."
+     },
+     "id": "basil-oil-bread-dip"
+    }
+   ]
+  }
+ ]
+}

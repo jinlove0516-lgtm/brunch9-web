@@ -1,0 +1,85 @@
+{
+ "id": "steak",
+ "label": {
+  "ko": "스테이크 · 함박",
+  "en": "Steak & Hamburg Steak",
+  "ja": "ステーキ・ハンバーグ",
+  "zh": "牛排·汉堡排",
+  "fr": "Steak & hamburger steak"
+ },
+ "intro": {
+  "ko": "스테이크부터 직접 만든 함박까지, 흑미밥과 구운 채소를 곁들여 든든한 한 끼로 즐기는 세 가지 메뉴.",
+  "en": "Three hearty dishes, from grilled steak to house-made Hamburg steak, served with black rice and roasted vegetables.",
+  "ja": "ステーキから手作りハンバーグまで、黒米ご飯と焼き野菜を添えた3つのメニュー。",
+  "zh": "从牛排到自制汉堡排，配黑米饭与烤蔬菜，三道吃得满足的菜。",
+  "fr": "Du steak au hamburger steak maison, servis avec du riz noir et des légumes rôtis : trois plats pour un vrai repas."
+ },
+ "notes": [
+  "lunch2500",
+  "allDay",
+  "soupChoice",
+  "soupSwap",
+  "drink",
+  "drinkSwap1500"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "듀록 목살 스테이크",
+      "en": "Duroc Pork Neck Steak",
+      "ja": "デュロック肩ロースステーキ",
+      "zh": "杜洛克猪颈牛排",
+      "fr": "Steak d'échine de porc Duroc"
+     },
+     "p": "18,900",
+     "d": {
+      "ko": "듀록 목살을 구워 흑미밥과 단호박, 마늘, 미니당근, 미니양배추를 곁들이고 특제소스와 와사비를 함께 제공합니다.",
+      "en": "Grilled Duroc pork neck with black rice, kabocha squash, garlic, baby carrots and Brussels sprouts, plus house sauce and wasabi.",
+      "ja": "デュロック肩ロースを焼き、黒米ご飯、かぼちゃ、にんにく、ミニにんじん、ミニキャベツを添え、特製ソースとわさびを添えます。",
+      "zh": "烤杜洛克猪颈肉，配黑米饭、南瓜、大蒜、小胡萝卜与小甘蓝，附特制酱与芥末。",
+      "fr": "Échine de porc Duroc grillée, servie avec riz noir, potiron, ail, mini-carottes et mini-choux, accompagnée de sauce maison et de wasabi."
+     },
+     "id": "duroc-pork-neck-steak"
+    },
+    {
+     "n": {
+      "ko": "수제 함박",
+      "en": "House-Made Hamburg Steak",
+      "ja": "手作りハンバーグ",
+      "zh": "自制汉堡排",
+      "fr": "Hamburger steak maison"
+     },
+     "p": "20,900",
+     "d": {
+      "ko": "흑미밥 위에 직접 만든 소고기 패티를 올려 특제소스를 더하고, 새송이버섯과 단호박, 미니당근, 미니양배추를 곁들입니다.",
+      "en": "A house-made beef patty over black rice with house sauce, king oyster mushrooms, kabocha squash, baby carrots and Brussels sprouts.",
+      "ja": "黒米ご飯の上に手作りビーフパティをのせ、特製ソース、エリンギ、かぼちゃ、ミニにんじん、ミニキャベツを添えます。",
+      "zh": "黑米饭上放自制牛肉饼，淋特制酱，配杏鲍菇、南瓜、小胡萝卜与小甘蓝。",
+      "fr": "Steak haché maison de bœuf sur riz noir, avec sauce maison, pleurotes, potiron, mini-carottes et mini-choux."
+     },
+     "id": "hamburg-steak"
+    },
+    {
+     "n": {
+      "ko": "수제 치즈 함박",
+      "en": "Mozzarella-Stuffed Hamburg Steak",
+      "ja": "チーズ入りハンバーグ",
+      "zh": "芝士汉堡排",
+      "fr": "Hamburger steak maison au fromage"
+     },
+     "p": "22,900",
+     "d": {
+      "ko": "통 모짜렐라 치즈를 넣은 수제 소고기 패티를 흑미밥 위에 올려 특제소스를 더하고, 새송이버섯과 단호박, 미니당근, 미니양배추를 곁들입니다.",
+      "en": "A house-made beef patty stuffed with mozzarella over black rice with house sauce, king oyster mushrooms, kabocha squash, baby carrots and Brussels sprouts.",
+      "ja": "モッツァレラを詰めた手作りビーフパティを黒米ご飯にのせ、特製ソース、エリンギ、かぼちゃ、ミニにんじん、ミニキャベツを添えます。",
+      "zh": "填入整块马苏里拉的自制牛肉饼放在黑米饭上，淋特制酱，配杏鲍菇、南瓜、小胡萝卜与小甘蓝。",
+      "fr": "Steak haché maison de bœuf garni de mozzarella entière, sur riz noir avec sauce maison, pleurotes, potiron, mini-carottes et mini-choux."
+     },
+     "id": "cheese-hamburg-steak"
+    }
+   ]
+  }
+ ]
+}

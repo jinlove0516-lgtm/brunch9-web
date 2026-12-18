@@ -1,0 +1,119 @@
+{
+ "id": "risotto",
+ "label": {
+  "ko": "리조또",
+  "en": "Risotto",
+  "ja": "リゾット",
+  "zh": "烩饭",
+  "fr": "Risotto"
+ },
+ "intro": {
+  "ko": "잘게 썬 채소와 밥을 각각의 소스와 함께 조리해 완성합니다.",
+  "en": "Rice and finely chopped vegetables cooked in your choice of sauce.",
+  "ja": "細かく刻んだ野菜とご飯を、それぞれのソースで調理します。",
+  "zh": "细切蔬菜与米饭，按所选酱汁烹调。",
+  "fr": "Légumes finement coupés et riz cuisinés ensemble, chacun avec sa propre sauce."
+ },
+ "notes": [
+  "lunch2600",
+  "risottoNote",
+  "drink",
+  "drinkSwap1500"
+ ],
+ "groups": [
+  {
+   "items": [
+    {
+     "n": {
+      "ko": "베이컨 크림",
+      "en": "Bacon Cream Risotto",
+      "ja": "ベーコンクリーム",
+      "zh": "培根奶油",
+      "fr": "Crème au bacon"
+     },
+     "p": "18,900",
+     "d": {
+      "ko": "베이컨의 짭조름한 맛과 부드러운 크림 소스가 어우러지는 리조또.",
+      "en": "Savory bacon in a smooth cream sauce.",
+      "ja": "ベーコンの塩気とまろやかなクリームソースが合わさります。",
+      "zh": "培根的咸香与柔滑奶油酱相融。",
+      "fr": "Risotto au bacon et à la crème douce."
+     },
+     "id": "bacon-cream-risotto"
+    },
+    {
+     "n": {
+      "ko": "토마토 볼로네제",
+      "en": "Tomato Bolognese Risotto",
+      "ja": "トマトボロネーゼ",
+      "zh": "番茄肉酱",
+      "fr": "Bolognaise à la tomate"
+     },
+     "p": "19,900",
+     "d": {
+      "ko": "토마토 볼로네제 소스의 진한 맛을 살려 완성한 리조또.",
+      "en": "Risotto in a rich tomato Bolognese sauce.",
+      "ja": "トマトボロネーゼソースの濃厚な味わいを生かしたリゾット。",
+      "zh": "突出番茄肉酱的浓郁滋味。",
+      "fr": "Risotto à la sauce bolognaise maison, au goût profond."
+     },
+     "id": "tomato-bolognese-risotto"
+    },
+    {
+     "n": {
+      "ko": "바질 크림",
+      "en": "Basil Cream Risotto",
+      "ja": "バジルクリーム",
+      "zh": "罗勒奶油",
+      "fr": "Crème au basilic"
+     },
+     "p": "19,900",
+     "d": {
+      "ko": "바질의 향과 크림의 고소함이 어우러지는 리조또.",
+      "en": "Risotto in a rich, fragrant basil cream sauce.",
+      "ja": "バジルの香りとクリームのコクが合わさるリゾット。",
+      "zh": "罗勒香气与奶油香浓相融。",
+      "fr": "Risotto au basilic et à la crème onctueuse."
+     },
+     "id": "basil-cream-risotto"
+    },
+    {
+     "n": {
+      "ko": "스파이시 로제 크림",
+      "en": "Spicy Rosé Cream Risotto",
+      "ja": "スパイシーロゼクリーム",
+      "zh": "香辣玫瑰奶油",
+      "fr": "Crème rosée relevée"
+     },
+     "p": "19,900",
+     "d": {
+      "ko": "토마토와 크림을 베이스로 매콤하게 완성한 로제 리조또.",
+      "en": "Risotto in a spicy tomato cream sauce.",
+      "ja": "トマトとクリームをベースに辛く仕上げたロゼリゾット。",
+      "zh": "番茄与奶油为底，香辣收尾。",
+      "fr": "Risotto rosé relevé, à base de tomate et de crème."
+     },
+     "id": "spicy-rose-risotto"
+    },
+    {
+     "n": {
+      "ko": "트러플 머쉬룸 크림",
+      "en": "Truffle Mushroom Cream Risotto",
+      "ja": "トリュフマッシュルームクリーム",
+      "zh": "松露蘑菇奶油",
+      "fr": "Crème de champignons à la truffe"
+     },
+     "p": "20,900",
+     "d": {
+      "ko": "트러플 오일을 더해 버섯의 깊은 풍미와 고소하고 진한 크림이 어우러지는 리조또.",
+      "en": "Mushroom risotto in a rich cream sauce finished with truffle oil.",
+      "ja": "トリュフオイルで、きのこの深い風味とコク深いクリームを合わせたリゾット。",
+      "zh": "松露油带出蘑菇深厚风味，奶油香浓。",
+      "fr": "Risotto à la crème onctueuse et à l'huile de truffe, avec le goût profond des champignons."
+     },
+     "id": "truffle-mushroom-risotto"
+    }
+   ]
+  }
+ ]
+}

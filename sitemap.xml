@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://brunch9.kr/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 프렌치 토스트 플래터</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/exterior.jpg</image:loc>
+      <image:title>브런치나인 외관</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/interior.jpg</image:loc>
+      <image:title>브런치나인 내부</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/characters/family-group-xmas.jpg</image:loc>
+      <image:title>브런치나인 마스코트 패밀리 — 크리스마스 에디션</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/showcase/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/showcase/creme-brulee-french-toast.webp</image:loc>
+      <image:title>브런치나인 크렘 브릴레 프렌치 토스트</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/showcase/bacon-cream-gnocchi.webp</image:loc>
+      <image:title>브런치나인 베이컨 크림 뇨끼</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/showcase/spicy-rose-linguine.webp</image:loc>
+      <image:title>브런치나인 스파이시 로제 크림 링귀니</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/showcase/warm-mediterranean-salad.webp</image:loc>
+      <image:title>브런치나인 지중해식 웜 샐러드</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/showcase/dual-sampler.webp</image:loc>
+      <image:title>브런치나인 듀얼 샘플러</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/game/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/characters/family-group-xmas.jpg</image:loc>
+      <image:title>브런치나인 럭키 매치 게임 — 크리스마스 에디션</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/game2/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/game2/img/lv2-b.jpg</image:loc>
+      <image:title>브런치나인 틀린그림찾기 — 매장 사진에서 다른 곳 5곳 찾기</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/game3/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/game3/img/lv3.jpg</image:loc>
+      <image:title>브런치나인 사진 퍼즐맞추기 — 조각을 맞추면 즉시 할인 복권</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://brunch9.kr/game3/img/lv1.jpg</image:loc>
+      <image:title>브런치나인 크리스마스 패밀리 퍼즐</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/points/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/points-saas/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/magok-brunch-cafe/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 마곡역 브런치카페 — 영업시간·메뉴·주차</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/magok-brunch-matjip/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 마곡 브런치 맛집 — 대표 메뉴와 가격</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/balsan-date/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 발산역 데이트 — 2인 메뉴와 자리</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/gangseo-brunch/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 강서구 브런치 — 마곡·발산·김포공항 근처</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/magok-lunch/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 마곡역 점심 — 런치 세트 11:00~14:00</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/magok-parking-cafe/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 마곡 주차되는 카페 — 1시간 15분 무료</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/magok-group-meeting/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 마곡 단체모임 — 단체석·상견례</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/balsan-pasta/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 발산역 파스타 — 링귀니 8종</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/magok-gnocchi/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 마곡 뇨끼 맛집 — 감자뇨끼 8종</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/magok-french-toast/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 마곡 프렌치토스트 — 두 가지와 세트 가격</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/magok-quiet-cafe/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 마곡역 조용한 카페 — 좌석과 시간대</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/guide/magok-brunch-reservation/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
+      <image:title>브런치나인 — 마곡 브런치 예약 — 네이버 예약·전화</image:title>
+    </image:image>
+  </url>
+</urlset>

@@ -1,0 +1,135 @@
+{
+  "_comment": "월간 인기 메뉴 데이터. 매일 아침 이지나인(OKPOS) 집계 후 이 파일의 year/month/items/texts만 바꿔 커밋·푸시하면 사이트에 바로 반영됩니다. items.count는 그 달 누적 판매 수, items.rank는 1~5. updated는 집계일(YYYY-MM-DD). texts는 월·타이틀·부제·배지·단위의 4개 언어 문구.",
+  "year": 2026,
+  "month": 12,
+  "updated": "2026-12-18",
+  "items": [
+    {
+      "rank": 1,
+      "menu": "french-toast",
+      "count": 64
+    },
+    {
+      "rank": 2,
+      "menu": "dual-sampler",
+      "count": 43
+    },
+    {
+      "rank": 3,
+      "menu": "aglio-e-olio-linguine",
+      "count": 23
+    },
+    {
+      "rank": 4,
+      "menu": "kimchi-omelet-pilaf",
+      "count": 20
+    },
+    {
+      "rank": 5,
+      "menu": "pollock-roe-garlic-linguine",
+      "count": 17
+    }
+  ],
+  "texts": {
+    "badge": {
+      "ko": "이번 달 인기 메뉴",
+      "en": "This Month's Best",
+      "ja": "今月の人気メニュー",
+      "zh": "本月人气菜单",
+      "fr": "Les favoris du mois"
+    },
+    "unit": {
+      "ko": "개 · 이번 달 누적",
+      "en": "orders · this month",
+      "ja": "点・今月の累計",
+      "zh": "份 · 本月累计",
+      "fr": "commandes · ce mois-ci"
+    },
+    "titles": {
+      "12": {
+        "ko": "12월에 잘 나가는 메뉴",
+        "en": "December favorites",
+        "ja": "12月によく売れているメニュー",
+        "zh": "12月最受欢迎的菜品",
+        "fr": "Les favoris de décembre"
+      },
+      "1": {
+        "ko": "1월에 잘 나가는 메뉴",
+        "en": "January favorites",
+        "ja": "1月によく売れているメニュー",
+        "zh": "1月最受欢迎的菜品",
+        "fr": "Les favoris de janvier"
+      },
+      "2": {
+        "ko": "2월에 잘 나가는 메뉴",
+        "en": "February favorites",
+        "ja": "2月によく売れているメニュー",
+        "zh": "2月最受欢迎的菜品",
+        "fr": "Les favoris de février"
+      },
+      "3": {
+        "ko": "3월에 잘 나가는 메뉴",
+        "en": "March favorites",
+        "ja": "3月によく売れているメニュー",
+        "zh": "3月最受欢迎的菜品",
+        "fr": "Les favoris de mars"
+      },
+      "4": {
+        "ko": "4월에 잘 나가는 메뉴",
+        "en": "April favorites",
+        "ja": "4月によく売れているメニュー",
+        "zh": "4月最受欢迎的菜品",
+        "fr": "Les favoris de avril"
+      },
+      "5": {
+        "ko": "5월에 잘 나가는 메뉴",
+        "en": "May favorites",
+        "ja": "5月によく売れているメニュー",
+        "zh": "5月最受欢迎的菜品",
+        "fr": "Les favoris de mai"
+      },
+      "6": {
+        "ko": "6월에 잘 나가는 메뉴",
+        "en": "June favorites",
+        "ja": "6月によく売れているメニュー",
+        "zh": "6月最受欢迎的菜品",
+        "fr": "Les favoris de juin"
+      },
+      "7": {
+        "ko": "7월에 잘 나가는 메뉴",
+        "en": "July favorites",
+        "ja": "7月によく売れているメニュー",
+        "zh": "7月最受欢迎的菜品",
+        "fr": "Les favoris de juillet"
+      },
+      "8": {
+        "ko": "8월에 잘 나가는 메뉴",
+        "en": "August favorites",
+        "ja": "8月によく売れているメニュー",
+        "zh": "8月最受欢迎的菜品",
+        "fr": "Les favoris de août"
+      },
+      "9": {
+        "ko": "9월에 잘 나가는 메뉴",
+        "en": "September favorites",
+        "ja": "9月によく売れているメニュー",
+        "zh": "9月最受欢迎的菜品",
+        "fr": "Les favoris de septembre"
+      },
+      "10": {
+        "ko": "10월에 잘 나가는 메뉴",
+        "en": "October favorites",
+        "ja": "10月によく売れているメニュー",
+        "zh": "10月最受欢迎的菜品",
+        "fr": "Les favoris de octobre"
+      },
+      "11": {
+        "ko": "11월에 잘 나가는 메뉴",
+        "en": "November favorites",
+        "ja": "11月によく売れているメニュー",
+        "zh": "11月最受欢迎的菜品",
+        "fr": "Les favoris de novembre"
+      }
+    }
+  }
+}
