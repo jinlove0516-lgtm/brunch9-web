@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 OWNER="jinlove0516-lgtm"
-REPO="${1:-brunchnine}"
+REPO="${1:-brunch9-web}"
 URL="https://brunch9.kr/"
 
 if ! gh repo view "$OWNER/$REPO" >/dev/null 2>&1; then

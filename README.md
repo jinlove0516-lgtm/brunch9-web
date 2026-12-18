@@ -1,7 +1,7 @@
 # 브런치나인 홈페이지
 
-**배포 주소: https://brunch9.kr/** (커스텀 도메인, GitHub Pages · Public 저장소 `jinlove0516-lgtm/brunchnine`)
-게임: **https://brunch9.kr/game/** · GitHub Pages 기본 주소: https://jinlove0516-lgtm.github.io/brunchnine/
+**배포 주소: https://brunch9.kr/** (커스텀 도메인, GitHub Pages · Public 저장소 `jinlove0516-lgtm/brunch9-web`)
+게임: **https://brunch9.kr/game/** · GitHub Pages 기본 주소: https://jinlove0516-lgtm.github.io/brunch9-web/
 
 서울 강서구 마곡역(5호선) 도보 10분, 브런치카페 **브런치나인(브런치9)** 의 고객용 공식 홈페이지입니다.
 정적 사이트(HTML/CSS/JS)로, GitHub Pages에서 무료로 호스팅됩니다.
