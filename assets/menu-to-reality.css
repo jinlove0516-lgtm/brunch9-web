@@ -192,25 +192,53 @@
   filter:drop-shadow(0 36px 40px rgba(2,10,8,.58)) drop-shadow(0 10px 16px rgba(2,10,8,.34));
 }
 
-/* ---------- 모바일 (390px) ---------- */
+/* ---------- 모바일 (≤920px · 390px 실측) ----------
+   대표님 지시: 카드(2D 메뉴판)를 위·전체 너비로, 접시 사진은 메뉴판 아래로 내려
+   01/02/03 메뉴명·가격이 접시에 가려지지 않고 전부 읽히게 한다. */
 @media (max-width:920px){
-  .sh-plate{ padding:58px 0 20px; }
-  .sh-plate .sh-dish{ left:15%; top:19%; width:min(55vw, 214px); }
-  .mtr-board{
-    width:min(56vw, 226px);
-    transform:translate(-66%,-57%) rotate(-2deg);
-    padding:13px 14px 10px;
-    border-radius:10px;
+  .sh-plate{
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    width:min(92vw, 360px);
+    padding:8px 0 0;
+    margin:4px auto 0;
   }
-  .mtr-kicker{ font-size:.5rem; letter-spacing:.14em; }
-  .mtr-title{ margin-top:4px; font-size:.98rem; line-height:1.24; }
-  .mtr-list{ margin-top:4px; }
-  .mtr-row{ grid-template-columns:16px minmax(0,1fr); column-gap:4px; row-gap:1px; padding:5px 5px; border-radius:7px; align-items:start; }
-  .mtr-num{ grid-row:1 / span 2; align-self:center; font-size:.68rem; }
-  .mtr-nm{ font-size:.6rem; line-height:1.15; letter-spacing:-.03em; }
-  .mtr-pr{ grid-column:2; font-size:.6rem; color:#E9C287; }
-  .mtr-foot{ font-size:.4rem; letter-spacing:.1em; padding-top:4px; }
-  .mtr-badge{ top:8px; right:8px; height:17px; padding:0 7px; font-size:.42rem; letter-spacing:.08em; gap:3px; }
+  /* 메뉴판 카드 — 위 · 전체 너비 · 기울임 없음 */
+  .mtr-board{
+    position:relative; left:auto; top:auto;
+    width:100%;
+    aspect-ratio:auto;
+    transform:none;
+    padding:13px 15px 10px;
+    border-radius:12px;
+    flex:none;
+  }
+  .mtr-kicker{ font-size:.6rem; letter-spacing:.15em; }
+  .mtr-title{ margin-top:3px; font-size:1rem; line-height:1.22; }
+  .mtr-list{ margin-top:5px; }
+  .mtr-row{
+    grid-template-columns:22px minmax(0,1fr) auto;
+    column-gap:6px; row-gap:0;
+    padding:7px 6px;
+    border-radius:7px;
+    align-items:center;
+  }
+  .mtr-num{ grid-row:auto; align-self:center; font-size:.78rem; }
+  .mtr-nm{ font-size:.82rem; line-height:1.2; letter-spacing:-.03em; }
+  .mtr-pr{ grid-column:auto; font-size:.84rem; color:#E9C287; }
+  .mtr-foot{ font-size:.46rem; letter-spacing:.12em; padding-top:5px; }
+  .mtr-badge{ top:8px; right:8px; height:18px; padding:0 8px; font-size:.44rem; letter-spacing:.08em; gap:3px; }
+
+  /* 접시 사진 — 메뉴판 아래 중앙. 위쪽 투명 여백(이미지 높이의 11.75%)만큼만 살짝 겹쳐
+     글자·가격은 절대 가리지 않는다. */
+  .sh-plate .sh-dish{
+    left:auto; top:auto;
+    width:min(58vw, 224px);
+    margin:calc(min(58vw, 224px) * -0.1175) auto 0;
+  }
+  /* 좌우 화살표는 접시 사진 영역(아래) 양옆으로 이동 */
+  .sh-arrow{ top:auto; bottom:calc(min(58vw, 224px) / 2 - 19px); margin-top:0; }
   .sh-dish::before{ filter:blur(7px); }
   .sh-dish::after{ filter:blur(7px); }
   .sh-plate::before{ width:150%; }

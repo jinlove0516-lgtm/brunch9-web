@@ -47,7 +47,7 @@
   gtag('config', 'G-DX8VJMT06Q');
 </script>
 <script src="/assets/track.js?v=20261206" defer></script>
-<script src="assets/i18n.js?v=20261220foohv4" defer></script>
+<script src="assets/i18n.js?v=20261220v4b" defer></script>
 
 <!-- Open Graph -->
 <meta property="og:type" content="restaurant">
@@ -82,8 +82,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/showcase/creme-brulee-french-toast.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261220foohv4">
-<link rel="stylesheet" href="assets/menu-to-reality.css?v=20261220foohv4">
+<link rel="stylesheet" href="styles.css?v=20261220v4b">
+<link rel="stylesheet" href="assets/menu-to-reality.css?v=20261220v4b">
 
 <!-- Schema.org : Restaurant -->
 <script type="application/ld+json">
@@ -365,7 +365,7 @@
             <ul class="mtr-list">
               <li class="mtr-row" data-row="0"><span class="mtr-num">01</span><span class="mtr-nm">크렘 브릴레 프렌치 토스트</span><span class="mtr-pr">21,900</span></li>
               <li class="mtr-row" data-row="1"><span class="mtr-num">02</span><span class="mtr-nm">베이컨 크림 뇨끼</span><span class="mtr-pr">20,900</span></li>
-              <li class="mtr-row" data-row="2"><span class="mtr-num">03</span><span class="mtr-nm">듀록 목살 스테이크</span><span class="mtr-pr">18,900</span></li>
+              <li class="mtr-row" data-row="2"><span class="mtr-num">03</span><span class="mtr-nm">스파이시 로제 크림 링귀니</span><span class="mtr-pr">18,900</span></li>
             </ul>
             <p class="mtr-foot">ALL DAY, ALL MONTH, EVERY DAY</p>
           </div>
@@ -1470,7 +1470,12 @@
 <canvas id="snowfall" aria-hidden="true"></canvas>
 
 <!-- 카페 BGM 플레이어 · 맨 위로 -->
-<audio id="bgmAudio" src="assets/bgm-cafe-xmas.mp3?v=20261220foohv4" loop preload="auto" playsinline></audio>
+<audio id="bgmAudio" src="assets/bgm-cafe-xmas.mp3?v=20261220v4b" autoplay loop preload="auto" playsinline></audio>
+<script>
+/* BGM: 페이지 진입 즉시 자동재생(autoplay). 단, 이전에 직접 음소거(OFF)한 방문자는 재생하지 않고,
+   재생 전 잠깐의 큰 소리를 막기 위해 시작 음량을 0에 가깝게 둔다(script.js에서 페이드인). */
+(function(){var a=document.getElementById('bgmAudio');if(!a)return;try{if(localStorage.getItem('b9-bgm-off')==='1'){a.removeAttribute('autoplay');a.preload='none';}else{a.volume=0.001;}}catch(e){}})();
+</script>
 <div class="floating-actions">
   <button class="pwa-install" id="pwaInstall" type="button" aria-label="브런치나인 홈 화면에 추가" data-i18n-attr="aria-label:pwa.installAria">
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.2" y="2.6" width="11.6" height="18.8" rx="2.4"/><path d="M10.5 5.4h3"/><path d="M12 10.4v5.1"/><path d="M9.9 13.3 12 15.4l2.1-2.1"/></svg>
@@ -1505,12 +1510,12 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="assets/menu-board.js?v=20261220foohv4" defer></script>
-<script src="assets/monthly-best.js?v=20261220foohv4" defer></script>
-<script src="showcase/menu.js?v=20261220foohv4" defer></script>
-<script src="assets/signature-stage.js?v=20261220foohv4" defer></script>
-<script src="assets/menu-to-reality.js?v=20261220foohv4" defer></script>
-<script src="script.js?v=20261220foohv4" defer></script>
+<script src="assets/menu-board.js?v=20261220v4b" defer></script>
+<script src="assets/monthly-best.js?v=20261220v4b" defer></script>
+<script src="showcase/menu.js?v=20261220v4b" defer></script>
+<script src="assets/signature-stage.js?v=20261220v4b" defer></script>
+<script src="assets/menu-to-reality.js?v=20261220v4b" defer></script>
+<script src="script.js?v=20261220v4b" defer></script>
 <script src="assets/pwa-install.js?v=20261211pwa3" defer></script>
 <script>
 /* 시그니처 쇼케이스 배너 — 현재 언어를 /showcase/ 로 넘긴다 */

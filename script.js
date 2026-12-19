@@ -568,8 +568,8 @@
       start('click');
     }
 
-    /* 자동 재생이 막혔을 때 — 첫 사용자 제스처(탭·클릭·키) 순간에 재생 */
-    var GESTURES = ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown'];
+    /* 자동 재생이 막혔을 때 — 첫 사용자 제스처(탭·클릭·스크롤·키) 순간에 재생 */
+    var GESTURES = ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown', 'scroll', 'wheel'];
     function firstGesture(e) {
       if (e && e.target && e.target.closest && e.target.closest('#bgmToggle')) return;
       unbindGesture();
@@ -593,6 +593,16 @@
     btn.addEventListener('click', function () {
       if (on) turnOff(); else turnOn();
     });
+
+    /* 버튼 표시(재생 중/음소거)를 실제 오디오 상태(audio.paused · audio.muted)와 정확히 동기화 */
+    function syncFromAudio() {
+      var actual = !audio.paused && !audio.muted;
+      if (actual !== on) paint(actual);
+    }
+    audio.addEventListener('play', syncFromAudio);
+    audio.addEventListener('playing', syncFromAudio);
+    audio.addEventListener('pause', syncFromAudio);
+    audio.addEventListener('volumechange', syncFromAudio);
 
     /* 입장 즉시 재생 시도 → 막히면 첫 제스처에서 이어서 재생 */
     paint(false);
