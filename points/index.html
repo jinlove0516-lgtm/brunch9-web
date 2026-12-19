@@ -998,9 +998,6 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     </div>
   </main>
 
-  <div class="foot" id="footSwitch">
-    <a id="toAdmin">직원용 화면 열기</a>
-  </div>
 </div>
 
 <!-- ================= 패드 모드 (태블릿 · 공기계 손님용) ================= -->
@@ -3550,7 +3547,6 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   $('#cPhone').addEventListener('keydown', function(e){ if(e.key === 'Enter') custGo(); });
   $('#cGo').addEventListener('click', custGo);
   $('#cReq').addEventListener('click', custRequest);
-  $('#toAdmin').addEventListener('click', function(){ showAdmin(); });
   $('#logout').addEventListener('click', function(){ lock(); });
 
   var pinTap = dedupeTap(80);
