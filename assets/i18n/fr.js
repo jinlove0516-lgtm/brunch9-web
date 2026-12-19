@@ -230,6 +230,13 @@ window.B9_DICT.fr = {
   "news.card2text": "Nous avons ouvert la nouvelle carte 3.1 et un jeu web Lucky Match avec réductions immédiates.",
   "news.card2link": "Jouer",
   "news.photoAlt": "Une assiette brunch et deux boissons sur une table près de la fenêtre",
+
+  /* christmas day notice */
+  "xmas.tag": "NOTICE · 2026 CHRISTMAS",
+  "xmas.title": "Ouvert comme d'habitude le jour de Noël (25/12)",
+  "xmas.text": "Le vendredi 25 décembre, ouvert de 10 h à 21 h comme d'habitude. Dernière commande à 20 h, sans interruption.",
+  "xmas.month": "DÉC.",
+  "xmas.day": "VEN.",
   "visit.title": "Nous trouver",
   "visit.desc": "À dix minutes à pied de la station Magok (ligne 5). Parking gratuit 1 heure 15.",
   "visit.hours": "Horaires",

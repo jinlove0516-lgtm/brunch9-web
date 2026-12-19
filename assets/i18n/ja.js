@@ -243,6 +243,13 @@ window.B9_DICT.ja = {
   "news.card2link": "ゲームを遊ぶ",
   "news.photoAlt": "窓際のテーブルに置かれたブランチプレートと飲み物2杯",
 
+  /* christmas day notice */
+  "xmas.tag": "NOTICE · 2026 CHRISTMAS",
+  "xmas.title": "クリスマス当日（12/25）は通常営業いたします",
+  "xmas.text": "12月25日(金)は平常どおり10:00〜21:00に営業します。ラストオーダー20:00・休憩時間なし",
+  "xmas.month": "12月",
+  "xmas.day": "金曜",
+
   "visit.title": "店舗案内",
   "visit.desc": "マゴク駅（5号線）から徒歩10分、駐車場は1時間15分無料です。",
   "visit.hours": "営業時間",

@@ -258,6 +258,13 @@ window.B9_DICT.en = {
   "news.card2link": "Play the game",
   "news.photoAlt": "A brunch platter and two drinks on a window table",
 
+  /* christmas day notice */
+  "xmas.tag": "NOTICE · 2026 CHRISTMAS",
+  "xmas.title": "Open as usual on Christmas Day (12/25)",
+  "xmas.text": "Friday, December 25 — open 10:00–21:00 as usual. Last order 20:00, no break.",
+  "xmas.month": "DEC",
+  "xmas.day": "FRI",
+
   /* visit */
   "visit.title": "Visit Us",
   "visit.desc": "Ten minutes on foot from Magok Station (Line 5). Parking is free for 1 hour 15 minutes.",

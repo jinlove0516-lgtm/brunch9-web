@@ -243,6 +243,13 @@ window.B9_DICT.zh = {
   "news.card2link": "去玩游戏",
   "news.photoAlt": "靠窗桌上摆放的早午餐拼盘与两杯饮品",
 
+  /* christmas day notice */
+  "xmas.tag": "NOTICE · 2026 CHRISTMAS",
+  "xmas.title": "圣诞节当天（12/25）正常营业",
+  "xmas.text": "12月25日（周五）照常 10:00~21:00 营业。最后点餐 20:00，无休息时间",
+  "xmas.month": "12月",
+  "xmas.day": "周五",
+
   "visit.title": "门店指南",
   "visit.desc": "距麻谷站（5号线）步行10分钟，停车免费1小时15分钟。",
   "visit.hours": "营业时间",

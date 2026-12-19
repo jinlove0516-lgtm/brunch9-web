@@ -1408,6 +1408,77 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 }
 .news .wrap{ position:relative; }
 
+/* ---------- 크리스마스 당일 정상 영업 공지 ---------- */
+
+.xmas-notice{
+  display:flex; align-items:center; gap:clamp(14px,2vw,20px);
+  padding:clamp(16px,2.2vw,22px) clamp(18px,2.8vw,28px);
+  margin-bottom:clamp(16px,2.4vw,24px);
+  border-radius:var(--r-md);
+  border:1px solid var(--n-line-2);
+  background:var(--n-glass-hi);
+  box-shadow:var(--n-shadow-sm);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  color:var(--n-ink);
+}
+.xmas-notice-icon{
+  flex:none; width:52px; height:52px;
+  display:grid; place-items:center;
+  border-radius:50%; font-size:1.6rem; line-height:1;
+  background:rgba(124,31,44,.22);
+  border:1px solid rgba(200,166,98,.34);
+}
+.xmas-notice-body{ min-width:0; }
+.xmas-notice-tag{
+  font-family:var(--display);
+  font-size:.6rem; font-weight:600; letter-spacing:.2em;
+  color:var(--n-gold);
+  margin-bottom:4px;
+}
+.xmas-notice-title{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.08rem,1.8vw,1.32rem);
+  line-height:1.45; letter-spacing:-.03em;
+  color:var(--n-ink);
+  margin-bottom:4px;
+}
+.xmas-notice-text{
+  font-size:.86rem; line-height:1.7;
+  color:var(--n-ink-3);
+}
+.xmas-notice-date{
+  flex:none; margin-left:auto; text-align:center;
+  padding:10px 16px 12px;
+  border-radius:14px;
+  border:1px dashed var(--n-gold-3);
+  background:rgba(200,166,98,.10);
+  color:var(--n-gold);
+  line-height:1;
+}
+.xmas-notice-date span{
+  display:block;
+  font-family:var(--display);
+  font-size:.56rem; letter-spacing:.18em;
+  color:var(--n-gold);
+  opacity:.85;
+}
+.xmas-notice-date strong{
+  display:block;
+  font-family:var(--display);
+  font-size:1.9rem; font-weight:600; line-height:1.05;
+  margin:2px 0;
+  color:var(--n-gold);
+}
+@media (max-width:680px){
+  .xmas-notice{ padding:16px; gap:12px; align-items:flex-start; }
+  .xmas-notice-icon{ width:42px; height:42px; font-size:1.3rem; }
+  .xmas-notice-title{ font-size:1.02rem; }
+  .xmas-notice-text{ font-size:.8rem; }
+  .xmas-notice-date{ padding:8px 10px 10px; }
+  .xmas-notice-date strong{ font-size:1.45rem; }
+}
+
 /* ---------- 대표 카드 ---------- */
 
 .news-lead{
