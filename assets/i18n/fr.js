@@ -326,5 +326,18 @@ window.B9_DICT.fr = {
   "pwa.iosStep1": "Touchez le bouton Partager (□↑) en bas",
   "pwa.iosStep2": "Choisissez « Sur l’écran d’accueil »",
   "pwa.iosHint": "Une fois ajouté, le site s’ouvre comme une app.",
-  "pwa.iosSafari": "Ce navigateur ne permet pas l’ajout. Ouvrez cette page dans Safari."
+  "pwa.iosSafari": "Ce navigateur ne permet pas l’ajout. Ouvrez cette page dans Safari.",
+  "fooh.tag": "FOOH · 15 s",
+  "fooh.eyebrow": "NOËL J-5 · SORTIE 4 STATION MAGOK",
+  "fooh.title": "Un cadeau est descendu<br>à la sortie 4 de Magok",
+  "fooh.text": "Un sapin-cadeau vert forêt et or descendu par grue : 197 plats réunis dans une seule boîte. Découvrez en 15 secondes le cadeau de Noël de Brunch Nine.",
+  "fooh.pill1": "25/12 (ven.) ouvert le jour de Noël",
+  "fooh.pill2": "10 h – 21 h",
+  "fooh.pill3": "En bord de grand-axe",
+  "fooh.btn": "Voir la vidéo FOOH de 15 s",
+  "fooh.playAria": "Lire la vidéo FOOH de 15 s",
+  "fooh.note": "La vidéo ne se charge qu'au clic · l'affiche légère s'affiche d'abord",
+  "fooh.caption": "Brunch Nine · Un cadeau est descendu à la sortie 4 de Magok (15 s)",
+  "fooh.alt": "Sapin-cadeau vert forêt et or de Brunch Nine descendu par grue sur le grand axe, à la sortie 4 de la station Magok",
+  "fooh.close": "Fermer"
 };

@@ -4739,34 +4739,34 @@ body.nav-open .pwa-sheet{ opacity:0; visibility:hidden; pointer-events:none; }
 
 /* =========================================================
    HEADER COMPACT · 2026-12-20
-   - 상단 내비 링크 정리(11개) 후 PC 1440·1280에서도
-     우측 02-6373-4123 전화 버튼이 화면 밖으로 잘리지 않게
-     헤더 전용 컨테이너 + 컴팩트 간격·폰트로 맞춘다.
+   - 상단 내비 12개(새소식 다음 '적립금 조회', 지역·메뉴 가이드 앞)로
+     늘려도 PC 1440·1280에서 우측 02-6373-4123 전화 버튼과 예약·문의가
+     잘리지 않게 헤더 전용 컨테이너·컴팩트 간격·폰트로 맞춘다.
    - PC·모바일 모두 같은 <nav> 목록 하나를 쓰므로 이름·순서가 같다.
    ========================================================= */
 @media (min-width:861px){
   .site-header .wrap.header-inner{
-    max-width:1280px;
-    padding-left:clamp(18px,2vw,28px);
-    padding-right:clamp(18px,2vw,28px);
-    gap:12px;
+    max-width:1480px;
+    padding-left:clamp(14px,1.5vw,24px);
+    padding-right:clamp(14px,1.5vw,24px);
+    gap:10px;
   }
   .site-header .nav{
-    gap:clamp(8px,1.05vw,15px);
+    gap:clamp(6px,.8vw,12px);
     min-width:0;
   }
-  .site-header .nav a{ font-size:.86rem; }
-  .site-header .header-actions{ flex:0 0 auto; gap:5px; }
-  .site-header .header-actions .btn-sm{ padding:10px 15px; font-size:.82rem; }
+  .site-header .nav a{ font-size:.78rem; }
+  .site-header .header-actions{ flex:0 0 auto; gap:4px; }
+  .site-header .header-actions .btn-sm{ padding:9px 11px; font-size:.78rem; }
 }
 @media (min-width:861px) and (max-width:1279px){
-  .site-header .nav{ gap:9px; }
-  .site-header .nav a{ font-size:.8rem; }
-  .site-header .header-actions .btn-sm{ padding:9px 12px; font-size:.78rem; }
-}
-@media (min-width:861px) and (max-width:1060px){
   .site-header .nav{ gap:7px; }
   .site-header .nav a{ font-size:.75rem; }
+  .site-header .header-actions .btn-sm{ padding:8px 10px; font-size:.75rem; }
+}
+@media (min-width:861px) and (max-width:1060px){
+  .site-header .nav{ gap:6px; }
+  .site-header .nav a{ font-size:.72rem; }
 }
 
 /* 모바일: BGM 토글은 헤더 우측 '예약 · 문의' 옆의 작은 원형 아이콘(상단 고정)
@@ -4792,16 +4792,21 @@ body.nav-open .pwa-sheet{ opacity:0; visibility:hidden; pointer-events:none; }
 
 /* 일본어 내비는 글자 폭이 넓어(html[lang] 규칙이 우선하므로) 같은 폭에서 더 조인다 */
 @media (min-width:861px){
-  html[lang="ja"] .site-header .nav{ gap:clamp(6px,.9vw,12px); }
-  html[lang="ja"] .site-header .nav a{ font-size:.8rem; }
+  html[lang="ja"] .site-header .nav{ gap:clamp(5px,.6vw,10px); }
+  html[lang="ja"] .site-header .nav a{ font-size:.74rem; letter-spacing:-.01em; }
 }
 @media (min-width:861px) and (max-width:1279px){
-  html[lang="ja"] .site-header .nav{ gap:7px; }
-  html[lang="ja"] .site-header .nav a{ font-size:.74rem; }
+  html[lang="ja"] .site-header .nav{ gap:5px; }
+  html[lang="ja"] .site-header .nav a{ font-size:.7rem; }
+  html[lang="ja"] .site-header .header-actions .btn-sm{ padding:8px 8px; font-size:.72rem; }
 }
 @media (min-width:861px) and (max-width:1060px){
-  html[lang="ja"] .site-header .nav{ gap:5px; }
-  html[lang="ja"] .site-header .nav a{ font-size:.68rem; }
+  html[lang="ja"] .site-header .nav{ gap:4px; }
+  html[lang="ja"] .site-header .nav a{ font-size:.66rem; }
+}
+@media (min-width:861px) and (max-width:990px){
+  html[lang="ja"] .site-header .nav{ gap:3px; }
+  html[lang="ja"] .site-header .nav a{ font-size:.6rem; letter-spacing:-.02em; }
 }
 
 /* 좁은 폰(360·320): 헤더 우측 BGM 아이콘 + 예약 버튼 + 햄버거가 넘치지 않게 */
@@ -4822,3 +4827,69 @@ body.nav-open .pwa-sheet{ opacity:0; visibility:hidden; pointer-events:none; }
   .header-actions .btn-primary{ padding:7px 9px; font-size:.72rem; }
   .menu-toggle{ width:34px; }
 }
+
+/* =========================================================
+   XMAS FOOH 카드 · 15초 영상 모달 (2026-12-20)
+   - 새소식 섹션 맨 위: 포스터 1장(4:5 WebP)이 먼저 보이고,
+     버튼을 누를 때만 9:16 영상(preload="none" · 자동재생 0)을 불러온다.
+   - 시즌 후 index.html 의 XMAS-FOOH-START/END 두 블록과 이 CSS·JS 블록만
+     지우면 원복된다.
+   ========================================================= */
+/* XMAS-FOOH-START */
+.fooh-xmas{
+  position:relative; display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  margin:0 0 clamp(16px,2.4vw,24px); border-radius:var(--r-md); overflow:hidden;
+  background:linear-gradient(135deg,#17443A 0%,#0E2C25 62%,#0A201B 100%);
+  border:1px solid rgba(233,194,135,.45);
+  box-shadow:0 22px 48px -24px rgba(9,28,23,.7);
+  color:#F8F1E2;
+}
+.fooh-xmas-media{ position:relative; min-height:100%; background:#0A201B; }
+.fooh-xmas-media img{ width:100%; height:100%; object-fit:cover; display:block; }
+.fooh-xmas-media::after{ content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,rgba(10,32,27,0) 55%,rgba(10,32,27,.78) 100%); }
+.fooh-xmas-play{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:2;
+  width:72px; height:72px; border-radius:50%; border:1.5px solid rgba(255,232,180,.9);
+  background:rgba(10,32,27,.55); color:#FFE8B4; font-size:1.35rem; padding-left:4px;
+  display:grid; place-items:center; cursor:pointer; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.fooh-xmas-play:hover{ background:rgba(10,32,27,.78); }
+.fooh-xmas-tag{
+  position:absolute; left:14px; top:14px; z-index:2;
+  font-family:var(--display); font-size:.62rem; letter-spacing:.2em; font-weight:600;
+  padding:6px 10px; border-radius:999px; color:#0E2C25; background:#E9C287;
+}
+.fooh-xmas-body{ padding:clamp(20px,2.6vw,34px) clamp(20px,2.8vw,36px); display:flex; flex-direction:column; justify-content:center; gap:10px; }
+.fooh-xmas-eyebrow{ margin:0; font-family:var(--display); font-size:.66rem; letter-spacing:.2em; color:#E9C287; font-weight:600; }
+.fooh-xmas-title{ margin:0; font-family:var(--serif); font-weight:700; color:#FFF8EA; letter-spacing:-.03em;
+  font-size:clamp(1.35rem,2.3vw,1.9rem); line-height:1.36; }
+.fooh-xmas-text{ margin:0; font-size:.9rem; line-height:1.75; color:rgba(248,241,226,.82); word-break:keep-all; }
+.fooh-xmas-meta{ display:flex; flex-wrap:wrap; gap:8px 10px; margin-top:2px; }
+.fooh-xmas-pill{ font-size:.76rem; font-weight:600; padding:5px 11px; border-radius:999px;
+  border:1px solid rgba(233,194,135,.55); color:#FFE8B4; background:rgba(233,194,135,.08); }
+.fooh-xmas-btn{ align-self:flex-start; margin-top:6px; display:inline-flex; align-items:center; gap:8px;
+  padding:11px 18px; border-radius:999px; background:#E9C287; color:#122E27; font-weight:700; font-size:.86rem;
+  border:0; cursor:pointer; box-shadow:0 8px 20px -8px rgba(0,0,0,.5); }
+.fooh-xmas-btn:hover{ background:#F3D49F; }
+.fooh-xmas-note{ margin:0; font-size:.72rem; color:rgba(248,241,226,.6); }
+@media (max-width:680px){
+  .fooh-xmas{ grid-template-columns:1fr; }
+  .fooh-xmas-media{ aspect-ratio:4/5; }
+  .fooh-xmas-media::after{ background:linear-gradient(180deg,rgba(10,32,27,0) 62%,rgba(10,32,27,.86) 100%); }
+  .fooh-xmas-body{ padding:18px 18px 20px; gap:8px; }
+  .fooh-xmas-title{ font-size:1.28rem; }
+  .fooh-xmas-play{ width:58px; height:58px; font-size:1.1rem; }
+}
+body.fooh-open{ overflow:hidden; }
+.fooh-modal{ position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center;
+  background:rgba(6,18,15,.86); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); padding:20px; }
+.fooh-modal.on{ display:flex; }
+.fooh-dialog{ position:relative; width:min(420px,92vw); border-radius:20px; overflow:hidden;
+  background:#071914; border:1px solid rgba(233,194,135,.4); box-shadow:0 30px 80px rgba(0,0,0,.6); }
+.fooh-video{ display:block; width:100%; height:auto; max-height:82vh; background:#000; aspect-ratio:9/16; object-fit:contain; }
+.fooh-close{ position:absolute; right:10px; top:10px; z-index:2; width:36px; height:36px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.4); background:rgba(0,0,0,.45); color:#fff; font-size:1.1rem; cursor:pointer; }
+.fooh-caption{ margin:0; padding:10px 14px 12px; font-size:.78rem; color:#FFE8B4; }
+/* XMAS-FOOH-END */

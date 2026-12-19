@@ -361,5 +361,18 @@ window.B9_DICT.en = {
   "pwa.iosStep1": "Tap the Share button (□↑) at the bottom",
   "pwa.iosStep2": "Choose “Add to Home Screen”",
   "pwa.iosHint": "Once added, it opens like an app.",
-  "pwa.iosSafari": "This browser can’t add the app. Please open this page in Safari."
+  "pwa.iosSafari": "This browser can’t add the app. Please open this page in Safari.",
+  "fooh.tag": "FOOH · 15s",
+  "fooh.eyebrow": "CHRISTMAS D-5 · MAGOK STATION EXIT 4",
+  "fooh.title": "A gift has landed<br>at Magok Station Exit 4",
+  "fooh.text": "A dark-green and gold gift-box tree lowered by crane, holding 197 menu items in one box. Meet Brunch Nine’s Christmas gift in a 15-second film.",
+  "fooh.pill1": "12/25 (Fri) Open on Christmas Day",
+  "fooh.pill2": "10:00–21:00",
+  "fooh.pill3": "Main-road location",
+  "fooh.btn": "Watch the 15-sec FOOH video",
+  "fooh.playAria": "Play the 15-second FOOH video",
+  "fooh.note": "The video loads only when you press play · the light poster shows first",
+  "fooh.caption": "Brunch Nine · A gift has landed at Magok Station Exit 4 (15s)",
+  "fooh.alt": "Brunch Nine’s dark-green and gold gift-box tree lowered by crane onto the main road at Magok Station Exit 4",
+  "fooh.close": "Close"
 };
