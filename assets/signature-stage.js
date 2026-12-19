@@ -110,11 +110,11 @@
       fr: 'Carte complète · 197'
     },
     hint: {
-      ko: '상황을 고르면 그날의 접시가 바로 뜹니다 · ← → 로도 넘겨요',
-      en: 'Pick a moment — the plate appears · arrow keys work too',
-      ja: 'シーンを選ぶと一皿がすぐ表示 · ← → でも切替',
-      zh: '选择场景，招牌菜即刻呈现 · 也可用 ← → 切换',
-      fr: 'Choisissez un moment · les flèches ← → fonctionnent'
+      ko: '취향을 고르면 메뉴가 바로 뜹니다 · ← → 로도 넘겨요',
+      en: 'Pick a taste — the menu pops right up · arrow keys work too',
+      ja: '好みを選ぶとメニューがすぐ表示 · ← → でも切替',
+      zh: '选择口味，菜单即刻呈现 · 也可用 ← → 切换',
+      fr: 'Choisissez vos envies, le menu s’affiche aussitôt · touches ← → aussi'
     },
     hintM: {
       ko: '좌우로 넘겨 보세요',
@@ -151,6 +151,15 @@
   var layers = [el.bgA, el.bgB];
 
   function L(obj) { return (obj && (obj[lang] || obj.ko)) || ''; }
+  /* 메뉴판 JSON의 짧은 이름 대신 스테이지에서 보여 줄 한글 풀네임 */
+  var FULL_KO = {
+    'bacon-cream-gnocchi': '베이컨 크림 뇨끼',
+    'spicy-rose-linguine': '스파이시 로제 크림 링귀니'
+  };
+  function nameOf(it, l) {
+    if (l === 'ko' && FULL_KO[it.id]) return FULL_KO[it.id];
+    return (it.name && (it.name[l] || it.name.ko)) || '';
+  }
   function priceText(num) { return num ? (lang === 'ko' ? num + '원' : '₩' + num) : ''; }
   function priceHTML(num) {
     if (!num) return '';
@@ -200,7 +209,7 @@
       if (!row) return;
       row.setAttribute('aria-current', i === state.index ? 'true' : 'false');
       row.querySelector('.sh-rthumb img').src = it.thumb;
-      row.querySelector('.sh-rname').textContent = it.name[lang] || it.name.ko;
+      row.querySelector('.sh-rname').textContent = nameOf(it, lang);
       row.querySelector('.sh-ren').textContent = it.name.en;
       row.querySelector('.sh-rprice').textContent = priceText(it.price);
       if (ticks[i]) ticks[i].classList.toggle('is-on', i === state.index);
@@ -272,7 +281,7 @@
     el.railCount.textContent = count;
     el.hintCount.textContent = count;
     el.nameEn.textContent = it.name.en;
-    var localName = it.name[lang] || it.name.ko;
+    var localName = nameOf(it, lang);
     el.nameKo.textContent = localName;
     el.nameKo.hidden = (localName === it.name.en);
     el.desc.textContent = it.desc[lang] || it.desc.ko;
@@ -293,7 +302,7 @@
     }
     el.wm1.textContent = it.wm[0];
     el.wm2.textContent = it.wm[1];
-    el.imgA.alt = it.name[lang] || it.name.ko;
+    el.imgA.alt = nameOf(it, lang);
   }
 
   function paintUI() {
@@ -326,7 +335,7 @@
       if (n.getAnimations) n.getAnimations().forEach(function (a) { a.cancel(); });
     });
     el.imgA.src = it.img;
-    el.imgA.alt = it.name[lang] || it.name.ko;
+    el.imgA.alt = nameOf(it, lang);
     el.imgA.style.opacity = '1';
     el.imgA.style.transform = 'none';
     el.imgB.style.opacity = '0';
@@ -365,7 +374,7 @@
     paintText();
     paintChips();
     paintRail();
-    if (el.live && via !== 'auto') el.live.textContent = (it.name[lang] || it.name.ko) + ' · ' + priceText(it.price);
+    if (el.live && via !== 'auto') el.live.textContent = nameOf(it, lang) + ' · ' + priceText(it.price);
 
     /* 텍스트 살짝 떠오르기 */
     [el.nameEn.parentNode, el.desc, el.price].forEach(function (node, i) {
@@ -598,7 +607,7 @@
   layers[0].style.setProperty('--bg2', paletteOf(first).bg2);
   layers[0].classList.add('is-on');
   el.imgA.src = first.img;
-  el.imgA.alt = first.name[lang] || first.name.ko;
+  el.imgA.alt = nameOf(first, lang);
   paintUI();
   paintChips();
   paintText();

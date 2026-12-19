@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""3.1 전체 메뉴판 데이터(JSON)를 합쳐 assets/menu-data.js 와 한국어 정적 HTML 을 만든다.
+"""전체 메뉴판 데이터(JSON)를 합쳐 assets/menu-data.js 와 한국어 정적 HTML 을 만든다.
 
 - 원본: menu-data/*.json  (00-common.json 먼저, 나머지는 파일명 순)
 - 출력: assets/menu-data.js  /  index.html 의 MENU-BOARD 표시 영역
@@ -119,7 +119,7 @@ def board_html(common, tabs, lang='ko'):
     ui = common['ui']
     out = ['<div class="menu-board" id="menu-board" data-menu-board data-lang="%s">' % lang]
     out.append('<div class="menu-board-head reveal">')
-    out.append('<p class="eyebrow"><span class="eyebrow-dot"></span>FULL MENU · 3.1</p>')
+    out.append('<p class="eyebrow"><span class="eyebrow-dot"></span>FULL MENU</p>')
     out.append('<h3 class="menu-board-title" id="menuBoardTitle">%s</h3>' % esc(ui['menuBoardTitle'][lang]))
     out.append('<p class="menu-board-desc">%s</p>' % esc(ui['menuBoardDesc'][lang]))
     out.append('</div>')

@@ -2945,7 +2945,7 @@ html[lang="ja"] .header-actions .btn-sm{ font-size:.8rem; padding-left:16px; pad
 .brand-wordmark{ max-width:none; }
 
 /* =========================================================
-   3.1 전체 메뉴판 · 카테고리 탭
+   새 전체 메뉴판 · 카테고리 탭
    ========================================================= */
 .menu-board{ margin-top:clamp(44px,6vw,76px); scroll-margin-top:calc(var(--header-h) + 12px); }
 .menu-board-head{ margin-bottom:18px; }
@@ -3649,7 +3649,7 @@ body.stage-view:not(.nav-open) .floating-actions{ opacity:1; visibility:visible;
 .sh-rthumb img{ width:86%; height:86%; object-fit:contain; }
 .sh-rtxt{ min-width:0; }
 .sh-rname{
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  display:block; white-space:normal; word-break:keep-all; overflow-wrap:break-word;
   font-size:.8rem; font-weight:500; line-height:1.25; letter-spacing:-.01em;
 }
 .sh-ren{
@@ -4212,7 +4212,7 @@ button.mbest-name:hover{ color:var(--n-gold); }
 .menu-note{ color:var(--n-ink-3); }
 .menu-note a{ color:var(--n-gold); border-bottom-color:rgba(233,194,135,.42); }
 
-/* 3.1 전체 메뉴판 */
+/* 전체 메뉴판 */
 .menu-board-title{ color:var(--n-ink); }
 .menu-board-desc{ color:var(--n-ink-3); }
 .mb-tabs::-webkit-scrollbar-thumb{ background:rgba(200,166,98,.3); }
@@ -4735,4 +4735,90 @@ body.nav-open .pwa-sheet{ opacity:0; visibility:hidden; pointer-events:none; }
 
 @media print{
   .pick-bar, .pick-note{ display:none !important; }
+}
+
+/* =========================================================
+   HEADER COMPACT · 2026-12-20
+   - 상단 내비 링크 정리(11개) 후 PC 1440·1280에서도
+     우측 02-6373-4123 전화 버튼이 화면 밖으로 잘리지 않게
+     헤더 전용 컨테이너 + 컴팩트 간격·폰트로 맞춘다.
+   - PC·모바일 모두 같은 <nav> 목록 하나를 쓰므로 이름·순서가 같다.
+   ========================================================= */
+@media (min-width:861px){
+  .site-header .wrap.header-inner{
+    max-width:1280px;
+    padding-left:clamp(18px,2vw,28px);
+    padding-right:clamp(18px,2vw,28px);
+    gap:12px;
+  }
+  .site-header .nav{
+    gap:clamp(8px,1.05vw,15px);
+    min-width:0;
+  }
+  .site-header .nav a{ font-size:.86rem; }
+  .site-header .header-actions{ flex:0 0 auto; gap:5px; }
+  .site-header .header-actions .btn-sm{ padding:10px 15px; font-size:.82rem; }
+}
+@media (min-width:861px) and (max-width:1279px){
+  .site-header .nav{ gap:9px; }
+  .site-header .nav a{ font-size:.8rem; }
+  .site-header .header-actions .btn-sm{ padding:9px 12px; font-size:.78rem; }
+}
+@media (min-width:861px) and (max-width:1060px){
+  .site-header .nav{ gap:7px; }
+  .site-header .nav a{ font-size:.75rem; }
+}
+
+/* 모바일: BGM 토글은 헤더 우측 '예약 · 문의' 옆의 작은 원형 아이콘(상단 고정)
+   — 본문·가격·CTA 위에 떠서 가리지 않도록 */
+@media (max-width:860px){
+  .header-actions .bgm-toggle--header{
+    width:36px; height:36px; padding:0; border-radius:50%;
+    justify-content:center; gap:0; flex:none;
+    border:1px solid rgba(200,166,98,.55);
+    background:rgba(9,32,26,.92);
+    color:var(--n-ink, #F6EAD2);
+    box-shadow:0 8px 18px -12px rgba(0,0,0,.7);
+  }
+  .header-actions .bgm-toggle--header .bgm-txt{ display:none; }
+  .header-actions .bgm-toggle--header .bgm-ico{ width:17px; height:17px; }
+  .header-actions .bgm-toggle--header.is-on{ color:var(--champagne-soft, #EBD9B0); border-color:rgba(233,194,135,.85); }
+}
+@media (max-width:359px){
+  .header-actions .bgm-toggle--header{ width:32px; height:32px; }
+  .header-actions .bgm-ico{ width:15px; height:15px; }
+  .header-actions .btn-primary{ padding:8px 10px; font-size:.74rem; }
+}
+
+/* 일본어 내비는 글자 폭이 넓어(html[lang] 규칙이 우선하므로) 같은 폭에서 더 조인다 */
+@media (min-width:861px){
+  html[lang="ja"] .site-header .nav{ gap:clamp(6px,.9vw,12px); }
+  html[lang="ja"] .site-header .nav a{ font-size:.8rem; }
+}
+@media (min-width:861px) and (max-width:1279px){
+  html[lang="ja"] .site-header .nav{ gap:7px; }
+  html[lang="ja"] .site-header .nav a{ font-size:.74rem; }
+}
+@media (min-width:861px) and (max-width:1060px){
+  html[lang="ja"] .site-header .nav{ gap:5px; }
+  html[lang="ja"] .site-header .nav a{ font-size:.68rem; }
+}
+
+/* 좁은 폰(360·320): 헤더 우측 BGM 아이콘 + 예약 버튼 + 햄버거가 넘치지 않게 */
+@media (max-width:420px){
+  .site-header .wrap.header-inner{ padding-left:16px; padding-right:16px; gap:10px; }
+  .header-actions{ gap:4px; }
+  .header-actions .bgm-toggle--header{ width:34px; height:34px; }
+  .header-actions .bgm-toggle--header .bgm-ico{ width:16px; height:16px; }
+  .header-actions .btn-primary{ padding:8px 12px; font-size:.78rem; }
+}
+@media (max-width:359px){
+  .site-header .wrap.header-inner{ padding-left:12px; padding-right:12px; gap:6px; }
+  .brand{ gap:6px; }
+  .brand-wordmark{ height:16px; }
+  .brand-mark{ width:26px; height:26px; margin-left:0; }
+  .header-actions .bgm-toggle--header{ width:30px; height:30px; }
+  .header-actions .bgm-toggle--header .bgm-ico{ width:14px; height:14px; }
+  .header-actions .btn-primary{ padding:7px 9px; font-size:.72rem; }
+  .menu-toggle{ width:34px; }
 }

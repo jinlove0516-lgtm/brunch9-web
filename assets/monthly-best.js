@@ -207,7 +207,7 @@
   function ensureMenuData(cb) {
     if (window.B9_MENU) { cb(); return; }
     var s = document.createElement('script');
-    s.src = 'assets/menu-data.js?v=20261207fr';
+    s.src = 'assets/menu-data.js?v=20261220mtr2';
     s.onload = s.onerror = cb;
     document.head.appendChild(s);
   }

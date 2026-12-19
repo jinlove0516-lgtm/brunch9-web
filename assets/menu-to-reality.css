@@ -1,0 +1,224 @@
+/* =========================================================
+   BRUNCH NINE · 2D MENU TO REALITY — 히어로 전환 시안 (2026-12-20)
+   - 브런치나인 새 메뉴판(다크 포리스트 그린+골드)이 펼쳐지고,
+     실사 접시가 메뉴판에서 "툭" 튀어나오며 김이 오른다.
+   - 기존 시그니처 스테이지(5접시 회전·197가지 메뉴판·다국어)는 그대로 둔다.
+   ========================================================= */
+
+/* ---------- 다크 포리스트 그린 + 골드 톤 고정 ---------- */
+.sig-stage{
+  --sh-bg:#17443A !important;
+  --sh-bg2:#071C16 !important;
+  --sh-accent:#E9C287 !important;
+  --sh-deep:#071C16 !important;
+  --sh-ink:#FBF4E6 !important;
+}
+.sig-stage .sh-bg{
+  background:
+    radial-gradient(125% 100% at 16% -14%, #1D5244 0%, #154034 26%, #092219 62%, #06150F 100%) !important;
+}
+.sig-stage .sh-vignette{
+  background:
+    radial-gradient(120% 95% at 46% 44%, rgba(0,0,0,0) 40%, rgba(2,10,8,.50) 100%),
+    radial-gradient(60% 60% at 88% 96%, rgba(0,0,0,.30), transparent 70%) !important;
+}
+.sig-stage .sh-watermark{ opacity:.085 !important; }
+
+/* ---------- 접시 뒤 골드 글로우 ---------- */
+.sh-plate::before{
+  content:"";
+  position:absolute; left:50%; top:50%; width:118%; aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(closest-side, rgba(233,194,135,.26), rgba(233,194,135,.08) 44%, rgba(233,194,135,0) 72%);
+  filter:blur(6px);
+  z-index:0; pointer-events:none;
+}
+
+/* ---------- 새 메뉴판 카드 ---------- */
+.mtr-board{
+  position:absolute; z-index:1; left:50%; top:50%;
+  width:clamp(300px, 28vw, 396px);
+  aspect-ratio:420 / 450;
+  transform:translate(-67%,-58%) rotate(-2.5deg);
+  border-radius:12px;
+  padding:clamp(15px,1.55vw,22px) clamp(15px,1.6vw,24px) clamp(12px,1.2vw,16px);
+  color:#FBF4E6;
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(233,194,135,.16), transparent 55%),
+    linear-gradient(158deg, #1A4A3E 0%, #103329 46%, #0B251E 100%);
+  border:1px solid rgba(200,166,98,.82);
+  box-shadow:0 46px 80px -34px rgba(0,0,0,.92), inset 0 1px 0 rgba(255,246,231,.12);
+  overflow:hidden;
+  transform-origin:50% 50%;
+  backface-visibility:hidden;
+  will-change:transform;
+}
+.mtr-board::before{
+  content:""; position:absolute; inset:7px; border:1px solid rgba(200,166,98,.28);
+  border-radius:7px; pointer-events:none;
+}
+
+.mtr-page{ position:relative; z-index:1; display:flex; flex-direction:column; height:100%; }
+.mtr-kicker{
+  margin:0; font-family:var(--display); font-weight:600;
+  font-size:clamp(.58rem,.66vw,.74rem); letter-spacing:.2em; color:#E9C287;
+  white-space:nowrap;
+}
+.mtr-title{
+  margin:6px 0 0; font-family:var(--serif); font-weight:600;
+  font-size:clamp(1.05rem,1.35vw,1.44rem); line-height:1.28; letter-spacing:-.02em;
+  color:#FBF4E6;
+}
+.mtr-list{ list-style:none; margin:8px 0 0; padding:0; }
+.mtr-row{
+  position:relative;
+  display:grid; grid-template-columns:24px minmax(0,1fr) auto; align-items:center; column-gap:7px;
+  padding:clamp(7px,.85vw,11px) 8px;
+  border-radius:9px;
+  border:1px solid transparent;
+  transition:background .45s ease, border-color .45s ease, box-shadow .45s ease;
+}
+.mtr-row + .mtr-row{ border-top:1px solid rgba(200,166,98,.18); }
+.mtr-num{ font-family:var(--display); font-weight:600; font-size:.92rem; color:rgba(233,194,135,.88); line-height:1; }
+.mtr-nm{
+  font-family:var(--sans); font-weight:500;
+  font-size:clamp(.66rem,.92vw,.88rem); line-height:1.2; letter-spacing:-.025em;
+  color:#FBF4E6; white-space:nowrap;
+}
+.mtr-pr{ font-family:var(--display); font-weight:600; font-size:clamp(.86rem,1.05vw,1.04rem); color:#FBF4E6; letter-spacing:.01em; white-space:nowrap; }
+.mtr-foot{
+  margin:auto 0 0; padding-top:8px; text-align:center;
+  font-family:var(--display); font-weight:600;
+  font-size:clamp(.46rem,.56vw,.62rem); letter-spacing:.16em;
+  color:rgba(233,194,135,.72); white-space:nowrap;
+}
+
+/* 현재 접시와 같은 행 강조 */
+.mtr-board[data-active="0"] .mtr-row[data-row="0"],
+.mtr-board[data-active="1"] .mtr-row[data-row="1"],
+.mtr-board[data-active="2"] .mtr-row[data-row="2"]{
+  background:linear-gradient(90deg, rgba(233,194,135,.26), rgba(233,194,135,.07));
+  border-color:rgba(233,194,135,.86);
+  box-shadow:0 0 30px rgba(233,194,135,.36), inset 0 0 20px rgba(233,194,135,.10);
+}
+.mtr-board[data-active="0"] .mtr-row[data-row="0"] + .mtr-row,
+.mtr-board[data-active="1"] .mtr-row[data-row="1"] + .mtr-row{ border-top-color:transparent; }
+
+/* "2D MENU → REAL" 배지 */
+.mtr-badge{
+  position:absolute; z-index:2; right:12px; top:11px;
+  display:inline-flex; align-items:center; gap:5px;
+  height:22px; padding:0 10px; border-radius:999px;
+  background:#0A241D; border:1px solid rgba(233,194,135,.8);
+  font-family:var(--display); font-weight:600; font-size:.56rem; letter-spacing:.14em;
+  color:#F3CE96; white-space:nowrap;
+  box-shadow:0 10px 20px -12px rgba(0,0,0,.9);
+}
+.mtr-badge b{ color:#fff; font-weight:600; }
+
+/* ---------- 표지(닫힘) → 펼침 ---------- */
+.mtr-cover{
+  position:absolute; inset:0; z-index:3;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:18px 16px;
+  border-radius:12px;
+  text-align:center;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(233,194,135,.18), transparent 55%),
+    linear-gradient(165deg, #1D5245 0%, #10382D 48%, #0A261F 100%);
+  border:1px solid rgba(200,166,98,.88);
+  transform-origin:0 50%;
+  backface-visibility:hidden;
+  transition:transform .95s cubic-bezier(.22,.61,.24,1), opacity .30s ease .72s;
+  will-change:transform,opacity;
+}
+.mtr-cover-brand{ font-family:var(--display); font-weight:600; font-size:clamp(1.5rem,2.3vw,2.1rem); letter-spacing:.04em; color:#F3CE96; line-height:1; }
+.mtr-cover-sub{ margin-top:8px; font-family:var(--display); font-weight:600; font-size:.56rem; letter-spacing:.28em; color:rgba(233,194,135,.85); }
+.mtr-cover-orn{ margin-top:14px; font-size:.86rem; color:#E9C287; }
+.mtr-cover-title{ margin-top:8px; font-family:var(--serif); font-weight:600; font-size:clamp(.98rem,1.28vw,1.32rem); line-height:1.32; letter-spacing:-.02em; color:#FBF4E6; }
+
+.mtr-board.is-open .mtr-cover{
+  transform:rotateY(-116deg) translateX(-6px);
+  opacity:0;
+  pointer-events:none;
+}
+.mtr-board.is-open.is-done .mtr-cover{ display:none; }
+
+/* 닫힌 상태에서 안쪽 페이지는 살짝 가려 둔다 */
+.mtr-board:not(.is-open) .mtr-page{ opacity:0; transition:opacity .25s ease .35s; }
+.mtr-board.is-open .mtr-page{ opacity:1; }
+
+/* ---------- 실사 접시 "툭" 튀어나옴 + 김 ---------- */
+.sh-plate .sh-dish{
+  position:relative; left:17%; top:16%;
+  width:min(100%, 40vh, 400px);
+}
+.sh-dish{ animation:mtrFloat 8.5s ease-in-out infinite; }
+.sh-dish.mtr-pop{
+  animation:mtrPop 1.15s cubic-bezier(.18,.9,.24,1) both, mtrFloat 8.5s ease-in-out 1.15s infinite;
+}
+@keyframes mtrPop{
+  0%   { transform:translate3d(0, 54px, 0) scale(.70) rotate(-5deg); }
+  55%  { transform:translate3d(0, -14px, 0) scale(1.045) rotate(.7deg); }
+  78%  { transform:translate3d(0, 2px, 0) scale(.992) rotate(-.2deg); }
+  100% { transform:translate3d(0, -8px, 0) scale(1) rotate(-.4deg); }
+}
+@keyframes mtrFloat{
+  0%,100%{ transform:translate3d(0,-8px,0) rotate(-.5deg); }
+  50%    { transform:translate3d(0,10px,0) rotate(.5deg); }
+}
+
+/* 김이 모락모락 — 접시 위로 두 줄기 */
+.sh-dish::before,
+.sh-dish::after{
+  content:""; position:absolute; z-index:3; pointer-events:none; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,252,244,.95), rgba(255,250,240,.36) 46%, rgba(255,250,240,0) 76%);
+  filter:blur(9px);
+  opacity:0;
+  animation:mtrSteam 3.6s linear infinite;
+}
+.sh-dish::before{ left:30%; top:2%; width:22%; height:32%; animation-delay:.15s; }
+.sh-dish::after{ left:54%; top:0%; width:18%; height:28%; animation-delay:1.8s; }
+@keyframes mtrSteam{
+  0%   { transform:translate3d(0,26px,0) scale(.66) rotate(-6deg); opacity:0; }
+  22%  { opacity:.55; }
+  62%  { transform:translate3d(10px,-30px,0) scale(1.02) rotate(5deg); opacity:.40; }
+  100% { transform:translate3d(-4px,-78px,0) scale(1.28) rotate(-3deg); opacity:0; }
+}
+
+/* 접시 그림자 — 메뉴판 위에 떠 있는 느낌 */
+.sh-dish .sh-img{
+  filter:drop-shadow(0 36px 40px rgba(2,10,8,.58)) drop-shadow(0 10px 16px rgba(2,10,8,.34));
+}
+
+/* ---------- 모바일 (390px) ---------- */
+@media (max-width:920px){
+  .sh-plate{ padding:58px 0 20px; }
+  .sh-plate .sh-dish{ left:15%; top:19%; width:min(55vw, 214px); }
+  .mtr-board{
+    width:min(56vw, 226px);
+    transform:translate(-66%,-57%) rotate(-2deg);
+    padding:13px 14px 10px;
+    border-radius:10px;
+  }
+  .mtr-kicker{ font-size:.5rem; letter-spacing:.14em; }
+  .mtr-title{ margin-top:4px; font-size:.98rem; line-height:1.24; }
+  .mtr-list{ margin-top:4px; }
+  .mtr-row{ grid-template-columns:16px minmax(0,1fr); column-gap:4px; row-gap:1px; padding:5px 5px; border-radius:7px; align-items:start; }
+  .mtr-num{ grid-row:1 / span 2; align-self:center; font-size:.68rem; }
+  .mtr-nm{ font-size:.6rem; line-height:1.15; letter-spacing:-.03em; }
+  .mtr-pr{ grid-column:2; font-size:.6rem; color:#E9C287; }
+  .mtr-foot{ font-size:.4rem; letter-spacing:.1em; padding-top:4px; }
+  .mtr-badge{ top:8px; right:8px; height:17px; padding:0 7px; font-size:.42rem; letter-spacing:.08em; gap:3px; }
+  .sh-dish::before{ filter:blur(7px); }
+  .sh-dish::after{ filter:blur(7px); }
+  .sh-plate::before{ width:150%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .mtr-cover{ display:none; }
+  .mtr-board{ transition:none; }
+  .sh-dish.mtr-pop{ animation:none; }
+  .sh-dish::before, .sh-dish::after{ animation:none; opacity:0; }
+}

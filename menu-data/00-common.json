@@ -143,11 +143,11 @@
  },
  "ui": {
   "menuBoardTitle": {
-   "ko": "3.1 전체 메뉴판",
-   "en": "Full Menu · 3.1",
-   "ja": "3.1 全メニュー",
-   "zh": "3.1 完整菜单",
-   "fr": "La carte complète 3.1"
+   "ko": "전체 메뉴판",
+   "en": "Full Menu",
+   "ja": "全メニュー",
+   "zh": "完整菜单",
+   "fr": "La carte complète"
   },
   "menuBoardDesc": {
    "ko": "매장 메뉴판과 같은 구성입니다. 카테고리를 눌러 전체 메뉴와 가격을 확인하세요.",

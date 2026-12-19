@@ -387,6 +387,28 @@
     var btn = document.getElementById('bgmToggle');
     if (!audio || !btn) return;
 
+    /* 모바일에서는 헤더 우측의 작은 원형 아이콘으로 옮긴다
+       (좌하단 플로팅 알약이 가격·본문·CTA를 가리지 않도록) */
+    var headerActions = document.querySelector('.header-actions');
+    var floatBox = btn.parentNode;
+    var mobileQ = window.matchMedia ? window.matchMedia('(max-width: 860px)') : null;
+    var placeBgm = function () {
+      if (!headerActions || !floatBox) return;
+      var mobile = !!(mobileQ && mobileQ.matches);
+      if (mobile) {
+        if (btn.parentNode !== headerActions) headerActions.insertBefore(btn, headerActions.firstElementChild);
+        btn.classList.add('bgm-toggle--header');
+      } else {
+        if (btn.parentNode !== floatBox) floatBox.appendChild(btn);
+        btn.classList.remove('bgm-toggle--header');
+      }
+    };
+    placeBgm();
+    if (mobileQ) {
+      if (mobileQ.addEventListener) mobileQ.addEventListener('change', placeBgm);
+      else if (mobileQ.addListener) mobileQ.addListener(placeBgm);
+    }
+
     var VOL = 0.28;
     var FADE_MS = 900;
     var stateEl = btn.querySelector('.bgm-txt b');

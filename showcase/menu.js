@@ -1,4 +1,4 @@
-/* 브런치나인 시그니처 쇼케이스 — 3.1 메뉴판 데이터(menu-data/*.json)에서 추출. 직접 수정하지 말고 build_showcase.py 로 만든다. */
+/* 브런치나인 시그니처 쇼케이스 — 새 메뉴판 데이터(menu-data/*.json)에서 추출. 직접 수정하지 말고 build_showcase.py 로 만든다. */
 window.B9_SHOWCASE = {
   "ui": {
  "kicker": {

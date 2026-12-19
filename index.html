@@ -47,7 +47,7 @@
   gtag('config', 'G-DX8VJMT06Q');
 </script>
 <script src="/assets/track.js?v=20261206" defer></script>
-<script src="assets/i18n.js?v=20261219xmas" defer></script>
+<script src="assets/i18n.js?v=20261220mtr2" defer></script>
 
 <!-- Open Graph -->
 <meta property="og:type" content="restaurant">
@@ -82,7 +82,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/showcase/creme-brulee-french-toast.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261219xmas">
+<link rel="stylesheet" href="styles.css?v=20261220mtr2">
+<link rel="stylesheet" href="assets/menu-to-reality.css?v=20261220mtr2">
 
 <!-- Schema.org : Restaurant -->
 <script type="application/ld+json">
@@ -284,7 +285,6 @@
       <a href="/cinema/" data-i18n="nav.cinema">AI 시네마</a>
       <a href="#space" data-i18n="nav.space">공간</a>
       <a href="#news" data-i18n="nav.news">새소식</a>
-      <a href="/points/">적립금 조회</a>
       <a href="/guide/">지역·메뉴 가이드</a>
       <a class="nav-game" href="#game"><span aria-hidden="true">🎄</span><span data-i18n="nav.game">게임</span></a>
       <a href="#visit" data-i18n="nav.visit">매장 안내</a>
@@ -356,6 +356,26 @@
       </div>
 
       <div class="sh-plate">
+        <!-- 2D MENU TO REALITY · 새 메뉴판 → 실사 접시 팝아웃 (2026-12-20 시안) -->
+        <div class="mtr-board" id="mtrBoard" data-active="0" aria-hidden="true">
+          <div class="mtr-page">
+            <p class="mtr-kicker">SIGNATURE MENU</p>
+            <p class="mtr-title">오늘은 어떤 게<br>땡기세요?</p>
+            <ul class="mtr-list">
+              <li class="mtr-row" data-row="0"><span class="mtr-num">01</span><span class="mtr-nm">크렘 브릴레 프렌치 토스트</span><span class="mtr-pr">21,900</span></li>
+              <li class="mtr-row" data-row="1"><span class="mtr-num">02</span><span class="mtr-nm">베이컨 크림 뇨끼</span><span class="mtr-pr">20,900</span></li>
+              <li class="mtr-row" data-row="2"><span class="mtr-num">03</span><span class="mtr-nm">듀록 목살 스테이크</span><span class="mtr-pr">18,900</span></li>
+            </ul>
+            <p class="mtr-foot">ALL DAY, ALL MONTH, EVERY DAY</p>
+          </div>
+          <div class="mtr-cover">
+            <span class="mtr-cover-brand">BRUNCH9</span>
+            <span class="mtr-cover-sub">SIGNATURE MENU</span>
+            <span class="mtr-cover-orn">✦</span>
+            <span class="mtr-cover-title">오늘은 어떤 게<br>땡기세요?</span>
+          </div>
+          <span class="mtr-badge"><i>2D</i> MENU <b>→</b> <i>REAL</i></span>
+        </div>
         <figure class="sh-dish" id="shDish">
           <span class="sh-halo" aria-hidden="true"></span>
           <span class="sh-ring" aria-hidden="true"></span>
@@ -379,7 +399,7 @@
 
     <div class="sh-bottom">
       <ul class="sh-meta" id="shMeta"><li>마곡역 도보 10분</li><li>연중무휴 · 브레이크타임 없음</li><li>주차 1시간 15분 무료</li></ul>
-      <p class="sh-hint"><span id="shHint">상황을 고르면 그날의 접시가 바로 뜹니다 · ← → 로도 넘겨요</span><b id="shHintCount">01 / 05</b></p>
+      <p class="sh-hint"><span id="shHint">취향을 고르면 메뉴가 바로 뜹니다 · ← → 로도 넘겨요</span><b id="shHintCount">01 / 05</b></p>
     </div>
     <p class="sr-only" role="status" id="shLive"></p>
   </section>
@@ -986,7 +1006,7 @@
           </ul>
           <p class="menu-note">
             <span data-i18n="menu.noteA">이 밖에 샌드위치 · 리조또 · 오믈렛 토스트 · 오믈렛 필라프 · 피자 · 브레드 · 디저트 · 커피 · 와인까지
-            매장에서 직접 만듭니다. 전체 메뉴와 가격은 아래 3.1 전체 메뉴판에 모두 있습니다. 자세한 안내는</span>
+            매장에서 직접 만듭니다. 전체 메뉴와 가격은 아래 전체 메뉴판에 모두 있습니다. 자세한 안내는</span>
             <a href="https://m.place.naver.com/restaurant/1603750363/home" target="_blank" rel="noopener" data-ga="menu_click" data-ga-label="메뉴 안내 · 네이버 플레이스" data-i18n="menu.noteLink">네이버 플레이스</a><span data-i18n="menu.noteB">에서도 확인하실 수 있습니다.</span>
           </p>
         </div>
@@ -994,8 +1014,8 @@
       <!-- MENU-BOARD:START (build_menu.py 가 생성) -->
 <div class="menu-board" id="menu-board" data-menu-board data-lang="ko">
 <div class="menu-board-head reveal">
-<p class="eyebrow"><span class="eyebrow-dot"></span>FULL MENU · 3.1</p>
-<h3 class="menu-board-title" id="menuBoardTitle">3.1 전체 메뉴판</h3>
+<p class="eyebrow"><span class="eyebrow-dot"></span>FULL MENU</p>
+<h3 class="menu-board-title" id="menuBoardTitle">전체 메뉴판</h3>
 <p class="menu-board-desc">매장 메뉴판과 같은 구성입니다. 카테고리를 눌러 전체 메뉴와 가격을 확인하세요.</p>
 </div>
 <div class="mb-tabs" role="tablist" aria-label="메뉴 카테고리" data-mb-tabs>
@@ -1189,7 +1209,7 @@
           </span>
           <div class="news-card-body">
             <p class="news-card-tag">EVENT · 2026 WINTER</p>
-            <h3 data-i18n="news.card2title">3.1 시즌 &amp; 럭키 매치 게임 오픈</h3>
+            <h3 data-i18n="news.card2title">새 시즌 &amp; 럭키 매치 게임 오픈</h3>
             <p class="news-card-text" data-i18n="news.card2text">리뉴얼 메뉴와 함께 웹에서 즐기는 럭키 매치 즉시 할인 이벤트를 오픈했습니다.</p>
             <a class="link-arrow" href="./game/" data-ga="game_click" data-ga-label="새소식 · 게임 하러 가기" data-i18n="news.card2link">게임 하러 가기</a>
           </div>
@@ -1368,7 +1388,7 @@
           <span data-i18n="ch.youtube">유튜브</span>
         </a>
         <a href="https://www.tiktok.com/@brunchnine_brunch9" target="_blank" rel="noopener" aria-label="틱톡" data-i18n-attr="aria-label:ch.tiktok">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v9.2a3.4 3.4 0 1 1-3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 5.2c.6 1.7 2 2.9 3.8 3.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v9.2a3.4 3.4 0 1 1-3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 5.2C14.6 6.9 16 8.1 17.8 8.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           <span data-i18n="ch.tiktok">틱톡</span>
         </a>
         <a href="https://pf.kakao.com/_cxaeWxj" target="_blank" rel="noopener" aria-label="카카오톡 채널" data-i18n-attr="aria-label:ch.kakao">
@@ -1436,8 +1456,8 @@
   </button>
   <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="카페 BGM 켜기" data-state="off">
     <span class="bgm-ico" aria-hidden="true">
-      <svg class="bgm-ico-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 8.6H3.4v6.8h3.1L11 19V5Z"/><path d="M15.2 8.9a4.4 4.4 0 0 1 0 6.2"/><path d="M18 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>
-      <svg class="bgm-ico-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 8.6H3.4v6.8h3.1L11 19V5Z"/><path d="m15.6 9.4 5 5"/><path d="m20.6 9.4-5 5"/></svg>
+      <svg class="bgm-ico-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 8.6H3.4v6.8H6.5L11 19V5Z"/><path d="M15.2 8.9a4.4 4.4 0 0 1 0 6.2"/><path d="M18 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>
+      <svg class="bgm-ico-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 8.6H3.4v6.8H6.5L11 19V5Z"/><path d="m15.6 9.4 5 5"/><path d="m20.6 9.4-5 5"/></svg>
     </span>
     <span class="bgm-txt">BGM <b>ON</b></span>
   </button>
@@ -1462,11 +1482,12 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="assets/menu-board.js?v=20261207fr" defer></script>
-<script src="assets/monthly-best.js?v=20261210mb6" defer></script>
-<script src="showcase/menu.js?v=20261211gnocchi" defer></script>
-<script src="assets/signature-stage.js?v=20261219cinema" defer></script>
-<script src="script.js?v=20261210bgm" defer></script>
+<script src="assets/menu-board.js?v=20261220mtr2" defer></script>
+<script src="assets/monthly-best.js?v=20261220mtr2" defer></script>
+<script src="showcase/menu.js?v=20261220mtr2" defer></script>
+<script src="assets/signature-stage.js?v=20261220mtr2" defer></script>
+<script src="assets/menu-to-reality.js?v=20261220mtr2" defer></script>
+<script src="script.js?v=20261220mtr2" defer></script>
 <script src="assets/pwa-install.js?v=20261211pwa3" defer></script>
 <script>
 /* 시그니처 쇼케이스 배너 — 현재 언어를 /showcase/ 로 넘긴다 */

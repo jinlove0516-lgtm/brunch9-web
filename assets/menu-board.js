@@ -1,5 +1,5 @@
 /* =========================================================
-   BRUNCH NINE · 3.1 전체 메뉴판 (카테고리 탭)
+   BRUNCH NINE · 전체 메뉴판 (카테고리 탭)
    - 한국어는 index.html 에 미리 그려 둔 정적 HTML 을 그대로 쓴다.
    - 영·일·중·프로 볼 때만 assets/menu-data.js 를 받아 다시 그린다.
    ========================================================= */
@@ -33,7 +33,7 @@
     if (loading) return;
     loading = true;
     var s = document.createElement('script');
-    s.src = 'assets/menu-data.js?v=20261207fr';
+    s.src = 'assets/menu-data.js?v=20261220mtr2';
     s.onload = function () {
       data = window.B9_MENU;
       var q = waiting; waiting = [];
@@ -118,7 +118,7 @@
     var ui = data.ui;
     var tabs = data.tabs;
     var out = '<div class="menu-board-head reveal is-visible">';
-    out += '<p class="eyebrow"><span class="eyebrow-dot"></span>FULL MENU · 3.1</p>';
+    out += '<p class="eyebrow"><span class="eyebrow-dot"></span>FULL MENU</p>';
     out += '<h3 class="menu-board-title" id="menuBoardTitle">' + esc(ui.menuBoardTitle[l]) + '</h3>';
     out += '<p class="menu-board-desc">' + esc(ui.menuBoardDesc[l]) + '</p></div>';
     out += '<div class="mb-tabs" role="tablist" aria-label="' + esc(ui.tabLabel[l]) + '" data-mb-tabs>';
