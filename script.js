@@ -517,7 +517,7 @@
       }
     }
 
-    /* 버튼 표시: 재생 중이면 '🔊 BGM OFF'(누르면 끔), 꺼져 있으면 '🔇 BGM ON'(누르면 켬) */
+    /* 버튼 표시: 현재 상태를 그대로 — 재생 중이면 '🔊 ON'(골드 활성), 꺼져 있으면 '🔇 OFF'(흐림) */
     function paint(state) {
       on = !!state;
       btn.classList.toggle('is-on', on);
@@ -526,7 +526,7 @@
       var label = on ? T('a11y.bgmOff', '카페 BGM 끄기') : T('a11y.bgmOn', '카페 BGM 켜기');
       btn.setAttribute('aria-label', label);
       btn.setAttribute('title', label);
-      if (stateEl) stateEl.textContent = on ? 'OFF' : 'ON';
+      if (stateEl) stateEl.textContent = on ? 'ON' : 'OFF';
     }
 
     function start(how) {

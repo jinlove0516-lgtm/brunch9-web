@@ -4391,6 +4391,16 @@ button.mbest-name:hover{ color:var(--n-gold); }
   background:rgba(9,32,26,.92);
   color:var(--n-ink);
 }
+
+/* BGM 버튼 상태 표시 — 재생 중(ON·🔊)은 골드 활성, 꺼짐(OFF·🔇)은 흐리게 */
+.bgm-toggle:not(.is-on){ opacity:.58; }
+@media (hover:hover){ .bgm-toggle:not(.is-on):hover{ opacity:1; } }
+.bgm-toggle.is-on{
+  border-color:rgba(233,194,135,.9);
+  background:rgba(9,32,26,.96);
+  color:var(--n-gold, #E9C287);
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.85), 0 0 0 1px rgba(233,194,135,.25), 0 0 18px -4px rgba(233,194,135,.45);
+}
 @media (max-width:860px){
   .nav{
     background:linear-gradient(180deg,#0B2B22,#081F19);
