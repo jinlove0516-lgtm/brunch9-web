@@ -154,7 +154,7 @@
   /* 메뉴판 JSON의 짧은 이름 대신 스테이지에서 보여 줄 한글 풀네임 */
   var FULL_KO = {
     'bacon-cream-gnocchi': '베이컨 크림 뇨끼',
-    'spicy-rose-linguine': '스파이시 로제 크림 링귀니'
+    'spicy-rose-linguine': '스파이시 로제 크림 파스타'
   };
   function nameOf(it, l) {
     if (l === 'ko' && FULL_KO[it.id]) return FULL_KO[it.id];

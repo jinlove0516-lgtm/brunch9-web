@@ -14,7 +14,7 @@
 
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  /* 스테이지 5접시 → 메뉴판 3행 (01 크렘 브릴레 프렌치 토스트 · 02 베이컨 크림 뇨끼 · 03 스파이시 로제 크림 링귀니) */
+  /* 스테이지 5접시 → 메뉴판 3행 (01 크렘 브릴레 프렌치 토스트 · 02 베이컨 크림 뇨끼 · 03 스파이시 로제 크림 파스타) */
   var ROW_OF = {
     'creme-brulee-french-toast': '0',
     'bacon-cream-gnocchi': '1',

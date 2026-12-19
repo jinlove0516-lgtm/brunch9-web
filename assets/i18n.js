@@ -24,7 +24,7 @@
     }
     dictLoading[l] = [cb];
     var s = document.createElement('script');
-    s.src = 'assets/i18n/' + l + '.js?v=20261220v4b';
+    s.src = 'assets/i18n/' + l + '.js?v=20261220v4c';
     s.onload = s.onerror = function () {
       DICT = window.B9_DICT || {};
       var q = dictLoading[l] || [];
