@@ -344,8 +344,8 @@ window.B9_DICT.zh = {
   "pwa.iosHint": "添加后即可像应用一样直接打开。",
   "pwa.iosSafari": "当前浏览器无法添加，请在 Safari 中打开。",
   "fooh.tag": "FOOH · 15秒",
-  "fooh.eyebrow": "圣诞 D-5 · 麻谷站4号出口",
-  "fooh.title": "麻谷站4号出口<br>礼物降临了",
+  "fooh.eyebrow": "圣诞 D-5 · 麻谷大马路旁",
+  "fooh.title": "麻谷大马路旁<br>礼物降临了",
   "fooh.text": "由吊车缓缓降下的墨绿与金色礼盒树，把197种菜单装进一个盒子。用15秒短片先看早午餐9 (Brunch Nine) 的圣诞礼物。",
   "fooh.pill1": "12/25(周五) 圣诞节照常营业",
   "fooh.pill2": "10:00~21:00",
@@ -353,7 +353,7 @@ window.B9_DICT.zh = {
   "fooh.btn": "观看15秒FOOH视频",
   "fooh.playAria": "播放15秒FOOH视频",
   "fooh.note": "视频仅在点击按钮后加载 · 先显示轻量海报",
-  "fooh.caption": "早午餐9 (Brunch Nine) · 麻谷站4号出口礼物降临了（15秒）",
-  "fooh.alt": "在麻谷站4号出口大马路旁由吊车降下的早午餐9墨绿与金色礼盒树",
+  "fooh.caption": "早午餐9 (Brunch Nine) · 麻谷大马路旁礼物降临了（15秒）",
+  "fooh.alt": "在麻谷大马路旁由吊车降下的早午餐9墨绿与金色礼盒树",
   "fooh.close": "关闭"
 };
