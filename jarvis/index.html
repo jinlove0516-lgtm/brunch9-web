@@ -698,7 +698,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 응답하지 않아 다른 엔진이 대신 답하면 결과 화면에 '대체됨'으로 표시합니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.5.3 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.5.4 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -772,6 +772,7 @@
           <b>3단계 허점 검수 · 오르카(개방형 Mistral)</b> 불변 원칙 위반, 추상어·일반론, 숫자·논리 오류, 빠진 필수 항목을 짚어 "이 문장을 이렇게 바꿔라"까지 지시합니다.<br>
           <b>4단계 최종 조립 + 마감 · 닷츠 + 노바 의장</b> 지적과 뮤즈 카피를 합쳐 최종 완제품을 만들고, 노바가 ① 핵심 승부처 ② 대표님 결정 필요 항목 ③ 바로 할 일 3가지(담당·기대효과)로 마감합니다.<br>
           <b>3.5단계 이종 AI 교차검증 · 클로드(Anthropic Sonnet 5.5)</b> GPT 계열이 놓치는 맹점을 다른 계열 AI가 따로 잡습니다 — 숫자 계산·부풀린 가정·법적 리스크(정보통신망법·개인정보·전자금융)·퍼널 구멍. 오르카가 문장을 다듬는 동안 클로드가 판을 다시 보는 구조라, 같은 계열 AI끼리 서로 놓아주는 오류를 잡습니다.<br>
+          <b>출력 절단 수정·제외어 파서(v3.5.4)</b> 최종 조립 등 문서 호출의 출력 한도를 2,600→4,200토큰으로 올리고, 그래도 상한에서 끊기면(finish_reason=length) 끊긴 지점부터 서버가 자동으로 이어 씁니다. 후속 지시문의 'VAT 포함'·'확인 안 됨' 같은 일반 조건 표현이 제외어로 오인 등록되던 파서를 '금지어: OOO'·'OOO은 제외'·'OOO 쓰지 마' 같은 명시적 금지 패턴만 잡도록 고쳤습니다.<br>
           <b>Grill Me 사전 질문 모드(v3.5.3)</b> 안건을 던지기 전 '🔥 Grill Me' 토글을 켜면, 6인 회의를 바로 돌리지 않고 빠진 조건(예산·타겟·마감·제약·성공 기준)을 날카롭게 3~5개 먼저 묻습니다. 답을 넣고 시작하면 그 답이 회의 컨텍스트에 합쳐져 L1~L3 결과물에 반영되고, 건너뛰면 기존처럼 바로 회의가 돌아갑니다. 질문 프롬프트는 Worker 서버에만 있고 공개 페이지 소스에는 없습니다.<br>
           <b>4단계 완성품 빌드 · 닷츠</b> 문서를 실제로 눌러 쓰는 단일 HTML로 만듭니다. 결과물 카드의 [🖥️ 완성품 바로 실행]으로 미리보기·새 창·.html 저장이 됩니다.<br>
           <b>단계 간 핸드오프(v3.2.15)</b> 각 단계는 다음 단계로 넘기는 산출물을 구조로 넘깁니다 — 듀엣→닷츠·뮤즈(사실·수치·미확인), 닷츠·뮤즈→오르카(초안 섹션·카피 줄수), 오르카→닷츠(검수 지적), 닷츠→노바(문서·완성품 크기·카피 반영). 대화 로그의 각 발언 아래 <b>↳ 핸드오프</b>로 그대로 보이고, 다음 단계 프롬프트에 같은 구조로 들어갑니다.<br>
@@ -1369,49 +1370,70 @@
     {id:'cinema',   rel:/시네마|영화/,                                          words:['시네마']},
     {id:'jarvis',   rel:/자비스|jarvis|회의실|결과물\s*공장/i,                     words:['자비스']}
   ];
-  const EX_STOP = ['금지','제외','표현','문구','기준','잔재','언급','삭제','전부','모두','이번','다시','단어','용어','관련','내용','이야기','얘기','실명','인용','로고','대사','문장','표기','작성','사용','포함','항목','이상','아래','위','때','것','수','등','및','또는','그리고','대신','국내','해외','초안','한국어','잘린','중복','중복된','기존','이전','원본','최종','임시','불필요','불필요한','잘못된','틀린','오래된','나머지','다른','같은','빈','새','새로운','전체','모든','각','해당','지난','추가','단순','기타','양산','마감','원문','문서','작업','부분','회차','버전','레벨','결과물','직접','특히'];
+  const EX_STOP = ['금지','제외','삭제','지워','표현','문구','기준','잔재','언급','전부','모두','이번','다시','단어','용어','관련','내용','이야기','얘기','실명','인용','로고','대사','문장','표기','작성','사용','포함','항목','이상','아래','위','때','것','수','등','및','또는','그리고','대신','국내','해외','초안','한국어','잘린','중복','중복된','기존','이전','원본','최종','임시','불필요','불필요한','잘못된','틀린','오래된','나머지','다른','같은','빈','새','새로운','전체','모든','각','해당','지난','추가','단순','기타','양산','마감','원문','문서','작업','부분','회차','버전','레벨','결과물','직접','특히','본문','표','제목','섹션','설명','예시','자료','파일','이미지','사진','링크','글자','수치','숫자','날짜','이름','줄','열','행','칸','라운드','회의','안건','지시','요청','정리','확인','검토','반영','수정','교체','생략','제거','즉시','강제','먼저','바로','자동','필요','가능','완전','그냥','계속','항상','절대','미리','함께','서로','보통','대략','현재','원래','새로','이미','아직','일단','우선','그거','이거','저거','그것','이것','저것','여기','거기','저기','어떤','어느','무엇'];
+  function exCleanTerm(w, strict){
+    w = String(w || '').replace(/^[\s'"“”‘’「」()\[\]·,.:;-]+|[\s'"“”‘’「」()\[\]·,.:;-]+$/g, '').trim();
+    if(w.length < 2 || w.length > 14) return '';
+    if(EX_STOP.indexOf(w) >= 0) return '';
+    if(!/^[가-힣A-Za-z0-9][가-힣A-Za-z0-9 \-+]*$/.test(w)) return '';
+    if(strict){
+      /* 조사가 붙은 말('표는'·'행에')은 제외어가 아니다 */
+      if(/(?:은|는|을|를|이|가|의|에|에서|으로|도|만|부터|까지)$/.test(w)) return '';
+      /* 동사·부사 꼬리('숨기지'·'쓰지'·'즉시')는 제외어가 아니다 */
+      if(/(?:기지|하지|쓰지|넣지|지우지|빼지|보내지|만들지|적지|말하지|언급하지|숨기지|있지|없지|않지)$/.test(w)) return '';
+      if(/(?:시|히|게|도록|처럼|만큼)$/.test(w)) return '';
+    }
+    return w;
+  }
   function explicitExclusions(text){
     const out = [];
-    const add = (w) => {
-      w = String(w || '').replace(/^[\s'"“”‘’「」()\[\]·,.:;-]+|[\s'"“”‘’「」()\[\]·,.:;-]+$/g, '').trim();
-      if(w.length < 2 || w.length > 14) return;
-      if(EX_STOP.indexOf(w) >= 0) return;
-      if(!/^[가-힣A-Za-z0-9][가-힣A-Za-z0-9 \-+]*$/.test(w)) return;
-      if(out.indexOf(w) < 0) out.push(w);
+    const add = (w, strict) => {
+      const c = exCleanTerm(w, strict);
+      if(c && out.indexOf(c) < 0) out.push(c);
     };
-    const hasMark = s => /(금지|제외|빼고|빼라|말고|삭제|지워|쓰지|넣지|언급하지|언급\s*금지|대신)/.test(s);
-    const MARK_BEFORE = /(?:금지|제외|삭제|지워|쓰지|넣지|언급하지|언급\s*금지)\s*[:：]?\s*$/;
-    const MARK_AFTER = /(?:금지|제외|빼고|빼라|말고|삭제|지워|쓰지|넣지|언급하지|언급\s*금지|대신|없이)/;
-    String(text || '').split(/\n/).forEach(line => {
-      if(!hasMark(line)) return;
-      /* 따옴표로 감싼 말 — 바로 앞이 금지 표시이거나, 바로 뒤 22자 안에 금지·제외·대신 표시가 있을 때만 */
-      const qre = /['"“”‘’「」]([^'"“”‘’「」]{2,14})['"“”‘’「」]/g;
-      let qm;
-      while((qm = qre.exec(line))){
-        const w = qm[1].trim();
-        if(/\s{2,}/.test(w) || /[·。]/.test(w)) continue;
-        const before = line.slice(Math.max(0, qm.index - 18), qm.index);
-        const after = line.slice(qm.index + qm[0].length, qm.index + qm[0].length + 22);
-        if(MARK_BEFORE.test(before) || MARK_AFTER.test(after)) add(w);
-      }
-      /* "X 제외 / X 빼고 / X 잔재를 지워" — 분명한 제거 지시만 */
-      const re = /([가-힣A-Za-z][가-힣A-Za-z0-9+]{1,9})\s*(?:얘기|이야기|문구|표현|기준|잔재|용어|단어|관련|내용|표기|언급)?\s*(?:는|은|를|을|이|가)?\s*(?:전부|모두|다)?\s*(?:제외|빼고|빼라|말고|삭제|지워|쓰지\s*마|넣지\s*마|언급하지)/g;
-      let m;
-      while((m = re.exec(line))) add(m[1]);
-      /* "X 표현·문구·단어·용어 금지"만 — "양산 금지 정책" 같은 정책 서술은 잡지 않는다 */
-      const re2 = /([가-힣A-Za-z][가-힣A-Za-z0-9+]{1,9})\s*(?:표현|문구|단어|용어|표기)\s*(?:는|은|를|을)?\s*(?:전부|모두|다)?\s*금지/g;
-      while((m = re2.exec(line))) add(m[1]);
-      /* "금지: 단어, 단어 문구" — 첫 낱말이 짧은 단독어이고 뒤에 설명어가 붙을 때만 */
-      const g = line.match(/금지\s*[:：]\s*(.+)$/);
-      if(g){
-        g[1].split(/[,，]/).forEach(tok => {
-          const t = tok.trim().replace(/^['"“”‘’「」]/, '');
-          const mm = t.match(/^([가-힣A-Za-z][가-힣A-Za-z0-9]{1,7})(?:\s+(?:문구|표현|기준|잔재|용어|단어|관련|내용|언급|표기)|\s*$)/);
-          if(mm) add(mm[1]);
+    /* v3.5.4 — 명시적 금지 패턴만 등록한다.
+       이전 버전은 한 줄에 '삭제' 같은 말이 하나만 있어도 주변 낱말을 모두 뽑아
+       'VAT 포함'·'소액'·'확인 안 됨'·'표는'·'본문' 같은 일반 조건 표현까지 제외어로 등록했다.
+       또 '계정 공유 금지' 같은 문서에 쓸 정책 문장을 제외어로 오인하던 문제도 막는다. */
+    const BAN = '(?:금지|제외|빼고|빼라|삭제|지워|쓰지\\s*마|쓰지\\s*말고|넣지\\s*마|넣지\\s*말고|언급하지\\s*마|언급하지\\s*말고|언급\\s*금지)';
+    const BAN_VERB = '(?:쓰지\\s*마|쓰지\\s*말고|넣지\\s*마|넣지\\s*말고|언급하지\\s*마|언급하지\\s*말고)';
+    /* '삭제하지 말 것'·'지우지 마'·'삭제 금지'는 반대로 '남겨라'는 뜻 — 그 절에서는 뽑지 않는다 */
+    const KEEP_RE = /(?:삭제|제외|지우|지워|빼)[^,;；.\n]{0,10}?(?:하지\s*말|하지\s*마|지\s*말|지\s*마|금지)/;
+    const qRe = new RegExp("['\"“”‘’「」]([^'\"“”‘’「」]{2,14})['\"“”‘’「」]\\s*(?:과|와|랑|이|가|은|는|을|를)?\\s*(?:전부|모두|다)?\\s*(?:본문|문서)?\\s*" + BAN, 'g');
+    const pRe = new RegExp('(?:^|[\\s,;:：·(\\[])(' + '([가-힣A-Za-z][가-힣A-Za-z0-9+]{1,9}(?:\\s*[·,/]\\s*[가-힣A-Za-z][가-힣A-Za-z0-9+]{0,9})*)' + ')\\s*(?:은|는|을|를|이|가)\\s*(?:본문|문서|전부|모두|다)?\\s*' + BAN, 'g');
+    const dRe = /(?:^|[\s,;:：·(\[])([가-힣A-Za-z][가-힣A-Za-z0-9+]{1,9})\s*(?:은|는|을|를|이|가|의)?\s*(?:표현|문구|단어|용어|표기)\s*(?:은|는|을|를)?\s*(?:전부|모두|다)?\s*(?:금지|제외|삭제|쓰지\s*마|쓰지\s*말고|넣지\s*마|넣지\s*말고)/g;
+    /* 조사가 없는 금지문은 동사형('쓰지 마'·'넣지 마'·'언급하지 마')만 — '계정 공유 금지' 같은 정책 문장은 잡지 않는다 */
+    const nRe = new RegExp('(?:^|[\\s,;:：·(\\[])(' + '([가-힣A-Za-z][가-힣A-Za-z0-9+]{1,9})' + ')\\s+' + BAN_VERB, 'g');
+    const mRe = /(?:^|[\s,;:：·(\[])([가-힣A-Za-z][가-힣A-Za-z0-9+]{1,9})\s+말고(?=\s|[.,!?]|$)/g;
+    String(text || '').split(/\n/).forEach(rawLine => {
+      if(!/(금지|제외|빼고|빼라|말고|삭제|지워|쓰지|넣지|언급하지)/.test(rawLine)) return;
+      /* 절 단위로 '남겨라' 지시가 있는 절은 통째로 건너뛴다 */
+      const line = rawLine.split(/(?<=[,;；])\s*/).filter(c => !KEEP_RE.test(c)).join(' ');
+      let g;
+      /* "금지어: OOO" · "금지: 단어, 단어" */
+      if((g = line.match(/(?:금지어|제외어|금지|제외)\s*[:：]\s*(.+)$/))){
+        g[1].split(/[,，、/·]/).forEach(tok => {
+          let t = tok.trim();
+          const q = /^['"“”‘’「」]/.test(t);
+          t = t.replace(/^['"“”‘’「」]+|['"“”‘’「」]+$/g, '').trim();
+          if(!t) return;
+          t = t.replace(/\s+(?:문구|표현|기준|잔재|용어|단어|관련|내용|언급|표기|섹션|항목)$/, '').trim();
+          add(t, q);
         });
       }
+      let m;
+      /* 따옴표로 감싼 말 + 바로 뒤 금지 표시 — "'크몽'은 제외" */
+      while((m = qRe.exec(line))) add(m[1], true);
+      /* 낱말(·목록) + 조사 + 금지 표시 — "크몽은 제외" · "티로·렘·Voli는 본문 제외" */
+      while((m = pRe.exec(line))) m[1].split(/\s*[·,/]\s*/).forEach(t => add(t, false));
+      /* "X 표현·문구·단어·용어·표기 금지"만 */
+      while((m = dRe.exec(line))) add(m[1], false);
+      /* "X 쓰지 마" — 조사가 없는 동사형 금지문만. 동사·부사 꼬리는 strict 가 거른다 */
+      while((m = nRe.exec(line))) add(m[1], true);
+      /* "X 말고 Y" — '숨기지 말고' 같은 동사형은 strict 가 거른다 */
+      while((m = mRe.exec(line))) add(m[1], true);
     });
-    return out.slice(0, 10);
+    return out.slice(0, 12);
   }
 
   /* 안건 범위 밖 사업의 낱말 — 문서·카피·검수·완성품에서 기계적으로 지운다.
@@ -2469,6 +2491,52 @@
     return alt || res;
   }
 
+  /* ══ v3.5.4 · 문서 출력 상한 + 절단 시 안전 이어쓰기 ══
+     final·draft·repair 등 문서 전체를 돌려주는 호출의 max_tokens 를 올린다(Worker 상한 6,000).
+     그래도 finish_reason === 'length' 로 끊기면 부분을 버리지 않고 끊긴 지점부터 서버 task('doc_continue')로 이어 쓴다. */
+  function docMaxTokens(kind, stage){
+    const big = (kind === 'spec' || kind === 'script');
+    switch(stage){
+      case 'draft': return big ? 3600 : 3000;
+      case 'final': return big ? 4200 : 3600;
+      case 'repair': return big ? 4200 : 3200;
+      case 'edit_copy': return big ? 4200 : 3200;
+      case 'item_repair': return big ? 4200 : 3600;
+      case 'edit_jargon': return big ? 4200 : 3600;
+      default: return big ? 4200 : 3600;
+    }
+  }
+  function usageSum(a, b){
+    if(!a) return b || null;
+    if(!b) return a;
+    const out = Object.assign({}, a);
+    out.prompt_tokens = Number(a.prompt_tokens || 0) + Number(b.prompt_tokens || 0);
+    out.completion_tokens = Number(a.completion_tokens || 0) + Number(b.completion_tokens || 0);
+    out.total_tokens = Number(a.total_tokens || 0) + Number(b.total_tokens || 0);
+    return out;
+  }
+  async function continueDocIfCut(res, timeoutMs, modelOverride){
+    if(!(res && res.ok && res.reply && res.finish_reason === 'length')) return res;
+    const partial = String(res.reply).replace(/\s+$/, '');
+    const tail = partial.slice(-3500);
+    const c = await chatOnce(res.provider || 'openai', {task:'doc_continue', data:{partial: tail}}, 1500, false, null, timeoutMs || 60000, modelOverride);
+    if(c && c.ok && c.reply){
+      const add = String(c.reply).replace(/^\s*```(?:md|markdown)?\s*/i, '').replace(/```\s*$/, '').trim();
+      if(add.length >= 40 && partial.indexOf(add.slice(0, 60)) < 0){
+        return Object.assign({}, res, {
+          reply: partial + '\n' + add,
+          continued: true,
+          contChars: add.length,
+          finish_reason: c.finish_reason || null,
+          truncated: c.finish_reason === 'length',
+          contRes: c,
+          usage: usageSum(res.usage, c.usage)
+        });
+      }
+    }
+    return Object.assign({}, res, {truncated: true});
+  }
+
   function errText(code){
     return code === 'timeout' ? '응답이 제한 시간을 넘겼습니다. 다시 시도해 주세요.'
       : code === 'quota' ? 'API 잔액·한도가 부족합니다.'
@@ -3358,10 +3426,12 @@
       const cRow = sayRow('copy', '2단계 · 카피(뮤즈)', 'meta', '뮤즈(Meta)');
       const draftData = {research: research, attTxt: attTxt, prevArt: prevArt, note: note};
       const pair = await Promise.all([
-        chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, (kind === 'spec' || kind === 'script') ? 2200 : 1800, false, imgs, 65000),
+        chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft'), false, imgs, 65000),
         chatCopy({task:'copy', data: draftData})
       ]);
-      const dRes = pair[0], cRes = pair[1];
+      let dRes = pair[0];
+      const cRes = pair[1];
+      dRes = await continueDocIfCut(dRes, 65000);
       stageMs[2] = Math.round(performance.now() - t2);
       let draft = '', copy = '';
       const leakW = leakWords(agenda);
@@ -3371,8 +3441,9 @@
         draft = stripRefusal(cleanDoc(dRes.reply)).text;
         if(leakW.length){ const gd = gateText(draft, leakW); if(gd.removed){ draft = gd.text; leakRemoved += gd.removed; } }
         setSay(dRow, draft, '', 'draft');
-        seatDone('plan', fmtSec(stageMs[2]) + ' · 초안 ' + draft.replace(/\s/g, '').length + '자' + (altTag(dRes) || (dRes.retried ? ' · 재시도 성공' : '')));
+        seatDone('plan', fmtSec(stageMs[2]) + ' · 초안 ' + draft.replace(/\s/g, '').length + '자' + (dRes.continued ? ' · 이어쓰기 ' + dRes.contChars + '자' : '') + (dRes.truncated ? ' · 출력 상한에서 잘림' : '') + (altTag(dRes) || (dRes.retried ? ' · 재시도 성공' : '')));
         seatBubble('plan', draft.replace(/^#+\s*.*$/gm, '').trim());
+        if(dRes.continued || dRes.truncated) mtg.lines.push({role:'artifact', round:'2단계 · 초안', text: dRes.continued ? ('· 출력 상한(finish_reason=length) 감지 → 끊긴 지점부터 이어 써서 완결(' + dRes.contChars + '자 추가)') : '· 출력 상한에서 잘렸고 이어쓰기에 실패했습니다 — 초안 끝부분이 빠졌을 수 있습니다', engine:'시스템'});
       }else{
         setSay(dRow, errText((dRes && dRes.code) || 'error') + (dRes && dRes.firstCode ? ' (' + dRes.firstCode + ' → 재시도·대체 모두 실패)' : ''), 'err');
         seatFail('plan', '초안 실패');
@@ -3511,9 +3582,10 @@
       const fixes = [reviewFixes, crossFixes].filter(Boolean).join('\n') || '(지적 없음 — 그대로 완성)';
       const t4 = performance.now();
       const fRow = sayRow('artifact', '4단계 · 최종 조립', 'openai', '닷츠(GPT)');
-      const fRes = await chatWithFallback('openai', 'gemini', null,
+      let fRes = await chatWithFallback('openai', 'gemini', null,
         {task:'final', level: level, data:{research: research, draft: draft, copy: copy, fixes: fixes, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, reviewCount: review.issues.length, prevArt: prevArt, note: note}},
-        (kind === 'spec' || kind === 'script') ? 2600 : 2200, false, null, 65000);
+        docMaxTokens(kind, 'final'), false, null, 65000);
+      fRes = await continueDocIfCut(fRes, 65000);
       let body = '', finalFailed = false;
       if(bump(fRes)) body = cleanDoc(fRes.reply);
       if(!body){ body = merged; finalFailed = true; }
@@ -3522,7 +3594,9 @@
       body = parsed.body;
       let title = parsed.title;
       stageMs[4] = Math.round(performance.now() - t4);
-      setSay(fRow, finalFailed ? '최종 조립 응답이 없어 2단계 초안을 결과물로 올립니다.' : '최종 완제품을 조립했습니다.', finalFailed ? 'err' : '');
+      const cutNote = (fRes && fRes.continued) ? (' · 출력 상한에서 이어 써서 완결(추가 ' + fRes.contChars + '자)') : ((fRes && fRes.truncated) ? ' · 출력 상한에서 잘림(이어쓰기 실패)' : '');
+      setSay(fRow, finalFailed ? '최종 조립 응답이 없어 2단계 초안을 결과물로 올립니다.' : ('최종 완제품을 조립했습니다.' + cutNote), (finalFailed || (fRes && fRes.truncated)) ? 'err' : '');
+      if(fRes && (fRes.continued || fRes.truncated)) mtg.lines.push({role:'artifact', round:'4단계 · 최종 조립', text: fRes.continued ? ('· 출력 상한(finish_reason=length) 감지 → 끊긴 지점부터 이어 써서 완결(' + fRes.contChars + '자 추가 · 문서 ' + body.replace(/\s/g, '').length.toLocaleString() + '자)') : '· 출력 상한에서 잘렸고 이어쓰기에 실패했습니다 — 문서 끝부분이 빠졌을 수 있습니다', engine:'시스템'});
       hoChip(fRow, '닷츠 → 노바 · 문서 ' + body.replace(/\s/g, '').length.toLocaleString() + '자' + (copy ? ' · 카피 ' + (copyLines(copy).length) + '줄' : ''));
 
       /* ── 품질 잠금 — 추상어가 남아 있으면 그 문장만 실제 문구로 교체 ── */
@@ -3535,7 +3609,8 @@
         livePhase.textContent = '4단계 · 품질 수정(추상어 교체)';
         const qRow = sayRow('artifact', '품질 수정', 'openai', '닷츠(GPT)');
         const repHits = bannedHits.concat(dups.map(d => '같은 문장 반복: ' + d)).concat(drift.map(d => '없는 가격 조건: ' + d)).concat(loose.map(d => '근거 없는 수치·혜택: ' + d)).concat(missing.map(d => '빠진 항목: ' + d));
-        const qRes = await chat('openai', {task:'repair', data:{title: title, body: body, hits: repHits}}, (kind === 'spec' || kind === 'script') ? 2600 : 2000, false, null, 60000);
+        let qRes = await chat('openai', {task:'repair', data:{title: title, body: body, hits: repHits}}, docMaxTokens(kind, 'repair'), false, null, 60000);
+        qRes = await continueDocIfCut(qRes, 60000);
         if(qRes && qRes.ok && qRes.reply){
           bump(qRes);
           const fixed = splitTitle(cleanDoc(qRes.reply), agenda);
@@ -3556,7 +3631,8 @@
         livePhase.textContent = '4단계 · 뮤즈 카피 합치기';
         setSeats(['plan','mkt'], '카피 합치기');
         const kRow = sayRow('copy', '4단계 · 뮤즈 카피 합치기', 'openai', '닷츠(GPT)');
-        const kRes = await chat('openai', {task:'edit_copy', data:{title: title, body: body, copy: copy}}, (kind === 'spec' || kind === 'script') ? 2600 : 2000, false, null, 60000);
+        let kRes = await chat('openai', {task:'edit_copy', data:{title: title, body: body, copy: copy}}, docMaxTokens(kind, 'edit_copy'), false, null, 60000);
+        kRes = await continueDocIfCut(kRes, 60000);
         if(kRes && kRes.ok && kRes.reply){
           bump(kRes);
           const merged2 = splitTitle(cleanDoc(kRes.reply), agenda);
@@ -3582,7 +3658,8 @@
       if(offHits.length || covMiss.length){
         livePhase.textContent = '4단계 · 안건 1:1 보강';
         const cRow = sayRow('artifact', '안건 1:1 보강', 'openai', '닷츠(GPT)');
-        const cRes = await chatOnce('openai', {task:'item_repair', level: level, data:{title: title, body: body, items: items, miss: covMiss, off: offHits}}, (kind === 'spec' || kind === 'script') ? 2600 : 2200, false, null, 65000);
+        let cRes = await chatOnce('openai', {task:'item_repair', level: level, data:{title: title, body: body, items: items, miss: covMiss, off: offHits}}, docMaxTokens(kind, 'item_repair'), false, null, 65000);
+        cRes = await continueDocIfCut(cRes, 65000);
         if(cRes && cRes.ok && cRes.reply){
           const fixed = splitTitle(cleanDoc(cRes.reply), agenda);
           if(fixed.body.length > body.length * 0.5){
@@ -3608,7 +3685,8 @@
         if(jw.length){
           livePhase.textContent = '4단계 · 검수 메모 정리';
           const jRow = sayRow('artifact', '검수 메모 정리', 'openai', '닷츠(GPT)');
-          const jRes = await chatOnce('openai', {task:'edit_jargon', data:{title: title, body: body, jw: jw}}, (kind === 'spec' || kind === 'script') ? 2600 : 2200, false, null, 60000);
+          let jRes = await chatOnce('openai', {task:'edit_jargon', data:{title: title, body: body, jw: jw}}, docMaxTokens(kind, 'edit_jargon'), false, null, 60000);
+          jRes = await continueDocIfCut(jRes, 60000);
           if(jRes && jRes.ok && jRes.reply){
             const fixed = splitTitle(cleanDoc(jRes.reply), agenda);
             const left = reviewJargon(fixed.body);
@@ -3858,7 +3936,8 @@
                      crossIssues: (cross ? cross.issues.length : 0), crossBlind: (cross ? cross.blind.length : 0),
                      crossMs: (cross ? crossMs : 0), crossOk: crossOk, crossParsed: !!(cross && cross.parsed),
                      facePatches: face.applied.length, faceMs: face.ms, faceParsed: face.parsed !== false, faceFindings: face.findings,
-                     factOk: fact.ok, factSources: fact.sources.length, factEngine: fact.engine, factMs: fact.ms, factNote: fact.note};
+                     factOk: fact.ok, factSources: fact.sources.length, factEngine: fact.engine, factMs: fact.ms, factNote: fact.note,
+                     docFinish: (fRes && fRes.finish_reason) || null, docContinued: !!(fRes && fRes.continued), docTruncated: !!(fRes && fRes.truncated)};
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
       /* 저장 공간을 지키려고 오래된 버전의 HTML 본문은 버린다(최근 4개 유지) */
