@@ -267,6 +267,30 @@
     background:color-mix(in srgb,var(--brass) 16%,var(--surface));color:var(--brass);font-family:var(--f-body);font-size:13px;font-weight:700;cursor:pointer}
   .follow-btn[disabled]{opacity:.55;cursor:default}
 
+  /* ── v3.5.3 · Grill Me 사전 질문 패널 ── */
+  .grill{margin-top:12px;padding:12px;border-radius:13px;background:linear-gradient(180deg,color-mix(in srgb,var(--brass) 8%,var(--surface-2)),var(--surface-2));border:1px solid color-mix(in srgb,var(--brass) 42%,transparent)}
+  .grill-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+  .grill-h .gk{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;color:var(--brass)}
+  .grill-h .for{font-size:10.5px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
+  .grill-sum{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0 8px}
+  .grill-sum:empty{display:none}
+  .gq{padding:10px 0;border-top:1px dashed var(--line)}
+  .gq:first-child{border-top:none;padding-top:2px}
+  .gq .gh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+  .gq .gn{font-family:var(--f-mono);font-size:9.5px;color:var(--brass);border:1px solid var(--brass-dim);border-radius:5px;padding:1px 5px}
+  .gq .gt{font-family:var(--f-mono);font-size:8.5px;letter-spacing:.04em;color:var(--faint);border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+  .gq .q{font-size:13px;font-weight:600;line-height:1.5;word-break:keep-all}
+  .gq .why{font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .gq input{width:100%;margin-top:6px;background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-family:var(--f-body);font-size:13px;line-height:1.4}
+  .gq input::placeholder{color:var(--faint)}
+  .gq input:focus{outline:none;border-color:var(--brass-dim);box-shadow:0 0 0 3px var(--glow)}
+  .grill-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .grill-go{flex:1;min-width:180px;padding:11px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--brass) 80%,#000);background:var(--brass);color:#161008;font-family:var(--f-body);font-size:13.5px;font-weight:700;cursor:pointer}
+  .grill-skip{padding:11px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--muted);font-family:var(--f-body);font-size:12px;cursor:pointer}
+  .grill-go[disabled],.grill-skip[disabled]{opacity:.55;cursor:default}
+  .grill-note{font-size:10.5px;color:var(--faint);margin:8px 2px 0;text-align:center}
+  .grill-load{padding:14px 2px;font-size:12.5px;color:var(--muted);text-align:center}
+
   /* ── 첨부 · 실시간 검색 ── */
   .attbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
   .attbtn{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-body);font-size:11px;padding:5px 9px;border-radius:8px;
@@ -644,6 +668,14 @@
           <div class="seg" id="models"></div>
         </div>
 
+        <div class="engrow">
+          <span class="k">Grill Me</span>
+          <div class="seg" id="grillSeg">
+            <button type="button" data-grill="0" aria-pressed="true">OFF · 바로 회의<small>안건만 넣고 6인 회의</small></button>
+            <button type="button" data-grill="1" aria-pressed="false">🔥 Grill Me<small>회의 전 3~5개 질문 먼저</small></button>
+          </div>
+        </div>
+
         <div class="guard" id="guardBox">
           <div class="gk">🛡️ 대표 승인 · 프로젝트 가드레일</div>
           <div class="grule"><b>자비스는 대표님 확인 없이 외부에 게시·발행·전송·결제하지 않습니다.</b> 결과의 외부 실행은 모두 <b>[대표 승인 후]</b>로 표시되고, 대표님이 승인하기 전에는 아무것도 나가지 않습니다.</div>
@@ -651,10 +683,22 @@
           <input id="guardInput" type="text" placeholder="이번 회의에서 하지 말 것 (선택) — 예: 가격 인하 표현 금지" aria-label="프로젝트 가드레일">
         </div>
 
+        <div class="grill" id="grillPanel" hidden>
+          <div class="grill-h"><span class="gk">🔥 GRILL ME · 회의 전 사전 질문</span><span class="for" id="grillFor"></span></div>
+          <div class="grill-sum" id="grillSummary"></div>
+          <div id="grillQs"></div>
+          <div class="grill-acts">
+            <button class="grill-go" id="grillGo" type="button">✅ 답변 반영해 6인 회의 시작</button>
+            <button class="grill-skip" id="grillSkip" type="button">⏭️ 건너뛰고 바로 시작</button>
+            <button class="grill-skip" id="grillRedo" type="button">🔄 질문 다시 뽑기</button>
+          </div>
+          <p class="grill-note">답한 항목만 회의 컨텍스트에 합쳐집니다. 비워 두면 그 항목은 건너뜁니다.</p>
+        </div>
+
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 응답하지 않아 다른 엔진이 대신 답하면 결과 화면에 '대체됨'으로 표시합니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.5.2 · 6인 체제 + 팩트체커 (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.5.3 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -728,6 +772,7 @@
           <b>3단계 허점 검수 · 오르카(개방형 Mistral)</b> 불변 원칙 위반, 추상어·일반론, 숫자·논리 오류, 빠진 필수 항목을 짚어 "이 문장을 이렇게 바꿔라"까지 지시합니다.<br>
           <b>4단계 최종 조립 + 마감 · 닷츠 + 노바 의장</b> 지적과 뮤즈 카피를 합쳐 최종 완제품을 만들고, 노바가 ① 핵심 승부처 ② 대표님 결정 필요 항목 ③ 바로 할 일 3가지(담당·기대효과)로 마감합니다.<br>
           <b>3.5단계 이종 AI 교차검증 · 클로드(Anthropic Sonnet 5.5)</b> GPT 계열이 놓치는 맹점을 다른 계열 AI가 따로 잡습니다 — 숫자 계산·부풀린 가정·법적 리스크(정보통신망법·개인정보·전자금융)·퍼널 구멍. 오르카가 문장을 다듬는 동안 클로드가 판을 다시 보는 구조라, 같은 계열 AI끼리 서로 놓아주는 오류를 잡습니다.<br>
+          <b>Grill Me 사전 질문 모드(v3.5.3)</b> 안건을 던지기 전 '🔥 Grill Me' 토글을 켜면, 6인 회의를 바로 돌리지 않고 빠진 조건(예산·타겟·마감·제약·성공 기준)을 날카롭게 3~5개 먼저 묻습니다. 답을 넣고 시작하면 그 답이 회의 컨텍스트에 합쳐져 L1~L3 결과물에 반영되고, 건너뛰면 기존처럼 바로 회의가 돌아갑니다. 질문 프롬프트는 Worker 서버에만 있고 공개 페이지 소스에는 없습니다.<br>
           <b>4단계 완성품 빌드 · 닷츠</b> 문서를 실제로 눌러 쓰는 단일 HTML로 만듭니다. 결과물 카드의 [🖥️ 완성품 바로 실행]으로 미리보기·새 창·.html 저장이 됩니다.<br>
           <b>단계 간 핸드오프(v3.2.15)</b> 각 단계는 다음 단계로 넘기는 산출물을 구조로 넘깁니다 — 듀엣→닷츠·뮤즈(사실·수치·미확인), 닷츠·뮤즈→오르카(초안 섹션·카피 줄수), 오르카→닷츠(검수 지적), 닷츠→노바(문서·완성품 크기·카피 반영). 대화 로그의 각 발언 아래 <b>↳ 핸드오프</b>로 그대로 보이고, 다음 단계 프롬프트에 같은 구조로 들어갑니다.<br>
           <b>대표 승인 · 프로젝트 가드레일(v3.2.15)</b> 외부로 나가는 실행(게시·발행·전송·문자·메일·업로드·결제·가입·계약)은 자비스가 대신 하지 않습니다. 결과물 카드에 <b>[⛔ 대표 승인 필요]</b> 목록으로 표시되고, 대표님이 승인하기 전에는 아무것도 나가지 않습니다. '이번 회의에서 하지 말 것'을 한 줄 적으면 금지어로 프롬프트·최종 게이트에 함께 걸립니다.<br>
@@ -2981,12 +3026,165 @@
     return res;
   }
 
+  /* ══ v3.5.3 · Grill Me — 회의 전 사전 질문 모드 ══
+     토글을 켜면 6인 회의 전에 서버(task:'grill')가 빠진 조건 3~5개 질문을 뽑는다.
+     답을 넣으면 [🔥 Grill Me 사전 질문·답변] 블록으로 note 에 합쳐져 1~4단계 모든 호출에 들어간다.
+     질문 프롬프트는 Worker 서버에만 있다(공개 소스 0글자). */
+  let grillOn = false;
+  try{ grillOn = localStorage.getItem('jarvisGrillOn') === '1'; }catch(e){}
+  let grillBusy = false;
+  let grillState = null;
+  const GRILL_TYPES = {budget:'예산', target:'타겟', deadline:'마감', constraint:'제약', success:'성공 기준', scope:'범위', other:'조건'};
+
+  function runBtnLabel(){
+    return grillOn ? '🔥 Grill Me — 먼저 3~5개 질문 받고 회의 시작' : RUN_LABEL;
+  }
+  function paintGrillSeg(){
+    try{
+      document.querySelectorAll('#grillSeg button').forEach(b => {
+        b.setAttribute('aria-pressed', String((b.dataset.grill === '1') === !!grillOn));
+      });
+      if(!state.running) runBtn.textContent = runBtnLabel();
+    }catch(e){}
+  }
+  function hideGrillPanel(){
+    const p = document.getElementById('grillPanel');
+    if(p) p.hidden = true;
+  }
+  function parseGrill(raw){
+    const j = jsonFrom(raw);
+    if(!j || !Array.isArray(j.questions)) return null;
+    const qs = j.questions.map((x, i) => ({
+      id: String((x && x.id) || ('q' + (i + 1))).slice(0, 8),
+      type: String((x && x.type) || 'other').toLowerCase().slice(0, 16),
+      q: String((x && (x.q || x.question)) || '').slice(0, 160),
+      why: String((x && (x.why || x.reason)) || '').replace(/^\s*왜\s*[:：]\s*/, '').slice(0, 120),
+      example: String((x && x.example) || '').slice(0, 80)
+    })).filter(x => x.q).slice(0, 5);
+    if(qs.length < 1) return null;
+    return {summary: String(j.summary || '').slice(0, 160), questions: qs};
+  }
+  function setGrillBtns(disabled){
+    ['grillGo','grillSkip','grillRedo'].forEach(id => { const b = document.getElementById(id); if(b) b.disabled = !!disabled; });
+  }
+  function renderGrill(){
+    const panel = document.getElementById('grillPanel');
+    const qsEl = document.getElementById('grillQs');
+    const sumEl = document.getElementById('grillSummary');
+    const forEl = document.getElementById('grillFor');
+    if(!panel || !qsEl) return;
+    panel.hidden = false;
+    if(forEl) forEl.textContent = grillState ? ('안건: ' + String(grillState.agenda || '').slice(0, 38)) : '';
+    if(grillBusy){
+      sumEl.textContent = '';
+      qsEl.innerHTML = '<div class="grill-load">🔥 빠진 조건을 짚는 중… 질문 3~5개를 만듭니다.</div>';
+      setGrillBtns(true);
+      return;
+    }
+    if(!grillState){ panel.hidden = true; return; }
+    sumEl.textContent = grillState.summary || '';
+    qsEl.innerHTML = (grillState.questions || []).map((x, i) => {
+      const tl = GRILL_TYPES[x.type] || '조건';
+      const ans = (grillState.answers && grillState.answers[i]) || '';
+      return '<div class="gq"><div class="gh"><span class="gn">Q' + (i + 1) + '</span><span class="gt">' + esc(tl) + '</span></div>'
+        + '<div class="q">' + esc(x.q) + '</div>'
+        + (x.why ? '<div class="why">왜: ' + esc(x.why) + '</div>' : '')
+        + '<input type="text" data-gq="' + i + '" maxlength="240" value="' + esc(ans) + '" placeholder="' + esc(x.example ? ('예: ' + x.example) : '답을 한 줄로 적어 주세요 (비워도 됩니다)') + '" aria-label="Q' + (i + 1) + ' 답변">'
+        + '</div>';
+    }).join('');
+    qsEl.querySelectorAll('input[data-gq]').forEach(inp => inp.addEventListener('input', () => {
+      if(!grillState) return;
+      grillState.answers = grillState.answers || [];
+      grillState.answers[Number(inp.dataset.gq)] = inp.value;
+    }));
+    setGrillBtns(false);
+  }
+  async function requestGrill(agenda){
+    if(state.running || grillBusy || locked) return;
+    const agendaNow = String(agenda || '').trim();
+    if(!agendaNow){ warn('안건을 먼저 한 줄 적어 주세요.'); ta.focus(); return; }
+    const g = guardNote();
+    /* 정책 가드레일 — 질문도 회의와 같은 안건·지시 검사를 통과해야 뽑는다 */
+    ctxAgenda = agendaNow; ctxNote = g;
+    const gv = await guardCheck(agendaNow, g);
+    if(gv && gv.blocked){
+      warn(gv.message || ('⛔ 이 안건은 진행할 수 없습니다.' + (gv.reason ? ' (사유: ' + gv.reason + ')' : '')));
+      return;
+    }
+    grillBusy = true; grillState = {agenda: agendaNow, summary: '', questions: [], answers: []};
+    renderGrill();
+    const spec = {task:'grill', data:{agenda: agendaNow, note: g, attTxt: String(attTextOf(mainAtts) || '').slice(0, 1800)}};
+    let res = await chatWithFallback('openai', 'gemini', 'gpt-4o-mini', spec, 700, true, null, 40000);
+    if(res && res.ok && !parseGrill(res.reply)){
+      /* JSON 이 아닌 설명문으로 답한 경우 한 번만 더 뽑는다 */
+      res = await chatOnce('openai', spec, 700, true, null, 40000, 'gpt-4o-mini');
+    }
+    grillBusy = false;
+    const parsed = res && res.ok ? parseGrill(res.reply) : null;
+    if(!parsed){
+      grillState = null;
+      hideGrillPanel();
+      warn('질문을 뽑지 못했습니다 (' + ((res && res.code) || 'bad_response') + '). 다시 눌러 재시도하거나 [🔥 Grill Me]를 끄고 바로 회의를 시작할 수 있습니다.');
+      return;
+    }
+    grillState = {agenda: agendaNow, summary: parsed.summary, questions: parsed.questions, answers: []};
+    renderGrill();
+    normalHint('🔥 Grill Me — 빠진 조건 ' + parsed.questions.length + '개를 먼저 확인합니다. 답을 넣고 [✅ 답변 반영해 6인 회의 시작]을 누르거나 건너뛰세요.');
+  }
+  function startGrillFlow(){
+    const agenda = ta.value.trim();
+    if(!agenda){ warn('안건을 먼저 한 줄 적어 주세요.'); ta.focus(); return; }
+    if(locked){ lockApp('PIN을 먼저 넣어 주세요.'); return; }
+    if(state.running || grillBusy) return;
+    if(grillState && grillState.agenda === agenda && grillState.questions.length){ renderGrill(); return; }
+    requestGrill(agenda);
+  }
+  function grillNoteText(){
+    if(!grillState) return '';
+    const lines = [];
+    (grillState.questions || []).forEach((x, i) => {
+      const a = String(((grillState.answers || [])[i] || '')).trim();
+      if(!a) return;
+      const tl = GRILL_TYPES[x.type] || '조건';
+      lines.push('Q' + (i + 1) + '[' + tl + '] ' + x.q + '\nA' + (i + 1) + ': ' + a);
+    });
+    if(!lines.length) return '';
+    return '[🔥 Grill Me 사전 질문·답변 — 대표님이 회의 전에 확정한 조건. 회의 결과는 이 답을 최우선 조건으로 삼는다]\n' + lines.join('\n');
+  }
+  function submitGrill(skip){
+    if(state.running || grillBusy) return;
+    const gNote = skip ? '' : grillNoteText();
+    const snap = (!skip && grillState) ? {summary: grillState.summary, questions: grillState.questions, answers: (grillState.answers || []).slice()} : null;
+    hideGrillPanel();
+    grillState = null;
+    runFactory('new', {grillNote: gNote, grill: snap});
+  }
+  function onRunClick(){
+    if(grillOn && !state.running) startGrillFlow();
+    else runFactory('new');
+  }
+  try{
+    document.querySelectorAll('#grillSeg button').forEach(b => b.addEventListener('click', () => {
+      grillOn = b.dataset.grill === '1';
+      try{ localStorage.setItem('jarvisGrillOn', grillOn ? '1' : '0'); }catch(e){}
+      paintGrillSeg();
+      if(!grillOn){ hideGrillPanel(); normalHint(); }
+      else normalHint('🔥 Grill Me ON — [결과물 뽑기]를 누르면 6인 회의 전에 빠진 조건 3~5개를 먼저 묻습니다. 답을 넣으면 회의 컨텍스트에 합쳐집니다.');
+    }));
+    document.getElementById('grillGo').addEventListener('click', () => submitGrill(false));
+    document.getElementById('grillSkip').addEventListener('click', () => submitGrill(true));
+    document.getElementById('grillRedo').addEventListener('click', () => { if(!grillBusy && !state.running) requestGrill(ta.value.trim()); });
+    ta.addEventListener('input', () => { if(grillState && grillState.agenda !== ta.value.trim()) hideGrillPanel(); });
+    paintGrillSeg();
+  }catch(e){}
+
   /* ══ 결과물 공장 — 4단계 파이프라인 ══ */
-  async function runFactory(mode){
+  async function runFactory(mode, opts){
     const follow = mode === 'follow';
     const followNote = follow ? (document.getElementById('followInput').value || '').trim() : '';
+    const grillNote = (!follow && opts && opts.grillNote) ? String(opts.grillNote).trim() : '';
     const guard = guardNote();
-    const note = (followNote + (guard ? (followNote ? '\n' : '') + guard : '')).trim();
+    const note = [followNote, grillNote, guard].filter(Boolean).join('\n').trim();
     if(follow && !followNote){ document.getElementById('followInput').focus(); return; }
     const agenda = follow ? ((currentMtg && currentMtg.agenda) || '') : ta.value.trim();
     if(!agenda){ warn('안건을 먼저 한 줄 적어 주세요.'); ta.focus(); return; }
@@ -3034,6 +3232,13 @@
       document.getElementById('liveArtifact').hidden = true;
       liveConcl.hidden = true; liveActs.hidden = true; liveRisks.hidden = true;
       document.getElementById('copyPickleWrap').hidden = true;
+      /* v3.5.3 · Grill Me 답변이 있으면 대화 로그 맨 위에 그대로 남긴다(회의 컨텍스트에 합쳐진 증거) */
+      if(grillNote){
+        const gRow = sayRow('user', '🔥 Grill Me 사전 답변', 'lead', '회의 전 조건');
+        setSay(gRow, grillNote, '', 'lead');
+        mtg.lines.push({role:'user', round:'🔥 Grill Me 사전 답변', text: grillNote, engine:'회의 전 조건'});
+        if(opts && opts.grill) mtg.grill = opts.grill;
+      }
     }
     liveFollow.hidden = true;
     const followStatus = document.getElementById('followStatus');
@@ -3749,7 +3954,7 @@
       clearInterval(tick);
       state.running = false;
       runBtn.disabled = false;
-      runBtn.textContent = RUN_LABEL;
+      runBtn.textContent = runBtnLabel();
       followBtn.disabled = false;
       followBtn.textContent = '대표님 의견 반영해 수정 완제품 뽑기';
       document.querySelectorAll('.seat').forEach(s => s.classList.remove('live'));
@@ -3889,7 +4094,7 @@
     }
     setTimeout(() => { this.textContent = '💾 파일 저장 (.md)'; }, 3200);
   });
-  runBtn.addEventListener('click', function(){ runFactory('new'); });
+  runBtn.addEventListener('click', function(){ onRunClick(); });
   followBtn.addEventListener('click', function(){ runFactory('follow'); });
 
   /* ─ 잠금 화면 동작 ─ */
