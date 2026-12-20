@@ -83,7 +83,7 @@ window.B9_DICT.en = {
   "trust.l4": "Free parking<br>60 min café + 15 min building",
 
   /* game */
-  "game.title": "🎄 Three Brunch Nine Games<br><span>&amp; instant discount tickets</span>",
+  "game.title": "Three Brunch Nine Games<br><span>&amp; instant discount tickets</span>",
   "game.lead": "Pick your game — Lucky Match, Spot the Difference or Photo Puzzle. Clear it and a ticket opens, usable right away in the café.",
   "game.p1": "<b>3 games</b> · levels LV.1–LV.5",
   "game.n1": "Game 1",
@@ -121,7 +121,7 @@ window.B9_DICT.en = {
   /* friends */
   "friends.title": "The Brunch Nine friends<br>who share our winter mornings",
   "friends.desc": "Berry Toast, Cream Gnocchi, Latte Puppy — and the mascot family when all three get together.<br>Little friends born from the Brunch Nine menu.",
-  "friends.sw1": "🎄 Christmas Edition",
+  "friends.sw1": "Christmas Edition",
   "friends.sw2": "☕ Classic",
   "friends.swLabel": "Choose character version",
   "f1.name": "Berry Toast",
@@ -157,7 +157,7 @@ window.B9_DICT.en = {
   "mo1.alt": "3D animation of Berry Toast waving and winking",
   "mo2.alt": "3D animation of Cream Gnocchi waving with a fork and winking",
   "mo3.alt": "3D animation of Latte Puppy waving a paw and sticking out its tongue",
-  "dl.eyebrow": "🎁 Free friend downloads",
+  "dl.eyebrow": "Free friend downloads",
   "dl.title": "Take your favourite friend home for free",
   "dl.desc": "Use them as phone wallpapers, profile photos or chat stickers.<br>Just keep the credit (Brunch Nine).",
   "dl1": "Berry Toast 3D Figure",
@@ -345,7 +345,7 @@ window.B9_DICT.en = {
   "footer.link3": "Menu",
   "footer.link4": "News",
   "footer.link5": "Visit Us",
-  "footer.link6": "🎄 All 3 games",
+  "footer.link6": "All 3 games",
   "footer.link7": "Naver Place",
   "footer.note": "Listed in the 2027 Blue Ribbon Survey, Seoul · 2026 WINTER SEASON",
   "mbest.sub": "Updated every morning with real orders from our cafe. The ranking starts fresh on the 1st of each month.",

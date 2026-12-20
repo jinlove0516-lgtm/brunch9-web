@@ -47,7 +47,7 @@
   gtag('config', 'G-DX8VJMT06Q');
 </script>
 <script src="/assets/track.js?v=20261206" defer></script>
-<script src="assets/i18n.js?v=20261220v4d" defer></script>
+<script src="assets/i18n.js?v=20261220ed1" defer></script>
 
 <!-- Open Graph -->
 <meta property="og:type" content="restaurant">
@@ -82,7 +82,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/showcase/creme-brulee-french-toast.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261220v4d">
+<link rel="stylesheet" href="styles.css?v=20261220ed1">
 <link rel="stylesheet" href="assets/menu-to-reality.css?v=20261220v4d">
 
 <!-- Schema.org : Restaurant -->
@@ -439,8 +439,8 @@
     <div class="wrap">
       <div class="game-panel reveal">
         <div class="game-copy">
-          <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>CHRISTMAS EVENT · 2026 WINTER</p>
-          <h2 class="game-title" id="gameTitle" data-i18n="game.title">🎄 브런치나인 게임 3종<br><span>&amp; 즉시 할인 복권</span></h2>
+          <p class="eyebrow eyebrow-light"><span class="sec-no" aria-hidden="true">01</span><span class="eyebrow-dot"></span>CHRISTMAS EVENT · 2026 WINTER</p>
+          <h2 class="game-title" id="gameTitle" data-i18n="game.title">브런치나인 게임 3종<br><span>&amp; 즉시 할인 복권</span></h2>
           <p class="game-lead" data-i18n="game.lead">
             짝맞추기·틀린그림찾기·퍼즐맞추기, 세 가지 게임 중 골라 즐겨 보세요.
             클리어하면 매장에서 바로 쓰는 복권이 열립니다.
@@ -472,13 +472,6 @@
               <a class="btn btn-xmas" href="./game/" data-ga="game_click" data-ga-label="게임 섹션 · 게임 시작하기" data-i18n="game.cta1">게임 시작하기</a>
               <a class="btn btn-ghost-light" href="#friends" data-i18n="game.cta2">캐릭터 구경하기</a>
             </div>
-            <figure class="point-here" aria-hidden="true">
-              <span class="point-bubble" data-i18n="game.bubble">여기 보세요!</span>
-              <picture>
-                <source srcset="assets/char-point-here.webp" type="image/webp">
-                <img src="assets/char-point-here.png" width="560" height="714" alt="" loading="lazy">
-              </picture>
-            </figure>
           </div>
           <p class="game-note" data-i18n="game.note">모바일 화면에 맞춰 만들었습니다 · 설치 없이 바로 플레이</p>
         </div>
@@ -491,7 +484,7 @@
             </picture>
             <figcaption>2026 WINTER · BRUNCH NINE FRIENDS</figcaption>
           </figure>
-          <p class="mini-ticket"><span>🎟️ BRUNCH NINE LUCKY</span><b data-i18n="game.ticket">즉시 할인 복권</b></p>
+          <p class="mini-ticket"><span>BRUNCH NINE LUCKY</span><b data-i18n="game.ticket">즉시 할인 복권</b></p>
         </div>
       </div>
       <p class="game-fineprint reveal" data-i18n="game.fine">※ 이벤트 내용과 상품은 매장 사정에 따라 예고 없이 변경·종료될 수 있습니다.</p>
@@ -502,7 +495,7 @@
   <section class="story section" id="story">
     <div class="wrap story-grid">
       <div class="story-copy">
-        <p class="eyebrow reveal"><span class="eyebrow-dot"></span>OUR STORY</p>
+        <p class="eyebrow reveal"><span class="sec-no" aria-hidden="true">02</span><span class="eyebrow-dot"></span>OUR STORY</p>
         <h2 class="section-title reveal" data-i18n="story.title">소스 하나까지,<br>직접 만듭니다.</h2>
         <p class="reveal" data-i18n="story.p1">
           브런치나인은 마곡의 프랜차이즈 사이에서 <strong>맛과 진심</strong>만으로 입소문 난 작은 브런치 레스토랑입니다.
@@ -546,7 +539,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow reveal"><span class="eyebrow-dot"></span>BRUNCH NINE FRIENDS</p>
+          <p class="eyebrow reveal"><span class="sec-no" aria-hidden="true">03</span><span class="eyebrow-dot"></span>BRUNCH NINE FRIENDS</p>
           <h2 class="section-title reveal" data-i18n="friends.title">겨울 아침을 함께하는<br>브런치나인 친구들</h2>
         </div>
         <div class="friends-head-right">
@@ -555,7 +548,7 @@
             브런치나인의 메뉴에서 태어난 작은 친구들입니다.
           </p>
           <div class="season-switch reveal" role="group" aria-label="캐릭터 버전 선택" data-i18n-attr="aria-label:friends.swLabel">
-            <button type="button" data-set="xmas" aria-pressed="true" data-i18n="friends.sw1">🎄 크리스마스 에디션</button>
+            <button type="button" data-set="xmas" aria-pressed="true" data-i18n="friends.sw1">크리스마스 에디션</button>
             <button type="button" data-set="base" aria-pressed="false" data-i18n="friends.sw2">☕ 기본</button>
           </div>
         </div>
@@ -563,6 +556,7 @@
 
       <ul class="friends-grid" id="friendsGrid" data-season="xmas">
         <li class="friend-card reveal">
+          <span class="friend-no" aria-hidden="true">01</span>
           <figure class="friend-photo">
             <picture class="fx-base">
               <source srcset="assets/characters/berry-toast.webp" type="image/webp">
@@ -578,6 +572,7 @@
           <p class="friend-desc" data-i18n="f1.desc">프렌치토스트 후드를 쓴 딸기 요정</p>
         </li>
         <li class="friend-card reveal">
+          <span class="friend-no" aria-hidden="true">02</span>
           <figure class="friend-photo">
             <picture class="fx-base">
               <source srcset="assets/characters/cream-nyokki.webp" type="image/webp">
@@ -593,6 +588,7 @@
           <p class="friend-desc" data-i18n="f2.desc">뽀얗고 탱글한 뇨끼 아기</p>
         </li>
         <li class="friend-card reveal">
+          <span class="friend-no" aria-hidden="true">03</span>
           <figure class="friend-photo">
             <picture class="fx-base">
               <source srcset="assets/characters/latte-puppy.webp" type="image/webp">
@@ -608,6 +604,7 @@
           <p class="friend-desc" data-i18n="f3.desc">라떼 아트에서 쏙 올라온 강아지</p>
         </li>
         <li class="friend-card reveal">
+          <span class="friend-no" aria-hidden="true">04</span>
           <figure class="friend-photo">
             <picture class="fx-base">
               <source srcset="assets/characters/family-group.webp" type="image/webp">
@@ -628,7 +625,7 @@
       <div class="friends-3d reveal">
         <div class="friends-3d-head">
           <div>
-            <p class="eyebrow"><span class="eyebrow-dot"></span>3D FIGURE · 2026 WINTER</p>
+            <p class="eyebrow"><span class="sec-no sec-no--sub" aria-hidden="true">03·A</span><span class="eyebrow-dot"></span>3D FIGURE · 2026 WINTER</p>
             <h3 class="friends-3d-title" data-i18n="f3d.title">친구들이 3D 피규어로 찾아왔어요</h3>
           </div>
           <p class="friends-3d-desc" data-i18n="f3d.desc">베리토스트·크림뇨끼·라떼퍼피·패밀리까지, 클레이처럼 말랑한 3D 피규어 컷과 손을 흔드는 움직이는 컷.<br>마음에 드는 친구는 아래에서 무료로 데려가세요.</p>
@@ -704,7 +701,7 @@
       <!-- FREE DOWNLOAD -->
       <div class="downloads reveal" id="downloads" aria-labelledby="downloadsTitle">
         <div class="downloads-head">
-          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="dl.eyebrow">🎁 프렌즈 무료 다운로드</span></p>
+          <p class="eyebrow"><span class="sec-no sec-no--sub" aria-hidden="true">03·B</span><span class="eyebrow-dot"></span><span data-i18n="dl.eyebrow">프렌즈 무료 다운로드</span></p>
           <h3 class="downloads-title" id="downloadsTitle" data-i18n="dl.title">마음에 드는 친구를 무료로 데려가세요</h3>
           <p class="downloads-desc" data-i18n="dl.desc">휴대폰 배경화면, 카톡 프사, 단톡방 이모티콘으로 자유롭게 쓰세요.<br>출처(브런치나인)만 남겨 주시면 됩니다.</p>
         </div>
@@ -717,7 +714,7 @@
               </picture>
             </figure>
             <div class="dl-body">
-              <p class="dl-tag">PNG · 1024×1024</p>
+              <p class="dl-tag">PNG · 1024px</p>
               <h4 data-i18n="dl1">베리토스트 3D 피규어</h4>
               <p class="dl-desc" data-i18n="dl1.desc">크리스마스 에디션 전신 컷</p>
               <a class="dl-btn" href="assets/downloads/brunch9-berry-toast-3d.png" download="brunch9-berry-toast-3d.png" data-download-item="berry-toast-3d" data-i18n="dl.btn">PNG 저장</a>
@@ -731,7 +728,7 @@
               </picture>
             </figure>
             <div class="dl-body">
-              <p class="dl-tag">PNG · 1024×1024</p>
+              <p class="dl-tag">PNG · 1024px</p>
               <h4 data-i18n="dl2">크림뇨끼 3D 피규어</h4>
               <p class="dl-desc" data-i18n="dl2.desc">파슬리와 빨간 목도리 전신 컷</p>
               <a class="dl-btn" href="assets/downloads/brunch9-cream-nyokki-3d.png" download="brunch9-cream-nyokki-3d.png" data-download-item="cream-nyokki-3d" data-i18n="dl.btn">PNG 저장</a>
@@ -745,7 +742,7 @@
               </picture>
             </figure>
             <div class="dl-body">
-              <p class="dl-tag">PNG · 1024×1024</p>
+              <p class="dl-tag">PNG · 1024px</p>
               <h4 data-i18n="dl3">라떼퍼피 3D 피규어</h4>
               <p class="dl-desc" data-i18n="dl3.desc">라떼 머그에 앉은 전신 컷</p>
               <a class="dl-btn" href="assets/downloads/brunch9-latte-puppy-3d.png" download="brunch9-latte-puppy-3d.png" data-download-item="latte-puppy-3d" data-i18n="dl.btn">PNG 저장</a>
@@ -759,7 +756,7 @@
               </picture>
             </figure>
             <div class="dl-body">
-              <p class="dl-tag">PNG · 1024×1024</p>
+              <p class="dl-tag">PNG · 1024px</p>
               <h4 data-i18n="dl4">크리스마스 프렌즈 단체 3D</h4>
               <p class="dl-desc" data-i18n="dl4.desc">셋이 모인 3D 피규어 컷</p>
               <a class="dl-btn" href="assets/downloads/brunch9-family-3d.png" download="brunch9-family-3d.png" data-download-item="family-3d" data-i18n="dl.btn">PNG 저장</a>
@@ -809,7 +806,7 @@
               </picture>
             </figure>
             <div class="dl-body">
-              <p class="dl-tag">PNG · 1000×1000</p>
+              <p class="dl-tag">PNG · 1000px</p>
               <h4 data-i18n="dl8">2D 프렌즈 단체</h4>
               <p class="dl-desc" data-i18n="dl8.desc">원작 일러스트 크리스마스 단체 컷</p>
               <a class="dl-btn" href="assets/downloads/brunch9-friends-2d.png" download="brunch9-friends-2d.png" data-download-item="friends-2d" data-i18n="dl.btn">PNG 저장</a>
@@ -828,7 +825,7 @@
     <div class="pour-glow" aria-hidden="true"></div>
     <div class="wrap">
       <div class="pour-head">
-        <p class="pour-eyebrow reveal"><span aria-hidden="true"></span>ESPRESSO · SIGNATURE CUP</p>
+        <p class="pour-eyebrow reveal"><b class="sec-no" aria-hidden="true">04</b><span aria-hidden="true"></span>ESPRESSO · SIGNATURE CUP</p>
         <h2 class="pour-title reveal" id="pourTitle" data-i18n="pour.title">30초의 압력이<br><em>아침을 엽니다</em>.</h2>
         <p class="pour-lead reveal" data-i18n="pour.lead">
           매일 아침 같은 온도, 같은 압력으로 내리는 에스프레소. 92℃의 샷에서 시작해
@@ -901,7 +898,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow reveal"><span class="eyebrow-dot"></span>SIGNATURE MENU</p>
+          <p class="eyebrow reveal"><span class="sec-no" aria-hidden="true">05</span><span class="eyebrow-dot"></span>SIGNATURE MENU</p>
           <h2 class="section-title reveal" data-i18n="menu.title">대표 메뉴</h2>
         </div>
         <p class="section-desc reveal" data-i18n="menu.desc">
@@ -1072,7 +1069,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow reveal"><span class="eyebrow-dot"></span>OUR SPACE</p>
+          <p class="eyebrow reveal"><span class="sec-no" aria-hidden="true">06</span><span class="eyebrow-dot"></span>OUR SPACE</p>
           <h2 class="section-title reveal" data-i18n="space.title">머무는 시간까지<br>편안하게.</h2>
         </div>
         <p class="section-desc reveal" data-i18n="space.desc">
@@ -1133,7 +1130,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow reveal"><span class="eyebrow-dot"></span>WHAT'S NEW</p>
+          <p class="eyebrow reveal"><span class="sec-no" aria-hidden="true">07</span><span class="eyebrow-dot"></span>WHAT'S NEW</p>
           <h2 class="section-title reveal" id="newsTitle" data-i18n="news.title">새소식</h2>
         </div>
         <p class="section-desc reveal" data-i18n="news.desc">
@@ -1246,7 +1243,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow reveal"><span class="eyebrow-dot"></span>VISIT US</p>
+          <p class="eyebrow reveal"><span class="sec-no" aria-hidden="true">08</span><span class="eyebrow-dot"></span>VISIT US</p>
           <h2 class="section-title reveal" data-i18n="visit.title">매장 안내</h2>
         </div>
         <p class="section-desc reveal" data-i18n="visit.desc">마곡역에서 도보 10분 안팎, 주차 1시간 15분 무료입니다.</p>
@@ -1354,7 +1351,7 @@
     <div class="wrap faq-wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow reveal"><span class="eyebrow-dot"></span>FAQ</p>
+          <p class="eyebrow reveal"><span class="sec-no" aria-hidden="true">09</span><span class="eyebrow-dot"></span>FAQ</p>
           <h2 class="section-title reveal" data-i18n="faq.title">자주 묻는 질문</h2>
         </div>
       </div>
@@ -1387,40 +1384,48 @@
   <!-- CHANNELS -->
   <section class="channels section" aria-label="브런치나인 채널" data-i18n-attr="aria-label:channels.label">
     <div class="wrap">
-      <p class="eyebrow center reveal"><span class="eyebrow-dot"></span>BRUNCH NINE EVERYWHERE</p>
+      <p class="eyebrow center reveal"><span class="sec-no" aria-hidden="true">10</span><span class="eyebrow-dot"></span>BRUNCH NINE EVERYWHERE</p>
       <h2 class="section-title center reveal" data-i18n="channels.title">브런치나인의 소식을<br>가장 먼저 만나는 곳</h2>
       <div class="channel-links reveal">
         <a href="https://m.place.naver.com/restaurant/1603750363/home" target="_blank" rel="noopener" aria-label="네이버 플레이스" data-i18n-attr="aria-label:ch.place">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" opacity=".12"/><path d="M6 18V6h2.6l6.2 8V6H18v12h-2.6l-6.2-8v8z"/></svg>
-          <span data-i18n="ch.place">네이버 플레이스</span>
+          <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" opacity=".12"/><path d="M6 18V6h2.6l6.2 8V6H18v12h-2.6l-6.2-8v8z"/></svg></span>
+          <span class="ch-txt"><span class="ch-en" aria-hidden="true">NAVER PLACE</span><span class="ch-ko" data-i18n="ch.place">네이버 플레이스</span></span>
+          <i class="ch-go" aria-hidden="true">↗</i>
         </a>
         <a href="https://blog.naver.com/brunch_nine" target="_blank" rel="noopener" aria-label="네이버 블로그" data-i18n-attr="aria-label:ch.blog">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l4 4v12H6z" opacity=".12"/><path d="M8 8h5M8 12h8M8 16h6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
-          <span data-i18n="ch.blog">블로그</span>
+          <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l4 4v12H6z" opacity=".12"/><path d="M8 8h5M8 12h8M8 16h6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+          <span class="ch-txt"><span class="ch-en" aria-hidden="true">NAVER BLOG</span><span class="ch-ko" data-i18n="ch.blog">블로그</span></span>
+          <i class="ch-go" aria-hidden="true">↗</i>
         </a>
         <a href="https://www.instagram.com/brunchnine_brunch9/" target="_blank" rel="noopener" aria-label="인스타그램" data-i18n-attr="aria-label:ch.instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="7" r="1.2"/></svg>
-          <span data-i18n="ch.instagram">인스타그램</span>
+          <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="7" r="1.2"/></svg></span>
+          <span class="ch-txt"><span class="ch-en" aria-hidden="true">INSTAGRAM</span><span class="ch-ko" data-i18n="ch.instagram">인스타그램</span></span>
+          <i class="ch-go" aria-hidden="true">↗</i>
         </a>
         <a href="https://www.threads.net/@brunchnine_brunch9" target="_blank" rel="noopener" aria-label="쓰레드" data-i18n-attr="aria-label:ch.threads">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 0 8 3.4 8 9s-3.2 9-8 9-8-3.4-8-9 3-9 8-9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.2 12.4c.8-2.4 5.4-2.6 5.6.4.1 1.6-1.3 2.7-2.9 2.5-1.2-.2-1.7-1.3-1.3-2.2.5-1.1 2.2-1.6 3.6-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          <span data-i18n="ch.threads">쓰레드</span>
+          <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 0 8 3.4 8 9s-3.2 9-8 9-8-3.4-8-9 3-9 8-9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.2 12.4c.8-2.4 5.4-2.6 5.6.4.1 1.6-1.3 2.7-2.9 2.5-1.2-.2-1.7-1.3-1.3-2.2.5-1.1 2.2-1.6 3.6-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+          <span class="ch-txt"><span class="ch-en" aria-hidden="true">THREADS</span><span class="ch-ko" data-i18n="ch.threads">쓰레드</span></span>
+          <i class="ch-go" aria-hidden="true">↗</i>
         </a>
         <a href="https://www.youtube.com/@브런치나인" target="_blank" rel="noopener" aria-label="유튜브" data-i18n-attr="aria-label:ch.youtube">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11 9.6l4 2.4-4 2.4z"/></svg>
-          <span data-i18n="ch.youtube">유튜브</span>
+          <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11 9.6l4 2.4-4 2.4z"/></svg></span>
+          <span class="ch-txt"><span class="ch-en" aria-hidden="true">YOUTUBE</span><span class="ch-ko" data-i18n="ch.youtube">유튜브</span></span>
+          <i class="ch-go" aria-hidden="true">↗</i>
         </a>
         <a href="https://www.tiktok.com/@brunchnine_brunch9" target="_blank" rel="noopener" aria-label="틱톡" data-i18n-attr="aria-label:ch.tiktok">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v9.2a3.4 3.4 0 1 1-3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 5.2C14.6 6.9 16 8.1 17.8 8.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          <span data-i18n="ch.tiktok">틱톡</span>
+          <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v9.2a3.4 3.4 0 1 1-3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 5.2C14.6 6.9 16 8.1 17.8 8.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="ch-txt"><span class="ch-en" aria-hidden="true">TIKTOK</span><span class="ch-ko" data-i18n="ch.tiktok">틱톡</span></span>
+          <i class="ch-go" aria-hidden="true">↗</i>
         </a>
         <a href="https://pf.kakao.com/_cxaeWxj" target="_blank" rel="noopener" aria-label="카카오톡 채널" data-i18n-attr="aria-label:ch.kakao">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c4.4 0 8 2.8 8 6.2 0 2.2-1.5 4.1-3.8 5.2l.8 3-3.3-1.8c-.6.1-1.2.1-1.7.1-4.4 0-8-2.8-8-6.2S7.6 4 12 4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span data-i18n="ch.kakao">카카오톡 채널</span>
+          <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c4.4 0 8 2.8 8 6.2 0 2.2-1.5 4.1-3.8 5.2l.8 3-3.3-1.8c-.6.1-1.2.1-1.7.1-4.4 0-8-2.8-8-6.2S7.6 4 12 4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span class="ch-txt"><span class="ch-en" aria-hidden="true">KAKAO CHANNEL</span><span class="ch-ko" data-i18n="ch.kakao">카카오톡 채널</span></span>
+          <i class="ch-go" aria-hidden="true">↗</i>
         </a>
         <a href="https://map.kakao.com/?q=%EB%B8%8C%EB%9F%B0%EC%B9%98%EB%82%98%EC%9D%B8%20%EB%A7%88%EA%B3%A1%EC%A0%90" target="_blank" rel="noopener" aria-label="카카오맵" data-i18n-attr="aria-label:ch.kakaomap">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span data-i18n="ch.kakaomap">카카오맵</span>
+          <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span class="ch-txt"><span class="ch-en" aria-hidden="true">KAKAO MAP</span><span class="ch-ko" data-i18n="ch.kakaomap">카카오맵</span></span>
+          <i class="ch-go" aria-hidden="true">↗</i>
         </a>
       </div>
     </div>
@@ -1442,12 +1447,14 @@
         </picture>
       </div>
       <p class="footer-tag" data-i18n="footer.tag">소스 하나까지 직접 만드는 마곡의 브런치 레스토랑.</p>
+      <p class="footer-domains"><a href="/">brunch9.kr</a><span aria-hidden="true">·</span><a href="https://브런치나인.com" target="_blank" rel="noopener">브런치나인.com</a></p>
     </div>
     <div class="footer-info">
       <p><strong data-i18n="footer.name">브런치나인</strong><span data-i18n="footer.ceo"> · 대표 장우진</span></p>
       <p data-i18n="footer.bizno">사업자등록번호 697-02-02785</p>
       <p data-i18n="footer.addr">서울특별시 강서구 공항대로 212, 문영퀸즈파크 11차 1층 126호</p>
       <p><a href="tel:+82263734123">02-6373-4123</a></p>
+      <p class="footer-hours">수·목·금·토·일·월 10:00–21:00 · 화 10:00–16:00 · 연중무휴</p>
     </div>
     <div class="footer-links">
       <a href="#story" data-i18n="footer.link1">브랜드 스토리</a>
@@ -1456,7 +1463,7 @@
       <a href="/cinema/" data-i18n="nav.cinema">AI 시네마</a>
       <a href="#news" data-i18n="footer.link4">새소식</a>
       <a href="#visit" data-i18n="footer.link5">매장 안내</a>
-      <a href="#game" data-i18n="footer.link6">🎄 게임 3종 즐기기</a>
+      <a href="#game" data-i18n="footer.link6">게임 3종 즐기기</a>
       <a href="https://m.place.naver.com/restaurant/1603750363/home" target="_blank" rel="noopener" data-i18n="footer.link7">네이버 플레이스</a>
       <a class="footer-install" href="#install" data-pwa-trigger><span aria-hidden="true">📲</span> <span data-i18n="pwa.footer">앱으로 설치</span></a>
     </div>
