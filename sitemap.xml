@@ -50,6 +50,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://brunch9.kr/cinema/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/cinema/media/og.jpg</image:loc>
+      <image:title>AI 시네마 《문 앞에 두고》 EP.1·EP.2 — LEAVE IT AT THE DOOR</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://brunch9.kr/game/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
