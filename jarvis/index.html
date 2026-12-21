@@ -3027,6 +3027,7 @@
       if(q.factOk != null) bits.push(q.factOk ? ('팩트체커 웹 검증 · 출처 ' + (q.factSources || 0) + '건') : ('팩트체커 응답 없음' + (q.factNote ? '(' + String(q.factNote).slice(0, 40) + ')' : '')));
       if(q.jargonRemoved) bits.push('검수 메모 ' + q.jargonRemoved + '종 제거');
       if(q.researchTotal) bits.push('리서치 팩트 반영 ' + (q.researchHits || 0) + '/' + q.researchTotal + '건 · 참고 출처 ' + (q.sourceCount || 0) + '건' + (q.hasSources ? '' : ' (섹션 없음)'));
+      if(q.urlScrubbed) bits.push('리서치에 없는 URL ' + q.urlScrubbed + '건 제거');
       if(q.genLeakRemoved) bits.push('일반 모드 내부 용어 ' + q.genLeakRemoved + '건 정리');
       bits.push(q.build ? '실행 완성품 ' + Number(q.buildChars || 0).toLocaleString() + '자' + (q.buildTries > 1 ? ' (시도 ' + q.buildTries + '회)' : '')
         : ('실행 완성품 없음(문서만)' + (q.buildFail ? ' — 빌드 실패' + (q.buildCode ? ': ' + q.buildCode : '') : '')));
@@ -3425,14 +3426,19 @@
     while((m = re.exec(t))){ const u = m[0].replace(/[.,;:]+$/, ''); if(out.indexOf(u) < 0) out.push(u); }
     return out;
   }
+  function urlHost(u){
+    try { return new URL(u).hostname.replace(/^www\./, ''); } catch(e) { return '출처'; }
+  }
   function researchSources(research, fact){
     const out = [], seen = {};
-    const add = (title, url) => { if(!url || seen[url]) return; seen[url] = 1; out.push({title: String(title || url).slice(0, 80), url: String(url)}); };
-    (fact && Array.isArray(fact.sources) ? fact.sources : []).forEach(x => { if(x && x.url) add(x.title || x.url, x.url); });
+    const add = (title, url) => { if(!url || seen[url]) return; seen[url] = 1; out.push({title: String(title || urlHost(url)).slice(0, 72), url: String(url)}); };
+    (fact && Array.isArray(fact.sources) ? fact.sources : []).forEach(x => { if(x && x.url) add(x.title || urlHost(x.url), x.url); });
     String(research || '').split('\n').forEach(line => {
       urlListFromText(line).forEach(u => {
-        let title = line.replace(u, '').replace(/^[\s\-*·\d.)]+/, '').replace(/[—–\-:|]+/g, ' ').replace(/\s+/g, ' ').trim();
-        if(!title || title.length < 2 || /^https?/.test(title)) title = '리서치 출처';
+        let before = line.replace(u, '');
+        before = before.replace(/^[\s·•*\-]+/, '').replace(/^\d+[.)]\s+/, '');
+        before = before.split(/\s[—–-]\s|\s\|\s/)[0].replace(/[\s—–|:]+$/, '').replace(/^[\s—–|:]+/, '').trim();
+        const title = (before.length >= 2 && before.length <= 60 && !/^https?:/.test(before)) ? before : urlHost(u);
         add(title, u);
       });
     });
@@ -3441,8 +3447,31 @@
   function sourceSectionText(sources){
     return '## 참고 출처\n' + sources.map((x, i) => (i + 1) + '. ' + x.title + ' — ' + x.url).join('\n');
   }
+  /* v3.5.7 — L1 리서치·팩트체커에 없는 URL은 모델이 지어낸 것(세상에 있는 주소라도)으로 보고 본문에서 지운다 */
+  function scrubUnverifiedUrls(body, research, fact){
+    const allowed = new Set();
+    researchSources(research, fact).forEach(x => {
+      allowed.add(x.url);
+      allowed.add(x.url.replace(/[?&]utm_source=[^&]+/, ''));
+      allowed.add(x.url.replace(/\/+$/, ''));
+    });
+    let removed = 0;
+    let t = String(body || '').replace(/https?:\/\/[^\s)\]}>"“”‘’]+/g, function(m){
+      const clean = m.replace(/[.,;:]+$/, '');
+      const base = clean.replace(/[?&]utm_source=[^&]+/, '');
+      if(allowed.has(clean) || allowed.has(base) || allowed.has(clean + '/')) return m;
+      removed += 1;
+      return '';
+    });
+    if(removed){
+      t = t.replace(/\(\s*\)/g, '').replace(/\[\s*\]/g, '')
+        .replace(/^[ \t]*(?:\d+[.)]|[-*·])?[^\n]*[—–-]\s*$/gm, '')
+        .replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n');
+    }
+    return {text: t, removed: removed};
+  }
   function ensureSourceSection(body, research, fact){
-    if(/##\s*참고\s*출처/.test(body)) return body;
+    if(/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) return body;
     const srcs = researchSources(research, fact);
     const sec = srcs.length ? sourceSectionText(srcs) : '## 참고 출처\n확인된 출처 없음';
     if(/##\s*바로\s*실행/.test(body)) return body.replace(/(\n##\s*바로\s*실행)/, '\n\n' + sec + '\n$1');
@@ -4066,7 +4095,7 @@
       let missing = missingParts(body, kind, agenda, note);
       let resCov = research ? researchCoverage(body, research) : {hits: 0, total: 0, sample: []};
       if(research && String(research).replace(/\s/g, '').length >= 80 && resCov.hits < 2) missing = missing.concat(['1단계 리서치 핵심 사실·수치 반영 (현재 ' + resCov.hits + '건)']);
-      if(!/##\s*참고\s*출처/.test(body)) missing = missing.concat(['## 참고 출처 (실제 확인 URL)']);
+      if(!/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) missing = missing.concat(['## 참고 출처 (실제 확인 URL)']);
       if(bannedHits.length || dups.length || drift.length || loose.length || missing.length){
         livePhase.textContent = '4단계 · 품질 수정(추상어 교체)';
         const qRow = sayRow('artifact', '품질 수정', 'openai', '닷츠(GPT)');
@@ -4197,8 +4226,11 @@
         }
       }
 
-      /* ── v3.5.7 · L1 리서치 사실·출처 최종 보강 + 일반 모드 내부 용어 정리(마지막 안전망) ── */
-      if(research && !/##\s*참고\s*출처/.test(body)) body = ensureSourceSection(body, research, fact);
+      /* ── v3.5.7 · L1 리서치 사실·출처 최종 보강 + 미확인 URL 제거 + 일반 모드 내부 용어 정리(마지막 안전망) ── */
+      if(research && !/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) body = ensureSourceSection(body, research, fact);
+      let urlScrubbed = 0;
+      { const us = scrubUnverifiedUrls(body, research, fact); if(us.removed){ body = us.text; urlScrubbed = us.removed; } }
+      if(research && !/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) body = ensureSourceSection(body, research, fact);
       resCov = research ? researchCoverage(body, research) : {hits: 0, total: 0, sample: []};
       let genLeakRemoved = 0;
       if(genMode){
@@ -4410,7 +4442,7 @@
                      facePatches: face.applied.length, faceMs: face.ms, faceParsed: face.parsed !== false, faceFindings: face.findings,
                      factOk: fact.ok, factSources: fact.sources.length, factEngine: fact.engine, factMs: fact.ms, factNote: fact.note,
                      researchHits: resCov.hits, researchTotal: resCov.total, researchSample: resCov.sample,
-                     sourceCount: researchSources(research, fact).length, hasSources: /##\s*참고\s*출처/.test(body), genLeakRemoved: genLeakRemoved,
+                     sourceCount: researchSources(research, fact).length, hasSources: /##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body), urlScrubbed: urlScrubbed, genLeakRemoved: genLeakRemoved,
                      docFinish: (fRes && fRes.finish_reason) || null, docContinued: !!(fRes && fRes.continued), docTruncated: !!(fRes && fRes.truncated)};
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
