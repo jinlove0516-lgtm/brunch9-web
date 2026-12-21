@@ -804,7 +804,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 응답하지 않아 다른 엔진이 대신 답하면 결과 화면에 '대체됨'으로 표시합니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.5.7 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.5.8 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -884,6 +884,7 @@
           <b>3단계 허점 검수 · 오르카(개방형 Mistral)</b> 불변 원칙 위반, 추상어·일반론, 숫자·논리 오류, 빠진 필수 항목을 짚어 "이 문장을 이렇게 바꿔라"까지 지시합니다.<br>
           <b>4단계 최종 조립 + 마감 · 닷츠 + 노바 의장</b> 지적과 뮤즈 카피를 합쳐 최종 완제품을 만들고, 노바가 ① 핵심 승부처 ② 대표님 결정 필요 항목 ③ 바로 할 일 3가지(담당·기대효과)로 마감합니다.<br>
           <b>3.5단계 이종 AI 교차검증 · 클로드(Anthropic Sonnet 5.5)</b> GPT 계열이 놓치는 맹점을 다른 계열 AI가 따로 잡습니다 — 숫자 계산·부풀린 가정·법적 리스크(정보통신망법·개인정보·전자금융)·퍼널 구멍. 오르카가 문장을 다듬는 동안 클로드가 판을 다시 보는 구조라, 같은 계열 AI끼리 서로 놓아주는 오류를 잡습니다.<br>
+          <b>뮤즈 카피 분리·docKind 정리(v3.5.8)</b> <b>brief</b>(쉽게 설명·요약·브리핑)·가격표·체크리스트 문서에는 뮤즈 카피(화면·버튼/사용자/운영자 안내 문구·짧은 FAQ)를 결과물에 붙이지 않습니다. 뮤즈는 이 문서들에서 카피 대신 해설·예시에 쓸 쉬운 한 줄 문장 후보만 남기고, 결과물 끝에 붙은 카피 섹션은 클라이언트·서버 이중 게이트로 제거합니다(카피는 기획·설계·상세페이지·대본 문서에만 유지). <b>[원하는 결과물]</b> 헤더/태그를 먼저 파싱해 목표를 최우선으로 보고(그다음 주제·추가 지시) 합쳐진 문구 안의 기획·로드맵 단어가 목표를 덮어써 spec으로 오분류하지 않습니다.<br>
           <b>일반 모드·결과물 틀 긴급 교정(v3.5.7)</b> 사업 범위 <b>일반</b>에서 결과물에 내부 역할·사업 이름(대표·사장님·직원·AI 비서·매장명)이 새지 않도록 서버 L1~L4 프롬프트와 화면 템플릿을 전수 분기했습니다. <b>원하는 결과물</b> 칸의 키워드를 주제보다 우선해 문서 유형을 고릅니다 — 브리핑·해설·요약·알람봇(<b>brief</b>: 핵심 요약·쉽게 풀어쓴 해설·실제 예시·체크리스트, 억지 예산·KPI·2주 일정표 금지), 대본·릴스·쇼츠(<b>script</b>), 카피·상세페이지·광고(<b>sell</b>), 가격·수익화(<b>price</b>), 체크리스트(<b>check</b>), 사업기획서·기획안·제안서(<b>spec</b>). 목표·일정·마감은 오늘(KST) 이후 미래 날짜만 쓰도록 날짜 규칙을 넣었고, 1단계 리서치의 실제 사실·수치·사례·출처 URL을 최종 결과물 본문에 직접 녹이고 하단 <b>참고 출처</b> 섹션에 실제 확인 URL만 자동 부착합니다. 결과물 마크다운은 끊긴 번호 목록을 1. 2. 3.으로 이어 세고, 소제목+목록을 한 덩어리로 묶어 PDF 인쇄 페이지 경계에서 잘리지 않게 했습니다.<br>
           <b>PDF·카톡·메일·문자 공유(v3.5.5 → v3.5.6)</b> [📦 최종 완성 결과물] 카드 아래에 [📑 PDF 저장] · [💬 카톡 공유] · [✉️ 메일 공유] · [📱 문자 공유] 4버튼을 추가했습니다. 모두 브라우저 안에서만 동작하는 무서버 기능(추가 비용 0원 · 문서 외부 전송 없음)입니다. PDF 저장은 인쇄 전용 스타일로 결과물(제목·버전·본문)만 A4 흰 배경에 담아 인쇄 창을 띄웁니다. 카톡 공유는 모바일 OS 공유 시트, PC 등 미지원 기기에서는 클립보드 복사로 안내합니다. 메일·문자는 기기 메일·문자 앱을 여는 mailto:/sms: 방식이고, 본문이 길면 전체 결과물을 클립보드에 먼저 복사해 두고 앞부분만 담아 보냅니다.<br>
           <b>주제·원하는 결과물 2단 입력(v3.5.5)</b> ① 하고 싶은 주제와 ② 원하는 결과물(선택 · 형식·목표)을 나눠 적습니다. 형식 칩 6개(사업기획서·상세페이지·릴스 대본·가격표·체크리스트·보고서)를 누르면 원하는 결과물 칸에 바로 채워지고, [원하는 결과물] 조건으로 L1~L4 회의와 최종 완제품에 함께 반영됩니다. ✨ 새 회의(비우기)는 주제·결과물·가드레일·첨부·Grill Me 패널을 한 번에 비웁니다.<br>
@@ -1298,12 +1299,23 @@
     if(f === 'none' || f === 'general') return true;
     try { return scopeOf(agenda).length === 0; } catch(e) { return false; }
   }
+  /* v3.5.8 — [원하는 결과물] 헤더/태그를 먼저 파싱한다.
+     · 헤더는 줄 시작이면 인식하고 같은 줄에 ':'·내용이 이어져도 읽는다(예: "[원하는 결과물] 요약·보고서").
+     · 목표 블록은 다음 [태그] 줄 또는 끝까지 — 뒤에 붙은 추가 지시(note)를 삼키지 않는다. */
   function goalBlock(agenda){
-    const m = String(agenda || '').match(/\n*\[원하는\s*결과물\]\s*\n([\s\S]*)$/);
-    return m ? m[1].trim() : '';
+    const s = String(agenda || '');
+    const m = s.match(/(?:^|\n)[ \t]*\[원하는\s*결과물\][ \t]*[:：]?[ \t]*(?:\r?\n)?([\s\S]*)$/);
+    if(!m) return '';
+    let g = m[1];
+    const cut = g.search(/\n[ \t]*\[[^\]\n]{1,24}\][ \t]*(?:\n|$)/);
+    if(cut >= 0) g = g.slice(0, cut);
+    return g.trim();
   }
   function topicOnly(agenda){
-    return String(agenda || '').replace(/\n*\[원하는\s*결과물\]\s*\n[\s\S]*$/, '').trim();
+    const s = String(agenda || '');
+    const i = s.search(/(?:^|\n)[ \t]*\[원하는\s*결과물\]/);
+    if(i < 0) return s.trim();
+    return s.slice(0, i).trim();
   }
   function isBizPlanText(a){
     return /사업\s*기획서|기획안|제안서|사업\s*계획서|사업\s*계획/.test(String(a || ''));
@@ -1319,13 +1331,45 @@
     if(/정책|기능|설계|시스템|스키마|DB|데이터|보안|해킹|권한|화면|절차|명세|구조|규칙|매뉴얼|로드맵|분쟁|약관|이관|이전/.test(t)) return 'spec';
     return '';
   }
-  function docKind(agenda){
+  /* v3.5.8 — [원하는 결과물] 헤더/태그를 최우선으로 파싱한다: 목표 블록 → 주제(헤더 앞) → 추가 지시(note) 순. */
+  function docKind(agenda, note){
     const g = goalBlock(agenda);
     if(g){ const kg = kindByText(g); if(kg) return kg; }
     const t = topicOnly(agenda) || String(agenda || '');
     const kt = kindByText(t);
     if(kt) return kt;
+    if(note){ const kn = kindByText(String(note)); if(kn) return kn; }
     return isGeneralScope(agenda) ? 'brief' : 'plan';
+  }
+  /* v3.5.8 — 뮤즈 카피(화면·버튼/사용자·운영자 안내 문구·짧은 FAQ)가 결과물에 실제로 들어가는 문서 종류.
+     brief(쉽게 설명·요약·브리핑)·price(가격표)·check(체크리스트)에는 카피를 붙이지 않는다. */
+  function copyApplies(kind){
+    return kind === 'script' || kind === 'sell' || kind === 'spec' || kind === 'plan';
+  }
+  /* v3.5.8 — brief·price·check 문서 끝에 모델이 임의로 붙인 뮤즈 카피 섹션을 결정론적으로 제거한다. */
+  function stripCopySections(text, kind){
+    const src = String(text == null ? '' : text);
+    if(copyApplies(kind)) return { text: src, removed: 0 };
+    const lines = src.replace(/\r/g, '').split('\n');
+    const out = [];
+    let skip = 0, removed = 0;
+    const isCopyHead = (h) => /(?:뮤즈\s*카피|고객\s*접점\s*카피|화면\s*[·・.\s]*\s*버튼\s*문구|(?:사용자|고객|운영자|사장님)\s*안내\s*문구|짧은\s*FAQ)/i.test(String(h || ''));
+    for(let i = 0; i < lines.length; i++){
+      const ln = lines[i];
+      const hm = ln.match(/^\s*(#{2,4})\s+(.+?)\s*$/);
+      if(hm){
+        const lv = hm[1].length;
+        if(skip && lv <= skip) skip = 0;
+        if(skip) continue;
+        if(isCopyHead(hm[2])){ skip = lv; removed++; continue; }
+        out.push(ln); continue;
+      }
+      const bm = ln.match(/^\s*\*\*(.+?)\*\*\s*$/);
+      if(bm && isCopyHead(bm[1])){ skip = 3; removed++; continue; }
+      if(skip) continue;
+      out.push(ln);
+    }
+    return { text: out.join('\n').replace(/\n{3,}/g, '\n\n').replace(/[ \t]+$/gm, '').trim(), removed: removed };
   }
 
 
@@ -1523,7 +1567,7 @@
   }
 
   function offTopicScan(body, agenda, note){
-    const kind = docKind(agenda + ' ' + (note || ''));
+    const kind = docKind(agenda, note);
     const t = String(body || '');
     const gen = isGeneralScope(agenda + ' ' + (note || ''));
     const genHits = gen ? generalLeakHits(t) : [];
@@ -1532,7 +1576,7 @@
       return badS.filter(w => t.indexOf(w) >= 0).concat(genHits).slice(0, 6);
     }
     if(kind === 'brief'){
-      const badB = ['## 목표', '## 타깃', '2주 일정표', '## 일정표', '## 예산', '## KPI', 'KPI 3개', '고객·사장님 안내', '사장님 안내 문구', '짧은 FAQ', '외주 개발비', '외주 개발'];
+      const badB = ['## 목표', '## 타깃', '2주 일정표', '## 일정표', '## 예산', '## KPI', 'KPI 3개', '고객·사장님 안내', '사장님 안내 문구', '사용자 안내 문구', '운영자 안내 문구', '화면·버튼 문구', '뮤즈 카피', '짧은 FAQ', '외주 개발비', '외주 개발'];
       return badB.filter(w => t.indexOf(w) >= 0).concat(genHits).slice(0, 6);
     }
     if(kind === 'sell') return genHits.slice(0, 5);
@@ -3029,6 +3073,7 @@
       if(q.researchTotal) bits.push('리서치 팩트 반영 ' + (q.researchHits || 0) + '/' + q.researchTotal + '건 · 참고 출처 ' + (q.sourceCount || 0) + '건' + (q.hasSources ? '' : ' (섹션 없음)'));
       if(q.urlScrubbed) bits.push('리서치에 없는 URL ' + q.urlScrubbed + '건 제거');
       if(q.genLeakRemoved) bits.push('일반 모드 내부 용어 ' + q.genLeakRemoved + '건 정리');
+      if(q.copyStripped) bits.push('뮤즈 카피 섹션 ' + q.copyStripped + '개 제거');
       bits.push(q.build ? '실행 완성품 ' + Number(q.buildChars || 0).toLocaleString() + '자' + (q.buildTries > 1 ? ' (시도 ' + q.buildTries + '회)' : '')
         : ('실행 완성품 없음(문서만)' + (q.buildFail ? ' — 빌드 실패' + (q.buildCode ? ': ' + q.buildCode : '') : '')));
       useEl.innerHTML = '<span class="q-copy">' + esc(bits.join(' · ')) + '</span>'
@@ -3822,7 +3867,7 @@
     const imgs = attImgsOf(atts);
     const attTxt = attTextOf(atts);
     const prevArt = follow ? ((mtg.artifacts || []).slice(-1)[0] || null) : null;
-    const kind = docKind(agenda + ' ' + note);
+    const kind = docKind(agenda, note);
     const genMode = isGeneralScope(agenda);
     const items = agendaItems(agenda, note);
     const level = prevArt ? levelOf(prevArt.ver + 1) : 1;
@@ -3950,7 +3995,8 @@
         seatFail('mkt', '카피 실패');
       }
       if(!draft) throw new Error('2단계 초안을 받지 못했습니다 (' + ((dRes && dRes.code) || 'error') + ')');
-      const merged = draft + (copy ? '\n\n## 고객 접점 카피 (뮤즈 — 4단계 결과물 안에 그대로 들어간다)\n\n' + copy : '');
+      /* v3.5.8 — brief·price·check 문서에는 뮤즈 카피를 붙이지 않는다(merged·검수·교차검증에서 제외) */
+      const merged = draft + (copy && copyApplies(kind) ? '\n\n## 고객 접점 카피 (뮤즈 — 4단계 결과물 안에 그대로 들어간다)\n\n' + copy : '');
       mtg.lines.push({role:'draft', round:'2단계 · 초안', text: draft, engine:'닷츠'});
       if(copy) mtg.lines.push({role:'copy', round:'2단계 · 카피', text: copy, engine:'뮤즈'});
       if(leakRemoved) mtg.lines.push({role:'artifact', round:'사업 경계 게이트', text:'· 안건 밖 사업 낱말 ' + leakW.join(' · ') + ' → 초안·카피에서 ' + leakRemoved + '건 제거', engine:'시스템'});
@@ -4083,11 +4129,14 @@
       const parsed = splitTitle(body, agenda);
       body = parsed.body;
       let title = parsed.title;
+      /* v3.5.8 — brief·price·check 문서 끝에 붙은 뮤즈 카피 섹션을 결정론적으로 제거한다 */
+      let copyStripped = 0;
+      { const cs = stripCopySections(body, kind); if(cs.removed){ body = cs.text; copyStripped += cs.removed; } }
       stageMs[4] = Math.round(performance.now() - t4);
       const cutNote = (fRes && fRes.continued) ? (' · 출력 상한에서 이어 써서 완결(추가 ' + fRes.contChars + '자)') : ((fRes && fRes.truncated) ? ' · 출력 상한에서 잘림(이어쓰기 실패)' : '');
       setSay(fRow, finalFailed ? '최종 조립 응답이 없어 2단계 초안을 결과물로 올립니다.' : ('최종 완제품을 조립했습니다.' + cutNote), (finalFailed || (fRes && fRes.truncated)) ? 'err' : '');
       if(fRes && (fRes.continued || fRes.truncated)) mtg.lines.push({role:'artifact', round:'4단계 · 최종 조립', text: fRes.continued ? ('· 출력 상한(finish_reason=length) 감지 → 끊긴 지점부터 이어 써서 완결(' + fRes.contChars + '자 추가 · 문서 ' + body.replace(/\s/g, '').length.toLocaleString() + '자)') : '· 출력 상한에서 잘렸고 이어쓰기에 실패했습니다 — 문서 끝부분이 빠졌을 수 있습니다', engine:'시스템'});
-      hoChip(fRow, '닷츠 → 노바 · 문서 ' + body.replace(/\s/g, '').length.toLocaleString() + '자' + (copy ? ' · 카피 ' + (copyLines(copy).length) + '줄' : ''));
+      hoChip(fRow, '닷츠 → 노바 · 문서 ' + body.replace(/\s/g, '').length.toLocaleString() + '자' + (copy && copyApplies(kind) ? ' · 카피 ' + (copyLines(copy).length) + '줄' : ''));
 
       /* ── 품질 잠금 — 추상어가 남아 있으면 그 문장만 실제 문구로 교체 ── */
       let bannedHits = qualityScan(body);
@@ -4119,8 +4168,8 @@
         }
       }
       /* ── 뮤즈 카피 반영 확인 — '참고용'으로 바려지지 않게 결과물에 실제로 합친다 ── */
-      let useInfo = copy ? copyUse(body, copy) : null;
-      if(copy && useInfo && useInfo.used < 2 && kind !== 'brief' && kind !== 'price' && kind !== 'check'){
+      let useInfo = (copy && copyApplies(kind)) ? copyUse(body, copy) : null;
+      if(copy && useInfo && useInfo.used < 2 && copyApplies(kind)){
         livePhase.textContent = '4단계 · 뮤즈 카피 합치기';
         setSeats(['plan','mkt'], '카피 합치기');
         const kRow = sayRow('copy', '4단계 · 뮤즈 카피 합치기', 'openai', '닷츠(GPT)');
@@ -4229,6 +4278,8 @@
       }
 
       /* ── v3.5.7 · L1 리서치 사실·출처 최종 보강 + 미확인 URL 제거 + 일반 모드 내부 용어 정리(마지막 안전망) ── */
+      /* v3.5.8 — 빌드 직전 마지막 안전망: brief·price·check 문서 끝 뮤즈 카피 섹션 제거 */
+      { const cs2 = stripCopySections(body, kind); if(cs2.removed){ body = cs2.text; copyStripped += cs2.removed; } }
       if(research && !/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) body = ensureSourceSection(body, research, fact);
       let urlScrubbed = 0;
       { const us = scrubUnverifiedUrls(body, research, fact); if(us.removed){ body = us.text; urlScrubbed = us.removed; } }
@@ -4434,7 +4485,7 @@
       mtg.quality = {kind: kind, hits: qualityScan(body), dups: dupScan(body), drift: priceDrift(body), loose: looseClaims(body),
                      missing: missingParts(body, kind, agenda, note), before: bannedHits.length, chars: body.replace(/\s/g, '').length,
                      repairWhy: (function(){ var w=[]; if(bannedHits.length) w.push('추상어 '+bannedHits.length); if(dups.length) w.push('중복 '+dups.length); if(drift.length) w.push('가격 '+drift.length); if(loose.length) w.push('근거없는 수치 '+loose.length); if(missing.length) w.push('빠진 항목 '+missing.join('/')); return w; })(),
-                     copyUsed: useInfo ? useInfo.used : null, copyTotal: useInfo ? useInfo.total : null,
+                     copyUsed: useInfo ? useInfo.used : null, copyTotal: useInfo ? useInfo.total : null, copyStripped: copyStripped,
                      coverOk: Math.max(0, items.length - covMiss.length), coverAll: items.length,
                      off: offHits.length, build: !!build, buildChars: build ? build.length : 0, level: lv,
                      buildFail: !!(buildOn && !build), buildCode: build ? '' : (buildCode || (buildOn ? 'error' : 'skipped')),
