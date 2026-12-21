@@ -671,7 +671,11 @@
     .md-tbl th,.md-tbl td{border:0.75pt solid #888 !important;padding:4pt 5pt !important;color:#111 !important;background:#fff !important}
     .md-tbl th{background:#eee !important;white-space:normal !important;color:#111 !important}
     .mdf table,.mdf tr,.mdf img,.mdf blockquote,.mdf li{break-inside:avoid;page-break-inside:avoid}
-    .mdf .md-h,.mdf h1,.mdf h2,.mdf h3{break-after:avoid;page-break-after:avoid}
+    .mdf h1,.mdf h2,.mdf h3,.mdf h4,.mdf h5,.mdf .md-h{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+    .mdf .md-keep{break-inside:avoid;page-break-inside:avoid}
+    .mdf .md-h + .md-ol,.mdf .md-h + .md-ul,.mdf .md-h + .md-p,.mdf .md-h + .md-tbl{break-before:avoid;page-break-before:avoid}
+    .mdf .md-ol,.mdf .md-ul{break-inside:avoid;page-break-inside:avoid}
+    .mdf .md-ol li,.mdf .md-ul li{break-inside:avoid;page-break-inside:avoid}
     .mdf p,.mdf li{orphans:3;widows:3}
   }
 </style>
@@ -800,7 +804,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 응답하지 않아 다른 엔진이 대신 답하면 결과 화면에 '대체됨'으로 표시합니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.5.6 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.5.7 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -880,6 +884,7 @@
           <b>3단계 허점 검수 · 오르카(개방형 Mistral)</b> 불변 원칙 위반, 추상어·일반론, 숫자·논리 오류, 빠진 필수 항목을 짚어 "이 문장을 이렇게 바꿔라"까지 지시합니다.<br>
           <b>4단계 최종 조립 + 마감 · 닷츠 + 노바 의장</b> 지적과 뮤즈 카피를 합쳐 최종 완제품을 만들고, 노바가 ① 핵심 승부처 ② 대표님 결정 필요 항목 ③ 바로 할 일 3가지(담당·기대효과)로 마감합니다.<br>
           <b>3.5단계 이종 AI 교차검증 · 클로드(Anthropic Sonnet 5.5)</b> GPT 계열이 놓치는 맹점을 다른 계열 AI가 따로 잡습니다 — 숫자 계산·부풀린 가정·법적 리스크(정보통신망법·개인정보·전자금융)·퍼널 구멍. 오르카가 문장을 다듬는 동안 클로드가 판을 다시 보는 구조라, 같은 계열 AI끼리 서로 놓아주는 오류를 잡습니다.<br>
+          <b>일반 모드·결과물 틀 긴급 교정(v3.5.7)</b> 사업 범위 <b>일반</b>에서 결과물에 내부 역할·사업 이름(대표·사장님·직원·AI 비서·매장명)이 새지 않도록 서버 L1~L4 프롬프트와 화면 템플릿을 전수 분기했습니다. <b>원하는 결과물</b> 칸의 키워드를 주제보다 우선해 문서 유형을 고릅니다 — 브리핑·해설·요약·알람봇(<b>brief</b>: 핵심 요약·쉽게 풀어쓴 해설·실제 예시·체크리스트, 억지 예산·KPI·2주 일정표 금지), 대본·릴스·쇼츠(<b>script</b>), 카피·상세페이지·광고(<b>sell</b>), 가격·수익화(<b>price</b>), 체크리스트(<b>check</b>), 사업기획서·기획안·제안서(<b>spec</b>). 목표·일정·마감은 오늘(KST) 이후 미래 날짜만 쓰도록 날짜 규칙을 넣었고, 1단계 리서치의 실제 사실·수치·사례·출처 URL을 최종 결과물 본문에 직접 녹이고 하단 <b>참고 출처</b> 섹션에 실제 확인 URL만 자동 부착합니다. 결과물 마크다운은 끊긴 번호 목록을 1. 2. 3.으로 이어 세고, 소제목+목록을 한 덩어리로 묶어 PDF 인쇄 페이지 경계에서 잘리지 않게 했습니다.<br>
           <b>PDF·카톡·메일·문자 공유(v3.5.5 → v3.5.6)</b> [📦 최종 완성 결과물] 카드 아래에 [📑 PDF 저장] · [💬 카톡 공유] · [✉️ 메일 공유] · [📱 문자 공유] 4버튼을 추가했습니다. 모두 브라우저 안에서만 동작하는 무서버 기능(추가 비용 0원 · 문서 외부 전송 없음)입니다. PDF 저장은 인쇄 전용 스타일로 결과물(제목·버전·본문)만 A4 흰 배경에 담아 인쇄 창을 띄웁니다. 카톡 공유는 모바일 OS 공유 시트, PC 등 미지원 기기에서는 클립보드 복사로 안내합니다. 메일·문자는 기기 메일·문자 앱을 여는 mailto:/sms: 방식이고, 본문이 길면 전체 결과물을 클립보드에 먼저 복사해 두고 앞부분만 담아 보냅니다.<br>
           <b>주제·원하는 결과물 2단 입력(v3.5.5)</b> ① 하고 싶은 주제와 ② 원하는 결과물(선택 · 형식·목표)을 나눠 적습니다. 형식 칩 6개(사업기획서·상세페이지·릴스 대본·가격표·체크리스트·보고서)를 누르면 원하는 결과물 칸에 바로 채워지고, [원하는 결과물] 조건으로 L1~L4 회의와 최종 완제품에 함께 반영됩니다. ✨ 새 회의(비우기)는 주제·결과물·가드레일·첨부·Grill Me 패널을 한 번에 비웁니다.<br>
           <b>출력 절단 수정·제외어 파서(v3.5.4)</b> 최종 조립 등 문서 호출의 출력 한도를 2,600→4,200토큰으로 올리고, 그래도 상한에서 끊기면(finish_reason=length) 끊긴 지점부터 서버가 자동으로 이어 씁니다. 후속 지시문의 'VAT 포함'·'확인 안 됨' 같은 일반 조건 표현이 제외어로 오인 등록되던 파서를 '금지어: OOO'·'OOO은 제외'·'OOO 쓰지 마' 같은 명시적 금지 패턴만 잡도록 고쳤습니다.<br>
@@ -1116,7 +1121,7 @@
   const BROAD_RE = /신규\s*(?:수입|사업|아이템|브랜드)|수입원|수익원|매출원|사업\s*(?:발굴|아이디어|구상|전체)|아이디어|발굴|포트폴리오|먹거리|전체\s*사업|다각화|다른\s*사업/i;
   function scopeOf(agenda){
     const forced = uiScope();
-    if(forced === 'none') return [];
+    if(forced === 'none' || forced === 'general') return [];
     if(forced && forced !== 'auto' && BIZ_BY_ID[forced]) return [forced];
     const a = String(agenda || '');
     /* v3.5.1 — 시네마·드라마·숏폼 대본·검수 안건에는 매장·사업 사실 카드를 붙이지 않는다(운영·일정표 오염 방지) */
@@ -1286,15 +1291,41 @@
   /* ─ 안건 종류 — 판매 문서(크몽·상세페이지·카피)를 명시적으로 요청할 때만 'sell'.
      '상품'·'판매'·'출시'만 들어가도 크몽 상품 제목 틀이 강제되던 오작동을 없앤다.
      정책·기능·시스템·기획 안건은 'spec'(설계 산출물), 나머지는 'plan'. */
+  /* ══ v3.5.7 · 일반(범용) 모드 판별 + docKind 재설계(서버 프롬프트 엔진과 같은 규칙) ══
+     일반 모드 = 사업 범위 'none'/'general' 이거나 내부 사업 사실 카드가 없는 안건. */
+  function isGeneralScope(agenda){
+    const f = uiScope();
+    if(f === 'none' || f === 'general') return true;
+    try { return scopeOf(agenda).length === 0; } catch(e) { return false; }
+  }
+  function goalBlock(agenda){
+    const m = String(agenda || '').match(/\n*\[원하는\s*결과물\]\s*\n([\s\S]*)$/);
+    return m ? m[1].trim() : '';
+  }
+  function topicOnly(agenda){
+    return String(agenda || '').replace(/\n*\[원하는\s*결과물\]\s*\n[\s\S]*$/, '').trim();
+  }
+  function isBizPlanText(a){
+    return /사업\s*기획서|기획안|제안서|사업\s*계획서|사업\s*계획/.test(String(a || ''));
+  }
+  function kindByText(a){
+    const t = String(a || '');
+    if(/대본|콘티|시놉시스|스토리보드|클리프\s*행어|릴스|쇼츠|숏폼|틱톡/.test(t) || isScriptAgenda(t)) return 'script';
+    if(/크몽\s*(상품|판매|등록|카피|상세|썸네일)|상세\s*페이지|썸네일|카피\s*(세트|작성|제작|뽑|문구)?|판매\s*(문구|페이지|카피)|상품\s*등록|홍보\s*문구|광고\s*(문구|카피|소재|문안)|CTA\s*세트|문구\s*세트/.test(t)) return 'sell';
+    if(isBizPlanText(t)) return 'spec';
+    if(/가격표|가격\s*(설계|책정|표|정하기|비교|전략|인상|인하|조정|모델)|요금\s*(제|표|설계|인상|모델)|수익화|마진|손익\s*분기|티어\s*(설계|별)?|플랜\s*설계/.test(t)) return 'price';
+    if(/체크\s*리스트|할\s*일\s*목록|실행\s*체크/.test(t)) return 'check';
+    if(/쉽게\s*(?:풀어\s*)?설명|쉽게\s*해설|풀어\s*설명|알람\s*봇|알림\s*봇|브리핑|요약|뉴스레터|해설|가이드|보고서|정리해|알려\s*줘/.test(t)) return 'brief';
+    if(/정책|기능|설계|시스템|스키마|DB|데이터|보안|해킹|권한|화면|절차|명세|구조|규칙|매뉴얼|로드맵|분쟁|약관|이관|이전/.test(t)) return 'spec';
+    return '';
+  }
   function docKind(agenda){
-    const a = String(agenda || '');
-    if(/크몽\s*(상품|판매|등록|카피|상세|썸네일)|상세\s*페이지|썸네일|카피\s*(세트|작성|제작|뽑)|판매\s*(문구|페이지|카피)|상품\s*등록|홍보\s*문구\s*세트|문구\s*세트/.test(a)) return 'sell';
-    /* v3.5.1 — AI 시네마·드라마·숏폼 대본·검수 안건은 대본·검수 틀로 보낸다(일정표·KPI/FAQ 오염 방지) */
-    if(isScriptAgenda(a)) return 'script';
-    /* v3.4.9 — 인스타·릴스·쇼츠·볼거리 '기획' 안건은 정책 문서(spec)가 아니라 실행·기획 문서(plan) 틀로 보낸다 */
-    if(/릴스|쇼츠|숏폼|틱톡|볼거리|인스타(그램)?\s*(피드|릴스|게시물|카드뉴스|콘텐츠|스토리)/.test(a) && !/스키마|DB|데이터베이스|보안|해킹|권한|약관|이관|이전|정책|기능|설계|시스템/.test(a)) return 'plan';
-    if(/정책|기능|설계|시스템|스키마|DB|데이터|보안|해킹|권한|화면|절차|명세|구조|규칙|가이드|매뉴얼|기획|로드맵|분쟁|약관|이전|이관/.test(a)) return 'spec';
-    return 'plan';
+    const g = goalBlock(agenda);
+    if(g){ const kg = kindByText(g); if(kg) return kg; }
+    const t = topicOnly(agenda) || String(agenda || '');
+    const kt = kindByText(t);
+    if(kt) return kt;
+    return isGeneralScope(agenda) ? 'brief' : 'plan';
   }
 
 
@@ -1456,19 +1487,59 @@
   }
 
   /* 문서에 남은 판매 문서 잔재 — 안건이 판매 문서가 아닐 때만 검사 */
+  /* v3.5.7 — 일반(범용) 모드에서 결과물에 남으면 안 되는 내부 역할·사업 이름 */
+  const GEN_LEAK_WORDS = ['AI 노바', '노바', '직원 1명', '사장님 안내 문구', '고객·사장님 안내', '브런치나인', '브런치9', '마곡', '대표님'];
+  function generalLeakHits(text){
+    const t = String(text || '');
+    return GEN_LEAK_WORDS.filter(w => new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(t));
+  }
+  /* 일반 모드 결과물에서 내부 직함·역할 이름을 결정론적으로 정리한다(마지막 안전망) */
+  function generalSanitizeText(text){
+    let t = String(text == null ? '' : text), n = 0;
+    const sub = (re, to) => { t = t.replace(re, function(){ n++; return to; }); };
+    sub(/AI\s*노바/g, '담당자');
+    sub(/(^|[^가-힣A-Za-z])노바(?![가-힣A-Za-z])/g, '$1담당자');
+    sub(/직원\s*1\s*명/g, '담당자 1명');
+    sub(/고객·사장님\s*안내\s*문구/g, '고객·운영자 안내 문구');
+    sub(/사장님\s*안내\s*문구/g, '운영자 안내 문구');
+    sub(/사장님/g, '운영자');
+    sub(/대표님/g, '사용자');
+    sub(/대표\s*승인\s*후/g, '담당자 확인 후');
+    sub(/대표\s*승인\s*필요/g, '담당자 확인 필요');
+    sub(/\|\s*대표\s*\|/g, '| 담당자 |');
+    sub(/(^|\n)\s*[-*·]?\s*대표\s*([:·\-—])/g, '$1- 담당자 $2');
+    sub(/브런치나인|브런치9/g, '해당 브랜드');
+    sub(/마곡/g, '지역');
+    return {text: t, removed: n};
+  }
+  function generalSanitizeChair(c){
+    const out = Object.assign({}, c || {});
+    const fix = (v) => generalSanitizeText(v).text;
+    ['headline','conclusion','winning_point'].forEach(k => { if(out[k]) out[k] = fix(out[k]); });
+    out.decisions = (out.decisions || []).map(d => ({item: fix(d.item), options: fix(d.options), recommend: fix(d.recommend)}));
+    out.actions = (out.actions || []).map(a => Object.assign({}, a, {who: fix(a.who), what: fix(a.what), effect: fix(a.effect)}));
+    out.risks = (out.risks || []).map(fix);
+    return out;
+  }
+
   function offTopicScan(body, agenda, note){
     const kind = docKind(agenda + ' ' + (note || ''));
-    if(kind === 'sell') return [];
     const t = String(body || '');
-    /* v3.5.1 — 대본·검수 안건에 매장 운영·일정표·KPI/FAQ 틀이 섞였는지 잡는다 */
+    const gen = isGeneralScope(agenda + ' ' + (note || ''));
+    const genHits = gen ? generalLeakHits(t) : [];
     if(kind === 'script'){
       const badS = ['## 목표', '## 타깃', '2주 일정표', '## 일정표', '## 예산', '## KPI', 'KPI 3개', '고객·사장님 안내', '사장님 안내 문구', '고객 안내 문구', '짧은 FAQ', '매장 운영', '시청률'];
-      return badS.filter(w => t.indexOf(w) >= 0).slice(0, 5);
+      return badS.filter(w => t.indexOf(w) >= 0).concat(genHits).slice(0, 6);
     }
+    if(kind === 'brief'){
+      const badB = ['## 목표', '## 타깃', '2주 일정표', '## 일정표', '## 예산', '## KPI', 'KPI 3개', '고객·사장님 안내', '사장님 안내 문구', '짧은 FAQ', '외주 개발비', '외주 개발'];
+      return badB.filter(w => t.indexOf(w) >= 0).concat(genHits).slice(0, 6);
+    }
+    if(kind === 'sell') return genHits.slice(0, 5);
     const bad = ['상품 제목 후보', '썸네일 문구', '크몽 상품 제목', '진행 절차 5단계', '상품 구성·가격', '이런 분께'];
     const hits = bad.filter(w => t.indexOf(w) >= 0);
     if(/크몽\s*웹사이트에서|원하는 상품을 선택하고/.test(t)) hits.push('크몽 구매 안내문');
-    return hits.slice(0, 4);
+    return hits.concat(genHits).slice(0, 5);
   }
 
   /* ─ 안건별 제외어 게이트 ─
@@ -1691,7 +1762,7 @@
   function copyLines(copy){
     return String(copy || '').split('\n')
       .map(l => l.replace(/^#{2,4}\s*/, '').replace(/^[-*·]\s*/, '').replace(/^\d+[.)]\s*/, '').trim())
-      .filter(l => l.length >= 12 && !/^(헤드라인|첫 문단|CTA|짧은 FAQ|질문|답|출력|화면·버튼|고객 안내|사장님 안내|###)/.test(l));
+      .filter(l => l.length >= 12 && !/^(헤드라인|첫 문단|CTA|짧은 FAQ|질문|답|출력|화면·버튼|고객 안내|사장님 안내|사용자 안내|운영자 안내|###)/.test(l));
   }
   function copyUse(body, copy){
     const norm = s => String(s || '').replace(/[\s"'“”‘’·.,!?~\-—()\[\]]/g, '');
@@ -1793,6 +1864,9 @@
 
   /* 의장 마감 0건 퇴화 방지 — 비면 결과물 본문에서 꺼내 최소 승부처 1·결정 1·액션 3을 채운다 */
   function ensureChair(chair, body, agenda, title){
+    const gen = isGeneralScope(agenda || currentAgenda());
+    const whoTeam = gen ? '담당자' : '대표';
+    const whoBot = gen ? '담당자' : '노바';
     const c = Object.assign({headline:'', conclusion:'', winning_point:'', decisions:[], actions:[], risks:[]}, chair || {});
     const t = String(body || '');
     c.actions = Array.isArray(c.actions) ? c.actions.slice(0, 3) : [];
@@ -1803,9 +1877,13 @@
     for(const ln of runLines){
       if(c.actions.length >= 3) break;
       if(c.actions.some(a => String(a.what || '').slice(0, 14) === ln.slice(0, 14))) continue;
-      c.actions.push({who: /대표/.test(ln) ? '대표' : '노바', what: ln.slice(0, 160), due: TODAY_MD, cost: '0원', effect: '(가정) 문서 확정 항목 실행'});
+      c.actions.push({who: gen ? '담당자' : (/대표/.test(ln) ? '대표' : '노바'), what: ln.slice(0, 160), due: TODAY_MD, cost: '0원', effect: '(가정) 문서 확정 항목 실행'});
     }
-    const fillActs = [
+    const fillActs = gen ? [
+      {who:'담당자', what:'완성 문서를 검토하고 실행한다', due:TODAY_MD, cost:'0원', effect:'(가정) 오늘 실행 착수'},
+      {who:'담당자', what:'문서의 확정 항목을 실제 채널·도구에 반영', due:TODAY_MD, cost:'0원', effect:'(가정) 1차 실행 완료'},
+      {who:'담당자', what:'실행 결과 수치를 점검해 다음 레벨(L2/L3) 지시에 반영', due:TODAY_MD, cost:'0원', effect:'(가정) 다음 업그레이드 준비'}
+    ] : [
       {who:'대표', what:'완성 문서를 검토하고 실행 승인', due:TODAY_MD, cost:'0원', effect:'(가정) 오늘 실행 착수'},
       {who:'노바', what:'문서의 확정 항목을 실제 채널·도구에 반영', due:TODAY_MD, cost:'0원', effect:'(가정) 1차 실행 완료'},
       {who:'노바', what:'실행 결과 수치를 점검해 다음 레벨(L2/L3) 지시에 반영', due:TODAY_MD, cost:'0원', effect:'(가정) 다음 업그레이드 준비'}
@@ -1813,14 +1891,14 @@
     for(const fa of fillActs){ if(c.actions.length >= 3) break; c.actions.push(Object.assign({}, fa)); }
     if(!c.winning_point){
       const firstH = (t.match(/^##\s+(.+)$/m) || [])[1];
-      c.winning_point = ('이번 결과물은 ' + (title || String(agenda || '').slice(0, 40)) + '을(를) ' + (firstH ? '「' + firstH.slice(0, 24) + '」 중심으로 ' : '') + '표·숫자·문구로 확정해 대표님이 오늘 그대로 실행할 수 있게 묶은 것').slice(0, 150);
+      c.winning_point = ('이번 결과물은 ' + (title || String(agenda || '').slice(0, 40)) + '을(를) ' + (firstH ? '「' + firstH.slice(0, 24) + '」 중심으로 ' : '') + '표·숫자·문구로 확정해 ' + (gen ? '사용자가' : '대표님이') + ' 오늘 그대로 실행할 수 있게 묶은 것').slice(0, 150);
     }
     if(!c.decisions.length){
       const need = (t.split('\n').find(l => /(대표\s*(승인|결정|확인)\s*필요|승인\s*필요|확인\s*필요)/.test(l)) || '').replace(/^[-*|#\s]+/, '').replace(/\|/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90);
-      c.decisions.push({item: need || ((title || String(agenda || '').slice(0, 40)) + ' 결과물을 그대로 실행할지 결정'), options: '지금 바로 실행 / 대표님 의견을 더해 다음 레벨 재실행', recommend: '노바 의견: 문서의 확정 항목 그대로 오늘 실행'});
+      c.decisions.push({item: need || ((title || String(agenda || '').slice(0, 40)) + ' 결과물을 그대로 실행할지 결정'), options: gen ? '지금 바로 실행 / 의견을 더해 다음 레벨 재실행' : '지금 바로 실행 / 대표님 의견을 더해 다음 레벨 재실행', recommend: (gen ? '추천: ' : '노바 의견: ') + '문서의 확정 항목 그대로 오늘 실행'});
     }
     if(!c.conclusion || /최종 완제품을 위 카드에서/.test(String(c.conclusion))){
-      c.conclusion = ('「' + (title || String(agenda || '').slice(0, 40)) + '」 문서를 완성했습니다(본문 ' + t.replace(/\s/g, '').length.toLocaleString() + '자). 결과물 카드에서 복사·저장할 수 있으며, 대표님 결정 ' + c.decisions.length + '건·액션 ' + c.actions.length + '개로 마감했습니다.').slice(0, 320);
+      c.conclusion = ('「' + (title || String(agenda || '').slice(0, 40)) + '」 문서를 완성했습니다(본문 ' + t.replace(/\s/g, '').length.toLocaleString() + '자). 결과물 카드에서 복사·저장할 수 있으며, ' + (gen ? '' : '대표님 ') + '결정 ' + c.decisions.length + '건·액션 ' + c.actions.length + '개로 마감했습니다.').slice(0, 320);
     }
     if(!c.headline) c.headline = (title || String(agenda || '').slice(0, 40)).slice(0, 30);
     return c;
@@ -1839,6 +1917,9 @@
   }
   function chairTruthGuard(chair, bi, title){
     if(bi && bi.ok) return chair;
+    const gen = isGeneralScope(currentAgenda());
+    const whoTeam = gen ? '담당자' : '대표';
+    const whoBot = gen ? '담당자' : '노바';
     const out = Object.assign({}, chair);
     out.conclusion = cutFalseBuild(out.conclusion);
     out.headline = cutFalseBuild(out.headline) || String(title || '').slice(0, 30);
@@ -1847,13 +1928,13 @@
     out.actions = (out.actions || []).map(a => Object.assign({}, a, {what: cutFalseBuild(a.what), effect: cutFalseBuild(a.effect)})).filter(a => a.what);
     out.risks = (out.risks || []).map(x => cutFalseBuild(x)).filter(Boolean);
     const code = bi && bi.code ? '(' + bi.code + ')' : '';
-    const fact = '문서만 완성됐고 실행 완성품 HTML은 빌드 실패' + code + '로 없습니다. 결과물 카드에서 문서를 복사·저장할 수 있고, [대표님 의견 반영]에 "완성품 다시 빌드"를 넣어 재시도할 수 있습니다.';
+    const fact = '문서만 완성됐고 실행 완성품 HTML은 빌드 실패' + code + '로 없습니다. 결과물 카드에서 문서를 복사·저장할 수 있고, [' + (gen ? '의견 반영' : '대표님 의견 반영') + ']에 "완성품 다시 빌드"를 넣어 재시도할 수 있습니다.';
     out.conclusion = ((out.conclusion || '').replace(/[.\s]+$/, '') ? out.conclusion.replace(/[.\s]+$/, '. ') : '') + fact;
     if(!out.winning_point) out.winning_point = ('이번 결과물은 ' + (title || '') + ' 문서로, 실행 화면 없이 바로 실행할 수 있는 확정 항목·문구·숫자를 묶은 것').slice(0, 150);
-    const rebuildAct = {who:'노바', what:'완성품 HTML 재빌드 — [대표님 의견 반영]에 "완성품 다시 빌드"를 넣어 재실행', due:TODAY_MD, cost:'0원', effect:'(가정) 실행 화면 확보'};
+    const rebuildAct = {who:whoBot, what:'완성품 HTML 재빌드 — [' + (gen ? '의견 반영' : '대표님 의견 반영') + ']에 "완성품 다시 빌드"를 넣어 재실행', due:TODAY_MD, cost:'0원', effect:'(가정) 실행 화면 확보'};
     const baseActs = [
-      {who:'대표', what:'완성 문서를 검토하고 실행 승인', due:TODAY_MD, cost:'0원', effect:'(가정) 오늘 실행 착수'},
-      {who:'노바', what:'문서의 확정 항목을 실제 채널·도구에 반영', due:TODAY_MD, cost:'0원', effect:'(가정) 1차 실행 완료'},
+      {who:whoTeam, what:'완성 문서를 검토하고 실행 승인', due:TODAY_MD, cost:'0원', effect:'(가정) 오늘 실행 착수'},
+      {who:whoBot, what:'문서의 확정 항목을 실제 채널·도구에 반영', due:TODAY_MD, cost:'0원', effect:'(가정) 1차 실행 완료'},
       rebuildAct
     ];
     if(!out.actions.some(a => /재빌드|다시\s*빌드|HTML/i.test(String(a.what || '')))){
@@ -1861,7 +1942,7 @@
       else out.actions.push(Object.assign({}, rebuildAct));
     }
     for(const fa of baseActs){ if(out.actions.length >= 3) break; out.actions.push(Object.assign({}, fa)); }
-    if(!out.decisions.length) out.decisions = [{item:'문서만 있는 이번 결과물을 받아들일지 결정', options:'문서 그대로 쓰기 / 완성품 HTML 재빌드 요청', recommend:'노바 의견: 문서부터 쓰고 HTML 재빌드'}];
+    if(!out.decisions.length) out.decisions = [{item:'문서만 있는 이번 결과물을 받아들일지 결정', options:'문서 그대로 쓰기 / 완성품 HTML 재빌드 요청', recommend:(gen ? '추천: ' : '노바 의견: ') + '문서부터 쓰고 HTML 재빌드'}];
     return out;
   }
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2581,7 +2662,8 @@
           + `<div class="sbody">${esc(head)}${sm.length > 200 ? '…' : ''}</div>`
           + (sm.length > 200 ? `<details class="sfull"><summary>검색 원문 ${sm.length}자 펼치기</summary><div class="sbody">${esc(sm.slice(200))}</div></details>` : '')
           + (srcs.length ? `<div class="ssrc">${srcs.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('')}</div>` : '');
-        return '\n\n[실시간 인터넷 검색 결과]\n' + j.summary;
+        return '\n\n[실시간 인터넷 검색 결과]\n' + j.summary
+          + (srcs.length ? '\n[검색 출처]\n' + srcs.slice(0, 8).map(x => '- ' + String(x.title || x.url).slice(0, 80) + ' — ' + x.url).join('\n') : '');
       }
       box.innerHTML = `<div class="sk"><span>🔍 실시간 검색 건너뜀</span><span>일반 모드로 진행</span></div>`;
       return '';
@@ -2780,13 +2862,14 @@
 
   function parseConclusion(raw, fallback){
     if(!raw) return null;
+    const gen = isGeneralScope(currentAgenda());
     let s = raw.trim().replace(/^```(json)?/i, '').replace(/```$/, '').trim();
     const a = s.indexOf('{'), b = s.lastIndexOf('}');
     if(a >= 0 && b > a) s = s.slice(a, b+1);
     try{
       const j = JSON.parse(s);
       const actions = Array.isArray(j.actions) ? j.actions.slice(0,3).map(x => ({
-        who: (x && x.who && String(x.who).indexOf('대표') >= 0) ? '대표' : '노바',
+        who: gen ? '담당자' : ((x && x.who && String(x.who).indexOf('대표') >= 0) ? '대표' : '노바'),
         what: String((x && x.what) || '').slice(0, 220),
         due: String((x && x.due) || '').replace(/\s*(이후|까지)\s*$/,'').trim()
                .replace(/^(\d{4})-(\d{2})-(\d{2})$/, (m, yy, mm, dd) => parseInt(mm,10) + '/' + parseInt(dd,10)).slice(0, 12),
@@ -2880,6 +2963,12 @@
     const t = String(text || '');
     const need = kind === 'sell'
       ? ['제목 후보', '썸네일', '이런 분께', '해결하는 문제', '상품 구성', '상세페이지 본문', '진행 절차', 'FAQ', '환불', 'CTA', '바로 실행']
+      : kind === 'brief'
+      ? ['핵심 요약', '해설', '예시', '체크리스트', '참고 출처', '바로 실행']
+      : kind === 'price'
+      ? ['가격표', '근거', '마진', '참고 출처', '바로 실행']
+      : kind === 'check'
+      ? ['체크리스트', '일정', '참고 출처', '바로 실행']
       : kind === 'spec'
       ? ['확정 요약', '바로 실행']
       : kind === 'script'
@@ -2937,6 +3026,8 @@
       if(q.refusalRemoved) bits.push('엔진 거절 문구 ' + q.refusalRemoved + '줄 제거');
       if(q.factOk != null) bits.push(q.factOk ? ('팩트체커 웹 검증 · 출처 ' + (q.factSources || 0) + '건') : ('팩트체커 응답 없음' + (q.factNote ? '(' + String(q.factNote).slice(0, 40) + ')' : '')));
       if(q.jargonRemoved) bits.push('검수 메모 ' + q.jargonRemoved + '종 제거');
+      if(q.researchTotal) bits.push('리서치 팩트 반영 ' + (q.researchHits || 0) + '/' + q.researchTotal + '건 · 참고 출처 ' + (q.sourceCount || 0) + '건' + (q.hasSources ? '' : ' (섹션 없음)'));
+      if(q.genLeakRemoved) bits.push('일반 모드 내부 용어 ' + q.genLeakRemoved + '건 정리');
       bits.push(q.build ? '실행 완성품 ' + Number(q.buildChars || 0).toLocaleString() + '자' + (q.buildTries > 1 ? ' (시도 ' + q.buildTries + '회)' : '')
         : ('실행 완성품 없음(문서만)' + (q.buildFail ? ' — 빌드 실패' + (q.buildCode ? ': ' + q.buildCode : '') : '')));
       useEl.innerHTML = '<span class="q-copy">' + esc(bits.join(' · ')) + '</span>'
@@ -2954,12 +3045,14 @@
   function mdToHtml(src){
     const L = String(src || '').replace(/\r/g, '').split('\n');
     let html = '', list = null, i = 0;
+    let olRun = 0, olActive = false, olInList = 0;
     const closeList = () => { if(list){ html += '</' + list + '>'; list = null; } };
+    const resetOl = () => { olRun = 0; olActive = false; };
     while(i < L.length){
       const ln = L[i];
       if(/^\s*```/.test(ln)){ closeList(); i++; continue; }
       if(/^\s*\|.*\|\s*$/.test(ln) && i + 1 < L.length && /^\s*\|[\s:|-]+\|\s*$/.test(L[i+1])){
-        closeList();
+        closeList(); resetOl();
         const head = ln.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
         i += 2;
         const rows = [];
@@ -2973,20 +3066,39 @@
         continue;
       }
       const h = ln.match(/^(#{1,4})\s+(.*)$/);
-      if(h){ closeList(); const n = Math.min(5, h[1].length + 1); html += `<h${n} class="md-h">${mdInline(h[2])}</h${n}>`; i++; continue; }
-      if(/^\s*(-{3,}|={3,})\s*$/.test(ln)){ closeList(); html += '<hr class="md-hr">'; i++; continue; }
+      if(h){ closeList(); resetOl(); const n = Math.min(5, h[1].length + 1); html += `<h${n} class="md-h">${mdInline(h[2])}</h${n}>`; i++; continue; }
+      if(/^\s*(-{3,}|={3,})\s*$/.test(ln)){ closeList(); resetOl(); html += '<hr class="md-hr">'; i++; continue; }
       const ul = ln.match(/^\s*[-*·]\s+(.*)$/);
-      if(ul){ if(list !== 'ul'){ closeList(); html += '<ul class="md-ul">'; list = 'ul'; } html += `<li>${mdInline(ul[1])}</li>`; i++; continue; }
-      const ol = ln.match(/^\s*\d+[.)]\s+(.*)$/);
-      if(ol){ if(list !== 'ol'){ closeList(); html += '<ol class="md-ol">'; list = 'ol'; } html += `<li>${mdInline(ol[1])}</li>`; i++; continue; }
+      if(ul){ if(list !== 'ul'){ closeList(); html += '<ul class="md-ul">'; list = 'ul'; } html += `<li>${mdInline(ul[1])}</li>`; olActive = false; i++; continue; }
+      /* v3.5.7 — 번호 목록: '1. Q:' 처럼 항목마다 1.로 적혀 있고 사이에 'A:' 답변이 끼어 목록이 끊겨도 1. 2. 3. 으로 이어 센다 */
+      const ol = ln.match(/^\s*(\d+)[.)]\s+(.*)$/);
+      if(ol){
+        const rawN = parseInt(ol[1], 10) || 1;
+        if(list !== 'ol'){
+          closeList();
+          let start = rawN;
+          if(rawN === 1 && olActive && olRun > 0) start = olRun + 1;
+          html += `<ol class="md-ol" start="${start}">`;
+          list = 'ol'; olInList = start - 1;
+        }
+        olInList += 1; olRun = olInList; olActive = true;
+        html += `<li>${mdInline(ol[2])}</li>`; i++; continue;
+      }
       if(!ln.trim()){ closeList(); i++; continue; }
       const q = ln.match(/^\s*>\s?(.*)$/);
       if(q){ closeList(); html += `<blockquote class="md-bq">${mdInline(q[1])}</blockquote>`; i++; continue; }
       closeList();
+      if(!(olActive && /^\s*(?:A|답|예시|→|·)\s*[:：.\-]?\s*/i.test(ln))) resetOl();
       html += `<p class="md-p">${mdInline(ln)}</p>`;
       i++;
     }
     closeList();
+    /* v3.5.7 — 소제목과 바로 뒤의 (짧은) 목록·단락을 한 덩어리로 묶어 인쇄 페이지 경계에서 제목만 남거나 3번 항목이 다음 장으로 잘리지 않게 */
+    html = html.replace(/(<h([2-5]) class="md-h">[\s\S]*?<\/h\2>)\s*(<ol class="md-ol"[\s\S]*?<\/ol>|<ul class="md-ul">[\s\S]*?<\/ul>|<p class="md-p">[\s\S]*?<\/p>)/g, function(m, head, lv, body){
+      if((body.indexOf('<ol') === 0 || body.indexOf('<ul') === 0) && (body.match(/<li>/g) || []).length <= 6) return '<div class="md-keep">' + head + body + '</div>';
+      if(body.indexOf('<p class="md-p">') === 0 && body.length < 360) return '<div class="md-keep">' + head + body + '</div>';
+      return m;
+    });
     return html;
   }
 
@@ -3033,7 +3145,7 @@
       if(ap.length){
         apEl.dataset.none = '0';
         apEl.innerHTML = '<div class="k">⛔ 대표 승인 필요 · ' + ap.length + '건 — 승인 전 실행 없음</div><ol>'
-          + ap.map(x => '<li>' + esc(x.what) + (x.marked ? '' : ' — <b>대표 승인 후</b>') + '</li>').join('') + '</ol>';
+          + ap.map(x => '<li>' + esc(x.what) + (x.marked ? '' : ' — <b>' + (isGeneralScope(currentAgenda()) ? '담당자 확인 후' : '대표 승인 후') + '</b>') + '</li>').join('') + '</ol>';
       }else{
         apEl.dataset.none = '1';
         apEl.innerHTML = '<div class="k">🛡️ 대표 승인</div><div class="ok">외부로 나가는 실행(게시·발행·전송·결제)이 없습니다. 대표님 승인 없이 나가는 것은 없습니다.</div>';
@@ -3307,6 +3419,51 @@
       .trim();
   }
 
+  /* ══ v3.5.7 · L1 리서치 사실·수치·출처를 최종 결과물에 강제 반영 + '참고 출처' 자동 부착 ══ */
+  function urlListFromText(text){
+    const out = []; const re = /https?:\/\/[^\s)\]}>"'“”‘’]+/g; let m; const t = String(text || '');
+    while((m = re.exec(t))){ const u = m[0].replace(/[.,;:]+$/, ''); if(out.indexOf(u) < 0) out.push(u); }
+    return out;
+  }
+  function researchSources(research, fact){
+    const out = [], seen = {};
+    const add = (title, url) => { if(!url || seen[url]) return; seen[url] = 1; out.push({title: String(title || url).slice(0, 80), url: String(url)}); };
+    (fact && Array.isArray(fact.sources) ? fact.sources : []).forEach(x => { if(x && x.url) add(x.title || x.url, x.url); });
+    String(research || '').split('\n').forEach(line => {
+      urlListFromText(line).forEach(u => {
+        let title = line.replace(u, '').replace(/^[\s\-*·\d.)]+/, '').replace(/[—–\-:|]+/g, ' ').replace(/\s+/g, ' ').trim();
+        if(!title || title.length < 2 || /^https?/.test(title)) title = '리서치 출처';
+        add(title, u);
+      });
+    });
+    return out.slice(0, 10);
+  }
+  function sourceSectionText(sources){
+    return '## 참고 출처\n' + sources.map((x, i) => (i + 1) + '. ' + x.title + ' — ' + x.url).join('\n');
+  }
+  function ensureSourceSection(body, research, fact){
+    if(/##\s*참고\s*출처/.test(body)) return body;
+    const srcs = researchSources(research, fact);
+    const sec = srcs.length ? sourceSectionText(srcs) : '## 참고 출처\n확인된 출처 없음';
+    if(/##\s*바로\s*실행/.test(body)) return body.replace(/(\n##\s*바로\s*실행)/, '\n\n' + sec + '\n$1');
+    return body + '\n\n' + sec;
+  }
+  function researchFactTokens(research){
+    const t = String(research || '');
+    const toks = [], seen = {};
+    const push = x => { const k = String(x || '').replace(/\s+/g, '').replace(/[.,;:]+$/, ''); if(k.length >= 2 && !seen[k]){ seen[k] = 1; toks.push(k); } };
+    (t.match(/\d[\d,.]*\s*(?:%|원|달러|명|건|개|곳|일|년|월|시|분|조|억|만|\$|pt)/g) || []).forEach(push);
+    (t.match(/\d{4}[-./]\d{1,2}(?:[-./]\d{1,2})?/g) || []).forEach(push);
+    (t.match(/\d[\d,.]{1,}/g) || []).forEach(push);
+    return toks.slice(0, 40);
+  }
+  function researchCoverage(body, research){
+    const b = String(body || '').replace(/\s+/g, '');
+    const toks = researchFactTokens(research);
+    const hits = toks.filter(tk => b.indexOf(tk) >= 0);
+    return {hits: hits.length, total: toks.length, sample: hits.slice(0, 4)};
+  }
+
   function splitTitle(body, agenda){
     let s = String(body || '').trim();
     let title = '';
@@ -3352,8 +3509,9 @@
 
   function parseChair(raw, agenda){
     const j = jsonFrom(raw);
+    const gen = isGeneralScope(agenda || currentAgenda());
     const acts = (j && Array.isArray(j.actions)) ? j.actions.slice(0, 3).map(x => ({
-      who: /대표/.test(String((x && x.who) || '')) ? '대표' : '노바',
+      who: gen ? '담당자' : (/대표/.test(String((x && x.who) || '')) ? '대표' : '노바'),
       what: String((x && x.what) || '').slice(0, 220),
       due: String((x && x.due) || '').replace(/\s*(이후|까지)\s*$/, '').trim()
              .replace(/(\d{4})-(\d{2})-(\d{2})/, (mm, yy, m2, d2) => parseInt(m2, 10) + '/' + parseInt(d2, 10)).slice(0, 14),
@@ -3634,6 +3792,7 @@
     const attTxt = attTextOf(atts);
     const prevArt = follow ? ((mtg.artifacts || []).slice(-1)[0] || null) : null;
     const kind = docKind(agenda + ' ' + note);
+    const genMode = isGeneralScope(agenda);
     const items = agendaItems(agenda, note);
     const level = prevArt ? levelOf(prevArt.ver + 1) : 1;
     const buildOn = needsBuild(agenda, note);
@@ -3687,12 +3846,12 @@
       if(follow){ try{ row.parentElement.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }
       let res = await chatWithFallback('gemini', 'openai', 'gpt-4o-mini',
         {task:'research', data:{attTxt: attTxt, webTxt: webTxt, prevArt: (follow && prevArt) ? {ver: prevArt.ver, body: prevArt.body} : null}},
-        900, false, null, 45000);
+        1400, false, null, 45000);
       stageMs[1] = Math.round(performance.now() - t1);
       /* 리서치가 빈손(짧은 거절·한 줄)이면 사실 카드만으로 회의를 시작하지 않고 한 번 더 받는다 */
       if(res && res.ok && String(res.reply || '').replace(/\s/g, '').length < 120){
         const t1b = performance.now();
-        const again = await chatOnce('gemini', {task:'research_retry', data:{attTxt: attTxt, webTxt: webTxt}}, 900, false, null, 45000);
+        const again = await chatOnce('gemini', {task:'research_retry', data:{attTxt: attTxt, webTxt: webTxt}}, 1400, false, null, 45000);
         stageMs[1] += Math.round(performance.now() - t1b);
         if(again && again.ok && String(again.reply || '').replace(/\s/g, '').length >= 120){
           again.retried = true; again.firstCode = 'short_research';
@@ -3905,11 +4064,14 @@
       let drift = priceDrift(body);
       let loose = looseClaims(body);
       let missing = missingParts(body, kind, agenda, note);
+      let resCov = research ? researchCoverage(body, research) : {hits: 0, total: 0, sample: []};
+      if(research && String(research).replace(/\s/g, '').length >= 80 && resCov.hits < 2) missing = missing.concat(['1단계 리서치 핵심 사실·수치 반영 (현재 ' + resCov.hits + '건)']);
+      if(!/##\s*참고\s*출처/.test(body)) missing = missing.concat(['## 참고 출처 (실제 확인 URL)']);
       if(bannedHits.length || dups.length || drift.length || loose.length || missing.length){
         livePhase.textContent = '4단계 · 품질 수정(추상어 교체)';
         const qRow = sayRow('artifact', '품질 수정', 'openai', '닷츠(GPT)');
         const repHits = bannedHits.concat(dups.map(d => '같은 문장 반복: ' + d)).concat(drift.map(d => '없는 가격 조건: ' + d)).concat(loose.map(d => '근거 없는 수치·혜택: ' + d)).concat(missing.map(d => '빠진 항목: ' + d));
-        let qRes = await chat('openai', {task:'repair', data:{title: title, body: body, hits: repHits}}, docMaxTokens(kind, 'repair'), false, null, 60000);
+        let qRes = await chat('openai', {task:'repair', data:{title: title, body: body, hits: repHits, research: research, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}}}, docMaxTokens(kind, 'repair'), false, null, 60000);
         qRes = await continueDocIfCut(qRes, 60000);
         if(qRes && qRes.ok && qRes.reply){
           bump(qRes);
@@ -3927,7 +4089,7 @@
       }
       /* ── 뮤즈 카피 반영 확인 — '참고용'으로 바려지지 않게 결과물에 실제로 합친다 ── */
       let useInfo = copy ? copyUse(body, copy) : null;
-      if(copy && useInfo && useInfo.used < 2){
+      if(copy && useInfo && useInfo.used < 2 && kind !== 'brief' && kind !== 'price' && kind !== 'check'){
         livePhase.textContent = '4단계 · 뮤즈 카피 합치기';
         setSeats(['plan','mkt'], '카피 합치기');
         const kRow = sayRow('copy', '4단계 · 뮤즈 카피 합치기', 'openai', '닷츠(GPT)');
@@ -4033,6 +4195,15 @@
           setSay(exRow, '제외어 ' + exWords.join(' · ') + ' — 문서에서 ' + gt.removed + '건 제거(섹션·표 행·문장)', '');
           mtg.lines.push({role:'artifact', round:'제외어 게이트', text: '· 제외어 ' + exWords.join(' · ') + ' → 문서 ' + gt.removed + '건 제거', engine:'시스템'});
         }
+      }
+
+      /* ── v3.5.7 · L1 리서치 사실·출처 최종 보강 + 일반 모드 내부 용어 정리(마지막 안전망) ── */
+      if(research && !/##\s*참고\s*출처/.test(body)) body = ensureSourceSection(body, research, fact);
+      resCov = research ? researchCoverage(body, research) : {hits: 0, total: 0, sample: []};
+      let genLeakRemoved = 0;
+      if(genMode){
+        const gsb = generalSanitizeText(body); body = gsb.text; genLeakRemoved += gsb.removed;
+        const gst = generalSanitizeText(title); title = gst.text; genLeakRemoved += gst.removed;
       }
 
       /* ── 4단계 · 완성품 빌드 — 문서를 실제로 누르는 HTML로 ── */
@@ -4205,6 +4376,7 @@
       /* 완성품 빌드 실패를 감추는 거짓 완료 문구를 지운다 */
       chair = chairTruthGuard(chair, buildInfo, title);
       chair = stripRefusalChair(chair);
+      if(genMode) chair = generalSanitizeChair(chair);
       if(chairOk) seatAlt('lead', chairRes);
       if(chairOk) seatDone('lead', '승부처·결정 ' + chair.decisions.length + '·액션 ' + chair.actions.length);
       else seatFail('lead', '마감 응답 없음');
@@ -4237,6 +4409,8 @@
                      crossMs: (cross ? crossMs : 0), crossOk: crossOk, crossParsed: !!(cross && cross.parsed),
                      facePatches: face.applied.length, faceMs: face.ms, faceParsed: face.parsed !== false, faceFindings: face.findings,
                      factOk: fact.ok, factSources: fact.sources.length, factEngine: fact.engine, factMs: fact.ms, factNote: fact.note,
+                     researchHits: resCov.hits, researchTotal: resCov.total, researchSample: resCov.sample,
+                     sourceCount: researchSources(research, fact).length, hasSources: /##\s*참고\s*출처/.test(body), genLeakRemoved: genLeakRemoved,
                      docFinish: (fRes && fRes.finish_reason) || null, docContinued: !!(fRes && fRes.continued), docTruncated: !!(fRes && fRes.truncated)};
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
