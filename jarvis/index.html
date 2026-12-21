@@ -612,10 +612,10 @@
     <div class="mark"><img src="icon-192.png" alt="자비스" data-season-logo></div>
     <div class="eyebrow">BRUNCH NINE · JARVIS</div>
     <h2>비공개 자비스</h2>
-    <p>4자리 PIN을 입력해 주세요</p>
+    <p>전용 PIN을 입력해 주세요</p>
     <form id="gateForm" autocomplete="off">
-      <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9a-zA-Z]*" maxlength="12" autocomplete="off"
-             autocapitalize="off" spellcheck="false" placeholder="4자리 PIN" aria-label="PIN">
+      <input id="pinInput" type="password" inputmode="text" maxlength="64" autocomplete="off"
+             autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="전용 PIN" aria-label="PIN">
       <button type="submit">열기</button>
     </form>
     <p class="gate-err" id="gateErr" hidden></p>
