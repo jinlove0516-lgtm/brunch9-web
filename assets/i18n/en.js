@@ -15,6 +15,7 @@ window.B9_DICT.en = {
   "a11y.navClose": "Close menu",
   "a11y.brandHome": "Brunch Nine home",
   "a11y.bgmOn": "Turn café BGM on",
+  "a11y.bgmPending": "Turn café BGM on — touch or scroll anywhere to start",
   "a11y.bgmOff": "Turn café BGM off",
   "a11y.toTop": "Back to top",
 
@@ -35,6 +36,10 @@ window.B9_DICT.en = {
   "sigbanner.title": "Five plates, one screen",
   "sigbanner.desc": "Five plates we are known for — a signature showcase to swipe through in colour and photos.",
   "sigbanner.cta": "Take a look",
+  "sigbanner3d.aria": "Open the 3D signature menu",
+  "sigbanner3d.title": "3D signature menu",
+  "sigbanner3d.desc": "Tilt and turn three signature dishes in 3D — ingredients and allergens included.",
+  "sigbanner3d.cta": "View in 3D",
 
   /* nav */
   "nav.story": "Our Story",

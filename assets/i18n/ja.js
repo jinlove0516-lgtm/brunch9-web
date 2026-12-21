@@ -13,6 +13,7 @@ window.B9_DICT.ja = {
   "a11y.navClose": "メニューを閉じる",
   "a11y.brandHome": "ブランチナイン ホーム",
   "a11y.bgmOn": "カフェBGMをオン",
+  "a11y.bgmPending": "カフェBGMをオン — 画面をタッチすると再生",
   "a11y.bgmOff": "カフェBGMをオフ",
   "a11y.toTop": "ページ上部へ",
 
@@ -41,6 +42,10 @@ window.B9_DICT.ja = {
   "sigbanner.title": "5皿をひとつの画面で",
   "sigbanner.desc": "ブランチナインが選ぶ5皿 — 色と写真でめくるシグネチャーショーケース。",
   "sigbanner.cta": "見てみる",
+  "sigbanner3d.aria": "3Dシグネチャーメニューを見る",
+  "sigbanner3d.title": "3Dシグネチャーメニュー",
+  "sigbanner3d.desc": "看板メニュー3皿を指先で傾け、回して見る3Dデジタルメニュー — 原材料・アレルギーまで。",
+  "sigbanner3d.cta": "3Dで見る",
   "nav.phone": "02-6373-4123 電話でお問い合わせ",
   "nav.reserve": "NAVER予約",
   "nav.reserveShort": "予約・相談",

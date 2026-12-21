@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>브런치나인 3D 시그니처 메뉴 | BRUNCH NINE</title>
+<meta name="description" content="브런치나인 대표 메뉴 3종을 깊이 있는 3D 레이어로 살펴보는 디지털 메뉴판 — 크렘 브릴레 프렌치 토스트, 베이컨 크림 뇨끼, 스파이시 로제 크림. 원재료·알레르기·KO/EN 지원.">
+<meta name="theme-color" content="#0B1F17">
+<meta property="og:title" content="브런치나인 3D 시그니처 메뉴">
+<meta property="og:description" content="대표 메뉴 3종을 손끝으로 기울이고 돌려 보는 3D 디지털 메뉴판.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브런치나인">
+<meta property="og:url" content="https://brunch9.kr/menu-3d/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://brunch9.kr/menu-3d/assets/creme-brulee-french-toast.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="765">
+<meta property="og:image:alt" content="브런치나인 크렘 브릴레 프렌치 토스트 3D 메뉴판">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://brunch9.kr/menu-3d/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/png" href="assets/logo-symbol-white.png">
+<link rel="preload" as="image" href="assets/creme-brulee-french-toast-640.webp" imagesrcset="assets/creme-brulee-french-toast-640.webp 640w, assets/creme-brulee-french-toast.webp 1000w" imagesizes="(max-width: 960px) 84vw, 340px" type="image/webp">
+<style>
+/* ============================================================
+   브런치나인 · 3D 시그니처 메뉴 (시범)
+   브랜드 토큰: 딥그린 #214231 · 크림 #FBF6EC · 골드 #C79A3F
+   ============================================================ */
+:root{
+  --brand:#214231;
+  --brand-mid:#2A5440;
+  --brand-light:#3B6B53;
+  --forest-950:#07150F;
+  --forest-900:#0B1F17;
+  --forest-800:#102B20;
+  --forest-700:#153526;
+  --cream:#FBF6EC;
+  --cream-dim:#E9DFC9;
+  --cream-mute:rgba(251,246,236,.62);
+  --cream-faint:rgba(251,246,236,.38);
+  --gold:#C79A3F;
+  --gold-soft:#E7CE9A;
+  --gold-bright:#F1DDB0;
+  --line:rgba(231,206,154,.16);
+  --line-strong:rgba(231,206,154,.30);
+  --danger:#D97A52;
+  --display:"Cormorant Garamond","Playfair Display","Noto Serif KR","Noto Serif CJK KR",Georgia,serif;
+  --sans:"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --r-card:26px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  color:var(--cream);
+  background:
+    radial-gradient(1100px 680px at 84% -8%, rgba(199,154,63,.17), transparent 62%),
+    radial-gradient(900px 640px at 4% 18%, rgba(59,107,83,.42), transparent 66%),
+    radial-gradient(800px 600px at 96% 82%, rgba(33,66,49,.55), transparent 66%),
+    linear-gradient(168deg,#0A1D15 0%, #102B20 44%, #0A2018 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(251,246,236,.05) 1px, transparent 1px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(120% 90% at 50% 0%, #000 0%, transparent 72%);
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 0%, #000 0%, transparent 72%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(125% 95% at 50% 8%, transparent 55%, rgba(2,8,6,.52) 100%);
+}
+img{max-width:100%;height:auto;display:block}
+button{font-family:inherit}
+button:focus-visible,[role="button"]:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--gold-soft);outline-offset:3px;
+}
+::selection{background:rgba(231,206,154,.35);color:#081711}
+
+#page{position:relative;z-index:1}
+.wrap{width:min(1180px,100%);margin:0 auto;padding-left:clamp(16px,4vw,28px);padding-right:clamp(16px,4vw,28px)}
+
+/* ---------------- Header ---------------- */
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding-top:4px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand img{height:26px;width:auto}
+.head-meta{display:flex;align-items:center;gap:12px;min-width:0}
+.head-pill{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);
+  padding:7px 13px;border-radius:999px;border:1px solid rgba(231,206,154,.26);
+  background:rgba(9,26,19,.42);
+}
+.head-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(199,154,63,.9)}
+.lang-switch{
+  display:inline-flex;align-items:center;padding:3px;border-radius:999px;
+  background:rgba(251,246,236,.06);border:1px solid rgba(231,206,154,.24);flex:none;
+}
+.lang-switch button{
+  appearance:none;border:0;background:transparent;color:var(--cream-mute);
+  font:700 11.5px/1 var(--sans);letter-spacing:.09em;padding:8px 13px;border-radius:999px;
+  cursor:pointer;transition:color .22s ease, background .22s ease;
+}
+.lang-switch button[aria-pressed="true"]{
+  color:#10241B;background:linear-gradient(180deg,var(--gold-bright),#D4AC5E);
+  box-shadow:0 2px 12px rgba(199,154,63,.35);
+}
+.lang-switch button:hover{color:var(--cream)}
+.lang-switch button[aria-pressed="true"]:hover{color:#10241B}
+
+/* ---------------- Hero ---------------- */
+.hero{padding-block:clamp(12px,2vw,20px) clamp(12px,1.5vw,16px);display:flex;align-items:flex-end;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
+.hero-copy{min-width:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;margin:0;
+  font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);
+}
+.eyebrow::before{content:"✦";color:var(--gold);letter-spacing:0;font-size:12px}
+.hero h1{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(2rem,3.35vw,2.9rem);line-height:1.16;letter-spacing:-.015em;
+  margin:8px 0 8px;color:var(--cream);text-wrap:balance;word-break:keep-all;
+}
+.hero h1 em{font-style:normal;color:var(--gold-soft)}
+.hero-sub{max-width:64ch;margin:0;color:var(--cream-mute);font-size:14.5px;line-height:1.68}
+.hero-facts{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:4px}
+.fact{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--cream-dim);
+  padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(251,246,236,.045);
+}
+.fact::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold-soft)}
+
+/* ---------------- Grid & Cards ---------------- */
+.menu-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,1.8vw,22px);
+  padding-bottom:clamp(8px,1.1vw,12px);
+}
+.dish-card{
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  border-radius:var(--r-card);overflow:hidden;isolation:isolate;
+  border:1px solid var(--line);
+  background:
+    linear-gradient(176deg, rgba(57,106,80,.52) 0%, rgba(24,56,41,.80) 44%, rgba(11,29,22,.96) 100%);
+  box-shadow:0 34px 62px -36px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.09);
+  transition:border-color .35s ease, box-shadow .35s ease;
+}
+.dish-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:linear-gradient(180deg, rgba(255,255,255,.06) 0%, transparent 18%);
+}
+.dish-card:hover,.dish-card.is-active{
+  border-color:rgba(231,206,154,.42);
+  box-shadow:0 42px 76px -36px rgba(0,0,0,.95), 0 0 0 1px rgba(231,206,154,.08), 0 0 48px -18px var(--accent-soft), inset 0 1px 0 rgba(255,255,255,.13);
+}
+
+/* 3D Stage */
+.stage{
+  position:relative;display:block;width:100%;height:clamp(234px,22.2vw,282px);
+  perspective:1000px;perspective-origin:50% 44%;
+  cursor:grab;touch-action:pan-y;
+  -webkit-user-select:none;user-select:none;
+  background:transparent;border:0;padding:0;outline-offset:-4px;
+}
+.stage.is-dragging{cursor:grabbing}
+.stage-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(62% 58% at 50% 46%, var(--accent-soft, rgba(231,206,154,.3)) 0%, transparent 72%),
+    radial-gradient(90% 52% at 50% 112%, rgba(0,0,0,.6) 0%, transparent 70%);
+}
+.stage-floor{
+  position:absolute;left:14%;right:14%;bottom:9px;height:22px;pointer-events:none;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,.6) 0%, transparent 70%);
+  filter:blur(3px);z-index:0;
+}
+.tilt{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  will-change:transform;
+}
+.l{position:absolute;left:50%;top:50%;pointer-events:none;transform-style:preserve-3d}
+.l-ambient{width:94%;transform:translate(-50%,-50%) translateZ(-84px) scale(1.28);opacity:.62;mix-blend-mode:screen}
+.l-ambient img{width:100%;height:auto;filter:blur(16px) saturate(1.25);-webkit-mask-image:radial-gradient(closest-side, #000 28%, transparent 80%);mask-image:radial-gradient(closest-side, #000 28%, transparent 80%)}
+.l-shadow{width:74%;top:auto;bottom:10px;transform:translateX(-50%) translateZ(-56px);opacity:.92}
+.l-shadow img{width:100%;height:auto}
+.l-dish{width:var(--fit,80%);transform:translate(-50%,-57%) translateZ(44px)}
+.l-dish img{width:100%;height:auto;filter:drop-shadow(0 16px 18px rgba(0,0,0,.32))}
+.l-gloss{
+  left:0;top:0;width:100%;height:100%;transform:translateZ(68px);border-radius:var(--r-card) var(--r-card) 0 0;
+  background:radial-gradient(46% 42% at var(--mx,50%) var(--my,32%), rgba(255,250,236,.34) 0%, rgba(255,250,236,.08) 38%, transparent 70%);
+  mix-blend-mode:screen;opacity:var(--glare,0);pointer-events:none;
+}
+.l-beam{
+  left:0;top:0;width:100%;height:100%;transform:translateZ(58px);border-radius:var(--r-card) var(--r-card) 0 0;
+  background:linear-gradient(116deg, transparent 32%, rgba(255,250,236,.07) 45%, transparent 58%);
+  mix-blend-mode:screen;pointer-events:none;
+}
+.dust{
+  position:absolute;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle, #FFF6DC 0%, rgba(231,206,154,.55) 36%, transparent 72%);
+  opacity:.65;filter:blur(.3px);animation:drift 7s ease-in-out infinite;
+}
+.d1{width:8px;height:8px;left:15%;top:26%;transform:translateZ(80px);animation-delay:-1.2s}
+.d2{width:5px;height:5px;left:81%;top:21%;transform:translateZ(98px);animation-delay:-3.4s}
+.d3{width:4px;height:4px;left:75%;top:72%;transform:translateZ(74px);animation-delay:-5.1s}
+.d4{width:6px;height:6px;left:20%;top:70%;transform:translateZ(88px);animation-delay:-2.3s}
+@keyframes drift{0%,100%{translate:0 0;opacity:.3}50%{translate:0 -7px;opacity:.85}}
+
+.stage-chip{
+  position:absolute;left:14px;top:14px;z-index:2;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 11px 6px 9px;border-radius:999px;
+  font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);
+  background:rgba(8,24,18,.58);border:1px solid rgba(231,206,154,.28);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transform:translateZ(76px);box-shadow:0 8px 20px rgba(0,0,0,.35);pointer-events:none;
+}
+.stage-chip b{
+  display:inline-grid;place-items:center;min-width:22px;height:20px;border-radius:999px;
+  background:linear-gradient(180deg,var(--gold-bright),#D4AC5E);color:#10241B;
+  font-family:var(--display);font-size:12px;letter-spacing:0;font-weight:700;
+}
+.stage-hint{
+  position:absolute;left:50%;bottom:7px;z-index:2;white-space:nowrap;pointer-events:none;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 11px;border-radius:999px;font-size:10.5px;letter-spacing:.04em;color:var(--cream-mute);
+  background:rgba(8,24,18,.46);border:1px solid rgba(231,206,154,.16);
+  transform:translateX(-50%) translateZ(54px);
+}
+.stage-hint::before{
+  content:"";width:11px;height:11px;border-radius:50%;
+  border:1px solid var(--gold-soft);box-shadow:inset 0 0 0 2px rgba(231,206,154,.22);
+}
+
+/* Card body */
+.card-body{position:relative;z-index:2;display:flex;flex-direction:column;flex:1;padding:13px 20px 16px}
+.card-meta{display:flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+.card-meta .num{font-family:var(--display);font-size:21px;font-weight:600;line-height:1;letter-spacing:0;color:var(--gold)}
+.card-meta .cat{color:var(--cream-mute);font-weight:600}
+.card-meta .serves{
+  margin-left:auto;border:1px solid rgba(231,206,154,.26);border-radius:999px;padding:3px 9px;
+  color:var(--cream-dim);letter-spacing:.04em;font-size:10.5px;text-transform:none;font-weight:600;
+}
+.card-meta .serves[data-empty="1"]{display:none}
+.dish-name{
+  font-family:var(--display);font-weight:600;font-size:clamp(21px,1.85vw,24.5px);line-height:1.24;
+  letter-spacing:-.01em;color:var(--cream);margin:9px 0 2px;
+}
+.dish-alt{
+  font-family:var(--display);font-style:italic;font-size:14px;letter-spacing:.01em;
+  color:var(--cream-mute);margin:0 0 9px;line-height:1.3;
+}
+.dish-tag{
+  margin:0 0 12px;font-size:12.5px;line-height:1.62;color:rgba(251,246,236,.80);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.24em;
+}
+.price-row{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+  margin-top:auto;padding-top:12px;border-top:1px solid rgba(231,206,154,.15);
+}
+.price{margin:0;font-family:var(--display);font-weight:600;font-size:27px;line-height:1;letter-spacing:.005em;color:var(--cream);white-space:nowrap}
+.price small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--cream-mute);margin-left:3px;letter-spacing:0}
+.price small:empty{display:none}
+.set-price{margin:0;text-align:right;font-size:10.5px;line-height:1.35;color:var(--cream-mute);letter-spacing:.02em}
+.set-price .set-label{display:block;white-space:nowrap}
+.set-price b{display:block;font-family:var(--display);font-size:16px;font-weight:600;color:var(--gold-soft);letter-spacing:.01em;margin-top:1px;white-space:nowrap}
+.card-cta{
+  margin-top:11px;width:100%;height:40px;border-radius:13px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid rgba(231,206,154,.32);color:var(--gold-soft);
+  background:linear-gradient(180deg, rgba(231,206,154,.15), rgba(231,206,154,.04));
+  font:600 12.5px/1 var(--sans);letter-spacing:.03em;
+  transition:background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.card-cta .arr{transition:transform .25s ease;font-family:var(--sans)}
+.card-cta:hover{background:linear-gradient(180deg,var(--gold-bright),#D4AC5E);color:#10241B;border-color:transparent}
+.card-cta:hover .arr{transform:translateX(3px)}
+
+/* ---------------- Guide strip ---------------- */
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:20px}
+.guide-item{
+  display:flex;align-items:center;gap:11px;padding:9px 13px;border-radius:16px;
+  border:1px solid var(--line);background:rgba(251,246,236,.035);
+}
+.g-ico{
+  flex:none;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;
+  font-family:var(--display);font-size:16px;line-height:1;color:var(--gold-soft);
+  border:1px solid rgba(231,206,154,.3);
+  background:radial-gradient(circle at 30% 22%, rgba(231,206,154,.26), transparent 72%);
+}
+.guide-item b{display:block;font-size:12px;font-weight:700;color:var(--cream);letter-spacing:.01em}
+.guide-item span{display:block;font-size:11px;line-height:1.46;color:var(--cream-mute);margin-top:1px}
+
+/* ---------------- Footer ---------------- */
+.site-foot{
+  border-top:1px solid var(--line);padding:18px 0 30px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--cream-mute);
+}
+.foot-brand{display:inline-flex;align-items:center;gap:10px;flex:none}
+.foot-brand img{height:18px;width:auto}
+.foot-brand span{font-family:var(--display);letter-spacing:.22em;font-size:11px;color:var(--gold-soft)}
+.foot-notes{display:flex;flex-direction:column;gap:2px;align-items:flex-end;text-align:right}
+.foot-notes p{margin:0}
+.foot-home a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(231,206,154,.35);padding-bottom:1px;transition:color .2s,border-color .2s}
+.foot-home a:hover,.foot-home a:focus-visible{color:var(--gold-bright);border-color:var(--gold-bright);outline:none}
+
+/* ---------------- Modal ---------------- */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px}
+.modal[hidden]{display:none}
+.modal-backdrop{
+  position:absolute;inset:0;background:rgba(3,11,8,.72);
+  -webkit-backdrop-filter:blur(14px) saturate(.9);backdrop-filter:blur(14px) saturate(.9);
+  opacity:0;transition:opacity .28s ease;
+}
+.modal.is-open .modal-backdrop{opacity:1}
+.modal-panel{
+  position:relative;display:grid;grid-template-columns:1.02fr .98fr;
+  width:min(1120px,100%);height:min(760px,calc(100vh - 48px));max-height:calc(100vh - 48px);
+  border-radius:28px;overflow:hidden;border:1px solid rgba(231,206,154,.24);
+  background:linear-gradient(165deg,#153B2B 0%, #0E2A1F 46%, #081B13 100%);
+  box-shadow:0 60px 130px -40px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.09);
+  transform:translateY(16px) scale(.975);opacity:0;
+  transition:transform .34s cubic-bezier(.2,.8,.2,1), opacity .28s ease;
+}
+.modal.is-open .modal-panel{transform:none;opacity:1}
+
+/* Viewer column */
+.viewer{
+  position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
+  background:
+    radial-gradient(72% 62% at 50% 44%, var(--accent-soft, rgba(231,206,154,.22)) 0%, transparent 68%),
+    radial-gradient(120% 90% at 50% 118%, rgba(0,0,0,.62) 0%, transparent 62%),
+    #0A1F17;
+}
+.viewer-stage{
+  position:relative;flex:1;min-height:0;perspective:1200px;perspective-origin:50% 46%;
+  touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;outline-offset:-4px;
+}
+.viewer-stage.is-dragging{cursor:grabbing}
+.v-scene{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transform:rotateX(var(--vrx,0deg)) rotateY(var(--vry,0deg));
+  will-change:transform;
+}
+.v-l{position:absolute;left:50%;top:50%;pointer-events:none;transform-style:preserve-3d}
+.v-ambient{width:104%;transform:translate(-50%,-50%) translateZ(-150px) scale(1.32);opacity:.7;mix-blend-mode:screen}
+.v-ambient img{width:100%;height:auto;filter:blur(26px) saturate(1.3);-webkit-mask-image:radial-gradient(closest-side, #000 22%, transparent 76%);mask-image:radial-gradient(closest-side, #000 22%, transparent 76%)}
+.v-ring{
+  width:64%;aspect-ratio:1/.32;top:auto;bottom:15%;
+  transform:translate(-50%,50%) translateZ(-62px);border-radius:50%;
+  border:1px solid rgba(231,206,154,.34);
+  background:radial-gradient(closest-side, rgba(231,206,154,.18) 0%, rgba(231,206,154,.04) 58%, transparent 72%);
+  box-shadow:0 0 40px rgba(231,206,154,.10), inset 0 0 26px rgba(231,206,154,.06);
+}
+.v-shadow{width:72%;top:auto;bottom:13%;transform:translateX(-50%) translateY(50%) translateZ(-54px);opacity:.95}
+.v-shadow img{width:100%;height:auto}
+.v-dish{width:var(--vfit,80%);transform:translate(-50%,-54%) translateZ(30px)}
+.v-dish img{width:100%;height:auto;filter:drop-shadow(0 28px 34px rgba(0,0,0,.46))}
+.v-fill{left:0;top:0;width:100%;height:100%;pointer-events:none}
+.v-gloss{
+  transform:translateZ(70px);opacity:.9;
+  background:radial-gradient(40% 36% at var(--vmx,42%) var(--vmy,28%), rgba(255,250,236,.20) 0%, transparent 70%);
+  mix-blend-mode:screen;
+}
+.v-beam{
+  transform:translateZ(62px);
+  background:linear-gradient(114deg, transparent 30%, rgba(255,250,236,.07) 44%, transparent 57%);
+  mix-blend-mode:screen;
+}
+.v-dust{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#FFF6DC 0%, rgba(231,206,154,.55) 36%, transparent 72%);opacity:.65;animation:drift 8s ease-in-out infinite}
+.vd1{width:10px;height:10px;left:16%;top:24%;transform:translateZ(96px);animation-delay:-1.4s}
+.vd2{width:6px;height:6px;left:80%;top:20%;transform:translateZ(112px);animation-delay:-3.8s}
+.vd3{width:5px;height:5px;left:74%;top:74%;transform:translateZ(88px);animation-delay:-5.6s}
+.vd4{width:7px;height:7px;left:20%;top:72%;transform:translateZ(104px);animation-delay:-2.6s}
+.v-chip{
+  position:absolute;left:22px;top:20px;transform:translateZ(84px);pointer-events:none;
+  display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;
+  font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);
+  background:rgba(8,24,18,.58);border:1px solid rgba(231,206,154,.28);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+.v-chip b{display:inline-grid;place-items:center;min-width:22px;height:20px;border-radius:999px;background:linear-gradient(180deg,var(--gold-bright),#D4AC5E);color:#10241B;font-family:var(--display);font-size:12px;letter-spacing:0;font-weight:700}
+.viewer-bar{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 18px 16px;border-top:1px solid rgba(231,206,154,.12);
+  background:linear-gradient(180deg, transparent, rgba(4,13,9,.42));
+}
+.viewer-hint{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--cream-mute);letter-spacing:.02em;line-height:1.4}
+.viewer-hint::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;border:1px solid var(--gold-soft);box-shadow:inset 0 0 0 2px rgba(231,206,154,.22)}
+.viewer-actions{display:flex;align-items:center;gap:8px;flex:none}
+.lang-switch--modal{background:rgba(8,24,18,.55)}
+.lang-switch--modal button{padding:8px 11px;font-size:11px}
+.btn-ghost{
+  appearance:none;flex:none;border:1px solid rgba(231,206,154,.28);background:rgba(9,26,19,.5);color:var(--cream-dim);
+  font:600 11.5px/1 var(--sans);letter-spacing:.03em;padding:9px 13px;border-radius:11px;cursor:pointer;
+  transition:border-color .22s ease,color .22s ease,background .22s ease;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft);background:rgba(231,206,154,.1)}
+
+/* Info column */
+.info{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding:32px 34px 24px;overflow:auto;overscroll-behavior:contain}
+.info::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(231,206,154,.22) 18%,rgba(231,206,154,.22) 82%,transparent);pointer-events:none}
+.modal-close-wrap{position:absolute;top:16px;right:16px;z-index:7}
+.modal-close{
+  width:40px;height:40px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(231,206,154,.3);background:rgba(9,26,19,.62);color:var(--cream);
+  display:grid;place-items:center;transition:background .22s ease,color .22s ease;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.modal-close:hover{background:linear-gradient(180deg,var(--gold-bright),#D4AC5E);color:#10241B;border-color:transparent}
+.modal-close span{display:block;font-size:20px;line-height:1;margin-top:-2px}
+.m-eyebrow{display:flex;align-items:center;gap:9px;margin:0;padding-right:50px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft)}
+.m-eyebrow .num{font-family:var(--display);font-size:20px;letter-spacing:0;color:var(--gold);line-height:1}
+.m-eyebrow .dot{width:3px;height:3px;border-radius:50%;background:var(--cream-mute);opacity:.6}
+.m-eyebrow .cat{color:var(--cream-mute)}
+.m-name{font-family:var(--display);font-weight:600;font-size:clamp(1.65rem,2.5vw,2.25rem);line-height:1.18;letter-spacing:-.012em;margin:11px 0 4px;color:var(--cream)}
+.m-alt{font-family:var(--display);font-style:italic;font-size:1.02rem;color:var(--cream-mute);margin:0 0 14px;letter-spacing:.01em}
+.m-desc{margin:0 0 15px;font-size:14px;line-height:1.78;color:rgba(251,246,236,.87)}
+.m-price{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:14px 16px;border-radius:17px;margin-bottom:12px;
+  border:1px solid rgba(231,206,154,.22);
+  background:linear-gradient(180deg, rgba(231,206,154,.13), rgba(231,206,154,.035));
+}
+.m-price .big{font-family:var(--display);font-weight:600;font-size:2rem;line-height:1;color:var(--cream);white-space:nowrap}
+.m-price .big small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--cream-mute);margin-left:3px}
+.m-price .big small:empty{display:none}
+.m-price .set{font-size:11.5px;line-height:1.4;color:var(--cream-mute);letter-spacing:.01em}
+.m-price .set span{display:block;white-space:nowrap}
+.m-price .set b{display:block;font-family:var(--display);font-size:1.14rem;font-weight:600;color:var(--gold-soft);white-space:nowrap;margin-top:1px}
+.m-price .serves{margin-left:auto;font-size:10.5px;font-weight:600;letter-spacing:.06em;border:1px solid rgba(231,206,154,.3);border-radius:999px;padding:5px 10px;color:var(--cream-dim);white-space:nowrap}
+.m-price .serves[data-empty="1"]{display:none}
+.m-notes{list-style:none;margin:0 0 15px;padding:0;display:flex;flex-direction:column;gap:5px}
+.m-notes li{position:relative;padding-left:14px;font-size:11.5px;line-height:1.56;color:var(--cream-mute)}
+.m-notes li::before{content:"";position:absolute;left:2px;top:.64em;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.m-tabs{align-self:flex-start;display:inline-flex;gap:4px;padding:4px;margin-bottom:13px;border-radius:999px;background:rgba(8,24,18,.55);border:1px solid rgba(231,206,154,.18)}
+.m-tab{
+  appearance:none;border:0;background:transparent;color:var(--cream-mute);cursor:pointer;
+  font:600 12.5px/1 var(--sans);letter-spacing:.02em;padding:9px 17px;border-radius:999px;
+  transition:background .22s ease,color .22s ease;
+}
+.m-tab:hover{color:var(--cream)}
+.m-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold-bright),#D4AC5E);color:#10241B}
+.m-panel[hidden]{display:none}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{
+  font-size:12.5px;line-height:1.3;padding:7px 12px;border-radius:999px;
+  background:rgba(251,246,236,.06);border:1px solid rgba(251,246,236,.13);color:var(--cream-dim);
+}
+.chips.allergen li{
+  display:inline-flex;align-items:center;gap:6px;
+  border-color:rgba(217,122,82,.42);background:rgba(217,122,82,.11);color:#F8DDCD;
+}
+.chips.allergen li::before{
+  content:"!";display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;
+  background:var(--danger);color:#1E0E08;font-size:10px;font-weight:800;line-height:1;flex:none;
+}
+.m-foot{margin:12px 0 0;font-size:11px;line-height:1.6;color:var(--cream-mute)}
+.m-nav{
+  margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid rgba(231,206,154,.14);
+}
+.m-nav button{
+  appearance:none;border:1px solid rgba(231,206,154,.25);background:transparent;color:var(--cream-dim);
+  font:600 11.5px/1 var(--sans);letter-spacing:.02em;padding:10px 13px;border-radius:11px;cursor:pointer;
+  transition:border-color .22s ease,color .22s ease,background .22s ease;
+}
+.m-nav button:hover{border-color:var(--gold);color:var(--gold-soft);background:rgba(231,206,154,.08)}
+.m-count{font-family:var(--display);font-size:14px;letter-spacing:.12em;color:var(--cream-mute);white-space:nowrap}
+.m-count b{color:var(--gold-soft);font-weight:600}
+
+body.modal-open{overflow:hidden}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width:1024px){
+  .head-pill{display:none}
+  .hero-facts{display:none}
+}
+@media (max-width:960px){
+  .menu-grid{grid-template-columns:minmax(0,560px);justify-content:center}
+  .stage{height:min(72vw,300px)}
+  .guide{grid-template-columns:1fr}
+  .foot-notes{align-items:flex-start;text-align:left}
+}
+@media (max-width:880px){
+  .modal{padding:0}
+  .modal-panel{
+    display:block;width:100%;height:100%;max-height:none;border-radius:0;border:0;
+    overflow-y:auto;overscroll-behavior:contain;
+  }
+  .viewer{display:block;overflow:hidden}
+  .viewer-stage{height:min(48vh,400px)}
+  .viewer-bar{padding:10px 16px 12px}
+  .info{overflow:visible;padding:22px 20px 26px}
+  .info::before{display:none}
+  .modal-close-wrap{
+    position:sticky;top:0;z-index:8;height:52px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 12px 0 18px;background:rgba(6,20,14,.78);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(231,206,154,.12);
+  }
+  .modal-close-wrap::before{
+    content:"3D VIEW";font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--gold-soft);
+  }
+  .modal-close{width:36px;height:36px;background:rgba(8,24,18,.7)}
+  .v-chip{display:none}
+  .m-nav{position:sticky;bottom:0;background:linear-gradient(180deg, rgba(8,27,19,0), #081B13 36%);padding-bottom:12px}
+  .m-tab{padding:9px 15px}
+  .m-price .big{font-size:1.8rem}
+}
+@media (max-width:480px){
+  .site-head{min-height:56px}
+  .brand img{height:21px}
+  .hero{padding-top:12px}
+  .hero.wrap{padding-left:18px;padding-right:18px}
+  .hero h1{font-size:clamp(1.6rem,7.4vw,1.95rem)}
+  .hero-sub{font-size:13px}
+  .card-body{padding:13px 17px 16px}
+  .dish-name{font-size:21px}
+  .stage-chip{left:12px;top:12px}
+  .foot-brand img{height:16px}
+  .v-chip{left:16px;top:16px}
+  .m-name{font-size:1.6rem}
+}
+@media (max-width:560px){
+  .viewer-bar{flex-wrap:wrap;justify-content:center;row-gap:8px}
+  .viewer-actions{order:1;width:100%;justify-content:space-between}
+  .viewer-hint{order:2;width:100%;justify-content:center;text-align:center}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+  .dust,.v-dust{animation:none;opacity:.5}
+}
+</style>
+</head>
+<body>
+<div id="page">
+
+<header class="site-head wrap">
+  <a class="brand" href="#menu" aria-label="브런치나인 3D 시그니처 메뉴">
+    <img src="assets/wordmark-brunch9-cream.png" width="644" height="118" alt="브런치나인">
+  </a>
+  <div class="head-meta">
+    <span class="head-pill" data-i18n="headPill">3D 시그니처 · 시범 적용</span>
+    <div class="lang-switch" role="group" aria-label="언어 선택 / Language" data-i18n-attr="aria-label:langAria">
+      <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="menu">
+  <section class="hero wrap" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="eyebrow">BRUNCH NINE · 3D DIGITAL MENU</p>
+      <h1 id="heroTitle" data-i18n="h1">접시 위의 입체감을, 화면에서.</h1>
+      <p class="hero-sub" data-i18n="heroSub">대표 메뉴 3종을 실사 사진 그대로, 깊이 있는 3D 레이어로 담았습니다. 카드를 기울이거나 눌러 한 접시씩 돌려 보세요.</p>
+    </div>
+    <div class="hero-facts" aria-hidden="true">
+      <span class="fact" data-i18n="fact1">정품 실사 사진</span>
+      <span class="fact" data-i18n="fact2">3D 레이어 뷰어</span>
+      <span class="fact" data-i18n="fact3">KO · EN 전환</span>
+    </div>
+  </section>
+
+  <section class="menu-grid wrap" aria-label="시그니처 메뉴 3종" data-i18n-attr="aria-label:gridAria">
+
+    <!-- 01 크렘 브릴레 프렌치 토스트 -->
+    <article class="dish-card" data-index="0" style="--accent:#E7A85C;--accent-soft:rgba(231,168,92,.32);--fit:84%;--vfit:82%">
+      <div class="stage" data-stage="0" role="button" tabindex="0" aria-label="크렘 브릴레 프렌치 토스트 3D 보기 — 기울이거나 눌러서 확대">
+        <div class="stage-bg" aria-hidden="true"></div>
+        <div class="stage-floor" aria-hidden="true"></div>
+        <div class="tilt">
+          <div class="l l-ambient"><img src="assets/creme-brulee-french-toast-ambient.webp" width="96" height="73" alt="" aria-hidden="true"></div>
+          <div class="l l-shadow"><img src="assets/creme-brulee-french-toast-shadow.webp" width="360" height="275" alt="" aria-hidden="true"></div>
+          <div class="l l-dish">
+            <img src="assets/creme-brulee-french-toast.webp"
+                 srcset="assets/creme-brulee-french-toast-640.webp 640w, assets/creme-brulee-french-toast.webp 1000w"
+                 sizes="(max-width: 960px) 84vw, 340px"
+                 width="1000" height="765" fetchpriority="high" decoding="async"
+                 alt="크렘 브릴레 프렌치 토스트 — 토치한 크렘 브릴레 크림과 바나나 브륄레, 계절 과일을 곁들인 브런치나인 대표 프렌치 토스트">
+          </div>
+          <div class="l l-gloss" aria-hidden="true"></div>
+          <div class="l l-beam" aria-hidden="true"></div>
+          <span class="dust d1" aria-hidden="true"></span>
+          <span class="dust d2" aria-hidden="true"></span>
+          <span class="dust d3" aria-hidden="true"></span>
+          <span class="dust d4" aria-hidden="true"></span>
+          <span class="stage-chip" aria-hidden="true"><b>01</b> BRUNCH PLATTER</span>
+          <span class="stage-hint" data-i18n="stageHint">드래그해서 기울이기</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="num">01</span>
+          <span class="cat" data-field="cat">브런치 플래터</span>
+          <span class="serves" data-field="serves">1인</span>
+        </div>
+        <h2 class="dish-name" data-field="name">크렘 브릴레 프렌치 토스트</h2>
+        <p class="dish-alt" data-field="alt">Crème Brûlée French Toast</p>
+        <p class="dish-tag" data-field="tagline">직접 만든 크렘 브릴레 크림에 설탕을 토치해 바삭하게. 계절 과일을 곁들인 디저트 토스트.</p>
+        <div class="price-row">
+          <p class="price"><span data-field="price">21,900</span><small data-field="unit">원</small></p>
+          <p class="set-price">
+            <span class="set-label" data-field="setLabel">SET · 음료 1잔</span>
+            <b data-field="setValue">25,900원</b>
+          </p>
+        </div>
+        <button type="button" class="card-cta" data-open="0" aria-label="크렘 브릴레 프렌치 토스트 3D로 자세히 보기">
+          <span data-i18n="cta">3D로 자세히 보기</span><span class="arr" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- 02 베이컨 크림 뇨끼 -->
+    <article class="dish-card" data-index="1" style="--accent:#E9D3A0;--accent-soft:rgba(233,211,160,.28);--fit:74%;--vfit:72%">
+      <div class="stage" data-stage="1" role="button" tabindex="0" aria-label="베이컨 크림 뇨끼 3D 보기 — 기울이거나 눌러서 확대">
+        <div class="stage-bg" aria-hidden="true"></div>
+        <div class="stage-floor" aria-hidden="true"></div>
+        <div class="tilt">
+          <div class="l l-ambient"><img src="assets/bacon-cream-gnocchi-ambient.webp" width="96" height="89" alt="" aria-hidden="true"></div>
+          <div class="l l-shadow"><img src="assets/bacon-cream-gnocchi-shadow.webp" width="360" height="335" alt="" aria-hidden="true"></div>
+          <div class="l l-dish">
+            <img src="assets/bacon-cream-gnocchi.webp"
+                 srcset="assets/bacon-cream-gnocchi-640.webp 640w, assets/bacon-cream-gnocchi.webp 1000w"
+                 sizes="(max-width: 960px) 74vw, 300px"
+                 width="1000" height="931" loading="lazy" decoding="async"
+                 alt="베이컨 크림 뇨끼 — 베이컨과 크림 소스, 관자, 구운 새우 2마리를 곁들인 브런치나인 뇨끼">
+          </div>
+          <div class="l l-gloss" aria-hidden="true"></div>
+          <div class="l l-beam" aria-hidden="true"></div>
+          <span class="dust d1" aria-hidden="true"></span>
+          <span class="dust d2" aria-hidden="true"></span>
+          <span class="dust d3" aria-hidden="true"></span>
+          <span class="dust d4" aria-hidden="true"></span>
+          <span class="stage-chip" aria-hidden="true"><b>02</b> GNOCCHI</span>
+          <span class="stage-hint" data-i18n="stageHint">드래그해서 기울이기</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="num">02</span>
+          <span class="cat" data-field="cat">뇨끼</span>
+          <span class="serves" data-field="serves" data-empty="1"></span>
+        </div>
+        <h2 class="dish-name" data-field="name">베이컨 크림 뇨끼</h2>
+        <p class="dish-alt" data-field="alt">Bacon Cream Gnocchi</p>
+        <p class="dish-tag" data-field="tagline">베이컨의 짭조름함과 부드러운 크림 소스. 관자와 구운 새우를 곁들인 뇨끼.</p>
+        <div class="price-row">
+          <p class="price"><span data-field="price">20,900</span><small data-field="unit">원</small></p>
+          <p class="set-price">
+            <span class="set-label" data-field="setLabel">런치 세트 11:00~14:00</span>
+            <b data-field="setValue">+2,600원</b>
+          </p>
+        </div>
+        <button type="button" class="card-cta" data-open="1" aria-label="베이컨 크림 뇨끼 3D로 자세히 보기">
+          <span data-i18n="cta">3D로 자세히 보기</span><span class="arr" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- 03 스파이시 로제 크림 -->
+    <article class="dish-card" data-index="2" style="--accent:#F08D6E;--accent-soft:rgba(240,141,110,.30);--fit:78%;--vfit:76%">
+      <div class="stage" data-stage="2" role="button" tabindex="0" aria-label="스파이시 로제 크림 3D 보기 — 기울이거나 눌러서 확대">
+        <div class="stage-bg" aria-hidden="true"></div>
+        <div class="stage-floor" aria-hidden="true"></div>
+        <div class="tilt">
+          <div class="l l-ambient"><img src="assets/spicy-rose-linguine-ambient.webp" width="96" height="83" alt="" aria-hidden="true"></div>
+          <div class="l l-shadow"><img src="assets/spicy-rose-linguine-shadow.webp" width="360" height="310" alt="" aria-hidden="true"></div>
+          <div class="l l-dish">
+            <img src="assets/spicy-rose-linguine.webp"
+                 srcset="assets/spicy-rose-linguine-640.webp 640w, assets/spicy-rose-linguine.webp 1000w"
+                 sizes="(max-width: 960px) 78vw, 312px"
+                 width="1000" height="860" loading="lazy" decoding="async"
+                 alt="스파이시 로제 크림 — 토마토와 크림 로제 소스에 구운 새우 2마리를 올린 브런치나인 링귀니 파스타">
+          </div>
+          <div class="l l-gloss" aria-hidden="true"></div>
+          <div class="l l-beam" aria-hidden="true"></div>
+          <span class="dust d1" aria-hidden="true"></span>
+          <span class="dust d2" aria-hidden="true"></span>
+          <span class="dust d3" aria-hidden="true"></span>
+          <span class="dust d4" aria-hidden="true"></span>
+          <span class="stage-chip" aria-hidden="true"><b>03</b> PASTA</span>
+          <span class="stage-hint" data-i18n="stageHint">드래그해서 기울이기</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="num">03</span>
+          <span class="cat" data-field="cat">파스타</span>
+          <span class="serves" data-field="serves" data-empty="1"></span>
+        </div>
+        <h2 class="dish-name" data-field="name">스파이시 로제 크림</h2>
+        <p class="dish-alt" data-field="alt">Spicy Rosé Cream Linguine</p>
+        <p class="dish-tag" data-field="tagline">토마토와 크림을 베이스로 매콤하게. 구운 새우를 곁들인 로제 크림 링귀니.</p>
+        <div class="price-row">
+          <p class="price"><span data-field="price">18,900</span><small data-field="unit">원</small></p>
+          <p class="set-price">
+            <span class="set-label" data-field="setLabel">런치 세트 11:00~14:00</span>
+            <b data-field="setValue">+2,600원</b>
+          </p>
+        </div>
+        <button type="button" class="card-cta" data-open="2" aria-label="스파이시 로제 크림 3D로 자세히 보기">
+          <span data-i18n="cta">3D로 자세히 보기</span><span class="arr" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="guide wrap" aria-label="3D 메뉴판 사용법" data-i18n-attr="aria-label:guideAria">
+    <div class="guide-item">
+      <span class="g-ico" aria-hidden="true">↔</span>
+      <div>
+        <b data-i18n="g1t">기울여 보기</b>
+        <span data-i18n="g1d">마우스를 올리거나 손가락으로 드래그하면 카드가 빛과 함께 기울어집니다.</span>
+      </div>
+    </div>
+    <div class="guide-item">
+      <span class="g-ico" aria-hidden="true">⟳</span>
+      <div>
+        <b data-i18n="g2t">접시 돌려 보기</b>
+        <span data-i18n="g2d">카드를 눌러 3D 뷰어를 열고, 좌우로 드래그해 접시를 돌려 보세요.</span>
+      </div>
+    </div>
+    <div class="guide-item">
+      <span class="g-ico" aria-hidden="true">Aa</span>
+      <div>
+        <b data-i18n="g3t">원재료 · 알레르기</b>
+        <span data-i18n="g3d">상세 화면에서 원재료와 알레르기 정보를 확인하고 KO/EN을 전환합니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot wrap">
+    <div class="foot-brand">
+      <img src="assets/wordmark-brunch9-cream.png" width="644" height="118" alt="브런치나인">
+      <span>BRUNCH NINE</span>
+    </div>
+    <div class="foot-notes">
+      <p data-i18n="footNote3">브런치나인 · 오픈 10:00 · 마감 21:00 · 마지막 주문 20:00</p>
+      <p data-i18n="footNote1">가격은 매장 기준이며 변동될 수 있습니다.</p>
+      <p data-i18n="footNote2">특정 식재료에 알레르기가 있으신 경우, 주문 전에 직원에게 꼭 말씀해 주세요.</p>
+      <p class="foot-home"><a href="/" data-i18n="footHome">← 브런치나인 홈으로</a></p>
+    </div>
+  </footer>
+</main>
+
+</div><!-- /#page -->
+
+<!-- ============ 3D Detail Modal ============ -->
+<div class="modal" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="mName" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" id="modalPanel">
+    <div class="modal-close-wrap">
+      <button type="button" class="modal-close" id="mClose" aria-label="상세 보기 닫기" data-i18n-attr="aria-label:mCloseAria"><span aria-hidden="true">×</span></button>
+    </div>
+    <div class="viewer">
+      <div class="viewer-stage" id="vStage" tabindex="0" role="application" aria-label="3D 뷰어 — 드래그하거나 방향키로 접시를 회전" data-i18n-attr="aria-label:mViewerAria">
+        <div class="v-scene" id="vScene">
+          <div class="v-l v-ambient"><img id="vAmbient" src="assets/creme-brulee-french-toast-ambient.webp" width="96" height="73" alt="" aria-hidden="true"></div>
+          <div class="v-l v-ring" aria-hidden="true"></div>
+          <div class="v-l v-shadow"><img id="vShadow" src="assets/creme-brulee-french-toast-shadow.webp" width="360" height="275" alt="" aria-hidden="true"></div>
+          <div class="v-l v-dish">
+            <img id="vDishImg" src="assets/creme-brulee-french-toast.webp"
+                 srcset="assets/creme-brulee-french-toast-640.webp 640w, assets/creme-brulee-french-toast.webp 1000w"
+                 sizes="(max-width: 880px) 80vw, 460px" width="1000" height="765" decoding="async"
+                 alt="크렘 브릴레 프렌치 토스트">
+          </div>
+          <div class="v-l v-fill v-gloss" aria-hidden="true"></div>
+          <div class="v-l v-fill v-beam" aria-hidden="true"></div>
+          <span class="v-dust vd1" aria-hidden="true"></span>
+          <span class="v-dust vd2" aria-hidden="true"></span>
+          <span class="v-dust vd3" aria-hidden="true"></span>
+          <span class="v-dust vd4" aria-hidden="true"></span>
+          <span class="v-chip" aria-hidden="true"><b id="vChipNum">01</b> <span data-i18n="mViewerTag">3D VIEW</span></span>
+        </div>
+      </div>
+      <div class="viewer-bar">
+        <span class="viewer-hint" data-i18n="mHint">드래그해서 회전 · 더블클릭 초기화</span>
+        <div class="viewer-actions">
+          <div class="lang-switch lang-switch--modal" role="group" aria-label="언어 선택 / Language" data-i18n-attr="aria-label:langAria">
+            <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="btn-ghost" id="mReset" data-i18n="mReset">뷰 초기화</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="info" id="infoPane">
+      <p class="m-eyebrow">
+        <span class="num" id="mNum">01</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="cat" id="mCat">브런치 플래터</span>
+      </p>
+      <h2 class="m-name" id="mName">크렘 브릴레 프렌치 토스트</h2>
+      <p class="m-alt" id="mAlt">Crème Brûlée French Toast</p>
+      <p class="m-desc" id="mDesc"></p>
+
+      <div class="m-price">
+        <p class="big" style="margin:0"><span id="mPriceNum">21,900</span><small id="mPriceUnit">원</small></p>
+        <p class="set" style="margin:0"><span id="mSetLabel">SET · 음료 1잔</span><b id="mSetValue">25,900원</b></p>
+        <span class="serves" id="mServes">1인</span>
+      </div>
+
+      <ul class="m-notes" id="mNotes"></ul>
+
+      <div class="m-tabs" role="tablist" aria-label="상세 정보" data-i18n-attr="aria-label:tabsAria">
+        <button type="button" class="m-tab" id="tabIngredients" role="tab" aria-selected="true" aria-controls="panelIngredients" data-tab="ingredients" data-i18n="mIngredients">원재료</button>
+        <button type="button" class="m-tab" id="tabAllergens" role="tab" aria-selected="false" aria-controls="panelAllergens" data-tab="allergens" data-i18n="mAllergens">알레르기</button>
+      </div>
+
+      <div class="m-panel" id="panelIngredients" role="tabpanel" aria-labelledby="tabIngredients">
+        <ul class="chips" id="ingList"></ul>
+        <p class="m-foot" data-i18n="mIngFoot">최신 brunch9.kr 메뉴 설명과 조리 안내를 기준으로 정리했습니다.</p>
+      </div>
+      <div class="m-panel" id="panelAllergens" role="tabpanel" aria-labelledby="tabAllergens" hidden>
+        <ul class="chips allergen" id="algList"></ul>
+        <p class="m-foot" data-i18n="mAlgFoot">메뉴 설명과 조리 기준으로 정리한 참고 정보입니다. 교차 접촉이 있을 수 있으니 알레르기가 있으신 경우 주문 전 직원에게 꼭 말씀해 주세요.</p>
+      </div>
+
+      <div class="m-nav">
+        <button type="button" id="mPrev" data-i18n="mPrev">← 이전 메뉴</button>
+        <span class="m-count"><b id="mCountNow">01</b> / 03</span>
+        <button type="button" id="mNext" data-i18n="mNext">다음 메뉴 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Menu",
+  "name": "브런치나인 3D 시그니처 메뉴",
+  "inLanguage": ["ko", "en"],
+  "hasMenuSection": {
+    "@type": "MenuSection",
+    "name": "시그니처",
+    "hasMenuItem": [
+      {
+        "@type": "MenuItem",
+        "name": "크렘 브릴레 프렌치 토스트",
+        "description": "디저트 방식의 프렌치 토스트. 직접 만든 크렘 브릴레 크림에 설탕을 토치해 바삭하게 깨지는 재미를 더했습니다.",
+        "offers": {"@type": "Offer", "price": "21900", "priceCurrency": "KRW"}
+      },
+      {
+        "@type": "MenuItem",
+        "name": "베이컨 크림 뇨끼",
+        "description": "베이컨의 짭조름한 맛과 부드러운 크림 소스가 어우러집니다.",
+        "offers": {"@type": "Offer", "price": "20900", "priceCurrency": "KRW"}
+      },
+      {
+        "@type": "MenuItem",
+        "name": "스파이시 로제 크림",
+        "description": "토마토와 크림을 베이스로 매콤하게 완성한 로제 크림 파스타.",
+        "offers": {"@type": "Offer", "price": "18900", "priceCurrency": "KRW"}
+      }
+    ]
+  }
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     1. 메뉴 데이터 — brunch9.kr 최신 메뉴판(menu-data) 기준
+     ============================================================ */
+  var DISHES = [
+    {
+      slug: 'creme-brulee-french-toast', num: '01', chip: 'BRUNCH PLATTER',
+      w: 1000, h: 765,
+      name: { ko: '크렘 브릴레 프렌치 토스트', en: 'Crème Brûlée French Toast' },
+      cat:  { ko: '브런치 플래터', en: 'Brunch Platter' },
+      tagline: {
+        ko: '직접 만든 크렘 브릴레 크림에 설탕을 토치해 바삭하게. 계절 과일을 곁들인 디저트 토스트.',
+        en: 'Dessert-style French toast with torched crème brûlée cream and seasonal fruit.'
+      },
+      desc: {
+        ko: '디저트 방식의 프렌치 토스트. 직접 만든 크렘 브릴레 크림에 설탕을 토치해 바삭하게 깨지는 재미를 더했습니다. 트러플 콩포트, 레몬커드 크림, 말차버터, 얼그레이 크림, 생크림, 바나나 브륄레와 계절 과일을 곁들입니다.',
+        en: 'Dessert-style French toast with house-made crème brûlée cream, torched sugar for a crisp crackle, served with truffle compote, lemon curd cream, matcha butter, Earl Grey cream, whipped cream, caramelized banana and seasonal fruit.'
+      },
+      alt: {
+        ko: '크렘 브릴레 프렌치 토스트 — 토치한 크렘 브릴레 크림과 바나나 브륄레, 계절 과일을 곁들인 브런치나인 대표 프렌치 토스트',
+        en: 'Crème Brûlée French Toast — Brunch Nine signature French toast with torched crème brûlée cream, caramelized banana and seasonal fruit'
+      },
+      serves: { ko: '1인', en: 'Serves 1' },
+      price: '21,900',
+      setLabel: { ko: 'SET · 음료 1잔', en: 'Set · 1 drink' },
+      setValue: { ko: '25,900원', en: '₩25,900' },
+      notes: [
+        { ko: '음료 선택 · 커피 / 디카페인(+1,000원) · 차: 캐모마일, 자스민, 잉글리쉬 브렉퍼스트, 루이보스, 페퍼민트, 얼그레이',
+          en: 'Drinks · Coffee / decaf (+₩1,000) · Tea: chamomile, jasmine, English Breakfast, rooibos, peppermint, Earl Grey' },
+        { ko: '다른 음료로 변경 시 · 선택한 메뉴 단품 가격 합계에서 1,000원 할인',
+          en: 'Choosing a different drink · ₩1,000 off the combined à la carte price' }
+      ],
+      ingredients: [
+        { ko: '프렌치 토스트 브레드', en: 'French toast bread' },
+        { ko: '직접 만든 크렘 브릴레 크림', en: 'House crème brûlée cream' },
+        { ko: '토치드 슈거', en: 'Torched sugar' },
+        { ko: '바나나 브륄레', en: 'Caramelized banana' },
+        { ko: '계절 과일', en: 'Seasonal fruit' },
+        { ko: '트러플 콩포트', en: 'Truffle compote' },
+        { ko: '레몬커드 크림', en: 'Lemon curd cream' },
+        { ko: '말차버터', en: 'Matcha butter' },
+        { ko: '얼그레이 크림', en: 'Earl Grey cream' },
+        { ko: '생크림', en: 'Whipped cream' }
+      ],
+      allergens: [
+        { ko: '밀 (글루텐)', en: 'Wheat (gluten)' },
+        { ko: '달걀', en: 'Egg' },
+        { ko: '우유', en: 'Milk' }
+      ]
+    },
+    {
+      slug: 'bacon-cream-gnocchi', num: '02', chip: 'GNOCCHI',
+      w: 1000, h: 931,
+      name: { ko: '베이컨 크림 뇨끼', en: 'Bacon Cream Gnocchi' },
+      cat:  { ko: '뇨끼', en: 'Gnocchi' },
+      tagline: {
+        ko: '베이컨의 짭조름함과 부드러운 크림 소스. 관자와 구운 새우를 곁들인 뇨끼.',
+        en: 'Savory bacon in a smooth cream sauce, with scallop and grilled shrimp.'
+      },
+      desc: {
+        ko: '베이컨의 짭조름한 맛과 부드러운 크림 소스가 어우러집니다.',
+        en: 'Savory bacon in a smooth cream sauce.'
+      },
+      alt: {
+        ko: '베이컨 크림 뇨끼 — 베이컨과 크림 소스, 관자, 구운 새우 2마리를 곁들인 브런치나인 뇨끼',
+        en: 'Bacon Cream Gnocchi — Brunch Nine gnocchi with bacon, cream sauce, scallop and two grilled shrimp'
+      },
+      serves: null,
+      price: '20,900',
+      setLabel: { ko: '런치 세트 11:00~14:00', en: 'Lunch set 11:00–14:00' },
+      setValue: { ko: '+2,600원', en: '+₩2,600' },
+      notes: [
+        { ko: '런치 세트 11:00~14:00 · 세트로 변경 시 음료 1잔 +2,600원',
+          en: 'Lunch set 11:00–14:00 · Add one drink for ₩2,600' },
+        { ko: '모든 뇨끼에는 관자를 넣어 조리하고, 구운 새우 2마리와 피클을 함께 제공합니다.',
+          en: 'Every gnocchi is cooked with scallop and comes with two grilled shrimp and pickles.' }
+      ],
+      ingredients: [
+        { ko: '감자 뇨끼', en: 'Potato gnocchi' },
+        { ko: '베이컨', en: 'Bacon' },
+        { ko: '크림 소스', en: 'Cream sauce' },
+        { ko: '관자', en: 'Scallop' },
+        { ko: '구운 새우 2마리', en: 'Two grilled shrimp' },
+        { ko: '피클', en: 'Pickle' }
+      ],
+      allergens: [
+        { ko: '밀 (글루텐)', en: 'Wheat (gluten)' },
+        { ko: '달걀', en: 'Egg' },
+        { ko: '우유', en: 'Milk' },
+        { ko: '새우 (갑각류)', en: 'Shrimp (crustacean)' },
+        { ko: '관자 (조개류)', en: 'Scallop (mollusk)' },
+        { ko: '돼지고기 (베이컨)', en: 'Pork (bacon)' }
+      ]
+    },
+    {
+      slug: 'spicy-rose-linguine', num: '03', chip: 'PASTA',
+      w: 1000, h: 860,
+      name: { ko: '스파이시 로제 크림', en: 'Spicy Rosé Cream Linguine' },
+      cat:  { ko: '파스타', en: 'Pasta' },
+      tagline: {
+        ko: '토마토와 크림을 베이스로 매콤하게. 구운 새우를 곁들인 로제 크림 링귀니.',
+        en: 'Spicy tomato cream linguine with grilled shrimp.'
+      },
+      desc: {
+        ko: '토마토와 크림을 베이스로 매콤하게 완성한 로제 크림 파스타.',
+        en: 'Linguine in a spicy tomato cream sauce.'
+      },
+      alt: {
+        ko: '스파이시 로제 크림 — 토마토와 크림 로제 소스에 구운 새우 2마리를 올린 브런치나인 링귀니 파스타',
+        en: 'Spicy Rosé Cream Linguine — Brunch Nine linguine in spicy tomato cream sauce topped with two grilled shrimp'
+      },
+      serves: null,
+      price: '18,900',
+      setLabel: { ko: '런치 세트 11:00~14:00', en: 'Lunch set 11:00–14:00' },
+      setValue: { ko: '+2,600원', en: '+₩2,600' },
+      notes: [
+        { ko: '런치 세트 11:00~14:00 · 세트로 변경 시 음료 1잔 +2,600원',
+          en: 'Lunch set 11:00–14:00 · Add one drink for ₩2,600' },
+        { ko: '모든 파스타에는 구운 새우 2마리가 올라가고, 바게트 1조각과 피클을 함께 제공합니다.',
+          en: 'Every pasta comes with two grilled shrimp, a slice of baguette and pickles.' }
+      ],
+      ingredients: [
+        { ko: '링귀니', en: 'Linguine' },
+        { ko: '토마토·크림 로제 소스', en: 'Tomato cream rosé sauce' },
+        { ko: '구운 새우 2마리', en: 'Two grilled shrimp' },
+        { ko: '바게트 1조각', en: 'Baguette slice' },
+        { ko: '피클', en: 'Pickle' }
+      ],
+      allergens: [
+        { ko: '밀 (글루텐)', en: 'Wheat (gluten)' },
+        { ko: '우유', en: 'Milk' },
+        { ko: '새우 (갑각류)', en: 'Shrimp (crustacean)' },
+        { ko: '토마토', en: 'Tomato' }
+      ]
+    }
+  ];
+
+  /* ============================================================
+     2. UI 문자열 (KO / EN)
+     ============================================================ */
+  var UI = {
+    ko: {
+      docTitle: '브런치나인 3D 시그니처 메뉴 | BRUNCH NINE',
+      headPill: '3D 시그니처 · 시범 적용',
+      eyebrow: 'BRUNCH NINE · 3D DIGITAL MENU',
+      h1: '접시 위의 입체감을, 화면에서.',
+      heroSub: '대표 메뉴 3종을 실사 사진 그대로, 깊이 있는 3D 레이어로 담았습니다. 카드를 기울이거나 눌러 한 접시씩 돌려 보세요.',
+      fact1: '정품 실사 사진', fact2: '3D 레이어 뷰어', fact3: 'KO · EN 전환',
+      unit: '원',
+      cta: '3D로 자세히 보기',
+      stageHint: '드래그해서 기울이기',
+      g1t: '기울여 보기', g1d: '마우스를 올리거나 손가락으로 드래그하면 카드가 빛과 함께 기울어집니다.',
+      g2t: '접시 돌려 보기', g2d: '카드를 눌러 3D 뷰어를 열고, 좌우로 드래그해 접시를 돌려 보세요.',
+      g3t: '원재료 · 알레르기', g3d: '상세 화면에서 원재료와 알레르기 정보를 확인하고 KO/EN을 전환합니다.',
+      footNote1: '가격은 매장 기준이며 변동될 수 있습니다.',
+      footNote2: '특정 식재료에 알레르기가 있으신 경우, 주문 전에 직원에게 꼭 말씀해 주세요.',
+      footNote3: '브런치나인 · 오픈 10:00 · 마감 21:00 · 마지막 주문 20:00',
+      footHome: '← 브런치나인 홈으로',
+      mIngredients: '원재료', mAllergens: '알레르기',
+      mReset: '뷰 초기화', mHint: '드래그해서 회전 · 더블클릭 초기화',
+      mPrev: '← 이전 메뉴', mNext: '다음 메뉴 →',
+      mCloseAria: '상세 보기 닫기',
+      mViewerAria: '3D 뷰어 — 드래그하거나 방향키로 접시를 회전',
+      mViewerTag: '3D VIEW',
+      mIngFoot: '최신 brunch9.kr 메뉴 설명과 조리 안내를 기준으로 정리했습니다.',
+      mAlgFoot: '메뉴 설명과 조리 기준으로 정리한 참고 정보입니다. 교차 접촉이 있을 수 있으니 알레르기가 있으신 경우 주문 전 직원에게 꼭 말씀해 주세요.',
+      langAria: '언어 선택',
+      gridAria: '시그니처 메뉴 3종',
+      guideAria: '3D 메뉴판 사용법',
+      tabsAria: '상세 정보',
+      ctaAriaSuffix: '3D로 자세히 보기',
+      stageAriaSuffix: '3D 보기 — 기울이거나 눌러서 확대'
+    },
+    en: {
+      docTitle: 'Brunch Nine · 3D Signature Menu',
+      headPill: '3D SIGNATURE · PILOT',
+      eyebrow: 'BRUNCH NINE · 3D DIGITAL MENU',
+      h1: 'Depth on the plate, now on screen.',
+      heroSub: 'Three signature plates, built from the original photography into layered 3D. Tilt a card or press to turn each plate in your hand.',
+      fact1: 'Original photography', fact2: 'Layered 3D viewer', fact3: 'KO · EN switch',
+      unit: '',
+      cta: 'Open 3D view',
+      stageHint: 'Drag to tilt',
+      g1t: 'Tilt', g1d: 'Hover or drag with a finger and the card tilts with a moving highlight.',
+      g2t: 'Turn the plate', g2d: 'Press a card to open the 3D viewer, then drag left and right to turn the plate.',
+      g3t: 'Ingredients · Allergens', g3d: 'Check ingredients and allergens in the detail view and switch KO/EN anytime.',
+      footNote1: 'Prices are as listed in the café and may change.',
+      footNote2: 'If you have a food allergy, please tell our staff before ordering.',
+      footNote3: 'Brunch Nine · Open 10:00 · Close 21:00 · Last orders 20:00',
+      footHome: '← Back to Brunch Nine home',
+      mIngredients: 'Ingredients', mAllergens: 'Allergens',
+      mReset: 'Reset view', mHint: 'Drag to rotate · double-click to reset',
+      mPrev: '← Previous', mNext: 'Next →',
+      mCloseAria: 'Close detail view',
+      mViewerAria: '3D viewer — drag or use arrow keys to rotate the plate',
+      mViewerTag: '3D VIEW',
+      mIngFoot: 'Based on the current brunch9.kr menu description and service notes.',
+      mAlgFoot: 'Reference information based on the menu description and kitchen notes. Cross-contact is possible — please tell our staff before ordering if you have an allergy.',
+      langAria: 'Language',
+      gridAria: 'Three signature dishes',
+      guideAria: 'How to use the 3D menu',
+      tabsAria: 'Detail information',
+      ctaAriaSuffix: 'Open in 3D',
+      stageAriaSuffix: '3D view — tilt or press to zoom'
+    }
+  };
+
+  /* ============================================================
+     3. Helpers & state
+     ============================================================ */
+  var $  = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+  function make(tag, cls, text){ var el = document.createElement(tag); if(cls) el.className = cls; if(text != null) el.textContent = text; return el; }
+
+  // 이미지 경로 접두어 — brunch9.kr 이식 시 이 한 곳(과 HTML의 src/srcset)만 바꾸면 된다.
+  var ASSET_BASE = 'assets/';
+
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang = 'ko';
+  try { var saved = localStorage.getItem('b9-3d-menu-lang'); if(saved === 'ko' || saved === 'en') lang = saved; } catch(e){}
+
+  var pageEl   = $('#page');
+  var modal    = $('#dishModal');
+  var panel    = $('#modalPanel');
+  var vStage   = $('#vStage');
+  var vScene   = $('#vScene');
+  var infoPane = $('#infoPane');
+  var cards    = $$('.dish-card');
+  var stages   = $$('.stage');
+  var langBtns = $$('.lang-switch button');
+
+  var modalOpen = false;
+  var activeDish = 0;
+  var activeTab = 'ingredients';
+  var lastFocus = null;
+  var closeTimer = 0;
+
+  /* ============================================================
+     4. Static i18n + card texts
+     ============================================================ */
+  function dishPriceText(d, l){ return l === 'ko' ? d.price : '₩' + d.price; }
+  function dishUnitText(d, l){ return l === 'ko' ? '원' : ''; }
+
+  function applyStaticLang(){
+    document.documentElement.lang = lang;
+    document.title = UI[lang].docTitle;
+    $$('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if(UI[lang][key] != null) el.textContent = UI[lang][key];
+    });
+    $$('[data-i18n-attr]').forEach(function(el){
+      el.getAttribute('data-i18n-attr').split('|').forEach(function(pair){
+        var parts = pair.split(':');
+        var attr = parts[0], key = parts[1];
+        if(UI[lang][key] != null) el.setAttribute(attr, UI[lang][key]);
+      });
+    });
+    langBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+  }
+
+  function renderCards(){
+    cards.forEach(function(card, i){
+      var d = DISHES[i];
+      $$('[data-field]', card).forEach(function(el){
+        var f = el.getAttribute('data-field');
+        if(f === 'cat') el.textContent = d.cat[lang];
+        else if(f === 'name') el.textContent = d.name[lang];
+        else if(f === 'alt') el.textContent = lang === 'ko' ? d.name.en : d.name.ko;
+        else if(f === 'tagline') el.textContent = d.tagline[lang];
+        else if(f === 'price') el.textContent = dishPriceText(d, lang);
+        else if(f === 'unit') el.textContent = dishUnitText(d, lang);
+        else if(f === 'setLabel') el.textContent = d.setLabel[lang];
+        else if(f === 'setValue') el.textContent = d.setValue[lang];
+        else if(f === 'serves'){
+          if(d.serves){ el.textContent = d.serves[lang]; el.removeAttribute('data-empty'); }
+          else { el.textContent = ''; el.setAttribute('data-empty', '1'); }
+        }
+      });
+      var img = $('.l-dish img', card);
+      if(img) img.alt = d.alt[lang];
+      var stage = $('.stage', card);
+      if(stage) stage.setAttribute('aria-label', d.name[lang] + ' ' + UI[lang].stageAriaSuffix);
+      var cta = $('.card-cta', card);
+      if(cta) cta.setAttribute('aria-label', d.name[lang] + ' ' + UI[lang].ctaAriaSuffix);
+    });
+  }
+
+  function setLang(next){
+    if(next !== 'ko' && next !== 'en') return;
+    lang = next;
+    try { localStorage.setItem('b9-3d-menu-lang', lang); } catch(e){}
+    applyStaticLang();
+    renderCards();
+    if(modalOpen) renderModal();
+  }
+
+  /* ============================================================
+     5. Card 3D tilt (pointer / touch drag)
+     ============================================================ */
+  var MAX_RX = 13, MAX_RY = 16;
+  function setupStage(stage, index){
+    var st = { tx:0, ty:0, x:0, y:0, mx:50, my:32, tmx:50, tmy:32, glare:0, tglare:0,
+               raf:0, dragging:false, moved:0, startX:0, startY:0 };
+
+    function applyVars(){
+      stage.style.setProperty('--rx', st.x.toFixed(2) + 'deg');
+      stage.style.setProperty('--ry', st.y.toFixed(2) + 'deg');
+      stage.style.setProperty('--mx', st.mx.toFixed(1) + '%');
+      stage.style.setProperty('--my', st.my.toFixed(1) + '%');
+      stage.style.setProperty('--glare', st.glare.toFixed(3));
+    }
+    function tick(){
+      st.raf = 0;
+      var ease = REDUCED ? 1 : 0.17;
+      st.x     += (st.tx - st.x) * ease;
+      st.y     += (st.ty - st.y) * ease;
+      st.mx    += (st.tmx - st.mx) * ease;
+      st.my    += (st.tmy - st.my) * ease;
+      st.glare += (st.tglare - st.glare) * ease;
+      var settled = Math.abs(st.tx - st.x) < 0.03 && Math.abs(st.ty - st.y) < 0.03 &&
+                    Math.abs(st.tglare - st.glare) < 0.004 &&
+                    Math.abs(st.tmx - st.mx) < 0.25 && Math.abs(st.tmy - st.my) < 0.25;
+      if(settled){
+        st.x = st.tx; st.y = st.ty; st.mx = st.tmx; st.my = st.tmy; st.glare = st.tglare;
+        applyVars();
+        return;
+      }
+      applyVars();
+      st.raf = requestAnimationFrame(tick);
+    }
+    function kick(){ if(!st.raf){ st.raf = requestAnimationFrame(tick); } }
+    function fromPointer(e){
+      var r = stage.getBoundingClientRect();
+      if(!r.width || !r.height) return;
+      var nx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
+      var ny = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
+      st.tx = -ny * MAX_RX;
+      st.ty = nx * MAX_RY;
+      st.tmx = ((e.clientX - r.left) / r.width) * 100;
+      st.tmy = ((e.clientY - r.top) / r.height) * 100;
+      st.tglare = clamp(Math.hypot(nx, ny) * 1.05 + 0.14, 0, 1);
+    }
+    function resetTargets(){
+      st.tx = 0; st.ty = 0; st.tglare = 0; st.tmx = 50; st.tmy = 32;
+    }
+    function resetNow(){ resetTargets(); st.x = 0; st.y = 0; st.glare = 0; st.mx = 50; st.my = 32; applyVars(); }
+
+    stage.addEventListener('pointermove', function(e){
+      if(e.pointerType === 'mouse' || st.dragging){
+        if(st.dragging){
+          st.moved = Math.max(st.moved, Math.hypot(e.clientX - st.startX, e.clientY - st.startY));
+        }
+        fromPointer(e);
+        kick();
+      }
+    });
+    stage.addEventListener('pointerleave', function(e){
+      if(e.pointerType === 'mouse' && !st.dragging){ resetTargets(); kick(); }
+    });
+    stage.addEventListener('pointerdown', function(e){
+      if(e.pointerType === 'mouse' && e.button !== 0) return;
+      st.dragging = true; st.moved = 0; st.startX = e.clientX; st.startY = e.clientY;
+      stage.classList.add('is-dragging');
+      try { stage.setPointerCapture(e.pointerId); } catch(err){}
+      fromPointer(e); kick();
+    });
+    function endDrag(e){
+      if(!st.dragging) return;
+      st.dragging = false;
+      stage.classList.remove('is-dragging');
+      try { stage.releasePointerCapture(e.pointerId); } catch(err){}
+      var isTap = st.moved < 8;
+      if(isTap){
+        openModal(index, stage);
+        resetNow();
+      } else if(e.pointerType !== 'mouse'){
+        // 터치로 기울인 뒤 잠시 유지하고 천천히 복귀
+        setTimeout(function(){ if(!st.dragging){ resetTargets(); kick(); } }, 650);
+      } else {
+        resetTargets(); kick();
+      }
+    }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', function(e){
+      st.dragging = false; stage.classList.remove('is-dragging');
+      resetTargets(); kick();
+    });
+    stage.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openModal(index, stage); }
+    });
+    stage.addEventListener('focus', function(){ if(!st.dragging && !modalOpen){ /* keyboard focus: subtle lift */ st.tx = -4; st.ty = 5; st.tglare = .3; kick(); } });
+    stage.addEventListener('blur', function(){ if(!st.dragging){ resetTargets(); kick(); } });
+
+    return { reset: resetNow };
+  }
+  var stageCtl = stages.map(function(stage, i){ return setupStage(stage, i); });
+
+  /* ============================================================
+     6. Modal — open / close / render / tabs / lang
+     ============================================================ */
+  var mNum = $('#mNum'), mCat = $('#mCat'), mName = $('#mName'), mAlt = $('#mAlt'), mDesc = $('#mDesc'),
+      mPriceNum = $('#mPriceNum'), mPriceUnit = $('#mPriceUnit'), mSetLabel = $('#mSetLabel'), mSetValue = $('#mSetValue'),
+      mServes = $('#mServes'), mNotes = $('#mNotes'), ingList = $('#ingList'), algList = $('#algList'),
+      mCountNow = $('#mCountNow'), vChipNum = $('#vChipNum'),
+      vDishImg = $('#vDishImg'), vAmbient = $('#vAmbient'), vShadow = $('#vShadow');
+
+  function renderModal(){
+    var d = DISHES[activeDish];
+    panel.style.setProperty('--accent-soft', getComputedStyle(cards[activeDish]).getPropertyValue('--accent-soft'));
+    vScene.style.setProperty('--vfit', getComputedStyle(cards[activeDish]).getPropertyValue('--vfit'));
+
+    mNum.textContent = d.num;
+    mCat.textContent = d.cat[lang];
+    mName.textContent = d.name[lang];
+    mAlt.textContent = lang === 'ko' ? d.name.en : d.name.ko;
+    mDesc.textContent = d.desc[lang];
+    mPriceNum.textContent = dishPriceText(d, lang);
+    mPriceUnit.textContent = dishUnitText(d, lang);
+    mSetLabel.textContent = d.setLabel[lang];
+    mSetValue.textContent = d.setValue[lang];
+    if(d.serves){ mServes.textContent = d.serves[lang]; mServes.removeAttribute('data-empty'); }
+    else { mServes.textContent = ''; mServes.setAttribute('data-empty', '1'); }
+    vChipNum.textContent = d.num;
+    mCountNow.textContent = d.num;
+
+    mNotes.textContent = '';
+    d.notes.forEach(function(n){ mNotes.appendChild(make('li', null, n[lang])); });
+
+    ingList.textContent = '';
+    d.ingredients.forEach(function(ing){ ingList.appendChild(make('li', null, ing[lang])); });
+    algList.textContent = '';
+    d.allergens.forEach(function(a){ algList.appendChild(make('li', null, a[lang])); });
+
+    vDishImg.src = ASSET_BASE + d.slug + '.webp';
+    vDishImg.srcset = ASSET_BASE + d.slug + '-640.webp 640w, ' + ASSET_BASE + d.slug + '.webp 1000w';
+    vDishImg.width = d.w; vDishImg.height = d.h;
+    vDishImg.alt = d.alt[lang];
+    vAmbient.src = ASSET_BASE + d.slug + '-ambient.webp';
+    vShadow.src = ASSET_BASE + d.slug + '-shadow.webp';
+
+    cards.forEach(function(c, i){ c.classList.toggle('is-active', i === activeDish); });
+  }
+
+  function setTab(name){
+    activeTab = name;
+    var isIng = name === 'ingredients';
+    $('#tabIngredients').setAttribute('aria-selected', String(isIng));
+    $('#tabAllergens').setAttribute('aria-selected', String(!isIng));
+    $('#panelIngredients').hidden = !isIng;
+    $('#panelAllergens').hidden = isIng;
+  }
+
+  /* ---------- Viewer rotation ---------- */
+  var V = { ry:-10, rx:3, oy:0, ox:0, vy:0, vx:0, dragging:false, lastX:0, lastY:0,
+            raf:0, interactedAt:0, mxs:42, mys:28, mx:42, my:28, tmxs:42, tmys:28, tmxa:42, tmya:28 };
+  var VRX_MIN = -18, VRX_MAX = 22, VRY_MIN = -46, VRY_MAX = 46;
+
+  function applyViewer(){
+    vScene.style.setProperty('--vry', (V.ry + V.oy).toFixed(2) + 'deg');
+    vScene.style.setProperty('--vrx', (V.rx + V.ox).toFixed(2) + 'deg');
+    vScene.style.setProperty('--vmx', V.mx.toFixed(1) + '%');
+    vScene.style.setProperty('--vmy', V.my.toFixed(1) + '%');
+  }
+  function viewerTick(now){
+    V.raf = 0;
+    if(!modalOpen) return;
+    if(!V.dragging){
+      // 관성
+      if(Math.abs(V.vy) > 0.03 || Math.abs(V.vx) > 0.03){
+        V.ry = clamp(V.ry + V.vy, VRY_MIN, VRY_MAX);
+        V.rx = clamp(V.rx + V.vx, VRX_MIN, VRX_MAX);
+        V.vy *= 0.93; V.vx *= 0.93;
+      } else {
+        V.vy = 0; V.vx = 0;
+      }
+      // 유휴 시 미세한 부유
+      var idle = !REDUCED && !V.dragging && (now - V.interactedAt > 1800);
+      var tOy = idle ? Math.sin(now / 2600) * 2.6 : 0;
+      var tOx = idle ? Math.sin(now / 3900) * 1.1 : 0;
+      V.oy += (tOy - V.oy) * 0.05;
+      V.ox += (tOx - V.ox) * 0.05;
+    }
+    if(Math.abs(V.tmxa - V.mx) > 0.1){ V.mx += (V.tmxa - V.mx) * 0.12; V.my += (V.tmya - V.my) * 0.12; }
+    applyViewer();
+    V.raf = requestAnimationFrame(viewerTick);
+  }
+  function startViewerLoop(){
+    if(!V.raf){ V.interactedAt = performance.now(); V.raf = requestAnimationFrame(viewerTick); }
+  }
+  function stopViewerLoop(){
+    if(V.raf){ cancelAnimationFrame(V.raf); V.raf = 0; }
+  }
+  var V_START_RY = -10, V_START_RX = 3;
+  function resetViewer(animate){
+    V.vy = 0; V.vx = 0;
+    if(REDUCED || animate === false){
+      V.ry = V_START_RY; V.rx = V_START_RX; V.oy = 0; V.ox = 0;
+      V.tmxa = 42; V.tmya = 28; V.mx = 42; V.my = 28;
+      applyViewer();
+    } else {
+      V.ry = V_START_RY; V.rx = V_START_RX; V.oy = 0; V.ox = 0;
+      V.tmxa = 42; V.tmya = 28;
+    }
+    V.interactedAt = performance.now() - 1200;
+  }
+
+  vStage.addEventListener('pointerdown', function(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    V.dragging = true; V.lastX = e.clientX; V.lastY = e.clientY; V.vy = 0; V.vx = 0;
+    V.oy = 0; V.ox = 0;
+    vStage.classList.add('is-dragging');
+    try { vStage.setPointerCapture(e.pointerId); } catch(err){}
+    V.interactedAt = performance.now();
+  });
+  vStage.addEventListener('pointermove', function(e){
+    if(!V.dragging) return;
+    var dx = e.clientX - V.lastX, dy = e.clientY - V.lastY;
+    V.lastX = e.clientX; V.lastY = e.clientY;
+    var nRy = clamp(V.ry + dx * 0.42, VRY_MIN, VRY_MAX);
+    var nRx = clamp(V.rx - dy * 0.32, VRX_MIN, VRX_MAX);
+    V.vy = nRy - V.ry; V.vx = nRx - V.rx;
+    V.ry = nRy; V.rx = nRx;
+    var r = vStage.getBoundingClientRect();
+    if(r.width && r.height){
+      V.tmxa = clamp(((e.clientX - r.left) / r.width) * 100, 8, 92);
+      V.tmya = clamp(((e.clientY - r.top) / r.height) * 100, 8, 92);
+    }
+    V.interactedAt = performance.now();
+  });
+  function endViewerDrag(e){
+    if(!V.dragging) return;
+    V.dragging = false;
+    vStage.classList.remove('is-dragging');
+    try { vStage.releasePointerCapture(e.pointerId); } catch(err){}
+    V.interactedAt = performance.now();
+  }
+  vStage.addEventListener('pointerup', endViewerDrag);
+  vStage.addEventListener('pointercancel', function(e){ V.dragging = false; vStage.classList.remove('is-dragging'); V.vy = 0; V.vx = 0; });
+  vStage.addEventListener('dblclick', function(){ resetViewer(true); });
+  vStage.addEventListener('keydown', function(e){
+    var handled = true;
+    if(e.key === 'ArrowLeft'){ V.ry = clamp(V.ry - 6, VRY_MIN, VRY_MAX); }
+    else if(e.key === 'ArrowRight'){ V.ry = clamp(V.ry + 6, VRY_MIN, VRY_MAX); }
+    else if(e.key === 'ArrowUp'){ V.rx = clamp(V.rx + 4, VRX_MIN, VRX_MAX); }
+    else if(e.key === 'ArrowDown'){ V.rx = clamp(V.rx - 4, VRX_MIN, VRX_MAX); }
+    else if(e.key === 'Home' || e.key === '0'){ resetViewer(true); }
+    else { handled = false; }
+    if(handled){ e.preventDefault(); V.vy = 0; V.vx = 0; V.interactedAt = performance.now(); }
+  });
+
+  $('#mReset').addEventListener('click', function(){ resetViewer(true); });
+
+  /* ---------- Open / close modal ---------- */
+  function openModal(index, trigger){
+    if(modalOpen) return;
+    window.clearTimeout(closeTimer);
+    activeDish = index;
+    lastFocus = trigger || document.activeElement;
+    modalOpen = true;
+    renderModal();
+    setTab(activeTab); // keep current tab preference
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    pageEl.inert = true;
+    if(infoPane) infoPane.scrollTop = 0;
+    resetViewer(false);
+    V.tmxa = 42; V.tmya = 28; V.mx = 42; V.my = 28;
+    V.interactedAt = performance.now();
+    requestAnimationFrame(function(){ modal.classList.add('is-open'); });
+    startViewerLoop();
+    $('#mClose').focus({ preventScroll: true });
+  }
+  function closeModal(){
+    if(!modalOpen) return;
+    modalOpen = false;
+    modal.classList.remove('is-open');
+    document.body.classList.remove('modal-open');
+    pageEl.inert = false;
+    stopViewerLoop();
+    cards.forEach(function(c){ c.classList.remove('is-active'); });
+    closeTimer = window.setTimeout(function(){ if(!modalOpen) modal.hidden = true; }, 300);
+    if(lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+  }
+  function stepDish(dir){
+    activeDish = (activeDish + dir + DISHES.length) % DISHES.length;
+    renderModal();
+    resetViewer(false);
+    V.vy = 0; V.vx = 0;
+    infoPane.scrollTop = 0;
+  }
+
+  $('#mClose').addEventListener('click', closeModal);
+  $$('[data-close]', modal).forEach(function(el){ el.addEventListener('click', closeModal); });
+  $('#mPrev').addEventListener('click', function(){ stepDish(-1); });
+  $('#mNext').addEventListener('click', function(){ stepDish(1); });
+  $('#tabIngredients').addEventListener('click', function(){ setTab('ingredients'); });
+  $('#tabAllergens').addEventListener('click', function(){ setTab('allergens'); });
+
+  // 탭 키보드(좌우)
+  $$('.m-tab').forEach(function(tab){
+    tab.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        var next = activeTab === 'ingredients' ? 'allergens' : 'ingredients';
+        setTab(next);
+        (next === 'ingredients' ? $('#tabIngredients') : $('#tabAllergens')).focus();
+      }
+    });
+  });
+
+  // 카드 CTA
+  $$('.card-cta').forEach(function(btn){
+    btn.addEventListener('click', function(){ openModal(Number(btn.getAttribute('data-open')), btn); });
+  });
+
+  // 전역 키보드
+  document.addEventListener('keydown', function(e){
+    if(!modalOpen) return;
+    if(e.key === 'Escape'){ e.preventDefault(); closeModal(); return; }
+    if(e.key === 'Tab'){
+      var focusables = $$('button, [tabindex]:not([tabindex="-1"])', panel).filter(function(el){
+        return !el.disabled && el.offsetParent !== null;
+      });
+      if(!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      var active = document.activeElement;
+      if(e.shiftKey && (active === first || !panel.contains(active))){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && (active === last || !panel.contains(active))){ e.preventDefault(); first.focus(); }
+      return;
+    }
+    if(e.target === vStage) return; // 뷰어 자체 키보드 처리
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); stepDish(-1); }
+    else if(e.key === 'ArrowRight'){ e.preventDefault(); stepDish(1); }
+  });
+
+  // 언어 버튼
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+
+  // 해시(#menu) 등 — 첫 진입 시 언어 적용
+  applyStaticLang();
+  renderCards();
+
+  // 외부 스크립트 없음 — 전부 로컬 번들
+  window.__B9_PILOT__ = { dishes: DISHES, getLang: function(){ return lang; }, getActiveDish: function(){ return activeDish; } };
+})();
+</script>
+</body>
+</html>

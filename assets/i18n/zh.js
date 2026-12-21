@@ -13,6 +13,7 @@ window.B9_DICT.zh = {
   "a11y.navClose": "关闭菜单",
   "a11y.brandHome": "早午餐9 首页",
   "a11y.bgmOn": "开启咖啡厅背景音乐",
+  "a11y.bgmPending": "开启咖啡厅背景音乐 — 轻触或滑动即可播放",
   "a11y.bgmOff": "关闭咖啡厅背景音乐",
   "a11y.toTop": "回到顶部",
 
@@ -41,6 +42,10 @@ window.B9_DICT.zh = {
   "sigbanner.title": "五道招牌，一屏看完",
   "sigbanner.desc": "早午餐9 精选五道 — 以色彩与照片滑动浏览的招牌展示。",
   "sigbanner.cta": "去看看",
+  "sigbanner3d.aria": "查看3D招牌菜单",
+  "sigbanner3d.title": "3D招牌菜单",
+  "sigbanner3d.desc": "用指尖倾斜、旋转查看三道招牌菜的3D数字菜单 — 含食材与过敏原。",
+  "sigbanner3d.cta": "用3D看",
   "nav.phone": "致电 02-6373-4123",
   "nav.reserve": "NAVER预约",
   "nav.reserveShort": "预约·咨询",

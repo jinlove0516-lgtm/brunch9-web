@@ -413,9 +413,10 @@
     var FADE_MS = 900;
     var stateEl = btn.querySelector('.bgm-txt b');
     var fadeTimer = null;
-    var on = false;          /* 지금 재생 중인가 */
+    var status = 'off';      /* off · pending(무음으로 재생 중 — 첫 터치를 기다림) · on(소리 켜짐) */
     var askedOff = false;    /* 손님이 직접 BGM OFF를 누른 적이 있는가 */
     var gestureBound = false;
+    var unlocking = false;
     var KEY = 'b9-bgm-off';
     var gainCtx = null;
     var gainNode = null;
@@ -517,43 +518,96 @@
       }
     }
 
-    /* 버튼 표시: 현재 상태를 그대로 — 재생 중이면 '🔊 ON'(골드 활성), 꺼져 있으면 '🔇 OFF'(흐림) */
-    function paint(state) {
-      on = !!state;
-      btn.classList.toggle('is-on', on);
-      btn.setAttribute('data-state', on ? 'on' : 'off');
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      var label = on ? T('a11y.bgmOff', '카페 BGM 끄기') : T('a11y.bgmOn', '카페 BGM 켜기');
+    /* 버튼 표시: on = 골드 ON · pending = 무음 대기(골드 링 펄스) · off = 흐린 OFF */
+    function paint(st) {
+      status = st;
+      var isOn = st === 'on';
+      var pending = st === 'pending';
+      btn.classList.toggle('is-on', isOn);
+      btn.classList.toggle('is-pending', pending);
+      btn.setAttribute('data-state', st);
+      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      var label = isOn ? T('a11y.bgmOff', '카페 BGM 끄기')
+        : pending ? T('a11y.bgmPending', 'BGM 켜기 — 화면을 터치하면 재생돼요')
+        : T('a11y.bgmOn', '카페 BGM 켜기');
       btn.setAttribute('aria-label', label);
       btn.setAttribute('title', label);
-      if (stateEl) stateEl.textContent = on ? 'ON' : 'OFF';
+      if (stateEl) stateEl.textContent = isOn ? 'ON' : 'OFF';
     }
 
-    function start(how) {
-      if (on || askedOff) return;
-      paint(true);
+    /* 소리 켠 재생 — 성공하면 true. 브라우저가 막으면 false를 돌려주고,
+       무음 대기 중이었다면 무음 상태로 되돌려 계속 기다린다. */
+    function playAudible(how) {
+      if (askedOff) return Promise.resolve(false);
+      audio.muted = false;
       quietStart();
-      var p = audio.play();
+      var p = null;
+      try { p = audio.play(); } catch (e) {}
+      if (p && typeof p.then === 'function') {
+        return p.then(function () {
+          if (askedOff) { try { audio.pause(); } catch (e) {} return false; }
+          fadeTo(VOL);
+          paint('on');
+          fire(true, how || 'click');
+          unbindGesture();
+          return true;
+        }).catch(function () {
+          if (askedOff) return false;
+          if (status === 'pending') {
+            audio.muted = true;
+            try { audio.volume = 0; } catch (e) {}
+            try { audio.play(); } catch (e) {}
+          }
+          return false;
+        });
+      }
+      fadeTo(VOL);
+      paint('on');
+      fire(true, how || 'click');
+      unbindGesture();
+      return Promise.resolve(true);
+    }
+
+    /* 브라우저가 허용하는 무음 자동재생(muted autoplay)으로 먼저 틀어 둔다.
+       → 첫 터치·스크롤·클릭에서 음소거만 풀면 그 순간 소리가 난다. */
+    function playMuted() {
+      if (askedOff || status === 'on') return;
+      audio.muted = true;
+      stopFade();
+      if (gainReady()) { try { gainNode.gain.value = 1; } catch (e) {} audio.volume = 1; }
+      else { try { audio.volume = 0; } catch (e) {} }
+      var p = null;
+      try { p = audio.play(); } catch (e) {}
       if (p && typeof p.then === 'function') {
         p.then(function () {
-          fadeTo(VOL);
-          fire(true, how);
-          unbindGesture();
+          if (status === 'on') { audio.muted = false; fadeTo(VOL); return; }
+          paint('pending');
+          bindGesture();
         }).catch(function () {
-          /* 브라우저가 자동 재생을 막았다 — 첫 제스처에서 곧바로 다시 시도한다 */
-          paint(false);
+          /* 무음 재생도 막히는 브라우저(데스크톱 크롬 등) — 첫 제스처를 골드 펄스로 안내하며 기다린다 */
+          paint('pending');
           bindGesture();
         });
       } else {
-        fadeTo(VOL);
-        fire(true, how);
+        paint('pending');
+        bindGesture();
       }
+    }
+
+    /* 입장·제스처 시도: 먼저 소리 켜고 재생 → 막히면 무음으로 대기 */
+    function unlock(how) {
+      if (unlocking || askedOff || status === 'on') return;
+      unlocking = true;
+      playAudible(how).then(function (ok) {
+        unlocking = false;
+        if (!ok && status === 'off') playMuted();
+      }, function () { unlocking = false; });
     }
 
     function turnOff() {
       askedOff = true;
       try { localStorage.setItem(KEY, '1'); } catch (e) {}
-      paint(false);
+      paint('off');
       fire(false, 'click');
       unbindGesture();
       fadeTo(0, function () {
@@ -565,18 +619,19 @@
     function turnOn() {
       askedOff = false;
       try { localStorage.removeItem(KEY); } catch (e) {}
-      start('click');
+      unlock('click');
     }
 
-    /* 자동 재생이 막혔을 때 — 첫 사용자 제스처(탭·클릭·스크롤·키) 순간에 재생 */
-    var GESTURES = ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown', 'scroll', 'wheel'];
+    /* 자동 재생이 막혔을 때 — 첫 사용자 제스처(탭·스크롤·클릭·키) 순간에 소리를 켠다.
+       스크롤·휠처럼 활성화가 아닐 수 있는 이벤트는 시도만 하고, 리스너는 소리가 켜질 때까지 유지한다. */
+    var GESTURES = ['pointerdown', 'touchstart', 'touchend', 'pointerup', 'mousedown', 'click', 'keydown', 'scroll', 'wheel'];
     function firstGesture(e) {
       if (e && e.target && e.target.closest && e.target.closest('#bgmToggle')) return;
-      unbindGesture();
-      start('gesture');
+      if (askedOff || status === 'on') { unbindGesture(); return; }
+      unlock((e && e.type) || 'gesture');
     }
     function bindGesture() {
-      if (gestureBound || on || askedOff) return;
+      if (gestureBound || status === 'on' || askedOff) return;
       gestureBound = true;
       for (var i = 0; i < GESTURES.length; i++) {
         document.addEventListener(GESTURES[i], firstGesture, { passive: true, capture: true });
@@ -591,27 +646,29 @@
     }
 
     btn.addEventListener('click', function () {
-      if (on) turnOff(); else turnOn();
+      if (status === 'on') turnOff(); else turnOn();
     });
 
-    /* 버튼 표시(재생 중/음소거)를 실제 오디오 상태(audio.paused · audio.muted)와 정확히 동기화 */
+    /* 버튼 표시(재생 중/무음 대기/꺼짐)를 실제 오디오 상태(audio.paused · audio.muted)와 정확히 동기화 */
     function syncFromAudio() {
-      var actual = !audio.paused && !audio.muted;
-      if (actual !== on) paint(actual);
+      var audible = !audio.paused && !audio.muted;
+      if (audible) { if (status !== 'on') paint('on'); return; }
+      if (!audio.paused && audio.muted) { if (status !== 'pending') paint('pending'); return; }
+      if (audio.paused && status === 'on') paint('off');
     }
     audio.addEventListener('play', syncFromAudio);
     audio.addEventListener('playing', syncFromAudio);
     audio.addEventListener('pause', syncFromAudio);
     audio.addEventListener('volumechange', syncFromAudio);
 
-    /* 입장 즉시 재생 시도 → 막히면 첫 제스처에서 이어서 재생 */
-    paint(false);
+    /* 입장 즉시 재생 시도 → 막히면 무음으로 먼저 재생해 두고 첫 제스처에서 소리를 켠다 */
+    paint('off');
     if (askedOff) {
       audio.pause();
+      try { audio.muted = true; } catch (e) {}
       return;
     }
-    start('autoplay');
-    bindGesture();
+    unlock('autoplay');
 
     /* 페이지 이동 · 닫기 전에 리소스 정리 */
     window.addEventListener('pagehide', function () { stopFade(); }, { once: true });
@@ -643,8 +700,10 @@
     }
     var bgmBtn = document.getElementById('bgmToggle');
     if (bgmBtn) {
-      var bgmOn = bgmBtn.classList.contains('is-on');
-      var bgmLbl = bgmOn ? T('a11y.bgmOff', '카페 BGM 끄기') : T('a11y.bgmOn', '카페 BGM 켜기');
+      var bgmState = bgmBtn.getAttribute('data-state') || (bgmBtn.classList.contains('is-on') ? 'on' : 'off');
+      var bgmLbl = bgmState === 'on' ? T('a11y.bgmOff', '카페 BGM 끄기')
+        : bgmState === 'pending' ? T('a11y.bgmPending', 'BGM 켜기 — 화면을 터치하면 재생돼요')
+        : T('a11y.bgmOn', '카페 BGM 켜기');
       bgmBtn.setAttribute('aria-label', bgmLbl);
       bgmBtn.setAttribute('title', bgmLbl);
     }

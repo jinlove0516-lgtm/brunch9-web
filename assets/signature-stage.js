@@ -13,8 +13,47 @@
   var DATA = window.B9_SHOWCASE;
   if (!DATA || !DATA.items || !DATA.items.length) return;  /* HTML 기본값으로 그대로 둔다 */
 
-  var items = DATA.items;
+  var showcaseItems = DATA.items;
   var ui = DATA.ui || {};
+
+  /* 홈 스테이지 여섯 번째 접시 — 듀록 목살 스테이크 (menu-data/13-steak.json · 실사 누끼 원본)
+     기존 다섯 접시(쇼케이스)와 겹치지 않는 ‘데이트·모임’ 전용 슬라이드. */
+  var STEAK = {
+    id: 'duroc-pork-neck-steak',
+    name: { ko: '듀록 목살 스테이크', en: 'Duroc Pork Neck Steak', ja: 'デュロック肩ロースステーキ', zh: '杜洛克猪颈牛排', fr: "Steak d'échine de porc Duroc" },
+    cat: { ko: '스테이크', en: 'Steak', ja: 'ステーキ', zh: '牛排', fr: 'Steak' },
+    desc: {
+      ko: '구운 듀록 목살에 흑미밥과 구운 채소, 특제소스와 와사비를 곁들입니다.',
+      en: 'Grilled Duroc pork neck with black rice, roasted vegetables, house sauce and wasabi.',
+      ja: '焼いたデュロック肩ロースに黒米ご飯と焼き野菜、特製ソースとわさびを添えます。',
+      zh: '烤杜洛克猪颈肉配黑米饭与烤蔬菜，附特制酱与芥末。',
+      fr: 'Échine de porc Duroc grillée, riz noir et légumes rôtis, sauce maison et wasabi.'
+    },
+    serves: null,
+    price: '18,900',
+    set: null,
+    wm: ['DUROC', 'STEAK'],
+    palette: { bg: '#4E3A30', bg2: '#2A1C15', ink: '#FFF4E6', accent: '#E8C9A2', active: '#2A1C15' },
+    img: '/assets/showcase/duroc-pork-neck-steak.webp',
+    thumb: '/assets/showcase/duroc-pork-neck-steak-thumb.webp'
+  };
+
+  /* 칩 순서 = 슬라이드 순서 (1:1). 탭·‹ › 화살표 모두 이 순서를 건너뛰기 없이 따른다. */
+  var HERO_ORDER = [
+    'creme-brulee-french-toast',
+    'dual-sampler',
+    'bacon-cream-gnocchi',
+    'spicy-rose-linguine',
+    'warm-mediterranean-salad',
+    'duroc-pork-neck-steak'
+  ];
+  function findItem(id) {
+    for (var k = 0; k < showcaseItems.length; k++) if (showcaseItems[k].id === id) return showcaseItems[k];
+    if (id === STEAK.id) return STEAK;
+    return null;
+  }
+  var items = HERO_ORDER.map(findItem).filter(Boolean);
+  if (!items.length) items = showcaseItems;
   var LANGS = ['ko', 'en', 'ja', 'zh', 'fr'];
   var reduceQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var reduce = !!(reduceQ && reduceQ.matches);
@@ -64,7 +103,8 @@
     'dual-sampler':             { bg: '#24314A', bg2: '#121B2B', accent: '#D8B36A', deep: '#0F1725' },
     'bacon-cream-gnocchi':    { bg: '#7E5A3C', bg2: '#412C1C', accent: '#EBCBA2', deep: '#332013' },
     'spicy-rose-linguine':      { bg: '#96443C', bg2: '#581F1C', accent: '#F2C1AF', deep: '#481714' },
-    'warm-mediterranean-salad': { bg: '#5F6E48', bg2: '#333E26', accent: '#DDE4C2', deep: '#2A3420' }
+    'warm-mediterranean-salad': { bg: '#5F6E48', bg2: '#333E26', accent: '#DDE4C2', deep: '#2A3420' },
+    'duroc-pork-neck-steak':    { bg: '#4E3A30', bg2: '#2A1C15', accent: '#E8C9A2', deep: '#241812' }
   };
   var FALLBACK_PALETTE = { bg: '#0F3A2C', bg2: '#08251B', accent: '#D8B36A', deep: '#08251B' };
   function paletteOf(it) { return PALETTE[it.id] || (it.palette ? { bg: it.palette.bg2, bg2: it.palette.bg2, accent: it.palette.accent, deep: it.palette.active } : FALLBACK_PALETTE); }
@@ -75,8 +115,8 @@
     { id: 'dual-sampler', label: { ko: '든든한 아침', en: 'Filling breakfast', ja: 'しっかり朝食', zh: '吃饱早餐', fr: 'Petit-déj copieux' } },
     { id: 'bacon-cream-gnocchi', label: { ko: '꾸덕한 크림 뇨끼', en: 'Creamy gnocchi', ja: '濃厚クリームニョッキ', zh: '浓郁奶油玉棋', fr: 'Gnocchi crémeux' } },
     { id: 'spicy-rose-linguine', label: { ko: '매콤한 파스타', en: 'Spicy pasta', ja: 'ピリ辛パスタ', zh: '香辣意面', fr: 'Pâtes relevées' } },
-    { id: 'warm-mediterranean-salad', label: { ko: '색다른 샐러드', en: 'Unique Salad', ja: 'ひと味違うサラダ', zh: '特色沙拉', fr: 'Salade originale' } },
-    { id: 'dual-sampler', label: { ko: '데이트·모임', en: 'Date & friends', ja: 'デート・集まり', zh: '约会·聚会', fr: 'Rencontre & amis' } }
+    { id: 'warm-mediterranean-salad', label: { ko: '지중해식 웜 샐러드', en: 'Warm Mediterranean salad', ja: '温かい地中海風サラダ', zh: '温地中海沙拉', fr: 'Salade tiède méditerranéenne' } },
+    { id: 'duroc-pork-neck-steak', label: { ko: '데이트·모임', en: 'Date & friends', ja: 'デート・集まり', zh: '约会·聚会', fr: 'Rencontre & amis' } }
   ];
 
   /* ---------- 문구 ---------- */
@@ -124,11 +164,11 @@
       fr: 'Balayez pour parcourir'
     },
     railTitle: {
-      ko: '오늘의 다섯 접시',
-      en: 'Five plates',
-      ja: '5つの皿',
-      zh: '五道招牌',
-      fr: 'Cinq assiettes'
+      ko: '오늘의 여섯 접시',
+      en: 'Six plates',
+      ja: '6つの皿',
+      zh: '六道招牌',
+      fr: 'Six assiettes'
     },
     map: { ko: '길찾기', en: 'Directions', ja: '地図', zh: '导航', fr: 'Itinéraire' },
     game: { ko: '테이블 게임 3종', en: 'Table games', ja: 'テーブルゲーム3種', zh: '桌游3种', fr: 'Jeux de table' },
@@ -228,7 +268,12 @@
       b.setAttribute('aria-pressed', 'false');
       b.dataset.chip = String(i);
       b.addEventListener('click', function () {
-        var target = items.findIndex(function (it) { return it.id === chip.id; });
+        /* 칩 순서 = 슬라이드 순서 (1:1) — 같은 순번의 접시로 바로 이동한다 */
+        var target = i;
+        if (!items[target] || items[target].id !== chip.id) {
+          target = -1;
+          for (var t = 0; t < items.length; t++) if (items[t].id === chip.id) { target = t; break; }
+        }
         if (target < 0) return;
         state.chip = i;
         if (target === state.index) { paintChips(); return; }
@@ -376,18 +421,19 @@
     paintRail();
     if (el.live && via !== 'auto') el.live.textContent = nameOf(it, lang) + ' · ' + priceText(it.price);
 
-    /* 텍스트 살짝 떠오르기 */
+    /* 텍스트 살짝 떠오르기 — 경쾌하게 (총 ~0.3초) */
     [el.nameEn.parentNode, el.desc, el.price].forEach(function (node, i) {
       animate(node, [
         { opacity: 0, transform: 'translateY(' + (12 * d) + 'px)' },
         { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: reduce ? 1 : 560, delay: reduce ? 0 : i * 60, easing: 'cubic-bezier(.16,1,.3,1)' });
+      ], { duration: reduce ? 1 : 280, delay: reduce ? 0 : i * 35, easing: 'cubic-bezier(.16,1,.3,1)' });
     });
 
     el.wm.classList.add('is-swapping');
-    setTimeout(function () { el.wm.classList.remove('is-swapping'); }, reduce ? 0 : 220);
+    setTimeout(function () { el.wm.classList.remove('is-swapping'); }, reduce ? 0 : 160);
 
-    /* 접시 — 새 사진이 준비된 뒤에 바꾼다(느린 회선에서 옛 접시가 남지 않게) */
+    /* 접시 — 새 사진이 준비된 뒤에 바꾼다(느린 회선에서 옛 접시가 남지 않게).
+       모든 접시는 진입 직후 미리 받아 두므로 보통은 즉시 시작한다. */
     var b = el.imgB;
     b.alt = '';
     b.style.opacity = '0';
@@ -406,19 +452,23 @@
       b.onload = null;
       b.onerror = null;
       b.style.opacity = '';
-      var p1 = animate(b, inFrames, { duration: reduce ? 1 : 540, easing: 'cubic-bezier(.16,1,.3,1)' });
-      var p2 = animate(el.imgA, outFrames, { duration: reduce ? 1 : 460, easing: 'cubic-bezier(.4,0,.2,1)' });
+      var p1 = animate(b, inFrames, { duration: reduce ? 1 : 300, easing: 'cubic-bezier(.16,1,.3,1)' });
+      var p2 = animate(el.imgA, outFrames, { duration: reduce ? 1 : 240, easing: 'cubic-bezier(.4,0,.2,1)' });
       Promise.all([p1, p2]).then(function () {
         if (gen !== state.gen) return;
         commitImage();
         state.animating = false;
       });
     }
-    b.onload = startSwap;
-    b.onerror = startSwap;
+    preloadAll();                       /* 아직 안 했으면 지금이라도 미리 받기 시작 */
     b.src = it.img;
-    if (b.complete && b.naturalWidth) startSwap();
-    else setTimeout(startSwap, 320);
+    if (preloadReady[it.img] || (b.complete && b.naturalWidth)) {
+      startSwap();                      /* 이미 받아 둔 접시 — 기다리지 않고 즉시 전환 */
+    } else {
+      b.onload = startSwap;
+      b.onerror = startSwap;
+      setTimeout(startSwap, 180);
+    }
 
     emit('stage_switch', { item_id: it.id, item_name: it.name.en, index: state.index + 1, via: via || 'auto', lang: lang });
     scheduleAutoplay();
@@ -617,16 +667,22 @@
   scheduleAutoplay(AUTOPLAY_MS + 1500);
   emit('stage_view', { item_id: first.id, lang: lang });
 
-  /* 다섯 접시 미리 받기 — 첫 전환부터 바로 뜨게 */
-  (function preload() {
-    var run = function () {
-      items.forEach(function (it) {
-        var im = new Image();
-        im.src = it.img;
-        if (im.decode) im.decode().catch(function () {});
-      });
-    };
-    if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
-    else setTimeout(run, 600);
-  })();
+  /* 여섯 접시 미리 받기 — 첫 화면이 그려지자마자 바로 내려받아 탭·화살표 클릭 즉시 뜨게 */
+  var preloadedImages = [];
+  var preloadReady = {};
+  var preloadStarted = false;
+  function preloadAll() {
+    if (preloadStarted) return;
+    preloadStarted = true;
+    items.forEach(function (it) {
+      var im = new Image();
+      im.decoding = 'async';
+      im.onload = function () { preloadReady[it.img] = true; };
+      im.src = it.img;
+      preloadedImages.push(im);
+      if (im.decode) im.decode().then(function () { preloadReady[it.img] = true; }).catch(function () {});
+    });
+  }
+  if (window.requestAnimationFrame) window.requestAnimationFrame(preloadAll);
+  else setTimeout(preloadAll, 0);
 })();

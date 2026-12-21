@@ -3298,7 +3298,7 @@ body.stage-view:not(.nav-open) .floating-actions{ opacity:1; visibility:visible;
 .sh-bg{
   position:absolute; inset:0; z-index:-3;
   opacity:0;
-  transition:opacity .9s cubic-bezier(.22,.61,.24,1);
+  transition:opacity .35s cubic-bezier(.22,.61,.24,1);
   background:
     radial-gradient(125% 100% at 16% -14%, var(--bg1,#8A5227) 0%, var(--bg1,#8A5227) 24%, var(--bg2,#4A280F) 100%);
 }
@@ -3327,11 +3327,11 @@ body.stage-view:not(.nav-open) .floating-actions{ opacity:1; visibility:visible;
   color:var(--sh-ink);
   opacity:.10;
   text-align:center;
-  transition:opacity .5s ease;
+  transition:opacity .3s ease;
 }
 .sh-watermark span{
   display:block; white-space:nowrap;
-  transition:transform .75s cubic-bezier(.16,1,.3,1), opacity .4s ease;
+  transition:transform .35s cubic-bezier(.16,1,.3,1), opacity .2s ease;
 }
 .sh-watermark span:nth-child(2){ transform:translateX(-4%); }
 .sh-watermark.is-swapping span{ opacity:0; transform:translateY(18px); }
@@ -5516,4 +5516,59 @@ body.fooh-open{ overflow:hidden; }
   .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
   .friend-card:hover, .dl-card:hover, .channel-links a:hover, .game-actions .btn:hover{ transform:none !important; }
   .fig-chip--live i{ animation:none !important; }
+}
+
+/* =========================================================
+   2026-12-21 · 3D 메뉴판 배너 · BGM 대기 상태(골드 펄스)
+   ========================================================= */
+
+/* #menu 안 3D 시그니처 메뉴 배너 (시그니처 쇼케이스 배너 아래에 이어 붙는다) */
+.sig-banner--3d{
+  background:linear-gradient(118deg, #0E2C22 0%, #143A2C 58%, #1B4937 100%);
+  border:1px solid rgba(200,166,98,.38);
+  box-shadow:0 22px 46px -34px rgba(0,0,0,.8);
+}
+.sig-banner--3d:hover{
+  border-color:rgba(233,194,135,.72);
+  box-shadow:0 28px 56px -34px rgba(0,0,0,.9), 0 0 26px -12px rgba(233,194,135,.45);
+}
+.sig-banner--3d .sig-banner-thumbs{ gap:0; }
+.sig-banner--3d .sig-banner-thumbs img{
+  background:#081C15;
+  box-shadow:0 6px 16px -8px rgba(0,0,0,.8), inset 0 0 0 1px rgba(200,166,98,.4);
+}
+.sig-banner--3d .sig-banner-thumbs img:first-of-type{ margin-left:-12px; }
+.sig-banner-badge3d{
+  display:grid; place-items:center; flex:none;
+  width:clamp(46px,4.4vw,60px); height:clamp(46px,4.4vw,60px);
+  border-radius:50%; background:#081C15; color:#E9C287;
+  font-family:var(--display); font-weight:700; font-size:1.05rem; letter-spacing:.03em;
+  box-shadow:inset 0 0 0 1px rgba(200,166,98,.55), 0 6px 16px -8px rgba(0,0,0,.8);
+}
+.sig-banner--3d .sig-banner-eyebrow{ color:var(--n-gold,#E9C287); }
+.sig-banner--3d .sig-banner-text strong{ color:#FFF8EA; }
+.sig-banner--3d .sig-banner-desc{ color:rgba(251,246,236,.74); }
+.sig-banner--3d .sig-banner-cta{ background:var(--n-gold,#E9C287); color:#221507; font-weight:600; }
+.sig-banner--3d:hover .sig-banner-cta{ background:#F3D6A4; }
+
+/* BGM 대기 상태: 소리만 아직 안 켜진 상태 — 은은한 골드 링 펄스로 터치 유도 */
+.bgm-toggle.is-pending{
+  position:relative;
+  opacity:.96;
+  border-color:rgba(233,194,135,.85);
+  color:var(--n-gold,#E9C287);
+}
+.bgm-toggle.is-pending::after{
+  content:""; position:absolute; inset:-4px; border-radius:inherit;
+  border:1px solid rgba(233,194,135,.8);
+  pointer-events:none;
+  animation:bgmPulseRing 2.1s ease-out infinite;
+}
+@keyframes bgmPulseRing{
+  0%{ transform:scale(.94); opacity:.9; }
+  70%{ transform:scale(1.2); opacity:0; }
+  100%{ transform:scale(1.2); opacity:0; }
+}
+@media (prefers-reduced-motion: reduce){
+  .bgm-toggle.is-pending::after{ animation:none; opacity:.5; }
 }
