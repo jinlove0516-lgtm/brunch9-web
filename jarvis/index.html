@@ -211,6 +211,30 @@
   }
   .chip:active{transform:scale(.98)}
 
+  /* ─ v3.5.5 · ① 주제 + ② 원하는 결과물 2단 입력 · 새 회의(비우기) ─ */
+  .comp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .comp-top .comp-title{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:var(--faint)}
+  .newmtg{font-family:var(--f-body);font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--brass-dim);background:color-mix(in srgb,var(--brass) 13%,var(--surface-2));color:var(--brass);white-space:nowrap}
+  .newmtg:active{transform:scale(.98)}
+  .lab-tools{display:inline-flex;align-items:center;gap:6px;flex:none}
+  .linkbtn{border:0;background:transparent;color:var(--faint);font-family:var(--f-body);font-size:10.5px;cursor:pointer;
+    text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;padding:2px 3px}
+  .linkbtn:hover{color:var(--brass)}
+  .lab-num{color:var(--brass);font-weight:700;margin-right:5px}
+  .goal-sec{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .goal-sec .lab span em{font-style:normal;color:var(--faint);font-family:var(--f-body);letter-spacing:0;font-size:10.5px;font-weight:500}
+  textarea.goal-ta{min-height:54px;height:54px}
+  .goalchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .gchip{font-size:11.5px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:5px 10px;cursor:pointer;font-family:var(--f-body)}
+  .gchip[aria-pressed="true"]{border-color:var(--brass-dim);color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,transparent);font-weight:700}
+  .gchip:active{transform:scale(.98)}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:95;max-width:calc(100vw - 32px);
+    background:var(--surface);border:1px solid var(--brass-dim);color:var(--text);padding:9px 14px;border-radius:999px;
+    font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .18s;text-align:center}
+  .toast.show{opacity:1}
+
   .engrow{display:flex;align-items:center;gap:8px;margin-top:11px;flex-wrap:wrap}
   .engrow .k{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;color:var(--faint);white-space:nowrap;flex:none}
   .seg{display:flex;gap:5px;flex-wrap:wrap}
@@ -652,8 +676,18 @@
       <div class="seats" id="seats"></div>
 
       <div class="composer">
-        <div class="lab"><span>오늘 안건</span><small id="count">0자</small></div>
-        <textarea id="agenda" placeholder="황금거위 2호(자비스) 제품명 확정과 월 구독 수익화 모델"></textarea>
+        <div class="comp-top">
+          <span class="comp-title">🦅 오늘의 회의</span>
+          <button type="button" class="newmtg" id="newMeeting">✨ 새 회의(비우기)</button>
+        </div>
+        <div class="lab"><span><b class="lab-num">①</b> 하고 싶은 주제 · 안건</span><span class="lab-tools"><small id="count">0자</small><button type="button" class="linkbtn" id="clearAgenda">비우기</button></span></div>
+        <textarea id="agenda" placeholder="예: 동네 카페 신메뉴 출시 홍보 전략과 타깃 고객 정리"></textarea>
+        <div class="chips" id="chips"></div>
+        <div class="goal-sec">
+          <div class="lab"><span><b class="lab-num">②</b> 원하는 결과물 <em>(선택 · 형식·목표)</em></span><small id="goalCount">0자</small></div>
+          <textarea id="goalInput" class="goal-ta" placeholder="예: 그대로 복사해 쓸 인스타 릴스 대본 3편 + 해시태그, 또는 A4 1장 사업기획서·가격표·체크리스트" aria-label="원하는 결과물"></textarea>
+          <div class="goalchips" id="goalChips" role="group" aria-label="원하는 결과물 형식 칩"></div>
+        </div>
         <div class="attbar">
           <button class="attbtn" id="camBtn" type="button">📷 촬영</button>
           <button class="attbtn" id="galBtn" type="button">🖼️ 갤러리(여러 장)</button>
@@ -665,7 +699,6 @@
         <input id="galIn" type="file" accept="image/*" multiple hidden>
         <input id="fileIn" type="file" accept=".txt,.md,.csv,.json,.html" multiple hidden>
         <div class="attchips" id="attList" hidden></div>
-        <div class="chips" id="chips"></div>
 
         <details class="lock" id="lockBox">
           <summary><span id="lockIcon">🔒</span> 불변 원칙 잠금 <small id="lockLabel">—</small></summary>
@@ -721,7 +754,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 응답하지 않아 다른 엔진이 대신 답하면 결과 화면에 '대체됨'으로 표시합니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.5.4 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.5.5 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -795,6 +828,7 @@
           <b>3단계 허점 검수 · 오르카(개방형 Mistral)</b> 불변 원칙 위반, 추상어·일반론, 숫자·논리 오류, 빠진 필수 항목을 짚어 "이 문장을 이렇게 바꿔라"까지 지시합니다.<br>
           <b>4단계 최종 조립 + 마감 · 닷츠 + 노바 의장</b> 지적과 뮤즈 카피를 합쳐 최종 완제품을 만들고, 노바가 ① 핵심 승부처 ② 대표님 결정 필요 항목 ③ 바로 할 일 3가지(담당·기대효과)로 마감합니다.<br>
           <b>3.5단계 이종 AI 교차검증 · 클로드(Anthropic Sonnet 5.5)</b> GPT 계열이 놓치는 맹점을 다른 계열 AI가 따로 잡습니다 — 숫자 계산·부풀린 가정·법적 리스크(정보통신망법·개인정보·전자금융)·퍼널 구멍. 오르카가 문장을 다듬는 동안 클로드가 판을 다시 보는 구조라, 같은 계열 AI끼리 서로 놓아주는 오류를 잡습니다.<br>
+          <b>주제·원하는 결과물 2단 입력(v3.5.5)</b> ① 하고 싶은 주제와 ② 원하는 결과물(선택 · 형식·목표)을 나눠 적습니다. 형식 칩 6개(사업기획서·상세페이지·릴스 대본·가격표·체크리스트·보고서)를 누르면 원하는 결과물 칸에 바로 채워지고, [원하는 결과물] 조건으로 L1~L4 회의와 최종 완제품에 함께 반영됩니다. ✨ 새 회의(비우기)는 주제·결과물·가드레일·첨부·Grill Me 패널을 한 번에 비웁니다.<br>
           <b>출력 절단 수정·제외어 파서(v3.5.4)</b> 최종 조립 등 문서 호출의 출력 한도를 2,600→4,200토큰으로 올리고, 그래도 상한에서 끊기면(finish_reason=length) 끊긴 지점부터 서버가 자동으로 이어 씁니다. 후속 지시문의 'VAT 포함'·'확인 안 됨' 같은 일반 조건 표현이 제외어로 오인 등록되던 파서를 '금지어: OOO'·'OOO은 제외'·'OOO 쓰지 마' 같은 명시적 금지 패턴만 잡도록 고쳤습니다.<br>
           <b>Grill Me 사전 질문 모드(v3.5.3)</b> 안건을 던지기 전 '🔥 Grill Me' 토글을 켜면, 6인 회의를 바로 돌리지 않고 빠진 조건(예산·타겟·마감·제약·성공 기준)을 날카롭게 3~5개 먼저 묻습니다. 답을 넣고 시작하면 그 답이 회의 컨텍스트에 합쳐져 L1~L3 결과물에 반영되고, 건너뛰면 기존처럼 바로 회의가 돌아갑니다. 질문 프롬프트는 Worker 서버에만 있고 공개 페이지 소스에는 없습니다.<br>
           <b>4단계 완성품 빌드 · 닷츠</b> 문서를 실제로 눌러 쓰는 단일 HTML로 만듭니다. 결과물 카드의 [🖥️ 완성품 바로 실행]으로 미리보기·새 창·.html 저장이 됩니다.<br>
@@ -851,6 +885,8 @@
     <button type="button" id="termsOk">확인했습니다 — 동의하고 사용하기</button>
   </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   /* ─ 자비스 PWA 부트 ─
@@ -996,7 +1032,7 @@
      v3.5.2 보안 패치(2026-12-20): 사업 사실 카드·불변 원칙·잠금 규칙·역할 프롬프트·출력 골격은
      공개 소스에 두지 않는다 — Worker 서버(prompt engine)에만 있고 PIN 인증 /api/chat 요청에만 주입된다. */
   const BIZ = [
-    {id:'jarvis',   label:'자비스(AI 회의실)',        core:/자비스|jarvis|황금거위|AI\s*회의실|회의실|결과물\s*공장|5형제|다섯\s*형제/i},
+    {id:'jarvis',   label:'자비스(AI 회의실)',        core:/자비스|jarvis|AI\s*회의실|회의실|결과물\s*공장|5형제|다섯\s*형제/i},
     {id:'keepin',   label:'키핑(포인트 적립)',         core:/키핑|keepin|카솔/i},
     {id:'kmong',    label:'크몽(디지털 상품 판매)',    core:/크몽\s*(?:상품|판매|등록|가격|라인업|세팅|카피|상세|1\s*호|2\s*호|3\s*호|4\s*호)|크몽\s*[1-4]\s*호/i},
     {id:'apptoss',  label:'앱인토스(나인스튜디오)',    core:/앱인토스|나인스튜디오/i},
@@ -1070,9 +1106,10 @@
     try{
       const tags = document.getElementById('guardTags');
       if(!tags) return;
-      const ids = scopeOf(ta.value);
+      const ag = currentAgenda();
+      const ids = scopeOf(ag);
       const scopeName = !ids.length ? '우리 사업 정보 없음' : ids.map(id => BIZ_BY_ID[id].label).join(' · ');
-      const ex = exclusionWords(ta.value, guardNote(), '');
+      const ex = exclusionWords(ag, guardNote(), '');
       const ap = approvalList(APPROVALS);
       const out = [];
       out.push('<span class="gtag on">사업 범위 · ' + esc(scopeName) + '</span>');
@@ -1847,7 +1884,7 @@
       : '';
 
     const body = `
-      <div class="agenda">${esc(m.agenda)}</div>
+      <div class="agenda">${esc(agendaHead(m.agenda))}</div>
       <div class="lines">${lines}</div>
       ${m.conclusion ? `<div class="concl"><div class="k">노바 의장 마감</div><p>${esc(m.conclusion)}</p>${m.winning ? `<p style="font-weight:500;font-size:12px;color:var(--muted);margin-top:6px">승부처 · ${esc(m.winning)}</p>` : ''}${risks}</div>` : ''}
       ${decs ? `<div class="acts"><div style="font-family:var(--f-mono);font-size:9px;letter-spacing:.12em;color:var(--warn);padding:6px 0 2px">대표님 결정 필요</div>${decs}</div>` : ''}
@@ -1864,7 +1901,7 @@
       </div>`;
     }
     return `<details class="past">
-      <summary><span><b>${esc(m.agenda)}</b>${esc(m.date || '')} · 액션 ${(m.actions||[]).length}개${artSummary}</span><span>▾</span></summary>
+      <summary><span><b>${esc(agendaHead(m.agenda))}</b>${esc(m.date || '')} · 액션 ${(m.actions||[]).length}개${artSummary}</span><span>▾</span></summary>
       <div class="body">${esc(m.conclusion || '')}</div>
     </details>`;
   }
@@ -1891,12 +1928,44 @@
   const cnt = document.getElementById('count');
   const runBtn = document.getElementById('run');
   const hint = document.getElementById('hint');
+  const goalInput = document.getElementById('goalInput');
+  const goalCnt = document.getElementById('goalCount');
 
-  const DEFAULT_AGENDA = '황금거위 2호(자비스) 제품명 확정과 월 구독 수익화 모델';
+  /* ══ v3.5.5 · ① 하고 싶은 주제 + ② 원하는 결과물 → 회의에 넘기는 effectiveAgenda ══
+     원하는 결과물이 있으면 주제 끝에 "[원하는 결과물]" 블록으로 한 번만 붙인다(중복 없음).
+     Worker 의 L1~L4 모든 단계와 최종 완제품이 같은 agenda 문자열을 쓰므로 결과물까지 그대로 반영된다. */
+  const GOAL_TAG = '[원하는 결과물]';
+  function goalValue(){
+    try{ const el = document.getElementById('goalInput'); return el ? String(el.value || '').trim() : ''; }catch(e){ return ''; }
+  }
+  function stripGoalBlock(s){
+    return String(s || '').replace(/\n*\[원하는\s*결과물\]\s*\n[\s\S]*$/, '').trim();
+  }
+  function effectiveAgenda(topic, goal){
+    const raw = String(topic || '').trim();
+    const base = stripGoalBlock(raw);
+    const g = String(goal == null ? goalValue() : goal).trim();
+    if(!g) return base || raw;
+    return (base ? base + '\n\n' : '') + GOAL_TAG + '\n' + g;
+  }
+  function agendaHead(s){
+    return String(s || '').split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
+  }
+  function currentAgenda(){
+    return effectiveAgenda(ta.value, goalValue());
+  }
+
+  const DEFAULT_AGENDA = '';
   const OLD_DEFAULTS = ['12월 매출 반등 액션 3개','크몽 4호 가격 정하기','1월 신메뉴 3종','평일 점심 손님 늘리기','새소식 문구 뽑기'];
+  /* 예전 내부 기본 예시가 저장된 초안은 비운다 — 구독자 누구나 바로 자기 주제를 적게 (문구 자체는 공개 소스에 두지 않는다) */
+  const LEGACY_DEFAULT_RE = new RegExp(String.fromCharCode(0xD669, 0xAE08, 0xAC70, 0xC704));
   let savedDraft = null;
   try{ savedDraft = localStorage.getItem('draft'); }catch(e){}
-  ta.value = (!savedDraft || OLD_DEFAULTS.indexOf(savedDraft.trim()) >= 0) ? DEFAULT_AGENDA : savedDraft;
+  if(savedDraft && (OLD_DEFAULTS.indexOf(savedDraft.trim()) >= 0 || LEGACY_DEFAULT_RE.test(savedDraft))) savedDraft = '';
+  ta.value = savedDraft || DEFAULT_AGENDA;
+  let savedGoal = '';
+  try{ savedGoal = localStorage.getItem('draftGoal') || ''; }catch(e){}
+  if(goalInput) goalInput.value = savedGoal;
 
   /* v3.5.2 — 불변 원칙 잠금 목록은 공개 소스에 없다. PIN 인증 뒤 Worker(/api/lock)에서 받아 표시한다. */
   let lockTimer = null, lockSeq = 0;
@@ -1905,7 +1974,7 @@
       paintGuard();
       if(locked) return;
       const seq = ++lockSeq;
-      const q = '/api/lock?agenda=' + encodeURIComponent(ta.value || '') + '&scope=' + encodeURIComponent(uiScope());
+      const q = '/api/lock?agenda=' + encodeURIComponent(currentAgenda()) + '&scope=' + encodeURIComponent(uiScope());
       apiFetch(q, {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(l => {
         if(seq !== lockSeq || !l || !l.ok) return;
         const lab = document.getElementById('lockLabel');
@@ -1923,7 +1992,7 @@
 
   function sync(){
     cnt.textContent = ta.value.trim().length + '자';
-    try{ localStorage.setItem('draft', ta.value); }catch(e){}
+    try{ if(ta.value) localStorage.setItem('draft', ta.value); else localStorage.removeItem('draft'); }catch(e){}
     paintGuard();
     paintLockSoon();
   }
@@ -1936,21 +2005,105 @@
     guardInput.value = guardSaved;
     guardInput.addEventListener('input', function(){
       guardSaved = String(guardInput.value || '').trim();
-      try{ localStorage.setItem('jarvisGuard', guardSaved); }catch(e){}
+      try{ if(guardSaved) localStorage.setItem('jarvisGuard', guardSaved); else localStorage.removeItem('jarvisGuard'); }catch(e){}
       paintGuard();
     });
   }
 
+  /* ─ v3.5.5 · ② 원하는 결과물 — 직접 쓰기 + 원클릭 형식 칩 6개 ─ */
+  const GOAL_CHIPS = [
+    {label:'📄 사업기획서', value:'사업기획서 (시장분석·실행계획·예산표·리스크 포함)'},
+    {label:'🛒 상세페이지·카피', value:'바로 게시할 상세페이지·홍보 카피·CTA 세트'},
+    {label:'🎬 릴스·쇼츠 대본', value:'첫 3초 훅 포함 릴스·쇼츠 대본 + 자막 + 해시태그'},
+    {label:'💰 가격·수익화 표', value:'경쟁사 비교 + 티어별 가격·마진·손익분기점 표'},
+    {label:'✅ 실행 체크리스트', value:'날짜별 실행 로드맵 + 담당·완료 기준 체크리스트'},
+    {label:'📊 보고서·요약본', value:'핵심 결론 → 근거 표 → 다음 할 일 A4 보고서'}
+  ];
+  function paintGoalChips(){
+    try{
+      const g = goalInput ? String(goalInput.value || '') : '';
+      document.querySelectorAll('#goalChips .gchip').forEach(b => {
+        b.setAttribute('aria-pressed', g.indexOf(b.dataset.value) >= 0 ? 'true' : 'false');
+      });
+    }catch(e){}
+  }
+  function syncGoal(){
+    if(!goalInput) return;
+    const v = String(goalInput.value || '');
+    if(goalCnt) goalCnt.textContent = v.trim().length + '자';
+    try{ if(v.trim()) localStorage.setItem('draftGoal', v); else localStorage.removeItem('draftGoal'); }catch(e){}
+    paintGoalChips();
+    paintGuard();
+    paintLockSoon();
+  }
+  const goalChipsEl = document.getElementById('goalChips');
+  if(goalChipsEl){
+    goalChipsEl.innerHTML = GOAL_CHIPS.map(c =>
+      `<button type="button" class="gchip" aria-pressed="false" data-value="${esc(c.value)}">${esc(c.label)}</button>`
+    ).join('');
+    goalChipsEl.querySelectorAll('.gchip').forEach(b => b.addEventListener('click', function(){
+      if(!goalInput) return;
+      const v = this.dataset.value;
+      const cur = String(goalInput.value || '').trim();
+      const lines = cur ? cur.split('\n').map(x => x.trim()).filter(Boolean) : [];
+      const idx = lines.indexOf(v);
+      if(idx >= 0) lines.splice(idx, 1); else lines.push(v);
+      goalInput.value = lines.join('\n');
+      syncGoal();
+      try{ if(grillState && grillState.agenda !== currentAgenda()) hideGrillPanel(); }catch(e){}
+    }));
+  }
+  if(goalInput) goalInput.addEventListener('input', syncGoal);
+  syncGoal();
+
+  /* ─ v3.5.5 · ✨ 새 회의(비우기) · ① 주제 비우기 ─ */
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function toast(msg){
+    if(!toastEl || !msg) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { try{ toastEl.classList.remove('show'); }catch(e){} }, 2000);
+  }
+  function clearAgendaOnly(){
+    if(state.running || grillBusy) return;
+    ta.value = '';
+    try{ localStorage.removeItem('draft'); }catch(e){}
+    hideGrillPanel(); grillState = null;
+    sync();
+    try{ ta.focus(); }catch(e){}
+  }
+  function newMeetingReset(){
+    if(state.running || grillBusy) return;
+    const had = !!(ta.value.trim() || (goalInput && goalInput.value.trim()) || (guardInput && guardInput.value.trim())
+      || mainAtts.length || grillState || !document.getElementById('grillPanel').hidden);
+    ta.value = '';
+    if(goalInput) goalInput.value = '';
+    if(guardInput) guardInput.value = '';
+    guardSaved = '';
+    try{ localStorage.removeItem('draft'); localStorage.removeItem('draftGoal'); localStorage.removeItem('jarvisGuard'); }catch(e){}
+    mainAtts.length = 0;
+    attsOwner = '';
+    renderAtts(document.getElementById('attList'), mainAtts);
+    hideGrillPanel(); grillState = null;
+    sync(); syncGoal();
+    if(had) toast('✨ 새 회의 준비 — 주제·결과물·가드레일·첨부를 비웠습니다');
+  }
+  document.getElementById('clearAgenda').addEventListener('click', clearAgendaOnly);
+  document.getElementById('newMeeting').addEventListener('click', newMeetingReset);
+
   document.getElementById('chips').innerHTML = [
-      '키핑(우리 매장 실증) → 크몽 1~4호 판매 스토리 통합 & 결제 전환',
-      '황금거위 2호(자비스) 구독 모델(1.9/3.9/7.9만)·무료 3회·크몽 선검증',
-      '나인스튜디오 앱인토스 12/26 자연유입 500명 돌파와 수익화 전략',
-      'K-컬처 글로벌 디지털 상품(3종) 달러 판매 런칭 전략'
+      '동네 카페 신메뉴 출시 홍보 전략과 타깃 고객 정리',
+      '인스타 릴스 3편으로 매장 신메뉴 알리기',
+      '연말 선물세트 원가표와 홍보 문구 정리',
+      '단골 재방문 늘리는 문자·쿠폰 이벤트 준비'
     ]
     .map(t => `<button class="chip" type="button">${t}</button>`).join('');
   document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
     ta.value = b.textContent;
     sync();
+    try{ if(grillState && grillState.agenda !== currentAgenda()) hideGrillPanel(); }catch(e){}
     ta.focus();
   }));
 
@@ -2811,7 +2964,7 @@
     lvEl.textContent = a.levelName || levelName(a.ver);
     lvEl.dataset.lv = String(levelOf(a.ver));
     document.getElementById('afVer').textContent = 'v' + a.ver + ' · ' + (a.at || TODAY);
-    document.getElementById('afTitle').textContent = a.title || (m.agenda || '');
+    document.getElementById('afTitle').textContent = a.title || agendaHead(m.agenda);
     document.getElementById('afBody').innerHTML = mdToHtml(a.body || '');
     const chg = document.getElementById('afChg');
     if((a.changes || []).length){
@@ -2885,7 +3038,7 @@
     const arts = m.artifacts;
     const a = arts.find(x => String(x.ver) === String(ver == null ? arts.slice(-1)[0].ver : ver)) || arts.slice(-1)[0];
     if(!a.build || !a.build.html) return false;
-    const base = ('자비스_' + (a.title || m.agenda || '완성품'))
+    const base = ('자비스_' + (a.title || agendaHead(m.agenda) || '완성품'))
       .replace(/[\\/:*?"<>|\n\r\t]/g, ' ').replace(/\s+/g, '_').slice(0, 52);
     const name = base + '_' + (a.levelName ? a.levelName.split(' · ')[0] : 'L' + levelOf(a.ver)) + '.html';
     try{
@@ -2972,7 +3125,7 @@
     if(!a) return '';
     const acts = ((m.actions) || []).map((x, n) => `${n + 1}. ${x.what}${x.who ? ' [' + x.who + ']' : ''}${x.due ? ' (~' + x.due + ')' : ''}${x.cost ? ' · ' + x.cost : ''}${x.effect ? ' · 기대: ' + x.effect : ''}`).join('\n');
     const decs = ((m.decisions) || []).map((x, n) => `${n + 1}. ${x.item}\n   선택: ${x.options || '-'}\n   노바 의견: ${x.recommend || '-'}`).join('\n');
-    return `# ${a.title || m.agenda}\n\n- 안건: ${m.agenda}\n- 만든 날: ${a.at || TODAY}\n- 버전: v${a.ver} · ${a.levelName || levelName(a.ver)}\n- 참여: ${m.participation ? String(m.participation.text).replace(/^참여 /, '') : '미기록'}\n${(a.changes || []).length ? '\n## ' + 'L' + Math.max(1, levelOf(a.ver) - 1) + ' → L' + levelOf(a.ver) + ' 변경점\n' + a.changes.map(x => '- ' + x).join('\n') + '\n' : ''}\n---\n\n${a.body}\n\n---\n\n## 실행 완성품 (HTML)\n${a.build && a.build.html ? '결과물 카드의 [💾 실행 파일 저장 (.html)]으로 받아 브라우저에서 열면 바로 동작합니다. (' + Number(a.build.html.length).toLocaleString() + '자)' : '(이번 버전에는 실행 파일 없음' + (a.buildFail ? ' — 빌드 실패' + (a.buildCode ? ': ' + a.buildCode : '') : '') + ')'}\n\n## 노바 의장 마감\n${m.conclusion || ''}\n\n## 핵심 승부처\n${m.winning || '(없음)'}\n\n## 대표님 결정 필요\n${decs || '(없음)'}\n\n## 액션 3\n${acts || '(없음)'}\n\n## 클로드 교차검증 (이종 AI)\n${(m.cross && m.cross.items && m.cross.items.length) ? m.cross.items.map(x => '- ' + x).join('\n') : (m.cross && m.cross.ok ? '- 교차검증 지적 없음' : '- (이번 회의에서 교차검증 없음)')}\n\n## 클로드 얼굴 감수\n${m.face ? (m.face.applied ? '완성품 패치 ' + m.face.applied + '건 적용' : '손볼 곳 없음') + (m.face.findings && m.face.findings.length ? ' (기계 점검: ' + m.face.findings.join(' · ') + ')' : '') : '(없음)'}\n`;
+    return `# ${a.title || agendaHead(m.agenda)}\n\n- 안건: ${effectiveAgenda(m.agenda, m.goal || '')}\n- 만든 날: ${a.at || TODAY}\n- 버전: v${a.ver} · ${a.levelName || levelName(a.ver)}\n- 참여: ${m.participation ? String(m.participation.text).replace(/^참여 /, '') : '미기록'}\n${(a.changes || []).length ? '\n## ' + 'L' + Math.max(1, levelOf(a.ver) - 1) + ' → L' + levelOf(a.ver) + ' 변경점\n' + a.changes.map(x => '- ' + x).join('\n') + '\n' : ''}\n---\n\n${a.body}\n\n---\n\n## 실행 완성품 (HTML)\n${a.build && a.build.html ? '결과물 카드의 [💾 실행 파일 저장 (.html)]으로 받아 브라우저에서 열면 바로 동작합니다. (' + Number(a.build.html.length).toLocaleString() + '자)' : '(이번 버전에는 실행 파일 없음' + (a.buildFail ? ' — 빌드 실패' + (a.buildCode ? ': ' + a.buildCode : '') : '') + ')'}\n\n## 노바 의장 마감\n${m.conclusion || ''}\n\n## 핵심 승부처\n${m.winning || '(없음)'}\n\n## 대표님 결정 필요\n${decs || '(없음)'}\n\n## 액션 3\n${acts || '(없음)'}\n\n## 클로드 교차검증 (이종 AI)\n${(m.cross && m.cross.items && m.cross.items.length) ? m.cross.items.map(x => '- ' + x).join('\n') : (m.cross && m.cross.ok ? '- 교차검증 지적 없음' : '- (이번 회의에서 교차검증 없음)')}\n\n## 클로드 얼굴 감수\n${m.face ? (m.face.applied ? '완성품 패치 ' + m.face.applied + '건 적용' : '손볼 곳 없음') + (m.face.findings && m.face.findings.length ? ' (기계 점검: ' + m.face.findings.join(' · ') + ')' : '') : '(없음)'}\n`;
   }
 
   async function copyText(txt){
@@ -3223,8 +3376,8 @@
     normalHint('🔥 Grill Me — 빠진 조건 ' + parsed.questions.length + '개를 먼저 확인합니다. 답을 넣고 [✅ 답변 반영해 6인 회의 시작]을 누르거나 건너뛰세요.');
   }
   function startGrillFlow(){
-    const agenda = ta.value.trim();
-    if(!agenda){ warn('안건을 먼저 한 줄 적어 주세요.'); ta.focus(); return; }
+    const agenda = currentAgenda();
+    if(!stripGoalBlock(ta.value)){ warn('주제를 먼저 한 줄 적어 주세요.'); ta.focus(); return; }
     if(locked){ lockApp('PIN을 먼저 넣어 주세요.'); return; }
     if(state.running || grillBusy) return;
     if(grillState && grillState.agenda === agenda && grillState.questions.length){ renderGrill(); return; }
@@ -3264,8 +3417,9 @@
     }));
     document.getElementById('grillGo').addEventListener('click', () => submitGrill(false));
     document.getElementById('grillSkip').addEventListener('click', () => submitGrill(true));
-    document.getElementById('grillRedo').addEventListener('click', () => { if(!grillBusy && !state.running) requestGrill(ta.value.trim()); });
-    ta.addEventListener('input', () => { if(grillState && grillState.agenda !== ta.value.trim()) hideGrillPanel(); });
+    document.getElementById('grillRedo').addEventListener('click', () => { if(!grillBusy && !state.running) requestGrill(currentAgenda()); });
+    ta.addEventListener('input', () => { if(grillState && grillState.agenda !== currentAgenda()) hideGrillPanel(); });
+    if(goalInput) goalInput.addEventListener('input', () => { if(grillState && grillState.agenda !== currentAgenda()) hideGrillPanel(); });
     paintGrillSeg();
   }catch(e){}
 
@@ -3277,8 +3431,10 @@
     const guard = guardNote();
     const note = [followNote, grillNote, guard].filter(Boolean).join('\n').trim();
     if(follow && !followNote){ document.getElementById('followInput').focus(); return; }
-    const agenda = follow ? ((currentMtg && currentMtg.agenda) || '') : ta.value.trim();
-    if(!agenda){ warn('안건을 먼저 한 줄 적어 주세요.'); ta.focus(); return; }
+    const topicRaw = follow ? ((currentMtg && currentMtg.agenda) || '') : ta.value.trim();
+    /* v3.5.5 — ② 원하는 결과물이 있으면 [원하는 결과물] 블록으로 합쳐 L1~L4 모든 단계·최종 완제품에 전달 */
+    const agenda = effectiveAgenda(topicRaw, goalValue());
+    if(!stripGoalBlock(topicRaw)){ warn('주제를 먼저 한 줄 적어 주세요.'); ta.focus(); return; }
     if(state.running) return;
     if(locked){ lockApp('PIN을 먼저 넣어 주세요.'); return; }
 
@@ -3304,7 +3460,7 @@
     paintProg(0);
 
     const mtg = (follow && currentMtg) ? currentMtg : {
-      id: 'm' + Date.now().toString(36), date: TODAY, agenda: agenda,
+      id: 'm' + Date.now().toString(36), date: TODAY, agenda: topicRaw, goal: goalValue(),
       tag: '4단계 결과물 공장', model: modelLabel(), cost: '—',
       lines: [], artifacts: [], conclusion: '', risks: [], actions: [], research: '',
       tokens: 0, acc: emptyAcc(), cntBy: {openai:0, gemini:0, meta:0, ms:0, claude:0}
@@ -3316,7 +3472,7 @@
     if(!mtg.lines) mtg.lines = [];
 
     live.hidden = false;
-    document.getElementById('liveAgenda').textContent = agenda;
+    document.getElementById('liveAgenda').textContent = agendaHead(topicRaw);
     if(!follow){
       liveBody.innerHTML = '';
       document.getElementById('liveSearch').hidden = true;
@@ -3347,7 +3503,7 @@
     const stageMs = {1:0, 2:0, 3:0, 4:0};
     /* 안건 전환 격리 — 새 안건이면 앞 안건에 붙인 첨부를 이번 회의로 끌고 오지 않는다 */
     let attDropped = false;
-    if(!follow && mainAtts.length && attsOwner && attsOwner !== agenda){
+    if(!follow && mainAtts.length && attsOwner && attsOwner !== topicRaw){
       mainAtts.length = 0;
       renderAtts(document.getElementById('attList'), mainAtts);
       attDropped = true;
@@ -4096,7 +4252,7 @@
       m.acc = m.acc || emptyAcc();
       if(!m.acc.claude) m.acc.claude = {in:0, out:0};
       live.hidden = false;
-      document.getElementById('liveAgenda').textContent = m.agenda;
+      document.getElementById('liveAgenda').textContent = agendaHead(m.agenda);
       liveK.className = 'live-k done';
       livePhase.textContent = '저장됨';
       liveTimer.textContent = '';
@@ -4144,7 +4300,7 @@
     const acts = (m.actions || []).map((x, n) => `${n+1}. ${x.what}${x.who ? ' ['+x.who+']' : ''}${x.due ? ' ('+x.due+'까지)' : ''}${x.effect ? ' → '+x.effect : ''}`).join('\n');
     const decs = (m.decisions || []).map((x, n) => `${n+1}. ${x.item} — ${x.options || ''} / 노바 의견: ${x.recommend || ''}`).join('\n');
     const txt = `[자비스 결과물]`
-      + `\n안건: ${m.agenda || ''}`
+      + `\n안건: ${effectiveAgenda(m.agenda, m.goal || '')}`
       + (a ? `\n결과물: ${a.title || ''} (v${a.ver})\n\n${a.body}` : '')
       + `\n\n핵심 승부처: ${m.winning || '(없음)'}`
       + `\n\n마감: ${m.conclusion || ''}`
@@ -4180,7 +4336,7 @@
     const m = currentMtg;
     if(!m || !(m.artifacts || []).length) return;
     const a = m.artifacts.slice(-1)[0];
-    const base = ('자비스_' + (a.title || m.agenda || '결과물'))
+    const base = ('자비스_' + (a.title || agendaHead(m.agenda) || '결과물'))
       .replace(/[\\/:*?"<>|\n\r\t]/g, ' ').replace(/\s+/g, '_').slice(0, 56);
     const name = base + '_v' + a.ver + '.md';
     try{
