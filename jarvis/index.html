@@ -9,6 +9,29 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<script>
+/* 🎄 시즌 아이콘 자동 전환 (KST 기준) — 크리스마스 12/01~01/06 자동 ON, 그 외 기본 아이콘으로 복귀.
+   매니페스트·파비콘·애플터치 아이콘·앱 안 헤더 로고(.mark img[data-season-logo])를 현재 시즌 파일로 바꾼다. */
+(function(){
+  try{
+    var k = new Date(Date.now() + 9 * 3600 * 1000);            /* KST */
+    var m = k.getUTCMonth() + 1, day = k.getUTCDate();
+    var s = (m === 12 || (m === 1 && day <= 6)) ? 'xmas' : null;
+    window.__jarvisSeason = s;
+    if(!s) return;
+    var set = function(sel, attr, val){ var el = document.querySelector(sel); if(el) el.setAttribute(attr, val); };
+    set('link[rel="manifest"]', 'href', 'manifest-' + s + '.json');
+    set('link[rel="icon"]', 'href', 'icon-' + s + '-192.png');
+    set('link[rel="apple-touch-icon"]', 'href', 'apple-touch-icon-' + s + '.png');
+    document.addEventListener('DOMContentLoaded', function(){
+      document.querySelectorAll('img[data-season-logo]').forEach(function(img){
+        img.setAttribute('src', 'icon-' + s + '-192.png');
+        img.setAttribute('data-season', s);
+      });
+    });
+  }catch(e){}
+})();
+</script>
 <meta name="application-name" content="자비스">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -586,7 +609,7 @@
 <body>
 <div class="gate" id="gate" hidden>
   <div class="gate-card">
-    <div class="mark"><img src="icon-192.png" alt="자비스"></div>
+    <div class="mark"><img src="icon-192.png" alt="자비스" data-season-logo></div>
     <div class="eyebrow">BRUNCH NINE · JARVIS</div>
     <h2>비공개 자비스</h2>
     <p>4자리 PIN을 입력해 주세요</p>
