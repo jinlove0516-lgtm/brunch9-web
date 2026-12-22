@@ -980,9 +980,10 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     <div class="field">
       <input id="cPhone" class="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
     </div>
-    <button id="cReq" class="btn">적립 요청하기</button>
+    <button id="cGo" class="btn">내 적립금 조회하기</button>
     <div style="height:8px"></div>
-    <button id="cGo" class="btn ghost">내 적립금 조회</button>
+    <button id="cReq" class="btn ghost">적립 요청하기</button>
+    <p class="sub" style="margin-top:8px;font-size:13px;opacity:.72">번호를 입력한 뒤 <b>내 적립금 조회하기</b>로 적립금을 확인하세요.<br>적립 요청은 결제 직후 매장 카운터에 적립을 부탁할 때만 눌러 주세요.</p>
 
     <div id="cReqState" class="reqstate wait hidden"></div>
     <div id="cResult" class="section hidden"></div>
@@ -1280,7 +1281,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
             </div>
             <p class="note" style="margin:6px 0 0">태블릿 화면과 손님 화면 안내 문구에 그대로 반영됩니다.</p>
           </div>
-          <div class="field"><label class="lbl">지점명 (선택)</label><input id="setBranch" type="text" placeholder="마곡" maxlength="12"></div>          <p class="note" style="margin:-4px 0 12px">비우면 태블릿 화면에 <b>POINT</b>만 표시됩니다. 입력하면 <b>마곡점 · POINT</b>처럼 표시됩니다. (기본 브런치나인은 비움)</p>
+          <div class="field"><label class="lbl">지점명 (선택)</label><input id="setBranch" type="text" placeholder="마곡" maxlength="12"></div>          <p class="note" style="margin:-4px 0 12px">비우면 태블릿 화면에 <b>POINT</b>만 표시됩니다. 입력하면 <b>마곡 · POINT</b>처럼 표시됩니다. (기본 브런치나인은 비움)</p>
           <div class="field"><label class="lbl">손님 화면에 보이는 안내 문구</label><textarea id="setNotice" rows="2" maxlength="200"></textarea></div>
           <button class="btn" id="setSave">저장</button>
         </div>
@@ -1798,7 +1799,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       if(!j.ok){ fail(j); return; }
       applyCfg(j); renderCust(j, phone);
     }).catch(function(){ toast('연결이 원활하지 않습니다. 잠시 뒤 다시 시도해 주세요.', true); })
-      .then(function(){ b.disabled = false; b.textContent = '내 적립금 조회'; });
+      .then(function(){ b.disabled = false; b.textContent = '내 적립금 조회하기'; });
   }
 
   var custPoll = null, custPhone = '';

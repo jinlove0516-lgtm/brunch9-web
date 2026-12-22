@@ -544,3 +544,183 @@ button{ font:inherit; }
 @media (max-width:960px){
   .full-menu-note a{ min-height:44px; }
 }
+
+/* =========================================================
+   2026-12-23 · ae94fe8 기능 전수 복원 레이어
+   - legacy.css(ae94fe8 ONE TONE 컴포넌트) 위에 Champagne Editorial 토큰을 다시 확정
+   - 헤더 전체 내비 + 모바일 드로어 · 월간 인기메뉴(JSON) · 전체 메뉴판 · 복원 섹션 대비 보정
+   ========================================================= */
+
+/* --- 1. Champagne Editorial(new) 코어가 legacy 보다 우선하도록 재확정 --- */
+body{ background:var(--cream); color:var(--ink); letter-spacing:0; }
+.wrap{ max-width:1240px; padding:0 clamp(20px,4vw,48px); }
+.eyebrow{ font-size:.74rem; letter-spacing:.24em; color:#9A7A3D; }
+.eyebrow::before{ width:30px; height:1px; background:currentColor; opacity:.6; }
+.serif-title{ font-family:var(--serif); font-weight:600; font-size:clamp(30px,3.4vw,46px); line-height:1.24; letter-spacing:-.03em; color:var(--ink); }
+
+/* hero (new) — legacy .hero padding/pseudo 제거 */
+.hero{ padding:0; overflow:hidden; }
+.hero::before{ display:none; }
+.hero .eyebrow{ color:var(--champagne); margin-bottom:22px; }
+.hero .eyebrow::before{ display:none; }
+
+/* 복원된 다크 섹션: eyebrow 골드 · 신규 ::before 라인 제거(구 eyebrow-dot 사용) */
+.trust .eyebrow, .game-cta .eyebrow, .friends .eyebrow, .pour .eyebrow, .space .eyebrow,
+.news .eyebrow, .visit .eyebrow, .faq .eyebrow, .channels .eyebrow, .site-footer .eyebrow{ color:var(--n-gold); }
+.trust .eyebrow::before, .game-cta .eyebrow::before, .friends .eyebrow::before, .pour .eyebrow::before,
+.space .eyebrow::before, .news .eyebrow::before, .visit .eyebrow::before, .faq .eyebrow::before,
+.channels .eyebrow::before, .site-footer .eyebrow::before{ display:none; }
+.story .eyebrow::before{ display:none; }
+
+/* --- 2. 헤더: 전체 내비(데스크톱) + 모바일 드로어 --- */
+.site-head .head-inner{ gap:14px; }
+.site-head .nav{ gap:clamp(7px,1.05vw,15px); }
+.site-head .nav a{ font-size:.8rem; letter-spacing:0; white-space:nowrap; min-height:44px; color:rgba(247,240,227,.84); opacity:1; padding:0 0 2px; }
+.site-head .nav a:hover{ color:#FFF9EC; }
+.site-head .nav a.nav-cta{ display:none; }
+.site-head .nav .lang-switch--menu{ display:none; }
+.site-head .header-actions{ display:flex; align-items:center; gap:8px; flex:none; }
+.site-head .header-actions .head-phone{
+  display:inline-flex; align-items:center; gap:6px; height:44px; padding:0 13px; margin:0;
+  border:1px solid rgba(247,240,227,.3); border-radius:2px; background:transparent;
+  color:rgba(247,240,227,.86); font-size:.76rem; font-weight:500; letter-spacing:0; white-space:nowrap;
+}
+.site-head .header-actions .head-phone svg{ width:15px; height:15px; fill:currentColor; flex:none; }
+.site-head .header-actions .head-phone:hover{ border-color:var(--champagne); color:#FFF9EC; }
+.site-head .header-actions .head-reserve{
+  display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 16px; margin:0;
+  border:0; border-radius:2px; background:var(--champagne); color:#1B1305;
+  font-size:.8rem; font-weight:600; letter-spacing:0; white-space:nowrap; box-shadow:none;
+}
+.site-head .header-actions .head-reserve:hover{ background:#F4D6A6; color:#1B1305; }
+.site-head .menu-toggle{ display:none; width:44px; height:44px; flex:none; }
+.site-head .menu-toggle span{ left:11px; right:11px; background:#F7F0E3; }
+.site-head .menu-toggle span:nth-child(1){ top:15px; }
+.site-head .menu-toggle span:nth-child(2){ top:21px; }
+.site-head .menu-toggle span:nth-child(3){ top:27px; }
+.site-head .menu-toggle[aria-expanded="true"] span:nth-child(1){ top:21px; }
+.site-head .menu-toggle[aria-expanded="true"] span:nth-child(3){ top:21px; }
+@media (max-width:1320px){
+  .site-head .header-actions .head-phone{ display:none; }
+}
+@media (max-width:1180px){
+  .site-head .nav a{ font-size:.76rem; }
+  .site-head .nav{ gap:8px; }
+}
+@media (max-width:1080px){
+  .site-head .nav{
+    display:none; position:fixed; left:0; right:0; top:var(--header-h);
+    flex-direction:column; align-items:stretch; gap:0;
+    padding:10px clamp(18px,4vw,26px) 24px;
+    background:linear-gradient(180deg,#0B2B22,#081F19);
+    border-bottom:1px solid rgba(200,166,98,.34);
+    box-shadow:0 30px 44px -28px rgba(0,0,0,.9);
+    max-height:calc(100vh - var(--header-h));
+    max-height:calc(100dvh - var(--header-h));
+    overflow-y:auto; -webkit-overflow-scrolling:touch; z-index:99;
+  }
+  .site-head .nav.open{ display:flex; }
+  .site-head .nav a{
+    display:flex; align-items:center; min-height:48px; padding:0;
+    font-size:.95rem; color:#F3E7CF; border-bottom:1px solid rgba(255,255,255,.09);
+  }
+  .site-head .nav a::after{ display:none; }
+  .site-head .nav a.nav-game{ color:var(--champagne); }
+  .site-head .nav a.nav-cta{
+    display:inline-flex; align-items:center; justify-content:center; align-self:flex-start;
+    min-height:46px; margin-top:14px; padding:0 22px; border-bottom:0; border-radius:2px;
+    background:var(--champagne); color:#1B1305; font-weight:600; font-size:.9rem;
+  }
+  .site-head .nav a.nav-cta + .nav-cta{ margin-top:8px; }
+  .site-head .nav .lang-switch--menu{
+    display:flex; width:100%; justify-content:flex-start; flex-wrap:wrap;
+    margin:0 0 6px; padding:0 0 10px; border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .site-head .nav .lang-switch--menu button{ color:rgba(246,236,216,.82); font-size:.9rem; padding:9px 12px; min-height:44px; }
+  .site-head .nav .lang-switch--menu button.is-active{ color:#0F3A2C; background:var(--champagne-soft); }
+  .site-head .menu-toggle{ display:inline-flex; }
+  .site-head .header-actions .head-reserve{ display:none; }
+  .site-head .header-actions .bgm-toggle--header{ width:44px; height:44px; }
+}
+@media (max-width:680px){
+  .lang-switch--strip{ display:none; }
+  .hs-label{ display:none; }
+}
+
+/* --- 3. 메뉴 섹션 (다크 에메랄드 · 시그니처 배너 · 월간 인기메뉴 JSON · 3접시 · 전체 메뉴판) --- */
+.menu-sec{
+  padding:clamp(64px,8vw,112px) 0;
+  color:var(--n-ink-2);
+  background:
+    radial-gradient(72% 46% at 88% 0%, rgba(200,166,98,.08), rgba(200,166,98,0) 60%),
+    linear-gradient(180deg,#0B2A22 0%,#0D2E25 60%,#0B2A22 100%);
+  border-top:1px solid var(--n-line-soft);
+}
+.menu-sec .sec-head .serif-title{ color:#FBF4E6; margin-top:12px; }
+.menu-sec .sec-lead{ color:var(--n-ink-3); }
+.menu-sec .sec-head{ align-items:flex-end; }
+.menu-sec .eyebrow{ color:var(--n-gold); }
+.menu-sec .eyebrow::before{ display:none; }
+.menu-sec .sig-banner + .sig-banner{ margin-top:-8px; }
+.menu-sec .monthly-best{ margin-top:clamp(26px,3.4vw,42px); margin-bottom:clamp(26px,3.4vw,42px); }
+.menu-sec .plating-block{ margin-top:clamp(30px,4vw,54px); }
+.menu-sec .plating-block .sec-head{ margin-bottom:clamp(18px,2.4vw,30px); }
+.menu-sec .plating-block .serif-title{ color:#FBF4E6; margin-top:10px; font-size:clamp(24px,2.6vw,34px); }
+.menu-sec .plate-card figure{ box-shadow:0 24px 44px -36px rgba(0,0,0,.8), 0 0 0 1px var(--n-line); background:#0b241d; }
+.menu-sec .plate-meta{ border-top-color:var(--n-line); }
+.menu-sec .plate-meta h3{ color:var(--n-ink); }
+.menu-sec .plate-meta p{ color:var(--n-gold); }
+.menu-sec .menu-board{ margin-top:clamp(40px,5.4vw,68px); }
+.menu-board .mb-tabs{ position:sticky; top:calc(var(--header-h) + 1px); z-index:30;
+  background:linear-gradient(180deg,#0D2E25 0%,#0D2E25 70%,rgba(13,46,37,0) 100%); padding-top:10px; padding-bottom:12px; margin-bottom:-2px; }
+.menu-sec .menu-board-head .eyebrow{ display:flex; }
+
+/* --- 4. 스토리 (Champagne Editorial 다크) --- */
+.story .story-photo{ margin-left:0; }
+.story .story-text strong{ color:#FFF9EC; font-weight:600; }
+
+/* --- 5. 매장 안내 (ae94fe8 Visit 복원 — 다크 에메랄드) --- */
+.visit{
+  padding:clamp(64px,8vw,118px) 0;
+  background:
+    radial-gradient(56% 40% at 92% 0%, rgba(200,166,98,.07), rgba(200,166,98,0) 60%),
+    linear-gradient(180deg,#0B2A22 0%,#0A2620 100%);
+  border-top:1px solid var(--n-line-soft); border-bottom:1px solid var(--n-line-soft);
+}
+.visit .section-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px 40px; flex-wrap:wrap; }
+.visit .section-title{ color:var(--n-ink); }
+.visit .section-desc{ color:var(--n-ink-3); }
+.visit .visit-grid{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(28px,5vw,72px); align-items:start; }
+
+/* --- 6. Room 02 안내 문구 --- */
+.mp-note{ margin-top:12px; font-size:.78rem; color:var(--muted); text-align:center; word-break:keep-all; }
+
+/* --- 7. 반응형 보정 --- */
+@media (max-width:960px){
+  .site-head .nav a:not(.head-cta){ display:flex; }
+  .site-head .nav .lang-switch--menu{ display:flex; }
+  .site-head .header-actions .head-reserve{ display:none; }
+  .site-head .menu-toggle{ display:inline-flex; }
+  .visit .visit-grid{ grid-template-columns:1fr; }
+  .menu-sec .plate-grid{ grid-template-columns:1fr; }
+}
+@media (max-width:860px){
+  .site-head .nav{ padding-top:10px; }
+  .site-head .nav a{ font-size:.95rem; }
+  .visit .visit-info{ grid-template-columns:1fr; }
+}
+@media (max-width:520px){
+  .story .story-photo{ margin-left:0; }
+  .menu-sec .sec-head{ align-items:flex-start; }
+}
+
+/* --- 8. hero 사진 프레임: ae94fe8 아치형 border-radius 잔재 제거 (Champagne Editorial 직사각 프레임) --- */
+.hero .hero-photo{ border-radius:0; aspect-ratio:auto; box-shadow:none; background:#1b1b1b; }
+.hero .hero-photo img{ border-radius:0; }
+@media (max-width:960px){
+  .hero .hero-photo{ aspect-ratio:auto; border-radius:0; }
+}
+/* 모바일 시즌 스트립 문구 노출 */
+@media (max-width:680px){
+  .holiday-strip .hs-text{ display:inline; }
+}

@@ -52,6 +52,7 @@ window.B9_DICT.zh = {
 
   "hero.award": "入选2027 Blue Ribbon Survey 首尔",
   "hero.h1": "把麻谷的早晨，<br><em>盛满一盘</em>。",
+  "hero.coverTitle": "Brunch Nine<br><em>为你摆上</em>的早晨。",
   "hero.lead": "厚切法式吐司、软糯的玉棋、鲜香的意面。每天清晨直送蔬菜，连每一款酱汁都亲手制作，用这份心意开启麻谷的一天。",
   "hero.cta1": "查看菜单",
   "hero.cta2": "到店路线",
@@ -75,7 +76,7 @@ window.B9_DICT.zh = {
   "hero.slide5": "铺上虾与西兰花的香辣玫瑰奶油意面",
 
   "trust.l1": "Blue Ribbon Survey<br>首尔2027",
-  "trust.l2": "NAVER Place<br>评分 · 4,900+条评价",
+  "trust.l2": "NAVER Place<br>评分 4.82 ★ · 5,057+条评价",
   "trust.l3": "全年无休<br>无休息时间",
   "trust.l4": "免费停车<br>店内1小时 + 大楼15分钟",
 
@@ -360,5 +361,25 @@ window.B9_DICT.zh = {
   "fooh.note": "视频仅在点击按钮后加载 · 先显示轻量海报",
   "fooh.caption": "早午餐9 (Brunch Nine) · 麻谷大马路旁礼物降临了（15秒）",
   "fooh.alt": "在麻谷大马路旁由吊车降下的早午餐9墨绿与金色礼盒树",
-  "fooh.close": "关闭"
+  "fooh.close": "关闭",
+  "showrooms.title": "四个房间，四种体验。",
+  "showrooms.lead": "一屏只做一件事。照片与说明简短，点按即可打开该房间的体验。",
+  "sr.menu3d.t": "3D 菜单",
+  "sr.menu3d.d": "打开真正的 3D 菜单页面 —— 用手指倾斜、旋转三道招牌菜。",
+  "sr.points.t": "会员积分",
+  "sr.points.d": "每次光临都会累积的 Brunch Nine 积分 —— 立即查看余额。",
+  "sr.cinema.t": "AI 影院",
+  "sr.cinema.d": "Brunch Nine 制作的 AI 短片 —— 七个类型的放映厅。",
+  "sr.multilang.t": "5国语言 QR · 小游戏",
+  "sr.multilang.d": "KO·EN·JA·ZH·FR 即时切换，还有店内小游戏。",
+  "sr.open": "打开",
+  "sr.open3d": "打开 3D 菜单",
+  "room02.title": "越光临越积累的 Brunch Nine 积分",
+  "room02.r1": "刷卡 1% · 现金 2% 积分",
+  "room02.r2": "3,000P 起可当现金使用",
+  "room02.r3": "柜台累积，线上即时查询",
+  "room02.cta": "查看我的积分 →",
+  "room02.note": "积分申请请在结账后向柜台员工说明。",
+  "room03.title": "七个类型放映厅。",
+  "room04.title": "一张 QR，五种语言。"
 };

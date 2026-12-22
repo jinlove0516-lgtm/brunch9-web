@@ -59,6 +59,7 @@ window.B9_DICT.en = {
   /* hero */
   "hero.award": "Listed in the 2027 Blue Ribbon Survey, Seoul",
   "hero.h1": "Mornings in Magok,<br><em>all on one plate</em>.",
+  "hero.coverTitle": "The morning<br><em>Brunch Nine</em> sets the table for.",
   "hero.lead": "Thick-cut French toast, springy gnocchi, deeply savory pasta. We bring in vegetables every morning and make every sauce ourselves — that is how we start the day in Magok.",
   "hero.cta1": "View the Menu",
   "hero.cta2": "Find Us",
@@ -83,7 +84,7 @@ window.B9_DICT.en = {
 
   /* trust */
   "trust.l1": "Blue Ribbon Survey<br>Seoul 2027",
-  "trust.l2": "Naver Place<br>Rating · 4,900+ reviews",
+  "trust.l2": "Naver Place<br>Rating 4.82 ★ · 5,057+ reviews",
   "trust.l3": "Open 365 days<br>No break time",
   "trust.l4": "Free parking<br>60 min café + 15 min building",
 
@@ -379,5 +380,25 @@ window.B9_DICT.en = {
   "fooh.note": "The video loads only when you press play · the light poster shows first",
   "fooh.caption": "Brunch Nine · A gift has landed at Magok Main Avenue (15s)",
   "fooh.alt": "Brunch Nine’s dark-green and gold gift-box tree lowered by crane onto the main road at Magok Main Avenue",
-  "fooh.close": "Close"
+  "fooh.close": "Close",
+  "showrooms.title": "Four rooms, four experiences.",
+  "showrooms.lead": "One thing per screen. Short photos and copy — tap a room to open its experience.",
+  "sr.menu3d.t": "3D Menu Board",
+  "sr.menu3d.d": "Opens the full 3D menu page — tilt and turn three signature plates with your fingertips.",
+  "sr.points.t": "Membership Points",
+  "sr.points.d": "Brunch Nine points that add up with every visit — check your balance right away.",
+  "sr.cinema.t": "AI Cinema",
+  "sr.cinema.d": "AI short films by Brunch Nine — seven genre screens.",
+  "sr.multilang.t": "5-Language QR · Mini Games",
+  "sr.multilang.d": "Switch KO·EN·JA·ZH·FR instantly, plus a set of in-store mini games.",
+  "sr.open": "Open",
+  "sr.open3d": "Open 3D menu",
+  "room02.title": "Brunch Nine points that add up with every visit",
+  "room02.r1": "1% on card · 2% on cash",
+  "room02.r2": "Use from 3,000P just like cash",
+  "room02.r3": "Earned at the counter, checked online right away",
+  "room02.cta": "Check my points →",
+  "room02.note": "To request points, please ask the staff at the counter right after paying.",
+  "room03.title": "Seven genre screens.",
+  "room04.title": "Five languages in one QR."
 };
