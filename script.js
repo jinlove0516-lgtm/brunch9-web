@@ -1,861 +1,552 @@
-/* BRUNCH9 · 브런치나인 */
+/* BRUNCH NINE · Champagne Editorial + Showrooms (brunch9.kr)
+   - 설정은 config/brand-template.json 하나로 분리 (상호·컬러·메뉴·연락처·쇼룸 ON/OFF)
+   - 쇼룸 자산(3D·시네마 커버·게임 이미지)은 방을 열 때만 data-src → src 로 로드 (초기 전송 0)
+   - GA4 이벤트: cta_click · showroom_open — gtag 있으면 gtag('event')로 1회 전송(중복 전송 방지),
+     없으면 dataLayer에 직접 push */
 (function () {
   'use strict';
 
-  /* 현재 언어의 문구 (다국어 레이어가 없으면 한국어) */
-  function T(key, fallback) {
-    return typeof window.b9T === 'function' ? window.b9T(key, fallback) : fallback;
-  }
-
-  /* ---------- header on scroll ---------- */
-  var header = document.querySelector('.site-header');
-  var onScroll = function () {
-    if (window.scrollY > 8) header.classList.add('scrolled');
-    else header.classList.remove('scrolled');
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  /* ---------- mobile nav ---------- */
-  var toggle = document.getElementById('menuToggle');
-  var nav = document.getElementById('nav');
-  if (toggle && nav) {
-    var closeNav = function () {
-      nav.classList.remove('open');
-      document.body.classList.remove('nav-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', T('a11y.navOpen', '메뉴 열기'));
-    };
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      document.body.classList.toggle('nav-open', open);
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? T('a11y.navClose', '메뉴 닫기') : T('a11y.navOpen', '메뉴 열기'));
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) closeNav();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeNav();
-    });
-    document.addEventListener('click', function (e) {
-      if (!nav.classList.contains('open')) return;
-      if (nav.contains(e.target) || toggle.contains(e.target)) return;
-      closeNav();
-    });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 860) closeNav();
-    });
-  }
-
-  /* ---------- 프렌즈 무료 다운로드 (GA4) ---------- */
-  document.addEventListener('click', function (e) {
-    var link = e.target && e.target.closest ? e.target.closest('a[data-download-item]') : null;
-    if (!link) return;
-    var payload = {
-      item: link.getAttribute('data-download-item'),
-      file: link.getAttribute('href'),
-      file_type: link.getAttribute('download') || undefined
-    };
-    if (typeof window.b9track === 'function') window.b9track('character_download', payload);
-    else if (typeof window.gtag === 'function') window.gtag('event', 'character_download', payload);
-  });
-
-  /* ---------- reveal on scroll (같은 그룹 안에서 차례로) ---------- */
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el) {
-      var idx = 0;
-      var group = el.parentElement;
-      if (group) {
-        for (var i = 0; i < group.children.length; i++) {
-          if (group.children[i] === el) break;
-          if (group.children[i].classList && group.children[i].classList.contains('reveal')) idx++;
-        }
-      }
-      el.style.transitionDelay = (Math.min(idx, 5) * 70) + 'ms';
-      io.observe(el);
-    });
-  } else {
-    items.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
-  /* ---------- scroll motion: 실사 포토 스토리 + 패럴랙스 ---------- */
-  (function scrollMotion() {
-    var section = document.getElementById('pour');
-    var stage = document.getElementById('pourStage');
-    if (!section || !stage) return;
-
-    var reduceQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-    var reduced = !!(reduceQ && reduceQ.matches);
-    var stepEls = Array.prototype.slice.call(section.querySelectorAll('.pour-step'));
-    var shotEls = Array.prototype.slice.call(section.querySelectorAll('.pour-shot'));
-    var capEls = Array.prototype.slice.call(section.querySelectorAll('.pour-cap'));
-    var stepLabel = document.getElementById('pourStepLabel');
-
-    /* [선택자, 깊이] — transform/opacity만 사용 */
-    var PARALLAX = [
-      ['.hero-slides', -15],
-      ['.hero-badge', 10],
-      ['.hero-mascot img', 12],
-      ['.hero-glow', 40],
-      ['.story-photo picture', -20],
-      ['.mascot-card', 12],
-      ['.menu-feature-photo picture', -16],
-      ['.news-photo picture', 14],
-      ['.g-item picture', -8]
-    ];
-
-    var nodes = [];
-    var lastP = -1;
-    var lastY = -1;
-    var lastStep = -1;
-    var raf = 0;
-
-    function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
-
-    function paint(p) {
-      if (Math.abs(p - lastP) < 0.0006) return;
-      lastP = p;
-      section.style.setProperty('--p', p.toFixed(4));
-
-      var step = p < 0.34 ? 0 : (p < 0.67 ? 1 : 2);
-      if (step !== lastStep) {
-        lastStep = step;
-        for (var i = 0; i < stepEls.length; i++) {
-          var on = i === step;
-          stepEls[i].classList.toggle('is-active', on);
-          stepEls[i].classList.toggle('is-past', i < step);
-          if (on) stepEls[i].setAttribute('aria-current', 'step');
-          else stepEls[i].removeAttribute('aria-current');
-          if (shotEls[i]) shotEls[i].classList.toggle('is-active', on);
-          if (capEls[i]) capEls[i].classList.toggle('is-active', on);
-        }
-        if (stepLabel) stepLabel.textContent = 'STEP 0' + (step + 1);
-      }
-    }
-
-    /* 요소가 화면을 지나가는 진행률(0~1)에 맞춰 -max ~ +max로 부드럽게 이동 */
-    function paintParallax(y) {
-      if (reduced || !nodes.length) return;
-      var vh = window.innerHeight;
-      for (var i = 0; i < nodes.length; i++) {
-        var n = nodes[i];
-        var top = n.center - n.h / 2;
-        var prog = (y + vh - top) / (vh + n.h);
-        prog = prog < 0 ? 0 : (prog > 1 ? 1 : prog);
-        var d = (prog - 0.5) * 2 * n.max;
-        n.el.style.setProperty('--py', d.toFixed(2) + 'px');
-      }
-    }
-
-    /* sticky 없이, 사진 프레임이 뷰포트를 지나가는 비율로 진행률을 만든다 */
-    function frame() {
-      raf = 0;
-      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      if (y !== lastY) {
-        lastY = y;
-        paintParallax(y);
-      }
-      if (reduced) { paint(0.2); return; }
-      var vh = window.innerHeight || document.documentElement.clientHeight;
-      var r = stage.getBoundingClientRect();
-      paint(clamp01((vh * 0.88 - r.top) / (r.height + vh * 0.38)));
-    }
-
-    function measure() {
-      var top = window.pageYOffset || document.documentElement.scrollTop || 0;
-
-      nodes = [];
-      for (var c = 0; c < PARALLAX.length; c++) {
-        var list = document.querySelectorAll(PARALLAX[c][0]);
-        for (var i = 0; i < list.length; i++) {
-          var r = list[i].getBoundingClientRect();
-          nodes.push({
-            el: list[i],
-            center: r.top + top + r.height / 2,
-            h: Math.max(1, r.height),
-            max: PARALLAX[c][1]
-          });
-        }
-      }
-
-      lastY = -1;
-      lastP = -1;
-      frame();
-    }
-
-    window.addEventListener('scroll', function () {
-      if (raf) return;
-      raf = window.requestAnimationFrame(frame);
-    }, { passive: true });
-
-    var rt;
-    window.addEventListener('resize', function () {
-      clearTimeout(rt);
-      rt = setTimeout(measure, 150);
-    });
-    window.addEventListener('load', measure);
-    setTimeout(measure, 400);
-    setTimeout(measure, 2200);
-
-    if (reduced) paint(0.2);
-
-    if (reduceQ && reduceQ.addEventListener) {
-      reduceQ.addEventListener('change', function () {
-        reduced = reduceQ.matches;
-        lastY = -1;
-        lastP = -1;
-        if (reduced) {
-          paint(0.2);
-          nodes.forEach(function (n) { n.el.style.removeProperty('--py'); });
-        } else {
-          measure();
-        }
-      });
-    }
-  })();
-
-  /* ---------- hero slider (크렘 브륄레 화보 ↔ 프렌치토스트 테이블) ---------- */
-  (function heroSlider() {
-    var slider = document.getElementById('heroSlider');
-    if (!slider) return;
-
-    var slides = slider.querySelectorAll('.hero-slide');
-    var dots = slider.querySelectorAll('.hero-dots button');
-    var prev = slider.querySelector('.hero-arrow-prev');
-    var next = slider.querySelector('.hero-arrow-next');
-    var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-    var DELAY = 5000;
-    var index = 0;
-    var timer = null;
-    var hold = { hover: false, focus: false, touch: false };
-
-    if (!slides.length) return;
-
-    function go(i) {
-      index = (i + slides.length) % slides.length;
-      for (var s = 0; s < slides.length; s++) {
-        slides[s].classList.toggle('is-active', s === index);
-      }
-      for (var d = 0; d < dots.length; d++) {
-        dots[d].classList.toggle('is-active', d === index);
-        dots[d].setAttribute('aria-selected', d === index ? 'true' : 'false');
-      }
-    }
-
-    function stop() {
-      if (timer) { clearInterval(timer); timer = null; }
-    }
-
-    function start() {
-      stop();
-      if (hold.hover || hold.focus || hold.touch) return;
-      if (reduce && reduce.matches) return;
-      timer = setInterval(function () { go(index + 1); }, DELAY);
-    }
-
-    if (prev) prev.addEventListener('click', function () { go(index - 1); start(); });
-    if (next) next.addEventListener('click', function () { go(index + 1); start(); });
-
-    for (var i = 0; i < dots.length; i++) {
-      (function (n) {
-        dots[n].addEventListener('click', function () { go(n); start(); });
-      })(i);
-    }
-
-    /* 마우스 오버 · 키보드 포커스 · 탭 비활성 시 멈춤 */
-    slider.addEventListener('mouseenter', function () { hold.hover = true; stop(); });
-    slider.addEventListener('mouseleave', function () { hold.hover = false; start(); });
-    slider.addEventListener('focusin', function () { hold.focus = true; stop(); });
-    slider.addEventListener('focusout', function (e) {
-      if (slider.contains(e.relatedTarget)) return;
-      hold.focus = false;
-      start();
-    });
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stop(); else start();
-    });
-    if (reduce && reduce.addEventListener) {
-      reduce.addEventListener('change', function () { start(); });
-    }
-
-    /* 모바일 스와이프 */
-    var touchX = null;
-    slider.addEventListener('touchstart', function (e) {
-      touchX = e.touches[0].clientX;
-      hold.touch = true; stop();
-    }, { passive: true });
-    slider.addEventListener('touchend', function (e) {
-      if (touchX !== null) {
-        var dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
-      }
-      touchX = null;
-      hold.touch = false; start();
-    }, { passive: true });
-
-    go(0);
-    start();
-  })();
-
-  /* ---------- today hours (Asia/Seoul) ---------- */
-  var HOURS = {
-    0: [600, 1260], // Sunday    10:00 - 21:00
-    1: [600, 1260], // Monday    10:00 - 21:00
-    2: [600, 960],  // Tuesday   10:00 - 16:00
-    3: [600, 1260],
-    4: [600, 1260],
-    5: [600, 1260],
-    6: [600, 1260]
-  };
-
-  function seoulNow() {
-    var parts;
+  /* ---------- 0. 이벤트 추적 ---------- */
+  window.dataLayer = window.dataLayer || [];
+  function track(name, params) {
+    var payload = Object.assign({ event: name }, params || {});
     try {
-      parts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Seoul',
-        weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
-      }).formatToParts(new Date());
-    } catch (e) {
-      return null;
-    }
-    var map = {};
-    parts.forEach(function (p) { map[p.type] = p.value; });
-    var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-    var day = days[map.weekday];
-    var hour = parseInt(map.hour, 10) % 24;
-    var minute = parseInt(map.minute, 10);
-    if (isNaN(day) || isNaN(hour) || isNaN(minute)) return null;
-    return { day: day, minutes: hour * 60 + minute };
-  }
-
-  function fmt(mins) {
-    var h = Math.floor(mins / 60), m = mins % 60;
-    return h + ':' + (m < 10 ? '0' + m : m);
-  }
-
-  var now = seoulNow();
-  if (now) {
-    var rows = document.querySelectorAll('#hoursTable tr[data-day]');
-    rows.forEach(function (row) {
-      if (parseInt(row.getAttribute('data-day'), 10) === now.day) {
-        row.classList.add('today');
-      }
-    });
-
-    var stateEl = document.getElementById('openState');
-    if (stateEl) {
-      var range = HOURS[now.day];
-      var open = range[0], close = range[1];
-      var state, data;
-      if (now.minutes < open) {
-        state = 'closed';
-        data = { when: 'before', open: fmt(open), close: fmt(close) };
-      } else if (now.minutes < close) {
-        state = 'open';
-        data = { open: fmt(open), close: fmt(close), left: close - now.minutes };
-      } else {
-        state = 'closed';
-        data = { when: 'after', open: fmt(open), close: fmt(close) };
-      }
-      stateEl.setAttribute('data-state', state === 'open' ? 'open' : 'closed');
-      /* 문구는 다국어 레이어가 현재 언어로 그린다 */
-      if (typeof window.b9SetOpenState === 'function') {
-        window.b9SetOpenState(state, data);
-      } else if (state === 'open') {
-        stateEl.textContent = data.left <= 60 ? '곧 마감 · ' + data.close + '까지' : '지금 영업 중';
-      } else if (data.when === 'before') {
-        stateEl.textContent = data.open + ' 오픈';
-      } else {
-        stateEl.textContent = '오늘 영업 종료';
-      }
-    }
-  }
-
-  /* ---------- 카페 BGM (입장하면 바로 재생 · 버튼으로만 끄기) ---------- */
-  (function bgm() {
-    var audio = document.getElementById('bgmAudio');
-    var btn = document.getElementById('bgmToggle');
-    if (!audio || !btn) return;
-
-    /* 모바일에서는 헤더 우측의 작은 원형 아이콘으로 옮긴다
-       (좌하단 플로팅 알약이 가격·본문·CTA를 가리지 않도록) */
-    var headerActions = document.querySelector('.header-actions');
-    var floatBox = btn.parentNode;
-    var mobileQ = window.matchMedia ? window.matchMedia('(max-width: 860px)') : null;
-    var placeBgm = function () {
-      if (!headerActions || !floatBox) return;
-      var mobile = !!(mobileQ && mobileQ.matches);
-      if (mobile) {
-        if (btn.parentNode !== headerActions) headerActions.insertBefore(btn, headerActions.firstElementChild);
-        btn.classList.add('bgm-toggle--header');
-      } else {
-        if (btn.parentNode !== floatBox) floatBox.appendChild(btn);
-        btn.classList.remove('bgm-toggle--header');
-      }
-    };
-    placeBgm();
-    if (mobileQ) {
-      if (mobileQ.addEventListener) mobileQ.addEventListener('change', placeBgm);
-      else if (mobileQ.addListener) mobileQ.addListener(placeBgm);
-    }
-
-    var VOL = 0.28;
-    var FADE_MS = 900;
-    var stateEl = btn.querySelector('.bgm-txt b');
-    var fadeTimer = null;
-    var status = 'off';      /* off · pending(무음으로 재생 중 — 첫 터치를 기다림) · on(소리 켜짐) */
-    var askedOff = false;    /* 손님이 직접 BGM OFF를 누른 적이 있는가 */
-    var gestureBound = false;
-    var unlocking = false;
-    var KEY = 'b9-bgm-off';
-    var gainCtx = null;
-    var gainNode = null;
-
-    audio.loop = true;
-
-    try { askedOff = localStorage.getItem(KEY) === '1'; } catch (e) {}
-
-    /* iOS 사파리는 audio.volume 변경을 무시하고 항상 1로 재생한다.
-       음량을 바꿀 수 없는 기기에서는 Web Audio 게인으로 낮춘다. */
-    function volumeSettable() {
-      var before = audio.volume;
-      audio.volume = 0.5;
-      var ok = Math.abs(audio.volume - 0.5) < 0.05;
-      audio.volume = before;
-      return ok;
-    }
-
-    var useGain = !volumeSettable();
-
-    function initGain() {
-      if (gainCtx && gainNode) return true;
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;
-      try {
-        gainCtx = new AC();
-        gainNode = gainCtx.createGain();
-        gainNode.gain.value = 0;
-        gainCtx.createMediaElementSource(audio).connect(gainNode);
-        gainNode.connect(gainCtx.destination);
-        return true;
-      } catch (e) {
-        gainCtx = null;
-        gainNode = null;
-        return false;
-      }
-    }
-
-    /* 게인을 이번 재생에 쓸 수 있는지. 컨텍스트가 잠겨 있으면
-       게인을 1로 열어 두고(무음 방지) 엘리먼트 볼륨으로 감쇠한다. */
-    function gainReady() {
-      if (!useGain) return false;
-      if (!initGain()) { useGain = false; return false; }
-      if (gainCtx.state === 'suspended' && gainCtx.resume) {
-        try { gainCtx.resume(); } catch (e) {}
-      }
-      if (gainCtx.state === 'running') return true;
-      try { gainNode.gain.value = 1; } catch (e) {}
-      return false;
-    }
-
-    function stopFade() {
-      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
-    }
-
-    /* 재생 직전 음량을 0에서 시작 */
-    function quietStart() {
-      stopFade();
-      if (gainReady()) {
-        gainNode.gain.cancelScheduledValues(gainCtx.currentTime);
-        gainNode.gain.setValueAtTime(0, gainCtx.currentTime);
-        audio.volume = 1;
-        return;
-      }
-      audio.volume = 0;
-    }
-
-    function fadeTo(target, done) {
-      stopFade();
-      if (gainReady()) {
-        var t = gainCtx.currentTime;
-        gainNode.gain.cancelScheduledValues(t);
-        gainNode.gain.setValueAtTime(gainNode.gain.value, t);
-        gainNode.gain.linearRampToValueAtTime(target, t + FADE_MS / 1000);
-        audio.volume = 1;
-        if (done) window.setTimeout(done, FADE_MS + 80);
-        return;
-      }
-      var step = 40;
-      var from = audio.volume;
-      var diff = target - from;
-      if (!diff) { if (done) done(); return; }
-      var ticks = Math.max(1, Math.round(FADE_MS / step));
-      var i = 0;
-      fadeTimer = setInterval(function () {
-        i++;
-        audio.volume = Math.min(1, Math.max(0, from + diff * (i / ticks)));
-        if (i >= ticks) {
-          stopFade();
-          audio.volume = Math.min(1, Math.max(0, target));
-          if (done) done();
-        }
-      }, step);
-    }
-
-    function fire(state, how) {
       if (typeof window.gtag === 'function') {
-        window.gtag('event', 'bgm_toggle', { state: state ? 'on' : 'off', method: how || 'click' });
-      }
-    }
-
-    /* 버튼 표시: on = 골드 ON · pending = 무음 대기(골드 링 펄스) · off = 흐린 OFF */
-    function paint(st) {
-      status = st;
-      var isOn = st === 'on';
-      var pending = st === 'pending';
-      btn.classList.toggle('is-on', isOn);
-      btn.classList.toggle('is-pending', pending);
-      btn.setAttribute('data-state', st);
-      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-      var label = isOn ? T('a11y.bgmOff', '카페 BGM 끄기')
-        : pending ? T('a11y.bgmPending', 'BGM 켜기 — 화면을 터치하면 재생돼요')
-        : T('a11y.bgmOn', '카페 BGM 켜기');
-      btn.setAttribute('aria-label', label);
-      btn.setAttribute('title', label);
-      if (stateEl) stateEl.textContent = isOn ? 'ON' : 'OFF';
-    }
-
-    /* 기본 OFF(2026-12-22 P0) — src 가 없으므로 버튼을 누른 이때 처음으로 파일을 불러온다. */
-    function ensureSrc() {
-      if (!audio.getAttribute('src')) {
-        var ds = audio.getAttribute('data-src');
-        if (ds) { audio.setAttribute('src', ds); try { audio.load(); } catch (e) {} }
-      }
-    }
-
-    /* 소리 켠 재생 — 성공하면 true. 브라우저가 막으면 false를 돌려주고,
-       무음 대기 중이었다면 무음 상태로 되돌려 계속 기다린다. */
-    function playAudible(how) {
-      if (askedOff) return Promise.resolve(false);
-      ensureSrc();
-      audio.muted = false;
-      quietStart();
-      var p = null;
-      try { p = audio.play(); } catch (e) {}
-      if (p && typeof p.then === 'function') {
-        return p.then(function () {
-          if (askedOff) { try { audio.pause(); } catch (e) {} return false; }
-          fadeTo(VOL);
-          paint('on');
-          fire(true, how || 'click');
-          unbindGesture();
-          return true;
-        }).catch(function () {
-          /* 자동재생 기본 OFF — 막히면 재생하지 않고 OFF 로 남는다 */
-          return false;
-        });
-      }
-      fadeTo(VOL);
-      paint('on');
-      fire(true, how || 'click');
-      unbindGesture();
-      return Promise.resolve(true);
-    }
-
-    /* 브라우저가 허용하는 무음 자동재생(muted autoplay)으로 먼저 틀어 둔다.
-       → 첫 터치·스크롤·클릭에서 음소거만 풀면 그 순간 소리가 난다. */
-    function playMuted() {
-      if (askedOff || status === 'on') return;
-      audio.muted = true;
-      stopFade();
-      if (gainReady()) { try { gainNode.gain.value = 1; } catch (e) {} audio.volume = 1; }
-      else { try { audio.volume = 0; } catch (e) {} }
-      var p = null;
-      try { p = audio.play(); } catch (e) {}
-      if (p && typeof p.then === 'function') {
-        p.then(function () {
-          if (status === 'on') { audio.muted = false; fadeTo(VOL); return; }
-          paint('pending');
-          bindGesture();
-        }).catch(function () {
-          /* 무음 재생도 막히는 브라우저(데스크톱 크롬 등) — 첫 제스처를 골드 펄스로 안내하며 기다린다 */
-          paint('pending');
-          bindGesture();
-        });
+        window.gtag('event', name, params || {});
       } else {
-        paint('pending');
-        bindGesture();
+        window.dataLayer.push(payload);
       }
-    }
+    } catch (e) {}
+  }
+  window.__track = track;
 
-    /* 버튼을 눌렀을 때만 소리를 켜고 재생 (자동 대기·제스처 자동 켜기 없음) */
-    function unlock(how) {
-      if (unlocking || askedOff || status === 'on') return;
-      unlocking = true;
-      playAudible(how).then(function () { unlocking = false; }, function () { unlocking = false; });
-    }
-
-    function turnOff() {
-      askedOff = true;
-      try { localStorage.setItem(KEY, '1'); } catch (e) {}
-      paint('off');
-      fire(false, 'click');
-      unbindGesture();
-      fadeTo(0, function () {
-        audio.pause();
-        try { audio.currentTime = 0; } catch (e) {}
-      });
-    }
-
-    function turnOn() {
-      askedOff = false;
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      unlock('click');
-    }
-
-    /* 자동 재생이 막혔을 때 — 첫 사용자 제스처(탭·스크롤·클릭·키) 순간에 소리를 켠다.
-       스크롤·휠처럼 활성화가 아닐 수 있는 이벤트는 시도만 하고, 리스너는 소리가 켜질 때까지 유지한다. */
-    var GESTURES = ['pointerdown', 'touchstart', 'touchend', 'pointerup', 'mousedown', 'click', 'keydown', 'scroll', 'wheel'];
-    function firstGesture(e) {
-      if (e && e.target && e.target.closest && e.target.closest('#bgmToggle')) return;
-      if (askedOff || status === 'on') { unbindGesture(); return; }
-      unlock((e && e.type) || 'gesture');
-    }
-    function bindGesture() {
-      if (gestureBound || status === 'on' || askedOff) return;
-      gestureBound = true;
-      for (var i = 0; i < GESTURES.length; i++) {
-        document.addEventListener(GESTURES[i], firstGesture, { passive: true, capture: true });
-      }
-    }
-    function unbindGesture() {
-      if (!gestureBound) return;
-      gestureBound = false;
-      for (var i = 0; i < GESTURES.length; i++) {
-        document.removeEventListener(GESTURES[i], firstGesture, { capture: true });
-      }
-    }
-
-    btn.addEventListener('click', function () {
-      if (status === 'on') turnOff(); else turnOn();
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-cta]') : null;
+    if (!el) return;
+    var a = el.closest('a');
+    track('cta_click', {
+      cta: el.getAttribute('data-cta') || 'unknown',
+      label: (el.textContent || '').trim().slice(0, 60),
+      link_url: a ? a.href : '',
+      target: a ? (a.getAttribute('target') || '_self') : ''
     });
-
-    /* 버튼 표시(재생 중/무음 대기/꺼짐)를 실제 오디오 상태(audio.paused · audio.muted)와 정확히 동기화 */
-    function syncFromAudio() {
-      var audible = !audio.paused && !audio.muted;
-      if (audible) { if (status !== 'on') paint('on'); return; }
-      if (!audio.paused && audio.muted) { if (status !== 'pending') paint('pending'); return; }
-      if (audio.paused && status === 'on') paint('off');
-    }
-    audio.addEventListener('play', syncFromAudio);
-    audio.addEventListener('playing', syncFromAudio);
-    audio.addEventListener('pause', syncFromAudio);
-    audio.addEventListener('volumechange', syncFromAudio);
-
-    /* 기본 OFF — 입장 자동재생 0. 방문자가 BGM 버튼을 누를 때만 불러와 재생한다.
-       (이전 자동재생용 askedOff 분기와 첫 제스처 unlock 은 2026-12-22 P0 에서 제거) */
-    paint('off');
-    audio.pause();
-    try { audio.muted = false; } catch (e) {}
-
-    /* 페이지 이동 · 닫기 전에 리소스 정리 */
-    window.addEventListener('pagehide', function () { stopFade(); }, { once: true });
-  })();
-
-  /* ---------- 맨 위로 ---------- */
-  (function toTop() {
-    var btn = document.getElementById('toTop');
-    if (!btn) return;
-    var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-
-    var sync = function () {
-      btn.classList.toggle('show', window.scrollY > 600);
-    };
-    sync();
-    window.addEventListener('scroll', sync, { passive: true });
-
-    btn.addEventListener('click', function () {
-      var smooth = !(reduce && reduce.matches);
-      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
-    });
-  })();
-
-  /* ---------- 언어가 바뀌면 동적 라벨을 다시 그린다 ---------- */
-  document.addEventListener('b9:lang', function () {
-    if (toggle && nav) {
-      var open = nav.classList.contains('open');
-      toggle.setAttribute('aria-label', open ? T('a11y.navClose', '메뉴 닫기') : T('a11y.navOpen', '메뉴 열기'));
-    }
-    var bgmBtn = document.getElementById('bgmToggle');
-    if (bgmBtn) {
-      var bgmState = bgmBtn.getAttribute('data-state') || (bgmBtn.classList.contains('is-on') ? 'on' : 'off');
-      var bgmLbl = bgmState === 'on' ? T('a11y.bgmOff', '카페 BGM 끄기')
-        : bgmState === 'pending' ? T('a11y.bgmPending', 'BGM 켜기 — 화면을 터치하면 재생돼요')
-        : T('a11y.bgmOn', '카페 BGM 켜기');
-      bgmBtn.setAttribute('aria-label', bgmLbl);
-      bgmBtn.setAttribute('title', bgmLbl);
-    }
   });
 
-  /* ---------- year ---------- */
-  var yearEl = document.querySelector('.footer-bottom p');
-  if (yearEl) {
-    var y = new Date().getFullYear();
-    yearEl.textContent = '© ' + y + ' BRUNCH NINE. All rights reserved.';
+  /* ---------- 1. 공통 유틸 ---------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var ROOM_DIALOG = {
+    menu3d: 'dlg-menu3d',
+    points: 'dlg-points',
+    cinema: 'dlg-cinema',
+    multilang: 'dlg-multilang'
+  };
+
+  var state = { cfg: null };
+
+  /* ---------- 2. 템플릿 적용 (config/brand-template.json) ---------- */
+  function applyTemplate(cfg) {
+    if (!cfg) return;
+    state.cfg = cfg;
+
+    /* 테마 토큰 */
+    if (cfg.theme && cfg.theme.colors) {
+      Object.keys(cfg.theme.colors).forEach(function (k) {
+        document.documentElement.style.setProperty(k, cfg.theme.colors[k]);
+      });
+    }
+    if (cfg.theme && cfg.theme.fonts) {
+      document.documentElement.style.setProperty('--serif', cfg.theme.fonts.serif);
+      document.documentElement.style.setProperty('--display', cfg.theme.fonts.display);
+      document.documentElement.style.setProperty('--sans', cfg.theme.fonts.sans);
+    }
+
+    /* 브랜드 기본 */
+    if (cfg.brand) {
+      if (cfg.brand.pageTitle) document.title = cfg.brand.pageTitle;
+      var md = $('meta[name="description"]');
+      if (md && cfg.brand.metaDescription) md.setAttribute('content', cfg.brand.metaDescription);
+      var eyebrow = $('.hero-copy .eyebrow');
+      if (eyebrow && cfg.brand.eyebrow) eyebrow.textContent = cfg.brand.eyebrow;
+      var h1 = $('#heroTitle');
+      if (h1 && cfg.brand.headline) h1.innerHTML = cfg.brand.headline;
+      var lead = $('.hero-lead');
+      if (lead && cfg.brand.lead) lead.innerHTML = cfg.brand.lead;
+      $$('.brand-word').forEach(function (im) { if (cfg.brand.name) im.alt = cfg.brand.name; });
+      var fl = $('.foot-line');
+      if (fl && cfg.brand.footerLine) fl.textContent = cfg.brand.footerLine;
+      var fc = $('.foot-copy');
+      if (fc && cfg.brand.copyright) fc.textContent = cfg.brand.copyright;
+    }
+
+    /* 신뢰 띠 (리뷰 수 실측 반영) */
+    if (cfg.trust) {
+      var tr = $('.hero-trust');
+      if (tr) {
+        tr.innerHTML = '<b>' + cfg.trust.rating + '★</b> ' + cfg.trust.reviewLabel + ' ' + cfg.trust.reviewCount +
+          ' <i aria-hidden="true"></i> ' + cfg.trust.open + ' <i aria-hidden="true"></i> ' + cfg.trust.parking;
+      }
+    }
+
+    /* 연락처·영업시간 */
+    if (cfg.contact) {
+      var addr = $('.visit-addr');
+      if (addr && cfg.contact.address) addr.innerHTML = cfg.contact.address;
+      var phone = $('.visit-actions a[href^="tel:"]');
+      if (phone && cfg.contact.phone) { phone.textContent = cfg.contact.phone; phone.href = cfg.contact.phoneHref || phone.href; }
+      $$('a[data-cta="reserve"]').forEach(function (a) { if (cfg.contact.bookingUrl) a.href = cfg.contact.bookingUrl; });
+      $$('a[data-cta="map"]').forEach(function (a) { if (cfg.contact.mapUrl) a.href = cfg.contact.mapUrl; });
+      $$('a[data-cta="place"]').forEach(function (a) { if (cfg.contact.placeUrl) a.href = cfg.contact.placeUrl; });
+    }
+    if (cfg.hours) {
+      var dl = $('.visit-hours');
+      if (dl) {
+        dl.innerHTML = '';
+        cfg.hours.forEach(function (h) {
+          var row = document.createElement('div');
+          var dt = document.createElement('dt'); dt.textContent = h.label;
+          var dd = document.createElement('dd');
+          dd.innerHTML = h.value + (h.note ? ' <span>' + h.note + '</span>' : '');
+          row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
+        });
+      }
+    }
+
+    /* 접시(3접시 카드) */
+    if (cfg.menu && cfg.menu.plating) {
+      var cards = $$('.plate-card');
+      cfg.menu.plating.forEach(function (p, i) {
+        if (!cards[i]) return;
+        var im = $('img', cards[i]); var h3 = $('h3', cards[i]); var pr = $('.plate-meta p span', cards[i]);
+        if (im) { im.src = p.img; im.alt = p.ko; }
+        if (h3) h3.textContent = p.ko;
+        if (pr) pr.textContent = p.price;
+      });
+    }
+
+    /* 오늘의 다섯 접시 */
+    if (cfg.menu && cfg.menu.plates) initTaste(cfg.menu.plates);
+
+    /* 쇼룸 4방 */
+    if (cfg.showrooms) initShowrooms(cfg.showrooms);
+
+    /* 분양 섹션 */
+    if (cfg.franchise) initFranchise(cfg.franchise);
   }
 
-  /* ---------- friends: base / christmas character switch ---------- */
-  var friendsGrid = document.getElementById('friendsGrid');
-  if (friendsGrid) {
-    var seasonBtns = Array.prototype.slice.call(document.querySelectorAll('.season-switch button'));
-    seasonBtns.forEach(function (btn) {
+  /* ---------- 3. 오늘의 다섯 접시 ---------- */
+  function initTaste(list) {
+    var section = document.querySelector('.taste');
+    var sw = document.getElementById('tSwitch');
+    var img = document.getElementById('tImg');
+    if (!section || !sw || !img) return;
+
+    var plates = list.map(function (p) {
+      return {
+        en: p.en, ko: p.ko, desc: p.desc, price: p.price, set: p.set,
+        img: p.img, thumb: p.thumb,
+        a: p.toneA || p.a, b: p.toneB || p.b, ink: p.toneInk || p.ink
+      };
+    });
+    var el = {
+      count: document.getElementById('tCount'),
+      en: document.getElementById('tNameEn'),
+      ko: document.getElementById('tNameKo'),
+      desc: document.getElementById('tDesc'),
+      price: document.getElementById('tPrice'),
+      set: document.getElementById('tSet')
+    };
+    var cur = 0;
+
+    sw.innerHTML = '';
+    plates.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      b.setAttribute('aria-label', p.ko);
+      var im = document.createElement('img');
+      im.src = p.thumb; im.width = 40; im.height = 40; im.alt = p.ko + ' 썸네일';
+      var sp = document.createElement('span'); sp.className = 'ts-name'; sp.textContent = p.ko;
+      b.appendChild(im); b.appendChild(sp);
+      b.addEventListener('click', function () { go(i); });
+      sw.appendChild(b);
+    });
+
+    function pad(n) { return (n < 9 ? '0' : '') + (n + 1); }
+    function paint(i) {
+      var p = plates[i];
+      el.count.textContent = pad(i);
+      el.en.textContent = p.en;
+      el.ko.textContent = p.ko;
+      el.desc.textContent = p.desc;
+      el.price.textContent = p.price;
+      el.set.textContent = p.set;
+      section.style.setProperty('--tone-a', p.a);
+      section.style.setProperty('--tone-b', p.b);
+      section.style.setProperty('--tone-ink', p.ink);
+      section.setAttribute('data-tone', String(i + 1));
+      Array.prototype.forEach.call(sw.children, function (b, k) {
+        b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        b.tabIndex = k === i ? 0 : -1;
+      });
+    }
+    function go(i) {
+      if (i === cur || i < 0 || i >= plates.length) return;
+      cur = i;
+      var p = plates[i];
+      if (reduceMotion) { img.src = p.img; img.alt = p.ko; paint(i); return; }
+      img.classList.add('is-swap');
+      setTimeout(function () {
+        img.src = p.img; img.alt = p.ko; paint(i);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { img.classList.remove('is-swap'); }); });
+      }, 220);
+    }
+    sw.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); var n = (cur + 1) % plates.length; go(n); sw.children[n].focus(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); var q = (cur - 1 + plates.length) % plates.length; go(q); sw.children[q].focus(); }
+    });
+    paint(0);
+  }
+
+  /* ---------- 4. 쇼룸 카드 · 다이얼로그 ---------- */
+  var POSTER_BIG = { menu3d: '3D', points: '信標', cinema: 'CINEMA 7', multilang: '5 LANG' };
+  var POSTER_SUB = {
+    menu3d: 'Crème Brûlée French Toast',
+    points: 'Sinpyo Points',
+    cinema: 'Seven Genres · AI Cinema',
+    multilang: 'KO · EN · JA · ZH · FR'
+  };
+
+  function initShowrooms(sh) {
+    var grid = document.getElementById('showroomGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    (sh.order || []).forEach(function (id) {
+      var it = sh.items && sh.items[id];
+      if (!it || it.enabled === false) return;
+      var li = document.createElement('li');
+      li.className = 'showroom-card';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sc-card-btn';
+      btn.setAttribute('data-room-open', id);
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.setAttribute('aria-controls', ROOM_DIALOG[id] || '');
+      btn.innerHTML =
+        '<span class="sc-poster sc-poster--' + id + '" aria-hidden="true">' +
+          '<span class="sc-no">' + it.no + ' · ' + it.eyebrow + '</span>' +
+          '<span class="sc-big">' + POSTER_BIG[id] + '</span>' +
+          '<span class="sc-sub">' + POSTER_SUB[id] + '</span>' +
+        '</span>' +
+        '<span class="sc-meta">' +
+          '<span class="sc-eyebrow">' + it.eyebrow + '</span>' +
+          '<span class="sc-title">' + it.title + '</span>' +
+          '<span class="sc-desc">' + it.oneLine + '</span>' +
+          '<span class="sc-open">열어 보기 <span aria-hidden="true">→</span></span>' +
+        '</span>';
+      btn.addEventListener('click', function () { openRoom(id); });
+      li.appendChild(btn);
+      grid.appendChild(li);
+    });
+
+    $$('[data-room-close]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = b.closest('dialog');
+        if (d) d.close();
+      });
+    });
+    $$('dialog.room-dialog').forEach(function (d) {
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    });
+
+    initRoom3D(sh.items.menu3d);
+    initPoints(sh.items.points);
+    initCinema(sh.items.cinema);
+    initMultilang(sh.items.multilang);
+  }
+
+  function openRoom(id) {
+    var dlg = document.getElementById(ROOM_DIALOG[id]);
+    if (!dlg) return;
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    track('showroom_open', { room: id });
+
+    if (id === 'menu3d') loadRoomImages(dlg);
+    if (id === 'cinema') { loadRoomImages(dlg); if (typeof cinemaSelect === 'function') cinemaSelect(cinemaSelected); }
+    if (id === 'multilang') loadRoomImages(dlg);
+  }
+
+  /* 방을 열 때만 data-src → src (초기 전송 0) */
+  function loadRoomImages(root) {
+    $$('img[data-src]', root).forEach(function (im) {
+      if (!im.getAttribute('src')) im.src = im.getAttribute('data-src');
+    });
+  }
+
+  /* ---------- 4-1. 3D 메뉴판 ---------- */
+  function initRoom3D(item) {
+    var dlg = document.getElementById('dlg-menu3d');
+    var stage = document.getElementById('stage3d');
+    var plate = document.getElementById('stage3dPlate');
+    var btn = document.getElementById('btn3dPlay');
+    var hint = document.getElementById('stage3dHint');
+    if (!dlg || !stage || !plate || !btn) return;
+
+    if (item && item.dish) {
+      plate.setAttribute('data-src', item.dish.plate);
+      plate.alt = item.dish.ko + ' 3D 메뉴판 접시';
+      var sh = document.getElementById('stage3dShadow');
+      if (sh) sh.setAttribute('data-src', item.dish.shadow);
+    }
+
+    var playing = false;
+    function setPlaying(on) {
+      playing = on;
+      stage.classList.toggle('is-playing', on);
+      btn.textContent = on ? (item && item.triggerPause ? item.triggerPause : '일시정지') : (item && item.trigger ? item.trigger : '▶ 3D 보기');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (hint) hint.textContent = on ? '기울이며 돌려 보는 중 — 접시를 끌어 회전할 수 있어요.' : '대표 한 접시 · 누르면 기울이며 돌려 볼 수 있습니다.';
+      if (!on) { plate.style.animation = ''; plate.style.transform = ''; }
+    }
+    btn.addEventListener('click', function () { setPlaying(!playing); });
+
+    /* 드래그로 회전 */
+    var dragging = false, sx = 0, sy = 0;
+    stage.addEventListener('pointerdown', function (e) {
+      if (!plate.getAttribute('src')) return;
+      dragging = true; sx = e.clientX; sy = e.clientY;
+      plate.style.animation = 'none';
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var ry = Math.max(-24, Math.min(24, (e.clientX - sx) * 0.3));
+      var rx = Math.max(-18, Math.min(18, -(e.clientY - sy) * 0.22));
+      plate.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateZ(14px)';
+    });
+    function endDrag() { dragging = false; }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+  }
+
+  /* ---------- 4-2. 신표(Sinpyo) 적립 쇼룸 ---------- */
+  function initPoints(item) {
+    var card = document.getElementById('pdCard');
+    if (!card) return;
+    var rules = (item && item.rules) || { cardRate: 0.01, cashRate: 0.02, minRedeem: 3000, startBalance: 2400, demoAmounts: [5000, 10000, 20000] };
+    var bal = document.getElementById('pdBalance');
+    var bar = document.getElementById('pdBar');
+    var barWrap = document.getElementById('pdBarWrap');
+    var need = document.getElementById('pdNeed');
+    var hint = document.getElementById('pdHint');
+    var msg = document.getElementById('pdMsg');
+    var tabs = $$('.pd-tab', card);
+    var amts = $$('.pd-amt', card);
+    var btnEarn = document.getElementById('pdEarn');
+    var btnReset = document.getElementById('pdReset');
+
+    var st = { balance: rules.startBalance, mode: 'card', amount: 10000 };
+
+    function ratePct() { return st.mode === 'card' ? Math.round(rules.cardRate * 100) : Math.round(rules.cashRate * 100); }
+    function preview() { return Math.round(st.amount * (st.mode === 'card' ? rules.cardRate : rules.cashRate)); }
+
+    function render() {
+      bal.textContent = fmt(st.balance);
+      var pct = Math.min(100, (st.balance / rules.minRedeem) * 100);
+      bar.style.width = pct.toFixed(1) + '%';
+      if (barWrap) barWrap.setAttribute('aria-valuenow', String(st.balance));
+      var left = Math.max(0, rules.minRedeem - st.balance);
+      if (need) need.textContent = left > 0 ? fmt(left) + 'P 남음' : '사용 가능';
+      if (hint) hint.setAttribute('aria-label', '3,000P부터 사용할 수 있어요. ' + (left > 0 ? fmt(left) + 'P 남음' : '사용 가능'));
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-mode') === st.mode ? 'true' : 'false'); });
+      amts.forEach(function (a) { a.setAttribute('aria-pressed', Number(a.getAttribute('data-amt')) === st.amount ? 'true' : 'false'); });
+    }
+    function setMsg(html) { if (msg) msg.innerHTML = html; }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        st.mode = t.getAttribute('data-mode');
+        render();
+        setMsg(fmt(st.amount) + '원 · ' + (st.mode === 'card' ? '카드' : '현금') + ' 적립 ' + ratePct() + '% → <b>' + fmt(preview()) + 'P</b> 적립 예정');
+      });
+    });
+    amts.forEach(function (a) {
+      a.addEventListener('click', function () {
+        st.amount = Number(a.getAttribute('data-amt'));
+        render();
+        setMsg(fmt(st.amount) + '원 · ' + (st.mode === 'card' ? '카드' : '현금') + ' 적립 ' + ratePct() + '% → <b>' + fmt(preview()) + 'P</b> 적립 예정');
+      });
+    });
+    if (btnEarn) {
+      btnEarn.addEventListener('click', function () {
+        var gain = preview();
+        st.balance += gain;
+        render();
+        setMsg(fmt(st.amount) + '원 적립 완료 · <b>+' + fmt(gain) + 'P</b> (' + (st.mode === 'card' ? '카드' : '현금') + ' ' + ratePct() + '%) · 보유 ' + fmt(st.balance) + 'P');
+      });
+    }
+    if (btnReset) {
+      btnReset.addEventListener('click', function () {
+        st.balance = rules.startBalance; st.mode = 'card'; st.amount = 10000;
+        render();
+        setMsg('결제 금액을 고르고 적립하기를 눌러 보세요.');
+      });
+    }
+    render();
+    setMsg('결제 금액을 고르고 적립하기를 눌러 보세요.');
+  }
+
+  /* ---------- 4-3. AI 시네마 ---------- */
+  var cinemaGenres = [], cinemaSelected = 0;
+  function initCinema(item) {
+    var grid = document.getElementById('cinemaGrid');
+    if (!grid || !item || !item.genres) return;
+    cinemaGenres = item.genres;
+    grid.innerHTML = '';
+    cinemaGenres.forEach(function (g, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cinema-poster';
+      b.setAttribute('data-idx', String(i));
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.style.setProperty('--pa', g.colors[0]);
+      b.style.setProperty('--pb', g.colors[1]);
+      b.style.setProperty('--pk', g.colors[2]);
+      b.innerHTML = '<span class="cp-no">' + ('0' + (i + 1)) + ' · ' + g.genre + '</span>' +
+        '<span class="cp-title">' + g.title + '</span>' +
+        '<span class="cp-en">' + g.titleEn + '</span>' +
+        '<span class="cp-status">' + g.status + '</span>';
+      b.addEventListener('click', function () { cinemaSelect(i); });
+      grid.appendChild(b);
+    });
+    cinemaSelect(0);
+  }
+  function cinemaSelect(i) {
+    if (!cinemaGenres.length) return;
+    cinemaSelected = i;
+    var g = cinemaGenres[i];
+    $$('#cinemaGrid .cinema-poster').forEach(function (b) { b.setAttribute('aria-pressed', Number(b.getAttribute('data-idx')) === i ? 'true' : 'false'); });
+    var gEl = document.getElementById('cdGenre'); if (gEl) gEl.textContent = g.genre + ' · ' + g.status;
+    var tEl = document.getElementById('cdTitle'); if (tEl) tEl.textContent = g.title;
+    var eEl = document.getElementById('cdEn'); if (eEl) eEl.textContent = g.titleEn;
+    var lEl = document.getElementById('cdLogline'); if (lEl) lEl.textContent = g.logline;
+    var cov = document.getElementById('cdCover');
+    if (cov) {
+      if (g.cover) {
+        cov.hidden = false;
+        cov.setAttribute('data-src', g.cover);
+        var dlgOpen = cov.closest('dialog') && cov.closest('dialog').open;
+        if (dlgOpen) cov.src = g.cover;
+        cov.alt = '《' + g.title + '》 포스터';
+      } else {
+        cov.hidden = true;
+        cov.removeAttribute('src');
+      }
+    }
+    var link = document.getElementById('cdLink');
+    if (link && state.cfg && state.cfg.showrooms && state.cfg.showrooms.items && state.cfg.showrooms.items.cinema) {
+      link.href = state.cfg.showrooms.items.cinema.screenerUrl || link.href;
+    }
+  }
+
+  /* ---------- 4-4. 다국어 QR · 미니게임 ---------- */
+  function initMultilang(item) {
+    var chips = document.getElementById('mlChips');
+    var games = document.getElementById('mlGames');
+    if (!chips || !item) return;
+    chips.innerHTML = '';
+    (item.languages || []).forEach(function (code, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ml-chip';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('data-lang', code);
+      b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      b.textContent = (item.labels && item.labels[code]) || code.toUpperCase();
+      b.addEventListener('click', function () { setLang(code, false); });
+      chips.appendChild(b);
+    });
+    function setLang(code, silent) {
+      var s = item.sample && item.sample[code];
+      if (!s) return;
+      $$('.ml-chip', chips).forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-lang') === code ? 'true' : 'false'); });
+      var m = { mlTag: s.tag, mlName: s.name, mlDesc: s.desc, mlPrice: s.price, mlCta: s.cta };
+      Object.keys(m).forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = m[id]; });
+      document.documentElement.setAttribute('lang', code === 'ko' ? 'ko' : code);
+      if (!silent) track('language_switch', { lang: code });
+    }
+    setLang((item.languages && item.languages[0]) || 'ko', true);
+
+    if (games && item.games) {
+      games.innerHTML = '';
+      item.games.forEach(function (g) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = g.href; a.target = '_blank'; a.rel = 'noopener';
+        a.setAttribute('data-cta', 'game-' + g.id);
+        var im = document.createElement('img');
+        im.setAttribute('data-src', g.img); im.width = 40; im.height = 40; im.alt = g.title + ' 캐릭터';
+        var sp = document.createElement('span');
+        sp.innerHTML = '<b>' + g.title + '</b><span>' + g.sub + '</span>';
+        a.appendChild(im); a.appendChild(sp);
+        li.appendChild(a); games.appendChild(li);
+      });
+    }
+  }
+
+  /* ---------- 5. 분양 섹션 (P3) ---------- */
+  function initFranchise(fr) {
+    var sec = document.getElementById('franchise');
+    if (!sec) return;
+    if (fr.enabled === false) { sec.hidden = true; return; }
+    var t = document.getElementById('franchiseTitle'); if (t && fr.title) t.innerHTML = fr.title;
+    var lead = $('.franchise-lead', sec); if (lead && fr.body) lead.textContent = fr.body;
+    var btn = document.getElementById('btnFranchise'); if (btn && fr.cta) btn.textContent = fr.cta;
+    var note = $('.franchise-note', sec); if (note && fr.note) note.textContent = fr.note;
+    var list = document.getElementById('catalogList');
+    if (list && fr.catalogItems) {
+      list.innerHTML = '';
+      fr.catalogItems.forEach(function (it) { var li = document.createElement('li'); li.textContent = it; list.appendChild(li); });
+    }
+    if (btn) {
       btn.addEventListener('click', function () {
-        friendsGrid.setAttribute('data-season', btn.getAttribute('data-set'));
-        seasonBtns.forEach(function (b) {
-          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-        });
+        var dlg = document.getElementById('dlg-catalog');
+        if (dlg && typeof dlg.showModal === 'function') dlg.showModal(); else if (dlg) dlg.setAttribute('open', '');
       });
-    });
+    }
   }
 
-  /* ---------- 3D 모션 루프: 클릭할 때만 불러와 재생 (2026-12-22 P0) ----------
-     <video data-src preload="none"> + .fig-play 버튼. 초기 전송 0, 누르면 그 자리에서 재생. */
-  (function figMotion() {
-    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-fig-play]'));
-    btns.forEach(function (btn) {
-      var card = btn.closest ? btn.closest('.fig-card') : null;
-      var video = card ? card.querySelector('video[data-src]') : null;
-      if (!video) return;
-      var busy = false;
+  /* ---------- 6. 부트 ---------- */
+  function boot() {
+    fetch('config/brand-template.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('config ' + r.status); return r.json(); })
+      .then(function (cfg) { applyTemplate(cfg); window.__brandTemplate = cfg; })
+      .catch(function (err) {
+        /* file:// 등 fetch가 막힐 때 — 정적 HTML 기본값 그대로, 가벼운 기본만 구성 */
+        console.warn('[brand-template] config/brand-template.json 을 불러오지 못했습니다:', err.message);
+        fallback();
+      });
+  }
 
-      function paint(playing) {
-        card.classList.toggle('is-playing', playing);
-        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-        var nm = btn.getAttribute('data-fig-name') || '3D 캐릭터';
-        btn.setAttribute('aria-label', playing ? nm + ' 일시정지' : nm + ' 재생');
-      }
-
-      function play() {
-        if (busy) return;
-        busy = true;
-        if (!video.getAttribute('src')) {
-          video.setAttribute('src', video.getAttribute('data-src'));
-          video.load();
+  function fallback() {
+    var fb = {
+      showrooms: {
+        order: ['menu3d', 'points', 'cinema', 'multilang'],
+        items: {
+          menu3d: { enabled: true, no: '01', eyebrow: '3D Menu', title: '3D 메뉴판', oneLine: '대표 한 접시를 손끝으로 기울여 보는 3D 디지털 메뉴판.', trigger: '▶ 3D 보기', triggerPause: '일시정지' },
+          points: { enabled: true, no: '02', eyebrow: 'Sinpyo Points', title: '신표 적립', oneLine: '적립 조회부터 적립까지, 손님 손끝의 신표(Sinpyo) UI 미리보기.' },
+          cinema: { enabled: true, no: '03', eyebrow: 'AI Cinema', title: 'AI 시네마', oneLine: '브런치나인이 만든 AI 단편 — 일곱 장르 상영관.' },
+          multilang: { enabled: true, no: '04', eyebrow: '5 Languages · QR · Games', title: '4개국어 QR · 미니게임', oneLine: 'KO·EN·JA·ZH·FR 즉시 전환과 매장 미니게임 한 벌.' }
         }
-        video.muted = true;
-        var p = null;
-        try { p = video.play(); } catch (e) {}
-        if (p && p.catch) p.catch(function () { paint(false); });
-        setTimeout(function () { busy = false; }, 600);
       }
+    };
+    initShowrooms(fb.showrooms);
+  }
 
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (video.paused) play(); else video.pause();
-      });
-      video.addEventListener('click', function () {
-        if (video.paused) play(); else video.pause();
-      });
-      video.addEventListener('play', function () { paint(true); if (typeof window.b9track === 'function') window.b9track('motion_play', { item: btn.getAttribute('data-fig-name') || '' }); });
-      video.addEventListener('pause', function () { paint(false); });
-      paint(false);
-    });
-  })();
-
-  /* ---------- holiday snowfall (canvas, light) ---------- */
-  (function snow() {
-    var canvas = document.getElementById('snowfall');
-    if (!canvas || !canvas.getContext) return;
-
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduce && reduce.matches) { canvas.style.display = 'none'; return; }
-
-    var ctx = canvas.getContext('2d');
-    var flakes = [];
-    var w = 0, h = 0, raf = null, active = true;
-
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      seed();
-    }
-
-    function seed() {
-      var count = Math.round(Math.min(58, Math.max(18, w / 24)));
-      flakes = [];
-      for (var i = 0; i < count; i++) {
-        flakes.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: 1 + Math.random() * 2.1,
-          vy: 0.22 + Math.random() * 0.5,
-          vx: -0.16 + Math.random() * 0.32,
-          sway: Math.random() * Math.PI * 2,
-          swaySpeed: 0.004 + Math.random() * 0.007,
-          a: 0.22 + Math.random() * 0.45,
-          gold: Math.random() < 0.2
-        });
-      }
-    }
-
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        f.sway += f.swaySpeed;
-        f.x += f.vx + Math.sin(f.sway) * 0.32;
-        f.y += f.vy;
-        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-        if (f.x < -8) f.x = w + 8;
-        if (f.x > w + 8) f.x = -8;
-        ctx.beginPath();
-        ctx.fillStyle = f.gold
-          ? 'rgba(199,154,63,' + (f.a * 0.8).toFixed(2) + ')'
-          : 'rgba(255,255,255,' + f.a.toFixed(2) + ')';
-        ctx.shadowColor = 'rgba(120,104,82,.28)';
-        ctx.shadowBlur = 2.5;
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (active) raf = window.requestAnimationFrame(frame);
-      else raf = null;
-    }
-
-    function start() {
-      if (raf) return;
-      active = true;
-      raf = window.requestAnimationFrame(frame);
-    }
-
-    function stop() {
-      active = false;
-      if (raf) { window.cancelAnimationFrame(raf); raf = null; }
-    }
-
-    resize();
-    start();
-
-    var rt;
-    window.addEventListener('resize', function () {
-      clearTimeout(rt);
-      rt = setTimeout(resize, 180);
-    });
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stop(); else start();
-    });
-  })();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

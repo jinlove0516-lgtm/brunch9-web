@@ -1,0 +1,457 @@
+{
+  "template": {
+    "name": "Champagne Editorial · Brunch Nine",
+    "version": "1.0.0",
+    "updated": "2026-12-22",
+    "note": "상호·컬러·메뉴·연락처·쇼룸 ON/OFF를 이 파일 하나로 분리한 분양 템플릿입니다. 코드(index.html·styles.css·script.js)는 고치지 않고 이 파일만 바꿔 다른 매장 이름으로 갈아끼웁니다."
+  },
+  "brand": {
+    "key": "brunch9",
+    "name": "브런치나인",
+    "nameEn": "BRUNCH NINE",
+    "eyebrow": "Blue Ribbon Survey Seoul 2027",
+    "headline": "마곡의 아침을,<br><em>한 접시</em> 가득.",
+    "lead": "소스 하나까지 직접 만드는 브런치 레스토랑.<br>마곡역 도보 10분, 연중무휴.",
+    "pageTitle": "브런치나인 | 마곡역 브런치 카페·프렌치 토스트·파스타 맛집 (블루리본 2027)",
+    "metaDescription": "마곡역 도보 10분, 브런치나인. 블루리본 서베이 서울 2027 선정 브런치 레스토랑. 프렌치 토스트·브런치 플래터·파스타·지중해식 웜 샐러드까지, 소스 하나까지 직접 만드는 브런치. 주차 1시간 15분 무료, 연중무휴.",
+    "logo": {
+      "symbol": "assets/logo-symbol-white-sm.webp",
+      "wordmark": "assets/wordmark-ko-cream.webp",
+      "wordmarkAlt": "브런치나인"
+    },
+    "footerLine": "브런치나인 · 대표 장우진 · 사업자등록번호 697-02-02785 · 서울특별시 강서구 공항대로 212, 문영퀸즈파크 11차 1층 126호",
+    "copyright": "© 2026 BRUNCH NINE. All rights reserved."
+  },
+  "theme": {
+    "colors": {
+      "--em-0": "#081F18",
+      "--em-1": "#0F3A2C",
+      "--em-2": "#1E4D3B",
+      "--cream": "#F7F0E3",
+      "--cream-2": "#EFE4D0",
+      "--champagne": "#E9C287",
+      "--gold": "#D4AF37",
+      "--wine": "#8C2333",
+      "--ink": "#1B2A24",
+      "--muted": "#5E6E64"
+    },
+    "fonts": {
+      "serif": "\"Noto Serif KR\", \"Cormorant Garamond\", serif",
+      "display": "\"Cormorant Garamond\", \"Noto Serif KR\", serif",
+      "sans": "\"Noto Sans KR\", -apple-system, BlinkMacSystemFont, sans-serif"
+    }
+  },
+  "trust": {
+    "rating": "4.82",
+    "reviewCount": "5,057+",
+    "reviewLabel": "리뷰",
+    "open": "연중무휴",
+    "parking": "주차 1시간 15분 무료",
+    "source": "네이버 플레이스",
+    "checkedAt": "2026-12-22"
+  },
+  "contact": {
+    "phone": "02-6373-4123",
+    "phoneHref": "tel:+82263734123",
+    "address": "서울특별시 강서구 공항대로 212<br>문영퀸즈파크 11차 1층 126호",
+    "addressLine": "서울특별시 강서구 공항대로 212, 문영퀸즈파크 11차 1층 126호",
+    "bookingUrl": "https://m.place.naver.com/restaurant/1603750363/booking",
+    "mapUrl": "https://m.map.naver.com/map?pinId=1603750363",
+    "placeUrl": "https://m.place.naver.com/restaurant/1603750363/home"
+  },
+  "hours": [
+    {
+      "label": "월 · 수 · 목 · 금 · 토 · 일",
+      "value": "10:00 – 21:00",
+      "note": "LO 20:00"
+    },
+    {
+      "label": "화요일",
+      "value": "10:00 – 16:00",
+      "note": "LO 15:00"
+    },
+    {
+      "label": "브레이크타임 · 휴무",
+      "value": "없음 · 연중무휴",
+      "note": ""
+    },
+    {
+      "label": "편의",
+      "value": "아기 의자 · 아이 전용 식기 · 단체석 · 주말 야외 반려동물",
+      "note": ""
+    }
+  ],
+  "menu": {
+    "plates": [
+      {
+        "en": "Crème Brûlée French Toast",
+        "ko": "크렘 브릴레 프렌치 토스트",
+        "desc": "직접 만든 크렘브릴레 크림에 설탕을 토치해 바삭하게. 계절 과일을 곁들인 디저트 토스트.",
+        "price": "21,900",
+        "set": "SET · 음료 1잔 25,900원",
+        "img": "assets/showcase/creme-brulee-french-toast.webp",
+        "thumb": "assets/showcase/creme-brulee-french-toast-thumb.webp",
+        "toneA": "#7A4420",
+        "toneB": "#3C1F0B",
+        "toneInk": "#F3C68B"
+      },
+      {
+        "en": "Dual Sampler",
+        "ko": "듀얼 샘플러",
+        "desc": "특제소스를 곁들인 대표 샘플러. 직접 만든 리코타와 에그스크램블, 베이컨, 샐러드, 계절 과일을 한 접시에.",
+        "price": "24,900",
+        "set": "SET · 음료 1잔 32,900원",
+        "img": "assets/showcase/dual-sampler.webp",
+        "thumb": "assets/showcase/dual-sampler-thumb.webp",
+        "toneA": "#24314A",
+        "toneB": "#121B2B",
+        "toneInk": "#D8B36A"
+      },
+      {
+        "en": "Bacon Cream Gnocchi",
+        "ko": "베이컨 크림 뇨끼",
+        "desc": "베이컨의 짭조름한 맛과 부드러운 크림 소스가 어우러지는 감자뇨끼. 구운 새우와 피클을 곁들입니다.",
+        "price": "20,900",
+        "set": "SET · 음료 1잔 +2,600원",
+        "img": "assets/showcase/bacon-cream-gnocchi.webp",
+        "thumb": "assets/showcase/bacon-cream-gnocchi-thumb.webp",
+        "toneA": "#7E5A3C",
+        "toneB": "#412C1C",
+        "toneInk": "#EBCBA2"
+      },
+      {
+        "en": "Spicy Rosé Cream Pasta",
+        "ko": "스파이시 로제 크림 파스타",
+        "desc": "토마토와 크림을 베이스로 매콤하게 완성한 로제 크림 파스타. 링귀니면에 구운 새우를 올립니다.",
+        "price": "18,900",
+        "set": "SET · 음료 1잔 +2,600원",
+        "img": "assets/showcase/spicy-rose-linguine.webp",
+        "thumb": "assets/showcase/spicy-rose-linguine-thumb.webp",
+        "toneA": "#96443C",
+        "toneB": "#581F1C",
+        "toneInk": "#F2C1AF"
+      },
+      {
+        "en": "Warm Mediterranean Salad",
+        "ko": "지중해식 웜 샐러드",
+        "desc": "방울토마토와 새송이버섯, 브로콜리, 애호박을 따뜻하게 조리하고 직접 만든 머스타드 드레싱으로 완성합니다.",
+        "price": "16,900",
+        "set": "런치 세트 · 음료 1잔 +2,500원",
+        "img": "assets/showcase/warm-mediterranean-salad.webp",
+        "thumb": "assets/showcase/warm-mediterranean-salad-thumb.webp",
+        "toneA": "#5F6E48",
+        "toneB": "#333E26",
+        "toneInk": "#DDE4C2"
+      }
+    ],
+    "plating": [
+      {
+        "ko": "크렘 브릴레 프렌치 토스트",
+        "price": "21,900",
+        "img": "assets/showcase/creme-brulee-french-toast.webp"
+      },
+      {
+        "ko": "듀얼 샘플러",
+        "price": "24,900",
+        "img": "assets/showcase/dual-sampler.webp"
+      },
+      {
+        "ko": "베이컨 크림 뇨끼",
+        "price": "20,900",
+        "img": "assets/showcase/bacon-cream-gnocchi.webp"
+      }
+    ],
+    "countLine": "197가지 메뉴 · 19개 카테고리"
+  },
+  "showrooms": {
+    "heading": "네 개의 방, 네 가지 경험.",
+    "lead": "한 화면엔 한 가지만. 사진과 설명은 짧게 두고, 누르면 그 방의 체험이 열립니다.",
+    "order": [
+      "menu3d",
+      "points",
+      "cinema",
+      "multilang"
+    ],
+    "items": {
+      "menu3d": {
+        "enabled": true,
+        "no": "01",
+        "eyebrow": "3D Menu",
+        "title": "3D 메뉴판",
+        "oneLine": "대표 한 접시를 손끝으로 기울여 보는 3D 디지털 메뉴판.",
+        "dialogTitle": "접시 위의 입체감을, 화면에서.",
+        "dialogLead": "포스터는 가볍게, ‘▶ 3D 보기’를 누를 때만 움직입니다.",
+        "posterLabel": "3D",
+        "trigger": "▶ 3D 보기",
+        "triggerPause": "일시정지",
+        "dish": {
+          "ko": "크렘 브릴레 프렌치 토스트",
+          "en": "Crème Brûlée French Toast",
+          "price": "21,900원",
+          "plate": "assets/menu-3d/creme-brulee-french-toast-640.webp",
+          "shadow": "assets/menu-3d/creme-brulee-french-toast-shadow.webp",
+          "ambient": "assets/menu-3d/creme-brulee-french-toast-ambient.webp"
+        }
+      },
+      "points": {
+        "enabled": true,
+        "no": "02",
+        "eyebrow": "Sinpyo Points",
+        "title": "신표 적립",
+        "oneLine": "적립 조회부터 적립까지, 손님 손끝의 신표(Sinpyo) UI 미리보기.",
+        "dialogTitle": "한 번의 적립이, 다시 찾는 이유가 됩니다.",
+        "dialogLead": "신표 적립 화면을 그대로 체험해 보세요. 데모이며 매장 상표·개인정보는 담지 않았습니다.",
+        "brand": "신표",
+        "brandEn": "Sinpyo",
+        "brandHanja": "信標",
+        "rules": {
+          "cardRate": 0.01,
+          "cashRate": 0.02,
+          "minRedeem": 3000,
+          "startBalance": 2400,
+          "demoAmounts": [
+            5000,
+            10000,
+            20000
+          ]
+        }
+      },
+      "cinema": {
+        "enabled": true,
+        "no": "03",
+        "eyebrow": "AI Cinema",
+        "title": "AI 시네마",
+        "oneLine": "브런치나인이 만든 AI 단편 — 일곱 장르 상영관.",
+        "dialogTitle": "일곱 장르의 상영관.",
+        "dialogLead": "포스터를 고르면 로그라인과 예고편 링크가 열립니다.",
+        "screenerUrl": "https://brunch9.kr/cinema/",
+        "genres": [
+          {
+            "genre": "심리 스릴러",
+            "title": "문 앞에 두고",
+            "titleEn": "LEAVE IT AT THE DOOR",
+            "status": "공개 중 · EP.1·EP.2 (각 55초)",
+            "logline": "\"벨만 누르지 마세요\" 쪽지를 붙인 집에 매일 밤 00:41 초인종이 울린다. 홈캠에 찍힌 건 — 잠든 내가 문을 열고 벨을 누르는 나였다.",
+            "colors": [
+              "#123B33",
+              "#071A16",
+              "#9FE0C8"
+            ],
+            "cover": "assets/cinema/door-ep1-cover.webp"
+          },
+          {
+            "genre": "우주 SF",
+            "title": "ZERO GRADE",
+            "titleEn": "제로 등급",
+            "status": "제작 중 · 3컷 티저",
+            "logline": "2189년 LV.0 폐기 정비공 제로. 해체하러 들어간 폐선은 아버지가 설계한 마지막 방주였고 — 0은 최하위가 아니라 모든 등급의 루트였다.",
+            "colors": [
+              "#0E2A3A",
+              "#06141C",
+              "#E7B04B"
+            ]
+          },
+          {
+            "genre": "다크 하이 판타지",
+            "title": "ASHFIRE",
+            "titleEn": "잿불",
+            "status": "기획 완료",
+            "logline": "재 청소부 루크의 손바닥엔 회색 재, 반악마라 F급. ‘재의 공물’로 선택된 그는 불 속에서 타지 않는다 — F는 실패가 아니라 처음(First)이었다.",
+            "colors": [
+              "#1C242B",
+              "#0A0D10",
+              "#C9D4DE"
+            ]
+          },
+          {
+            "genre": "로맨스 · 계약결혼",
+            "title": "TERMS & VOWS",
+            "titleEn": "계약과 맹세",
+            "status": "기획 완료",
+            "logline": "30일 안에 결혼해야 51%를 지키는 후계자 에이드리언. 그가 ‘복사 담당’ 아이비 박을 계약 신부로 고른다 — 그는 모른다, 그녀가 그 가문의 헌장을 쓴 사람임을.",
+            "colors": [
+              "#141E33",
+              "#0B1120",
+              "#E2C486"
+            ]
+          },
+          {
+            "genre": "현대 복수 · 회귀",
+            "title": "PROVENANCE",
+            "titleEn": "출처",
+            "status": "기획 완료",
+            "logline": "런던 경매사 감정사 노라 한. 스승에게 발견을 빼앗기고 위조범으로 몰려 죽었지만 3년 전 그 아침으로 회귀 — \"이번엔, 내가 네 집을 경매한다.\"",
+            "colors": [
+              "#14332D",
+              "#071512",
+              "#F4C7BE"
+            ]
+          },
+          {
+            "genre": "호러 · 생존 미스터리",
+            "title": "THE STANDING",
+            "titleEn": "서 있는 자",
+            "status": "기획 완료",
+            "logline": "일곱 밤·5천 달러·여섯 침대·규칙 네 개. 눈에 갇힌 수면연구소에서 간병인 준은 인터폰이 자기 목소리로 자기 이름을 부르는 소리를 듣는다.",
+            "colors": [
+              "#DCE8E4",
+              "#9FB9B3",
+              "#8A1E1A"
+            ]
+          },
+          {
+            "genre": "이세계물",
+            "title": "THE PLUMB LINE",
+            "titleEn": "다림줄",
+            "status": "기획 완료 · EP.1~3",
+            "logline": "석회암 절벽 도시 웨어홀드, 400년 된 대수문. 15년 차 배관공이 다림줄 하나로 도시의 진실을 건드린다 — 주인공 마법 0회.",
+            "colors": [
+              "#E6DFCE",
+              "#B9B29E",
+              "#1F3B3A"
+            ]
+          }
+        ]
+      },
+      "multilang": {
+        "enabled": true,
+        "no": "04",
+        "eyebrow": "5 Languages · QR · Games",
+        "title": "4개국어 QR · 미니게임",
+        "oneLine": "KO·EN·JA·ZH·FR 즉시 전환과 매장 미니게임 한 벌.",
+        "dialogTitle": "한 장의 QR로, 다섯 개의 언어.",
+        "dialogLead": "언어를 누르면 메뉴 카드가 바로 바뀝니다. 아래는 매장 게임으로 이어집니다.",
+        "languages": [
+          "ko",
+          "en",
+          "ja",
+          "zh",
+          "fr"
+        ],
+        "labels": {
+          "ko": "한국어",
+          "en": "English",
+          "ja": "日本語",
+          "zh": "中文",
+          "fr": "Français"
+        },
+        "sample": {
+          "ko": {
+            "tag": "SIGNATURE",
+            "name": "크렘 브릴레 프렌치 토스트",
+            "desc": "직접 만든 크렘브릴레 크림에 설탕을 토치해 바삭하게. 계절 과일을 곁들인 디저트 토스트.",
+            "price": "21,900원",
+            "cta": "메뉴 보기"
+          },
+          "en": {
+            "tag": "SIGNATURE",
+            "name": "Crème Brûlée French Toast",
+            "desc": "House-made crème brûlée cream torched to a crackle, with seasonal fruit.",
+            "price": "₩21,900",
+            "cta": "View menu"
+          },
+          "ja": {
+            "tag": "シグネチャー",
+            "name": "クレームブリュレ フレンチトースト",
+            "desc": "手作りクレームブリュレクリームを炙ってパリッと。季節のフルーツを添えたデザートトースト。",
+            "price": "21,900ウォン",
+            "cta": "メニューを見る"
+          },
+          "zh": {
+            "tag": "招牌",
+            "name": "焦糖布丁法式吐司",
+            "desc": "自制焦糖布丁奶油，喷枪炙烤至酥脆，搭配当季水果的甜点吐司。",
+            "price": "21,900韩元",
+            "cta": "查看菜单"
+          },
+          "fr": {
+            "tag": "SIGNATURE",
+            "name": "Pain perdu à la crème brûlée",
+            "desc": "Crème brûlée maison caramélisée au chalumeau, fruits de saison.",
+            "price": "21 900 ₩",
+            "cta": "Voir le menu"
+          }
+        },
+        "games": [
+          {
+            "id": "lucky",
+            "title": "행운의 짝맞추기",
+            "sub": "럭키 매치 · 즉시 할인 복권",
+            "img": "assets/game/berry-toast.webp",
+            "href": "https://brunch9.kr/game/"
+          },
+          {
+            "id": "spot",
+            "title": "틀린그림찾기",
+            "sub": "매장 사진에서 5곳 찾기",
+            "img": "assets/game/cream-nyokki.webp",
+            "href": "https://brunch9.kr/game2/"
+          },
+          {
+            "id": "puzzle",
+            "title": "사진 퍼즐맞추기",
+            "sub": "조각 맞추면 복권",
+            "img": "assets/game/latte-puppy.webp",
+            "href": "https://brunch9.kr/game3/"
+          }
+        ]
+      }
+    }
+  },
+  "franchise": {
+    "enabled": true,
+    "eyebrow": "For Business Owners · 분양 안내",
+    "title": "이 모델하우스를<br>내 매장에 분양받기.",
+    "body": "고급 타이포와 여백, 3D 메뉴판·신표 적립·AI 시네마·5개국어 QR까지. 같은 모델하우스를 사장님 매장의 이름으로 분양합니다. 상호·컬러·메뉴·연락처·쇼룸 ON/OFF는 설정 파일 하나로 바뀝니다.",
+    "cta": "분양 카탈로그 미리보기",
+    "note": "정식 판매·결제 전 카탈로그 미리보기입니다.",
+    "catalogTitle": "분양 카탈로그 · 미리보기",
+    "catalogItems": [
+      "고급 타이포·컬러 시스템 — Champagne Editorial (딥 에메랄드 · 크림 · 샴페인)",
+      "기능 쇼룸 4방 — 3D 메뉴판 · 신표 적립 · AI 시네마 · 다국어 QR·미니게임",
+      "설정 파일 1개(config/brand-template.json)로 상호·컬러·메뉴·연락처·쇼룸 ON/OFF 교체",
+      "GA4 전환 이벤트 기본 탑재 — cta_click · showroom_open",
+      "BGM 기본 OFF · 정적 자산 경량화 — 모바일 초기 전송 ≤2.2MB 목표"
+    ],
+    "catalogNote": "이 화면은 카탈로그 미리보기이며, 라이브 판매·결제가 아닙니다."
+  },
+  "analytics": {
+    "ga4MeasurementId": "G-DX8VJMT06Q",
+    "events": [
+      "cta_click",
+      "showroom_open"
+    ]
+  },
+  "seo": {
+    "lang": "ko",
+    "canonical": "https://brunch9.kr/",
+    "ogImage": "https://brunch9.kr/assets/og-image.jpg",
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "브런치나인",
+      "servesCuisine": "Brunch",
+      "telephone": "02-6373-4123",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "서울특별시 강서구 공항대로 212, 문영퀸즈파크 11차 1층 126호",
+        "addressLocality": "서울",
+        "addressCountry": "KR"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.82",
+        "reviewCount": "5057"
+      }
+    }
+  },
+  "swapChecklist": [
+    "brand.name · brand.nameEn · brand.logo(심볼·워드마크) · brand.pageTitle · metaDescription",
+    "theme.colors(팔레트) · theme.fonts",
+    "menu.plates · menu.plating · 전체 메뉴판",
+    "contact(전화·주소·예약·지도·플레이스) · hours",
+    "trust(별점·리뷰 수·출처·확인일)",
+    "showrooms.order / items.*.enabled — 안 쓰는 방은 false로 끔",
+    "franchise.enabled · analytics.ga4MeasurementId · seo.jsonLd"
+  ]
+}
