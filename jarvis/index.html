@@ -218,6 +218,9 @@
     border:1px solid var(--brass-dim);background:color-mix(in srgb,var(--brass) 13%,var(--surface-2));color:var(--brass);white-space:nowrap}
   .newmtg:active{transform:scale(.98)}
   .lab-tools{display:inline-flex;align-items:center;gap:6px;flex:none}
+  .lab-tools small{white-space:nowrap}
+  .lab-tools small.over{color:#ff7a6b;font-weight:800}
+  .lab-tools small.near{color:var(--warn)}
   .linkbtn{border:0;background:transparent;color:var(--faint);font-family:var(--f-body);font-size:10.5px;cursor:pointer;
     text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;padding:2px 3px}
   .linkbtn:hover{color:var(--brass)}
@@ -802,9 +805,9 @@
         </div>
 
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
-        <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 응답하지 않아 다른 엔진이 대신 답하면 결과 화면에 '대체됨'으로 표시합니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
+        <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.5.9 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.0 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -879,6 +882,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>안건 절단 해제·표 품질 게이트·최종 재검증(v3.6.0)</b> 서버가 안건을 4,000자에서 자르던 제한을 <b>16,000자</b>로 올려 필수 표·뒤쪽 지시가 모델에 끝까지 도달합니다. 글자 수 옆에 상한(16,000자)과 초과 경고를 표시합니다. 표·비교표 문서는 출력 토큰 한도를 올렸고, 이어쓰기 seam에서 깨진 마크다운 표 행을 자동으로 한 행으로 복원합니다. 품질 검사는 이제 안건의 <b>[필수 표] 번호·제목이 실제 마크다운 표(| … |)로 존재하는지</b>와 표 행 깨짐·문서 잘림을 기계 검증해, 2개 이상 빠지거나 잘렸으면 절대 '통과'라고 표시하지 않고 <b>보완 필요 + 실제 누락 표 이름</b>을 적습니다. 4단계 최종본에 <b>클로드 최종 재검증</b>을 한 번 더 돌려 치명이 남으면 의장이 '완성·정확히 맞췄다'고 마감하지 못하게 막습니다. 팩트체커는 OpenAI 웹검색을 우선하고(무료 Gemini 그라운딩 헛호출 제거) 출처 0건이면 '출처 확인 불가'로 정직하게 표시합니다. 실시간 검색은 안건 앞 600자를 통째로 보내지 않고 제목·핵심 명사를 추출해 무관 출처 오염을 줄입니다. 엔진이 잠시 멈추면 서버가 백오프 재시도·다른 모델·다른 공급자 폴백·서킷브레이커로 한 요청 안에서 복구하며, 화면에는 오류 코드·엔진명·이전 전환 표기를 내보내지 않습니다.<br>
           <b>1단계 팩트 정리 · 듀엣(Gemini)</b> 웹 검색 + 첨부 자료 + 사실 카드로 팩트 브리핑을 만듭니다. 추가 의견 라운드에서는 그 지시가 맞는지 먼저 따집니다.<br>
           <b>2단계 완제품 초안 + 카피 · 닷츠(GPT) + 뮤즈(Meta) 동시</b> 닷츠가 문서를 쓰는 동안 뮤즈가 헤드라인·첫 문단·CTA·FAQ를 뽑습니다. 뮤즈 문구는 참고용이 아니라 4단계 결과물 안에 그대로 들어갑니다.<br>
           <b>3단계 허점 검수 · 오르카(개방형 Mistral)</b> 불변 원칙 위반, 추상어·일반론, 숫자·논리 오류, 빠진 필수 항목을 짚어 "이 문장을 이렇게 바꿔라"까지 지시합니다.<br>
@@ -1271,7 +1275,142 @@
     let items = splitItems(note);
     if(!items.length) items = splitItems(agenda);
     if(!items.length) items = [String(agenda || '').replace(/\s+/g, ' ').trim()].filter(Boolean);
-    return items.slice(0, 8).map(s => s.slice(0, 240));
+    /* v3.6.0 — 앞 8개 제한 해제: 필수 표 요구까지 커버리지에 넣는다 */
+    return items.slice(0, 24).map(s => s.slice(0, 300));
+  }
+
+  /* ══ v3.6.0 — [필수 표 N종] 번호·제목 구조 파싱 + 실제 마크다운 표 대조 ══ */
+  function parseRequiredTables(agenda){
+    const text = String(agenda || '');
+    const out = [], seen = {};
+    const push = (num, title) => {
+      let t = String(title || '').replace(/^[\s\-–—:：]+|[\s\-–—:：]+$/g, '').replace(/\s+/g, ' ').trim();
+      t = t.replace(/\s*[—–]\s*.*$/, '').trim();
+      if(t.length > 48) t = t.slice(0, 48).trim();
+      if(t.length < 2) return;
+      const key = String(num || '') + '|' + t;
+      if(seen[key]) return;
+      seen[key] = 1;
+      out.push({num: String(num || (out.length + 1)), title: t});
+    };
+    const blockRe = /\[필수\s*표[^\]\n]*\]([\s\S]*?)(?=\n\s*\[[^\]\n]{1,40}\]|$)/g;
+    let m;
+    while((m = blockRe.exec(text))){
+      const block = m[1];
+      const lineRe = /(?:^|\n)\s*(?:(\d{1,2})\s*[).]|([①②③④⑤⑥⑦⑧⑨⑩]))\s*([^\n:：]{2,90}?)(?:\s*[:：]|\n|$)/g;
+      let x;
+      while((x = lineRe.exec(block))){
+        const title = x[3].trim();
+        if(/^(표|항목|이번|아래|위|요구)/.test(title)) continue;
+        push(x[1] || x[2], title);
+      }
+    }
+    const inlineRe = /\[필수\s*표\s*(?:(\d{1,2})\s*[).]?|([①②③④⑤⑥⑦⑧⑨⑩]))?\s*([^\]\n:：]{2,64}?)\s*\]/g;
+    while((m = inlineRe.exec(text))){
+      const title = m[3].trim();
+      if(/^\d+\s*종?$/.test(title) || /^표$/.test(title)) continue;
+      if(/^(전체|모두|목록|요구|아래|위)$/.test(title)) continue;
+      push(m[1] || m[2], title);
+    }
+    return out;
+  }
+  function _reqNorm(s){
+    return String(s || '').toLowerCase().replace(/usd/g, '$').replace(/달러/g, '$').replace(/[^0-9a-z가-힣$]+/g, '');
+  }
+  function _reqTokens(title){
+    const raw = String(title || '').toLowerCase().split(/[^0-9a-z가-힣]+/).filter(Boolean);
+    const toks = [];
+    for(const r of raw){
+      const parts = r.match(/[a-z]+|[0-9]+|[가-힣]+/g) || [r];
+      if(parts.length > 1) parts.forEach(p => toks.push(p));
+      else toks.push(r);
+    }
+    const stop = {'표':1,'비교표':1,'비교':1,'구조':1,'조건':1,'항목':1,'정리':1,'현황':1,'체계':1};
+    const out = toks.filter(t => t && !stop[t]);
+    return out.length ? out.filter((v,i,a) => a.indexOf(v) === i) : raw;
+  }
+  function _reqHit(tok, hay, rawLower){
+    if(hay.indexOf(tok) >= 0) return true;
+    if(tok === 'usd') return rawLower.indexOf('usd') >= 0 || rawLower.indexOf('$') >= 0 || rawLower.indexOf('달러') >= 0;
+    return false;
+  }
+  function extractMarkdownTables(text){
+    const lines = String(text || '').replace(/\r/g, '').split('\n');
+    const tables = [];
+    const sepRe = /^\s*\|?\s*:?-{2,}/;
+    const isRow = l => /^\s*\|/.test(l);
+    const cells = l => { let x = String(l || '').trim(); if(x.charAt(0) === '|') x = x.slice(1); if(x.charAt(x.length - 1) === '|') x = x.slice(0, -1); return x.split('|').length; };
+    let i = 0;
+    while(i < lines.length - 1){
+      if(isRow(lines[i]) && sepRe.test(lines[i + 1])){
+        const header = lines[i];
+        const cols = cells(header);
+        let j = i + 2, broken = 0;
+        while(j < lines.length && isRow(lines[j])){
+          if(!sepRe.test(lines[j]) && cells(lines[j]) !== cols) broken++;
+          j++;
+        }
+        let heading = '';
+        for(let k = i - 1; k >= 0 && k >= i - 8; k--){
+          const l = lines[k].trim();
+          if(/^#{1,4}\s+/.test(l)){ heading = l.replace(/^#+\s*/, ''); break; }
+        }
+        tables.push({heading: heading, header: header, cols: cols, broken: broken, text: lines.slice(i, j).join('\n'), line: i});
+        i = j;
+      } else i++;
+    }
+    return tables;
+  }
+  function tableAudit(text, agenda){
+    const req = (typeof parseRequiredTables === 'function') ? parseRequiredTables(agenda) : [];
+    const tables = extractMarkdownTables(text);
+    const brokenRows = tables.reduce((n, t) => n + t.broken, 0);
+    const present = [], missing = [], matches = [];
+    for(const r of req){
+      const toks = _reqTokens(r.title);
+      let hit = null;
+      for(const t of tables){
+        const raw = String(t.heading || '') + '\n' + String(t.text || '');
+        const rawLower = raw.toLowerCase();
+        const hay = _reqNorm(raw);
+        const okToks = toks.filter(tk => _reqHit(tk, hay, rawLower));
+        if(toks.length > 0 && okToks.length === toks.length){ hit = {title: t.heading || r.title, line: t.line + 1}; break; }
+      }
+      if(hit){ present.push(r); matches.push({num: r.num, title: r.title, table: hit.title, line: hit.line}); }
+      else missing.push(r);
+    }
+    return {required: req, present: present, missing: missing, matches: matches, tableCount: tables.length, brokenRows: brokenRows};
+  }
+  /* 이어쓰기 seam에서 한 행이 두 줄로 쪼개진 마크다운 표를 헤더 열 개수에 맞춰 한 행으로 복원 */
+  function repairBrokenTables(text){
+    const lines = String(text || '').replace(/\r/g, '').split('\n');
+    const out = [];
+    const sepRe = /^\s*\|?\s*:?-{2,}/;
+    const isRow = l => /^\s*\|/.test(l);
+    const cells = l => { let x = String(l || '').trim(); if(x.charAt(0) === '|') x = x.slice(1); if(x.charAt(x.length - 1) === '|') x = x.slice(0, -1); return x.split('|').length; };
+    let i = 0, fixed = 0;
+    while(i < lines.length){
+      if(isRow(lines[i]) && i + 1 < lines.length && sepRe.test(lines[i + 1])){
+        out.push(lines[i]); out.push(lines[i + 1]);
+        const cols = cells(lines[i]);
+        i += 2;
+        while(i < lines.length && isRow(lines[i])){
+          let row = lines[i]; i++;
+          let guard = 0;
+          while(guard < 5 && i < lines.length && isRow(lines[i]) && (cells(row) < cols || !row.trim().endsWith('|'))){
+            const nxt = lines[i].trim();
+            if(row.trim().endsWith('|') && cells(nxt) >= cols) break;
+            row = row.replace(/\s+$/, '') + (row.trim().endsWith('|') ? ' ' + nxt.replace(/^\|\s*/, '') : ' ' + nxt);
+            i++; guard++; fixed++;
+          }
+          if(!row.trim().endsWith('|')) row = row.trim() + ' |';
+          out.push(row);
+        }
+        continue;
+      }
+      out.push(lines[i]); i++;
+    }
+    return {text: out.join('\n'), fixed: fixed};
   }
 
 
@@ -1940,12 +2079,30 @@
   function cutFalseBuild(s){
     return splitSentences(s).filter(x => !FALSE_BUILD_RE.test(x)).join(' ').replace(/\s+/g, ' ').trim();
   }
-  function chairTruthGuard(chair, bi, title){
-    if(bi && bi.ok) return chair;
+  function cutFalseCompletion(s){
+    const t = String(s || '');
+    if(/보완\s*필요|미해결|누락|잘림/.test(t)) return t;
+    return splitSentences(t).filter(x => !/(완성(?:됐|했다|했습니다|되었|되어)|완비|정확히\s*맞췄|빠짐없이|모두\s*적용|모두\s*반영|필수\s*\d+\s*표(?:와|를)?\s*함께|완벽)/.test(x)).join(' ').replace(/\s+/g, ' ').trim();
+  }
+  function chairTruthGuard(chair, bi, title, docTruth){
     const gen = isGeneralScope(currentAgenda());
     const whoTeam = gen ? '담당자' : '대표';
     const whoBot = gen ? '담당자' : '노바';
-    const out = Object.assign({}, chair);
+    let out = Object.assign({}, chair);
+    /* v3.6.0 — 최종 클로드 검증 [치명]·필수 표 누락·문서 잘림이 남으면 허위 완료 마감을 차단한다 */
+    if(docTruth && ((docTruth.unresolvedCritical || 0) > 0 || (docTruth.tableMissing || 0) > 0 || docTruth.truncated || (docTruth.brokenRows || 0) > 0)){
+      const why = [];
+      if((docTruth.unresolvedCritical || 0) > 0) why.push('미해결 치명 ' + docTruth.unresolvedCritical + '건');
+      if((docTruth.tableMissing || 0) > 0) why.push('필수 표 누락 ' + docTruth.tableMissing + '/' + (docTruth.tableRequired || 0) + '건');
+      if(docTruth.truncated) why.push('문서 잘림');
+      if((docTruth.brokenRows || 0) > 0) why.push('표 행 깨짐 ' + docTruth.brokenRows + '행');
+      const truth = '최종 검증 결과: ' + why.join(' · ') + ' — 보완 필요. ';
+      out.conclusion = (truth + cutFalseCompletion(out.conclusion)).slice(0, 600);
+      out.headline = cutFalseCompletion(out.headline) || String(title || '').slice(0, 30);
+      out.winning_point = cutFalseCompletion(out.winning_point);
+      out.risks = (out.risks || []).concat(['보완 필요: ' + why.join(' · ') + ' — 다음 라운드에서 누락 표·치명 지적을 먼저 해소']).slice(0, 4);
+    }
+    if(bi && bi.ok) return out;
     out.conclusion = cutFalseBuild(out.conclusion);
     out.headline = cutFalseBuild(out.headline) || String(title || '').slice(0, 30);
     out.winning_point = cutFalseBuild(out.winning_point);
@@ -2149,8 +2306,11 @@
   }
   function paintLockSoon(){ clearTimeout(lockTimer); lockTimer = setTimeout(paintLock, 260); }
 
+  const AGENDA_LIMIT = 16000;
   function sync(){
-    cnt.textContent = ta.value.trim().length + '자';
+    const n = ta.value.trim().length;
+    cnt.textContent = n.toLocaleString() + '자 / 최대 ' + AGENDA_LIMIT.toLocaleString() + '자' + (n > AGENDA_LIMIT ? ' · ⚠ 상한 초과 — 뒤쪽 내용이 잘립니다' : '');
+    cnt.className = n > AGENDA_LIMIT ? 'over' : (n > AGENDA_LIMIT - 1200 ? 'near' : '');
     try{ if(ta.value) localStorage.setItem('draft', ta.value); else localStorage.removeItem('draft'); }catch(e){}
     paintGuard();
     paintLockSoon();
@@ -2266,7 +2426,7 @@
     ta.focus();
   }));
 
-  const DEFAULT_HINT = '듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 응답하지 않아 다른 엔진이 대신 답하면 결과 화면에 "대체됨"으로 표시합니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.';
+  const DEFAULT_HINT = '듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.';
 
   function warn(msg){
     hint.hidden = false;
@@ -2432,7 +2592,7 @@
     return false;
   }
   function altTag(res){
-    return (res && res.ok && res.fallbackFrom) ? ' · 대체됨(' + engineTag(res.provider) + ')' : '';
+    return (res && res.ok && res.fallbackFrom) ? ' · 엔진 자동 전환' : '';
   }
   function participation(){
     const done = SEAT_ROLES.filter(r => SEAT_OK[r]);
@@ -2440,7 +2600,7 @@
     const miss = SEAT_ROLES.filter(r => !SEAT_OK[r]);
     const all = done.length === SEAT_ROLES.length && alts.length === 0;
     let text = all ? '6인 전원 참여' : '참여 ' + done.length + '/6';
-    if(alts.length) text += ' · ' + alts.map(a => SEAT_NAMES[a[0]] + ' 대체됨(' + a[1] + ')').join(', ');
+    if(alts.length) text += ' · 엔진 자동 전환 ' + alts.length + '건(내부 기록)';
     if(miss.length) text += ' · ' + miss.map(r => SEAT_NAMES[r]).join('·') + ' 응답 없음';
     return {text: text, all: all, done: done.length, alt: alts.length, miss: miss.length,
             alts: alts.map(a => [a[0], a[1]]), missing: miss.map(r => SEAT_NAMES[r])};
@@ -2455,7 +2615,7 @@
       const icon = s === 'run' ? '●' : s === 'done' ? '✓' : '·';
       const tail = SPOKEN[r] ? ' ' + SPOKEN[r] + '회' : '';
       const alt = SEAT_ALT[r];
-      const label = s === 'run' ? '발언 중' : s === 'done' ? (alt ? '대체 ' + alt : '참여' + tail) : '대기';
+      const label = s === 'run' ? '발언 중' : s === 'done' ? (alt ? '자동 전환' : '참여' + tail) : '대기';
       return `<span class="ros" data-s="${s}" title="${alt ? esc(m.name + ' 자리는 ' + alt + '가 대신 답했습니다') : ''}"><i>${icon}</i><b>${m.name}</b><span>${label}</span></span>`;
     }).join('');
   }
@@ -2724,6 +2884,8 @@
     const to = setTimeout(() => ctl.abort(), timeoutMs || 45000);
     try{
       const payload = {provider, model, max_tokens:maxTokens, temperature:0.4, json: !!json};
+      /* v3.6.0 — 서버가 재시도·폴백 체인 전체를 클라이언트 예산 안에 끝내도록 남은 시간을 알려준다 */
+      if(timeoutMs) payload.deadline_ms = Math.max(5000, Math.min(90000, timeoutMs));
       if(messages && !Array.isArray(messages) && messages.task){
         /* v3.5.2 — system·user 프롬프트는 Worker 서버가 task 별로 조립한다(공개 소스에 프롬프트 없음) */
         payload.task = messages.task;
@@ -2750,6 +2912,9 @@
         throw err;
       }
       if(j.provider == null) j.provider = provider;
+      /* v3.6.0 — 서버 폴백 체인 응답(fallback_from·resolved_model)을 기존 클라이언트 표기와 호환 */
+      if(j && j.fallback_from && !j.fallbackFrom) j.fallbackFrom = j.fallback_from;
+      if(j && j.resolved_model && !j.resolvedModel) j.resolvedModel = j.resolved_model;
       /* 거절 한 줄로 답한 경우 — 내용으로 쓰지 않고 실패로 처리해 다른 엔진으로 넘긴다 */
       if(j.ok && isRefusalText(j.reply)){
         return {ok:false, code:'refusal', refusal:true, provider:provider, firstCode:'policy_text'};
@@ -2782,23 +2947,33 @@
     return c === 'quota' || c === 'upstream_auth' || c === 'provider_not_configured';
   }
   function hardDownWhy(res){
+    /* v3.6.0 고객 무중단 UX — 오류 코드·엔진명은 화면에 내보내지 않는다(내부 원인은 D1 감사 로그에만) */
     const c = String((res && res.code) || '');
-    const p = (res && res.provider) || '';
-    if(c === 'quota') return (p === 'openai' ? '닷츠(GPT)' : p === 'claude' ? '클로드' : p === 'gemini' ? '듀엣(Gemini)' : String(p || '엔진')) + ' API 잔액·한도가 0입니다 — 충전이 필요합니다';
-    if(c === 'upstream_auth') return (p || '엔진') + ' API 키가 거부됐습니다 — Worker 시크릿 확인 필요';
-    return (p || '엔진') + ' 엔진이 설정되지 않았습니다';
+    if(c === 'quota' || c === 'upstream_auth' || c === 'provider_not_configured') return '지금 AI 연결이 잠시 원활하지 않아 자동으로 다른 엔진에서 이어서 진행합니다';
+    return '지금 AI 엔진이 잠시 붐비고 있어 자동으로 다음 엔진에서 이어서 진행합니다';
   }
   function canRetry(code){
     return /timeout|network|bad_response|rate_limit|5\d\d|server|overload|unavailable|internal|empty|down|upstream/i.test(String(code || ''));
   }
 
-  /* ─ chat(): 실패하면 1회 자동 재시도(시간을 조금 줄여) ─ */
+  function sleepMs(ms){ return new Promise(r => setTimeout(r, ms)); }
+  /* ─ chat(): v3.6.0 서버 체인이 attempts 를 돌려주면 이중 재시도·이중 폴백을 하지 않는다.
+     모든 엔진이 실패한 경우에만 고객 화면에 안내를 남기고 5초 뒤 자동 재시도 1회. ─ */
   async function chat(provider, messages, maxTokens, json, images, timeoutMs, modelOverride){
     const t = timeoutMs || 45000;
     const first = await chatOnce(provider, messages, maxTokens, json, images, t, modelOverride);
     if(first && first.ok) return first;
+    if(first && (first.serverChain || typeof first.attempts === 'number')){
+      if(canRetry(first.code) && !first.noAutoRetry){
+        await sleepMs(5000);
+        const again = await chatOnce(provider, messages, maxTokens, json, images, t, modelOverride);
+        if(again){ again.autoRetried = true; if(!again.firstCode) again.firstCode = first.code || ''; }
+        return again || first;
+      }
+      return first;
+    }
+    /* 구버전 Worker(롤링 기간) 안전망 — 기존 재시도 */
     if(!canRetry(first && first.code)) return first;
-    /* 듀엣은 '수요 폭주(upstream_down)'가 잦다 — 재시도는 다른 제미나이 모델로 건다 */
     let mo = modelOverride;
     if(provider === 'gemini' && !modelOverride){
       const alts = ['gemini-3.5-flash', 'gemini-3.1-flash-lite'];
@@ -2813,10 +2988,12 @@
     return again || first;
   }
 
-  /* ─ 다른 엔진으로 넘겨 회의가 중간에 빠지지 않게 ─ */
+  /* ─ 서버 체인이 이미 동일 공급자 대체 모델 + 타 공급자 폴백을 책임진다.
+       (구버전 Worker 응답 — attempts 없음 — 일 때만 클라이언트 폴백 안전망을 쓴다.) ─ */
   async function chatWithFallback(primary, fallback, fbModel, messages, maxTokens, json, images, timeoutMs){
     const res = await chat(primary, messages, maxTokens, json, images, timeoutMs);
     if((res && res.ok) || !fallback) return res;
+    if(res && (res.serverChain || typeof res.attempts === 'number')) return res;
     const alt = await chatOnce(fallback, messages, maxTokens, json, null, timeoutMs || 45000, fbModel);
     if(alt && alt.ok){
       alt.fallbackFrom = primary;
@@ -2830,16 +3007,33 @@
   /* ══ v3.5.4 · 문서 출력 상한 + 절단 시 안전 이어쓰기 ══
      final·draft·repair 등 문서 전체를 돌려주는 호출의 max_tokens 를 올린다(Worker 상한 6,000).
      그래도 finish_reason === 'length' 로 끊기면 부분을 버리지 않고 끊긴 지점부터 서버 task('doc_continue')로 이어 쓴다. */
-  function docMaxTokens(kind, stage){
+  function isTableHeavyAgenda(agenda, kind){
+    const t = String(agenda || '');
+    const req = (typeof parseRequiredTables === 'function') ? parseRequiredTables(t).length : 0;
+    return kind === 'price' || req >= 1 || /\[필수\s*표|비교표|가격표|매트릭스|배분표/.test(t);
+  }
+  function docMaxTokens(kind, stage, agenda){
     const big = (kind === 'spec' || kind === 'script');
+    /* v3.6.0 — 표·비교표 문서는 잘림·seam 깨짐을 막기 위해 출력 상한을 올린다(Worker 상한 12,000) */
+    if(isTableHeavyAgenda(agenda, kind)){
+      switch(stage){
+        case 'draft': return 5200;
+        case 'final': return 6800;
+        case 'repair': return 6400;
+        case 'edit_copy': return 5200;
+        case 'item_repair': return 6400;
+        case 'edit_jargon': return 6000;
+        default: return 6000;
+      }
+    }
     switch(stage){
-      case 'draft': return big ? 3600 : 3000;
-      case 'final': return big ? 4200 : 3600;
-      case 'repair': return big ? 4200 : 3200;
-      case 'edit_copy': return big ? 4200 : 3200;
-      case 'item_repair': return big ? 4200 : 3600;
-      case 'edit_jargon': return big ? 4200 : 3600;
-      default: return big ? 4200 : 3600;
+      case 'draft': return big ? 4000 : 3200;
+      case 'final': return big ? 4800 : 4000;
+      case 'repair': return big ? 5200 : 3600;
+      case 'edit_copy': return big ? 4600 : 3600;
+      case 'item_repair': return big ? 5200 : 3800;
+      case 'edit_jargon': return big ? 5000 : 3800;
+      default: return big ? 4800 : 4000;
     }
   }
   function usageSum(a, b){
@@ -2853,35 +3047,40 @@
   }
   async function continueDocIfCut(res, timeoutMs, modelOverride){
     if(!(res && res.ok && res.reply && res.finish_reason === 'length')) return res;
-    const partial = String(res.reply).replace(/\s+$/, '');
-    const tail = partial.slice(-3500);
-    const c = await chatOnce(res.provider || 'openai', {task:'doc_continue', data:{partial: tail}}, 1500, false, null, timeoutMs || 60000, modelOverride);
-    if(c && c.ok && c.reply){
-      const add = String(c.reply).replace(/^\s*```(?:md|markdown)?\s*/i, '').replace(/```\s*$/, '').trim();
-      if(add.length >= 40 && partial.indexOf(add.slice(0, 60)) < 0){
-        return Object.assign({}, res, {
-          reply: partial + '\n' + add,
-          continued: true,
-          contChars: add.length,
-          finish_reason: c.finish_reason || null,
-          truncated: c.finish_reason === 'length',
-          contRes: c,
-          usage: usageSum(res.usage, c.usage)
-        });
+    let partial = String(res.reply).replace(/\s+$/, '');
+    let usage = res.usage || null;
+    let contChars = 0, contCalls = 0, fin = res.finish_reason, lastCont = null;
+    for(let pass = 0; pass < 2 && fin === 'length'; pass++){
+      const tail = partial.slice(-5000);
+      const c = await chatOnce(res.provider || 'openai', {task:'doc_continue', data:{partial: tail}}, 2600, false, null, timeoutMs || 60000, modelOverride);
+      if(c && c.ok && c.reply){
+        const add = String(c.reply).replace(/^\s*```(?:md|markdown)?\s*/i, '').replace(/```\s*$/, '').trim();
+        if(add.length >= 40 && partial.indexOf(add.slice(0, 60)) < 0){
+          partial = partial + '\n' + add;
+          contChars += add.length; contCalls++; usage = usageSum(usage, c.usage); fin = c.finish_reason || 'stop'; lastCont = c;
+          continue;
+        }
       }
+      break;
     }
-    return Object.assign({}, res, {truncated: true});
+    const rep = repairBrokenTables(partial);
+    partial = rep.text;
+    if(contCalls){
+      const trimmed = partial.replace(/\s+$/, '');
+      return Object.assign({}, res, {
+        reply: trimmed, continued: true, contChars: contChars, contCalls: contCalls,
+        tableSeamFixed: rep.fixed, finish_reason: fin, truncated: fin === 'length',
+        contRes: lastCont, usage: usage
+      });
+    }
+    return Object.assign({}, res, {reply: partial, truncated: true, tableSeamFixed: rep.fixed});
   }
 
   function errText(code){
-    return code === 'timeout' ? '응답이 제한 시간을 넘겼습니다. 다시 시도해 주세요.'
-      : code === 'quota' ? 'API 잔액·한도가 부족합니다.'
-      : code === 'upstream_auth' ? '키가 거부되었습니다(Worker 시크릿 확인).'
-      : code === 'rate_limit' ? '요청이 몰렸습니다. 잠시 뒤 다시.'
-      : code === 'provider_not_configured' ? '이 엔진 키가 Worker에 없습니다.'
-      : code === 'unknown_model' ? '이 엔진 모델이 카탈로그에서 내려갔습니다.'
-      : code === 'refusal' ? '이 엔진이 법령·약관상 거절 문구로 답했습니다(내용으로 쓰지 않음).'
-      : '응답을 받지 못했습니다 (' + code + ')';
+    /* v3.6.0 — 기술 코드·엔진명 비노출. 정중한 안내 + 자동 재시도 1회(chat) */
+    if(code === 'refusal') return '법령·약관상 진행할 수 없는 요청으로 판단되어 이 단계를 건너뜁니다.';
+    if(code === 'quota' || code === 'upstream_auth' || code === 'provider_not_configured') return '지금 AI 연결이 잠시 원활하지 않습니다. 잠시 후 자동으로 다시 시도합니다.';
+    return '지금 AI 엔진이 잠시 붐빕니다. 잠시 후 자동으로 다시 시도합니다.';
   }
 
 
@@ -3000,6 +3199,10 @@
       ? ['컷', '자막', '클리프행어', '번인본', '클린본', 'SRT', '바로 실행']
       : ['목표', '타깃', '오늘 할 일', '일정표', '예산', 'KPI', '리스크', '바로 실행'];
     const miss = need.filter(k => t.indexOf(k) < 0).slice(0, kind === 'script' ? 7 : 4);
+    /* v3.6.0 — [필수 표] 번호·제목이 실제 마크다운 표로 있는지, 표 행이 깨졌는지 기계 대조 */
+    const audit = (agenda ? tableAudit(t, agenda) : {missing: [], brokenRows: 0, required: []});
+    for(const r of (audit.missing || [])) miss.push('필수 표 누락: ' + (r.num ? r.num + ') ' : '') + r.title);
+    if(audit.brokenRows > 0) miss.push('표 행 깨짐 ' + audit.brokenRows + '행 (열 개수 불일치)');
     /* v3.5.1 — 대본·검수 안건은 다음 편 예고·기술 검수 게이트 3종이 실제 문장으로 있어야 한다 */
     if(agenda && kind === 'script'){
       const extra = [];
@@ -3014,16 +3217,16 @@
         if(d >= 1.2 && d <= 3.2) beats++;
       }
       if(beats < 5) extra.push('자막 비트 1.5~3.0초 타임코드 5개 이상');
-      return miss.concat(extra).slice(0, 9);
+      return miss.concat(extra).slice(0, 14);
     }
     /* v3.4.9 — 영상·SNS 안건은 최종 결과물에 '다음 편 예고 1줄'과 '팔로우 어필 CTA'가 실제 문장으로 있어야 한다 */
     if(agenda && isVideoAgenda(agenda, note)){
       const extra = [];
       if(!/다음\s*편/.test(t)) extra.push('다음 편 예고 1줄');
       if(!/(팔로우\s*(어필|CTA|해\s*주|해\s*요|눌러|하면|남겨|버튼|링크|한\s*번|부탁)|한\s*줄\s*팔로우|계속\s*받고\s*싶으면\s*팔로우|팔로우\s*남겨)/.test(t)) extra.push('한 줄 팔로우 어필 CTA');
-      return miss.concat(extra).slice(0, 5);
+      return miss.concat(extra).slice(0, 10);
     }
-    return miss;
+    return miss.slice(0, 14);
   }
 
 
@@ -3036,9 +3239,15 @@
     const bad = (q.hits || []).slice(0, 3).concat((q.dups || []).slice(0, 2).map(x => '반복: ' + x))
       .concat((q.drift || []).map(x => '가격: ' + x)).concat((q.loose || []).map(x => '근거 없음: ' + x))
       .concat((q.missing || []).map(x => '빠짐: ' + x));
-    qEl.innerHTML = bad.length
-      ? '<span class="q-bad">품질 검사: ' + esc(bad.join(' · ').slice(0, 90)) + '</span>'
-      : '<span class="q-ok">품질 검사 통과 — 추상어 0건 · 중복 0건 · 복붙 가능 ' + (q.chars || 0) + '자</span>';
+    const hardBad = [];
+    if((q.tableMissing || 0) >= 2) hardBad.push('필수 표 ' + (q.tablePresent || 0) + '/' + (q.tableRequired || 0) + '만 존재(누락 ' + q.tableMissing + ')');
+    if(q.docTruncated || q.docFinish === 'length') hardBad.push('문서 잘림(finish_reason=length)');
+    if((q.finalVerifyCritical || 0) > 0) hardBad.push('최종 검증 미해결 치명 ' + q.finalVerifyCritical + '건');
+    if(q.brokenRows) hardBad.push('표 행 깨짐 ' + q.brokenRows + '행');
+    const fail = bad.length || hardBad.length;
+    qEl.innerHTML = fail
+      ? '<span class="q-bad">품질 검사: 보완 필요' + (hardBad.length ? ' — ' + esc(hardBad.join(' · ')) : '') + (bad.length ? ' — ' + esc(bad.join(' · ').slice(0, 120)) : '') + '</span>'
+      : '<span class="q-ok">품질 검사 통과 — 추상어 0건 · 중복 0건 · 필수 표 ' + (q.tableRequired ? (q.tablePresent || 0) + '/' + q.tableRequired + ' 존재 · ' : '') + '복붙 가능 ' + (q.chars || 0) + '자</span>';
     const useEl = document.getElementById('afUse');
     if(useEl){
       const bits = [];
@@ -3049,7 +3258,9 @@
       if(q.facePatches != null) bits.push('얼굴 감수 ' + (q.facePatches ? ('패치 ' + q.facePatches + '건') : '손볼 곳 없음') + (q.faceFindings && q.faceFindings.length ? ' (' + q.faceFindings.slice(0, 2).join(' · ') + ')' : ''));
       if(q.exWords && q.exWords.length) bits.push('제외어 ' + (q.exRemoved || 0) + '건 제거 (' + q.exWords.slice(0, 3).join('·') + ')');
       if(q.refusalRemoved) bits.push('엔진 거절 문구 ' + q.refusalRemoved + '줄 제거');
-      if(q.factOk != null) bits.push(q.factOk ? ('팩트체커 웹 검증 · 출처 ' + (q.factSources || 0) + '건') : ('팩트체커 응답 없음' + (q.factNote ? '(' + String(q.factNote).slice(0, 40) + ')' : '')));
+      if(q.factOk != null) bits.push(q.factOk ? ((q.factSources || 0) > 0 ? ('팩트체커 웹 검증 · 출처 ' + q.factSources + '건') : '팩트체커 출처 확인 불가 (출처 0건 · 검증 미확인)') : ('팩트체커 응답 없음' + (q.factNote ? '(' + String(q.factNote).slice(0, 40) + ')' : '')));
+      if(q.tableRequired) bits.push('필수 표 ' + (q.tablePresent || 0) + '/' + q.tableRequired + ' 실표 존재' + ((q.tableMissing || 0) ? ' (누락 ' + q.tableMissing + ')' : ''));
+      if(q.finalVerifyCritical != null) bits.push('최종 클로드 재검증 ' + (q.finalVerifyCritical ? ('치명 ' + q.finalVerifyCritical + '건 미해결') : (q.finalVerifyParsed === false ? '응답 잘림' : '치명 0건')));
       if(q.jargonRemoved) bits.push('검수 메모 ' + q.jargonRemoved + '종 제거');
       if(q.researchTotal) bits.push('리서치 팩트 반영 ' + (q.researchHits || 0) + '/' + q.researchTotal + '건 · 참고 출처 ' + (q.sourceCount || 0) + '건' + (q.hasSources ? '' : ' (섹션 없음)'));
       if(q.urlScrubbed) bits.push('리서치에 없는 URL ' + q.urlScrubbed + '건 제거');
@@ -3442,10 +3653,12 @@
   }
 
   function cleanDoc(text){
-    return String(text || '')
+    const t = String(text || '')
       .replace(/^\s*```(markdown|md)?\s*/i, '').replace(/```\s*$/i, '')
       .replace(/\n{3,}/g, '\n\n')
       .trim();
+    /* v3.6.0 — 이어쓰기 seam 등으로 한 행이 두 줄로 쪼개진 표를 자동 복원 */
+    return repairBrokenTables(t).text;
   }
 
   /* ══ v3.5.7 · L1 리서치 사실·수치·출처를 최종 결과물에 강제 반영 + '참고 출처' 자동 부착 ══ */
@@ -3867,7 +4080,7 @@
       }
       if(res && (res.code === 'quota' || res.code === 'upstream_auth') && !hardNoted){
         hardNoted = true;
-        warn(hardDownWhy(res) + ' — 그 자리는 다른 엔진이 대신 답하고, 결과에 \'대체됨\'으로 표시됩니다.');
+        warn(hardDownWhy(res));
         try{ mtg.lines.push({role:'artifact', round:'엔진 상태', text:'· ' + hardDownWhy(res), engine:'시스템'}); }catch(e){}
       }
       failed++;
@@ -3922,7 +4135,7 @@
         seatDone('research', fmtSec(stageMs[1]) + (altTag(res) || (res.retried ? ' · 재시도 성공' : '')) + (follow ? ' · 지시 검증' : ' · 팩트 정리'));
         seatBubble('research', research.replace(/^#+\s*.*$/gm, '').trim());
       }else{
-        setSay(row, errText((res && res.code) || 'error') + (res && res.firstCode ? ' (' + res.firstCode + ' → 재시도·대체 모두 실패)' : '') + ' — 리서치 없이 사실 카드로 진행합니다.', 'err');
+        setSay(row, errText((res && res.code) || 'error') + ' — 리서치 없이 사실 카드로 진행합니다.', 'err');
         seatFail('research', '응답 없음');
       }
       mtg.research = research;
@@ -3942,12 +4155,19 @@
       const cRow = sayRow('copy', '2단계 · 카피(뮤즈)', 'meta', '뮤즈(Meta)');
       const draftData = {research: research, attTxt: attTxt, prevArt: prevArt, note: note};
       const pair = await Promise.all([
-        chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft'), false, imgs, 65000),
+        chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft', agenda), false, imgs, 65000),
         chatCopy({task:'copy', data: draftData})
       ]);
       let dRes = pair[0];
       const cRes = pair[1];
       dRes = await continueDocIfCut(dRes, 65000);
+      /* v3.6.0 — 이어쓰기로도 잘림이 남으면 검수 전에 한 번 다시 생성한다 */
+      if(dRes && dRes.ok && dRes.truncated){
+        if(dRes.usage){ if(!mtg.acc[dRes.provider]) mtg.acc[dRes.provider] = {in:0,out:0}; addUsage(mtg.acc[dRes.provider], dRes.usage); }
+        let dRetry = await chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft', agenda), false, imgs, 65000);
+        dRetry = await continueDocIfCut(dRetry, 65000);
+        if(dRetry && dRetry.ok && dRetry.reply){ dRetry.truncationRetry = true; dRes = dRetry; }
+      }
       stageMs[2] = Math.round(performance.now() - t2);
       let draft = '', copy = '';
       const leakW = leakWords(agenda);
@@ -3961,7 +4181,7 @@
         seatBubble('plan', draft.replace(/^#+\s*.*$/gm, '').trim());
         if(dRes.continued || dRes.truncated) mtg.lines.push({role:'artifact', round:'2단계 · 초안', text: dRes.continued ? ('· 출력 상한(finish_reason=length) 감지 → 끊긴 지점부터 이어 써서 완결(' + dRes.contChars + '자 추가)') : '· 출력 상한에서 잘렸고 이어쓰기에 실패했습니다 — 초안 끝부분이 빠졌을 수 있습니다', engine:'시스템'});
       }else{
-        setSay(dRow, errText((dRes && dRes.code) || 'error') + (dRes && dRes.firstCode ? ' (' + dRes.firstCode + ' → 재시도·대체 모두 실패)' : ''), 'err');
+        setSay(dRow, errText((dRes && dRes.code) || 'error'), 'err');
         seatFail('plan', '초안 실패');
       }
       if(bump(cRes)){
@@ -4033,9 +4253,9 @@
             fact.text = stripRefusal(String(j.answer)).text;
             fact.sources = Array.isArray(j.sources) ? j.sources : [];
             fact.engine = String(j.engine || '');
-            const srcLine = fact.sources.length ? '\n\n출처 ' + fact.sources.length + '건 · ' + fact.sources.slice(0,5).map(x => x.url).join(' · ') : '';
+            const srcLine = fact.sources.length ? '\n\n출처 ' + fact.sources.length + '건 · ' + fact.sources.slice(0,5).map(x => x.url).join(' · ') : '\n\n· 출처 0건 — 출처 확인 불가(검증 미확인)';
             setSay(fRow, fact.text + srcLine, '');
-            mtg.lines.push({role:'artifact', round:'3.4단계 · 팩트체커(웹 검증)', text: fact.text + (fact.sources.length ? '\n출처 ' + fact.sources.length + '건: ' + fact.sources.slice(0,5).map(x=>x.url).join(' · ') : '\n출처 없음'), engine: fact.engine === 'gemini-grounding' ? '듀엣(Gemini 검색)' : '웹검색(OpenAI)'});
+            mtg.lines.push({role:'artifact', round:'3.4단계 · 팩트체커(웹 검증)', text: fact.text + (fact.sources.length ? '\n출처 ' + fact.sources.length + '건: ' + fact.sources.slice(0,5).map(x=>x.url).join(' · ') : '\n출처 확인 불가 — 출처 0건(검증 미확인)'), engine: fact.sources.length ? (fact.engine === 'gemini-grounding' ? '듀엣(Gemini 검색)' : '웹검색(OpenAI)') : '팩트체커(출처 확인 불가)'});
           }else{
             fact.note = ((j && j.errors) || []).join(', ') || (j && j.code) || 'error';
             setSay(fRow, '팩트체커 응답 없음(' + fact.note + ') — 사실 카드·1단계 리서치만으로 진행합니다.', 'err');
@@ -4101,8 +4321,17 @@
       const fRow = sayRow('artifact', '4단계 · 최종 조립', 'openai', '닷츠(GPT)');
       let fRes = await chatWithFallback('openai', 'gemini', null,
         {task:'final', level: level, data:{research: research, draft: draft, copy: copy, fixes: fixes, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, reviewCount: review.issues.length, prevArt: prevArt, note: note}},
-        docMaxTokens(kind, 'final'), false, null, 65000);
+        docMaxTokens(kind, 'final', agenda), false, null, 65000);
       fRes = await continueDocIfCut(fRes, 65000);
+      /* v3.6.0 — 최종본이 잘렸으면 클로드 최종 재검증 전에 한 번 다시 생성 */
+      if(fRes && fRes.ok && fRes.truncated){
+        if(fRes.usage){ if(!mtg.acc[fRes.provider]) mtg.acc[fRes.provider] = {in:0,out:0}; addUsage(mtg.acc[fRes.provider], fRes.usage); }
+        let fRetry = await chatWithFallback('openai', 'gemini', null,
+          {task:'final', level: level, data:{research: research, draft: draft, copy: copy, fixes: fixes, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, reviewCount: review.issues.length, prevArt: prevArt, note: note}},
+          docMaxTokens(kind, 'final', agenda), false, null, 65000);
+        fRetry = await continueDocIfCut(fRetry, 65000);
+        if(fRetry && fRetry.ok && fRetry.reply){ fRetry.truncationRetry = true; fRes = fRetry; }
+      }
       let body = '', finalFailed = false;
       if(bump(fRes)) body = cleanDoc(fRes.reply);
       if(!body){ body = merged; finalFailed = true; }
@@ -4132,7 +4361,7 @@
         livePhase.textContent = '4단계 · 품질 수정(추상어 교체)';
         const qRow = sayRow('artifact', '품질 수정', 'openai', '닷츠(GPT)');
         const repHits = bannedHits.concat(dups.map(d => '같은 문장 반복: ' + d)).concat(drift.map(d => '없는 가격 조건: ' + d)).concat(loose.map(d => '근거 없는 수치·혜택: ' + d)).concat(missing.map(d => '빠진 항목: ' + d));
-        let qRes = await chat('openai', {task:'repair', data:{title: title, body: body, hits: repHits, research: research, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}}}, docMaxTokens(kind, 'repair'), false, null, 60000);
+        let qRes = await chat('openai', {task:'repair', data:{title: title, body: body, hits: repHits, research: research, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}}}, docMaxTokens(kind, 'repair', agenda), false, null, 60000);
         qRes = await continueDocIfCut(qRes, 60000);
         if(qRes && qRes.ok && qRes.reply){
           bump(qRes);
@@ -4154,7 +4383,7 @@
         livePhase.textContent = '4단계 · 뮤즈 카피 합치기';
         setSeats(['plan','mkt'], '카피 합치기');
         const kRow = sayRow('copy', '4단계 · 뮤즈 카피 합치기', 'openai', '닷츠(GPT)');
-        let kRes = await chat('openai', {task:'edit_copy', data:{title: title, body: body, copy: copy}}, docMaxTokens(kind, 'edit_copy'), false, null, 60000);
+        let kRes = await chat('openai', {task:'edit_copy', data:{title: title, body: body, copy: copy}}, docMaxTokens(kind, 'edit_copy', agenda), false, null, 60000);
         kRes = await continueDocIfCut(kRes, 60000);
         if(kRes && kRes.ok && kRes.reply){
           bump(kRes);
@@ -4181,7 +4410,7 @@
       if(offHits.length || covMiss.length){
         livePhase.textContent = '4단계 · 안건 1:1 보강';
         const cRow = sayRow('artifact', '안건 1:1 보강', 'openai', '닷츠(GPT)');
-        let cRes = await chatOnce('openai', {task:'item_repair', level: level, data:{title: title, body: body, items: items, miss: covMiss, off: offHits}}, docMaxTokens(kind, 'item_repair'), false, null, 65000);
+        let cRes = await chatOnce('openai', {task:'item_repair', level: level, data:{title: title, body: body, items: items, miss: covMiss, off: offHits}}, docMaxTokens(kind, 'item_repair', agenda), false, null, 65000);
         cRes = await continueDocIfCut(cRes, 65000);
         if(cRes && cRes.ok && cRes.reply){
           const fixed = splitTitle(cleanDoc(cRes.reply), agenda);
@@ -4208,7 +4437,7 @@
         if(jw.length){
           livePhase.textContent = '4단계 · 검수 메모 정리';
           const jRow = sayRow('artifact', '검수 메모 정리', 'openai', '닷츠(GPT)');
-          let jRes = await chatOnce('openai', {task:'edit_jargon', data:{title: title, body: body, jw: jw}}, docMaxTokens(kind, 'edit_jargon'), false, null, 60000);
+          let jRes = await chatOnce('openai', {task:'edit_jargon', data:{title: title, body: body, jw: jw}}, docMaxTokens(kind, 'edit_jargon', agenda), false, null, 60000);
           jRes = await continueDocIfCut(jRes, 60000);
           if(jRes && jRes.ok && jRes.reply){
             const fixed = splitTitle(cleanDoc(jRes.reply), agenda);
@@ -4264,12 +4493,81 @@
       if(research && !/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) body = ensureSourceSection(body, research, fact);
       let urlScrubbed = 0;
       { const us = scrubUnverifiedUrls(body, research, fact); if(us.removed){ body = us.text; urlScrubbed = us.removed; } }
+      { const _rb = repairBrokenTables(body); if(_rb.fixed){ body = _rb.text; mtg.lines.push({role:'artifact', round:'표 행 복원', text:'· 이어쓰기 seam에서 쪼개진 표 행 ' + _rb.fixed + '줄을 한 행으로 복원', engine:'시스템'}); } }
       if(research && !/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) body = ensureSourceSection(body, research, fact);
       resCov = research ? researchCoverage(body, research) : {hits: 0, total: 0, sample: []};
       let genLeakRemoved = 0;
       if(genMode){
         const gsb = generalSanitizeText(body); body = gsb.text; genLeakRemoved += gsb.removed;
         const gst = generalSanitizeText(title); title = gst.text; genLeakRemoved += gst.removed;
+      }
+
+      /* ══ v3.6.0 · 4단계 최종본 클로드 재검증 — 누락 표·수치 불일치·잘림을 최종본에서 다시 잡는다 ══ */
+      let finalVerify = {ok:false, parsed:false, verdict:'', critical:[], issues:[], missingTables:[], ms:0, repaired:false, calls:0};
+      const parseFinalVerify = (raw) => {
+        const j = jsonFrom(raw);
+        const parsed = !!(j && typeof j === 'object');
+        const jo = j || {};
+        const critical = (Array.isArray(jo.critical) ? jo.critical : []).slice(0, 3).map(x => {
+          if(typeof x === 'string') return {problem: x.slice(0, 180), fix: ''};
+          return {problem: String((x && (x.problem || x.issue)) || '').replace(/\s+/g, ' ').trim().slice(0, 180),
+                  fix: String((x && x.fix) || '').replace(/\s+/g, ' ').trim().slice(0, 180)};
+        }).filter(x => x.problem);
+        const missingTables = (Array.isArray(jo.missing_tables) ? jo.missing_tables : []).map(x => String(x).slice(0, 60)).filter(Boolean).slice(0, 8);
+        const issues = (Array.isArray(jo.issues) ? jo.issues : []).map(x => String(x).slice(0, 140)).slice(0, 5);
+        return {parsed: parsed, verdict: String(jo.verdict || '').slice(0, 80), critical: critical, issues: issues, missingTables: missingTables};
+      };
+      {
+        livePhase.textContent = '4단계 · 클로드가 최종본을 다시 검증';
+        setSeats(['cross'], '4단계 최종본 재검증');
+        const vRow = sayRow('cross', '4단계 · 최종본 재검증(클로드)', 'claude', '클로드(Anthropic)');
+        const tv = performance.now();
+        let vRes = await chatWithFallback('claude', 'openai', 'gpt-4o-mini',
+          {task:'verify_final', level: level, data:{title: title, body: body}}, 1400, true, null, 60000);
+        finalVerify.calls++;
+        finalVerify.ok = bump(vRes);
+        let fv = finalVerify.ok ? parseFinalVerify(vRes.reply) : {parsed:false, verdict:'', critical:[], issues:[], missingTables:[]};
+        finalVerify = Object.assign(finalVerify, fv);
+        if(fv.parsed && fv.critical.length){
+          setSay(vRow, '최종본 검증: 치명 ' + fv.critical.length + '건 감지 → 닷츠가 반영해 다시 씁니다', 'err');
+          const vhits = fv.critical.map((c, i) => 'V' + (i + 1) + '. [클로드 최종검증·치명] ' + c.problem + (c.fix ? ' → ' + c.fix : '')).concat(fv.missingTables.map(t => '빠진 필수 표: ' + t)).join('\n');
+          let vq = await chatWithFallback('openai', 'gemini', null,
+            {task:'repair', data:{title: title, body: body, hits: vhits.split('\n'), research: research, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}}},
+            docMaxTokens(kind, 'repair', agenda), false, null, 60000);
+          vq = await continueDocIfCut(vq, 60000);
+          if(vq && vq.ok && vq.reply){
+            bump(vq);
+            const vfixed = splitTitle(cleanDoc(vq.reply), agenda);
+            if(vfixed.body.length > body.length * 0.5){
+              body = vfixed.body;
+              if(vfixed.title) title = vfixed.title;
+              finalVerify.repaired = true;
+              /* 수정본을 다시 한 번 최종 검증해 [치명] 해소 여부를 확인한다 */
+              let vRes2 = await chatWithFallback('claude', 'openai', 'gpt-4o-mini',
+                {task:'verify_final', level: level, data:{title: title, body: body}}, 1400, true, null, 60000);
+              finalVerify.calls++;
+              if(bump(vRes2)){
+                const fv2 = parseFinalVerify(vRes2.reply);
+                if(fv2.parsed) finalVerify = Object.assign(finalVerify, fv2, {repaired: true, calls: finalVerify.calls});
+              } else {
+                finalVerify.reverifyFailed = true;
+              }
+            }
+          }
+        }
+        finalVerify.ms = Math.round(performance.now() - tv);
+        const finalAuditNow = tableAudit(body, agenda);
+        finalVerify.tableAudit = {required: finalAuditNow.required.length, present: finalAuditNow.present.length, missing: finalAuditNow.missing.map(x => x.title), brokenRows: finalAuditNow.brokenRows};
+        const vMissing = Math.max((finalVerify.missingTables || []).length, finalAuditNow.missing.length);
+        const vClean = finalVerify.ok && finalVerify.parsed && !finalVerify.critical.length && vMissing === 0 && finalAuditNow.brokenRows === 0 && !(fRes && fRes.truncated);
+        const vLine = vClean
+          ? ('최종본 검증 통과 — 필수 표 ' + finalAuditNow.present.length + '/' + finalAuditNow.required.length + ' 실표 존재 · 치명 0건' + (finalVerify.repaired ? ' (재작성 1회 반영)' : ''))
+          : ('최종본 검증: 보완 필요 — 미해결 치명 ' + (finalVerify.critical ? finalVerify.critical.length : 0) + '건 · 누락 표 ' + vMissing + '건' + (finalVerify.critical && finalVerify.critical.length ? ' (' + finalVerify.critical.slice(0,2).map(x => x.problem.slice(0,34)).join(' / ') + ')' : '') + (finalVerify.parsed === false ? ' · 검증 응답이 JSON으로 끝나지 않음' : ''));
+        setSay(vRow, vLine, vClean ? '' : 'err');
+        if(finalVerify.ok) seatDone('cross', '최종본 재검증 ' + fmtSec(finalVerify.ms) + (vClean ? ' · 치명 0건' : ' · 보완 필요 ' + (finalVerify.critical.length + vMissing) + '건'));
+        else seatWarn('cross', '최종본 재검증 응답 없음 — 표 기계 검사로 판정');
+        mtg.lines.push({role:'cross', round:'4단계 · 최종본 재검증(클로드)', text: '· ' + vLine + (finalVerify.issues && finalVerify.issues.length ? '\n· 보완 지적: ' + finalVerify.issues.slice(0,3).join(' / ') : ''), engine:'클로드'});
+        saveMtgNow(mtg);
       }
 
       /* ── 4단계 · 완성품 빌드 — 문서를 실제로 누르는 HTML로 ── */
@@ -4420,7 +4718,16 @@
       /* ── 노바 의장 마감 ── */
       livePhase.textContent = '4단계 · 노바 의장 마감';
       setSeats(['lead'], '노바 마감 판정');
-      const chairSpec = (retry) => ({task:'chair', level: level, data:{title: title, body: body, fixes: fixes, useInfo: useInfo, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, buildInfo: buildInfo, buildChars: build ? build.length : 0, retry: !!retry}});
+      const finalAuditForChair = tableAudit(body, agenda);
+      const finalTruth = {
+        unresolvedCritical: (finalVerify.critical || []).length,
+        tableMissing: finalAuditForChair.missing.length,
+        tableRequired: finalAuditForChair.required.length,
+        tablePresent: finalAuditForChair.present.length,
+        brokenRows: finalAuditForChair.brokenRows,
+        truncated: !!(fRes && fRes.truncated)
+      };
+      const chairSpec = (retry) => ({task:'chair', level: level, data:{title: title, body: body, fixes: fixes, useInfo: useInfo, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, buildInfo: buildInfo, buildChars: build ? build.length : 0, finalVerify: {verdict: finalVerify.verdict, critical: finalVerify.critical || [], issues: finalVerify.issues || [], missingTables: finalVerify.missingTables || [], tableMissing: finalTruth.tableMissing, tableRequired: finalTruth.tableRequired, truncated: finalTruth.truncated}, retry: !!retry}});
       const chairRes = await chatWithFallback('openai', 'gemini', null, chairSpec(false), 750, true, null, 45000);
       bump(chairRes);
       let chair = parseChair(chairRes && chairRes.ok ? chairRes.reply : '', agenda);
@@ -4440,7 +4747,7 @@
       chair = gateChairWords(chair, exWords);
       chair = ensureChair(chair, body, agenda, title);
       /* 완성품 빌드 실패를 감추는 거짓 완료 문구를 지운다 */
-      chair = chairTruthGuard(chair, buildInfo, title);
+      chair = chairTruthGuard(chair, buildInfo, title, finalTruth);
       chair = stripRefusalChair(chair);
       if(genMode) chair = generalSanitizeChair(chair);
       if(chairOk) seatAlt('lead', chairRes);
@@ -4463,8 +4770,14 @@
                    buildFail: !!(buildOn && !build), buildCode: build ? '' : (buildCode || ''), buildTries: buildTries};
       mtg.buildDbg = {tries: buildTries, cont: buildCont, script: buildScript, code: build ? '' : (buildCode || (buildOn ? 'error' : 'skipped')), chars: build ? build.length : 0, salvaged: salvaged, ms: buildMs,
                       tokens: (bRes && bRes.usage && bRes.usage.completion_tokens) || null};
+      const finalAudit = tableAudit(body, agenda);
+      const finalMissing = missingParts(body, kind, agenda, note);
       mtg.quality = {kind: kind, hits: qualityScan(body), dups: dupScan(body), drift: priceDrift(body), loose: looseClaims(body),
-                     missing: missingParts(body, kind, agenda, note), before: bannedHits.length, chars: body.replace(/\s/g, '').length,
+                     missing: finalMissing, before: bannedHits.length, chars: body.replace(/\s/g, '').length,
+                     tableRequired: finalAudit.required.length, tablePresent: finalAudit.present.length, tableMissing: finalAudit.missing.length,
+                     tableMissingTitles: finalAudit.missing.map(x => x.title), tableMatches: finalAudit.matches, brokenRows: finalAudit.brokenRows,
+                     finalVerifyCritical: (finalVerify.critical || []).length, finalVerifyParsed: finalVerify.parsed !== false, finalVerifyVerdict: finalVerify.verdict || '',
+                     finalVerifyRepaired: !!finalVerify.repaired, finalVerifyMissing: (finalVerify.missingTables || []).length, finalVerifyTableAudit: finalVerify.tableAudit || null,
                      repairWhy: (function(){ var w=[]; if(bannedHits.length) w.push('추상어 '+bannedHits.length); if(dups.length) w.push('중복 '+dups.length); if(drift.length) w.push('가격 '+drift.length); if(loose.length) w.push('근거없는 수치 '+loose.length); if(missing.length) w.push('빠진 항목 '+missing.join('/')); return w; })(),
                      copyUsed: useInfo ? useInfo.used : null, copyTotal: useInfo ? useInfo.total : null, copyStripped: copyStripped,
                      coverOk: Math.max(0, items.length - covMiss.length), coverAll: items.length,
@@ -4506,7 +4819,9 @@
       renderConclusion(mtg);
       render();
       const part = mtg.participation || participation();
-      const qLeft = qualityScan(body).length + dupScan(body).length + priceDrift(body).length + looseClaims(body).length + missingParts(body, kind, agenda, note).length;
+      const qAudit = tableAudit(body, agenda);
+      const qLeft = qualityScan(body).length + dupScan(body).length + priceDrift(body).length + looseClaims(body).length + missingParts(body, kind, agenda, note).length
+        + ((qAudit.missing.length >= 2) ? 1 : 0) + ((fRes && fRes.truncated) ? 1 : 0) + ((finalVerify.critical || []).length ? 1 : 0) + (qAudit.brokenRows ? 1 : 0);
       livePhase.textContent = (qLeft ? '완성(보완 필요 ' + qLeft + '건) · ' : '완성 · ') + part.text;
       liveK.className = 'live-k done';
       const totalMs = Math.round(performance.now() - startedAt);
