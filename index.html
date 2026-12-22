@@ -1562,7 +1562,7 @@
 <div class="fooh-modal" id="foohModal" role="dialog" aria-modal="true" aria-labelledby="foohCaption" aria-hidden="true">
   <div class="fooh-dialog">
     <button class="fooh-close" type="button" aria-label="닫기" data-i18n-attr="aria-label:fooh.close" data-fooh-close>✕</button>
-    <video id="foohVideo" class="fooh-video" controls playsinline preload="none" poster="assets/xmas-d5-fooh-poster.webp" data-src="assets/xmas-d5-fooh-v4.mp4" width="1080" height="1920"></video>
+    <video id="foohVideo" class="fooh-video" controls playsinline preload="none" data-src="assets/xmas-d5-fooh-v4.mp4" width="1080" height="1920"></video>
     <p class="fooh-caption" id="foohCaption" data-i18n="fooh.caption">브런치나인 · 마곡 큰대로변에 선물이 내려왔습니다 (15초)</p>
   </div>
 </div>
@@ -1576,6 +1576,7 @@
   function open() {
     lastFocus = document.activeElement;
     if (!video.getAttribute('src')) {
+      if (!video.getAttribute('poster')) video.setAttribute('poster', 'assets/xmas-d5-fooh-poster.webp');
       video.setAttribute('src', video.getAttribute('data-src'));
       video.load();
     }
