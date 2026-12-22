@@ -248,7 +248,9 @@
       var row = rows[i];
       if (!row) return;
       row.setAttribute('aria-current', i === state.index ? 'true' : 'false');
-      row.querySelector('.sh-rthumb img').src = it.thumb;
+      var thumbImg = row.querySelector('.sh-rthumb img');
+      thumbImg.src = it.thumb;
+      thumbImg.alt = nameOf(it, lang) + ' 썸네일';
       row.querySelector('.sh-rname').textContent = nameOf(it, lang);
       row.querySelector('.sh-ren').textContent = it.name.en;
       row.querySelector('.sh-rprice').textContent = priceText(it.price);
@@ -356,17 +358,17 @@
     el.prompt.textContent = L(UI.prompt);
     el.reserve.textContent = L(UI.reserve);
     el.menuAll.textContent = L(UI.menuAll);
-    el.map.textContent = L(UI.map);
-    el.game.textContent = L(UI.game);
-    el.showcase.textContent = L(UI.showcase);
+    if (el.map) el.map.textContent = L(UI.map);
+    if (el.game) el.game.textContent = L(UI.game);
+    if (el.showcase) el.showcase.textContent = L(UI.showcase);
     el.hint.textContent = window.matchMedia('(max-width:920px)').matches ? L(UI.hintM) : L(UI.hint);
     el.prev.setAttribute('aria-label', L(UI.prev));
     el.next.setAttribute('aria-label', L(UI.next));
-    el.railPrev.setAttribute('aria-label', L(UI.prev));
-    el.railNext.setAttribute('aria-label', L(UI.next));
+    if (el.railPrev) el.railPrev.setAttribute('aria-label', L(UI.prev));
+    if (el.railNext) el.railNext.setAttribute('aria-label', L(UI.next));
     var meta = UI.meta[lang] || UI.meta.ko;
     el.meta.innerHTML = meta.map(function (m) { return '<li>' + m + '</li>'; }).join('');
-    el.showcase.setAttribute('href', '/showcase/' + (lang !== 'ko' ? '?lang=' + lang : ''));
+    if (el.showcase) el.showcase.setAttribute('href', '/showcase/' + (lang !== 'ko' ? '?lang=' + lang : ''));
     el.chips.setAttribute('aria-label', ({
       ko: '상황·기분으로 고르기', en: 'Choose by moment or mood', ja: 'シーン・気分で選ぶ',
       zh: '按场景或心情选择', fr: 'Choisir selon le moment'
@@ -385,7 +387,7 @@
     el.imgA.style.transform = 'none';
     el.imgB.style.opacity = '0';
     el.imgB.style.transform = 'none';
-    el.imgB.alt = '';
+    el.imgB.alt = nameOf(it, lang);
   }
 
   /* ---------- 전환 ---------- */
@@ -435,7 +437,7 @@
     /* 접시 — 새 사진이 준비된 뒤에 바꾼다(느린 회선에서 옛 접시가 남지 않게).
        모든 접시는 진입 직후 미리 받아 두므로 보통은 즉시 시작한다. */
     var b = el.imgB;
-    b.alt = '';
+    b.alt = nameOf(it, lang);
     b.style.opacity = '0';
     var inFrames = [
       { opacity: 0, transform: 'translate3d(' + (36 * d) + 'px,0,0) scale(.9) rotate(' + (d * 3) + 'deg)' },
@@ -503,8 +505,8 @@
   /* ---------- 입력 ---------- */
   el.prev.addEventListener('click', function () { userMove(-1, -1, false, 'arrow'); });
   el.next.addEventListener('click', function () { userMove(1, 1, false, 'arrow'); });
-  el.railPrev.addEventListener('click', function () { userMove(-1, -1, false, 'rail'); });
-  el.railNext.addEventListener('click', function () { userMove(1, 1, false, 'rail'); });
+  if (el.railPrev) el.railPrev.addEventListener('click', function () { userMove(-1, -1, false, 'rail'); });
+  if (el.railNext) el.railNext.addEventListener('click', function () { userMove(1, 1, false, 'rail'); });
 
   /* 키보드: 스테이지가 화면 위쪽에 있을 때만 (아래로 내려가면 페이지 스크롤을 방해하지 않는다) */
   document.addEventListener('keydown', function (e) {

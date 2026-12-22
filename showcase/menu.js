@@ -104,7 +104,7 @@ window.B9_SHOWCASE = {
    "fr": "Assiettes brunch"
   },
   "desc": {
-   "ko": "직접 만든 크렘브륄레 크림에 설탕을 토치해 바삭하게. 계절 과일을 곁들인 디저트 토스트.",
+   "ko": "직접 만든 크렘브릴레 크림에 설탕을 토치해 바삭하게. 계절 과일을 곁들인 디저트 토스트.",
    "en": "Dessert-style French toast with torched crème brûlée cream and seasonal fruit.",
    "ja": "手作りクレームブリュレクリームを炙り、季節のフルーツを添えたデザートトースト。",
    "zh": "自制焦糖布蕾奶油炙烤至脆，搭配当季水果的甜点吐司。",

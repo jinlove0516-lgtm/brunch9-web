@@ -535,10 +535,19 @@
       if (stateEl) stateEl.textContent = isOn ? 'ON' : 'OFF';
     }
 
+    /* 기본 OFF(2026-12-22 P0) — src 가 없으므로 버튼을 누른 이때 처음으로 파일을 불러온다. */
+    function ensureSrc() {
+      if (!audio.getAttribute('src')) {
+        var ds = audio.getAttribute('data-src');
+        if (ds) { audio.setAttribute('src', ds); try { audio.load(); } catch (e) {} }
+      }
+    }
+
     /* 소리 켠 재생 — 성공하면 true. 브라우저가 막으면 false를 돌려주고,
        무음 대기 중이었다면 무음 상태로 되돌려 계속 기다린다. */
     function playAudible(how) {
       if (askedOff) return Promise.resolve(false);
+      ensureSrc();
       audio.muted = false;
       quietStart();
       var p = null;
@@ -552,12 +561,7 @@
           unbindGesture();
           return true;
         }).catch(function () {
-          if (askedOff) return false;
-          if (status === 'pending') {
-            audio.muted = true;
-            try { audio.volume = 0; } catch (e) {}
-            try { audio.play(); } catch (e) {}
-          }
+          /* 자동재생 기본 OFF — 막히면 재생하지 않고 OFF 로 남는다 */
           return false;
         });
       }
@@ -594,14 +598,11 @@
       }
     }
 
-    /* 입장·제스처 시도: 먼저 소리 켜고 재생 → 막히면 무음으로 대기 */
+    /* 버튼을 눌렀을 때만 소리를 켜고 재생 (자동 대기·제스처 자동 켜기 없음) */
     function unlock(how) {
       if (unlocking || askedOff || status === 'on') return;
       unlocking = true;
-      playAudible(how).then(function (ok) {
-        unlocking = false;
-        if (!ok && status === 'off') playMuted();
-      }, function () { unlocking = false; });
+      playAudible(how).then(function () { unlocking = false; }, function () { unlocking = false; });
     }
 
     function turnOff() {
@@ -661,14 +662,11 @@
     audio.addEventListener('pause', syncFromAudio);
     audio.addEventListener('volumechange', syncFromAudio);
 
-    /* 입장 즉시 재생 시도 → 막히면 무음으로 먼저 재생해 두고 첫 제스처에서 소리를 켠다 */
+    /* 기본 OFF — 입장 자동재생 0. 방문자가 BGM 버튼을 누를 때만 불러와 재생한다.
+       (이전 자동재생용 askedOff 분기와 첫 제스처 unlock 은 2026-12-22 P0 에서 제거) */
     paint('off');
-    if (askedOff) {
-      audio.pause();
-      try { audio.muted = true; } catch (e) {}
-      return;
-    }
-    unlock('autoplay');
+    audio.pause();
+    try { audio.muted = false; } catch (e) {}
 
     /* 페이지 이동 · 닫기 전에 리소스 정리 */
     window.addEventListener('pagehide', function () { stopFade(); }, { once: true });
@@ -729,6 +727,50 @@
       });
     });
   }
+
+  /* ---------- 3D 모션 루프: 클릭할 때만 불러와 재생 (2026-12-22 P0) ----------
+     <video data-src preload="none"> + .fig-play 버튼. 초기 전송 0, 누르면 그 자리에서 재생. */
+  (function figMotion() {
+    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-fig-play]'));
+    btns.forEach(function (btn) {
+      var card = btn.closest ? btn.closest('.fig-card') : null;
+      var video = card ? card.querySelector('video[data-src]') : null;
+      if (!video) return;
+      var busy = false;
+
+      function paint(playing) {
+        card.classList.toggle('is-playing', playing);
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        var nm = btn.getAttribute('data-fig-name') || '3D 캐릭터';
+        btn.setAttribute('aria-label', playing ? nm + ' 일시정지' : nm + ' 재생');
+      }
+
+      function play() {
+        if (busy) return;
+        busy = true;
+        if (!video.getAttribute('src')) {
+          video.setAttribute('src', video.getAttribute('data-src'));
+          video.load();
+        }
+        video.muted = true;
+        var p = null;
+        try { p = video.play(); } catch (e) {}
+        if (p && p.catch) p.catch(function () { paint(false); });
+        setTimeout(function () { busy = false; }, 600);
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (video.paused) play(); else video.pause();
+      });
+      video.addEventListener('click', function () {
+        if (video.paused) play(); else video.pause();
+      });
+      video.addEventListener('play', function () { paint(true); if (typeof window.b9track === 'function') window.b9track('motion_play', { item: btn.getAttribute('data-fig-name') || '' }); });
+      video.addEventListener('pause', function () { paint(false); });
+      paint(false);
+    });
+  })();
 
   /* ---------- holiday snowfall (canvas, light) ---------- */
   (function snow() {
