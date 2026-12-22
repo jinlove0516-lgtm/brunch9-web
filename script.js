@@ -133,7 +133,7 @@
     /* 쇼룸 4방 */
     if (cfg.showrooms) initShowrooms(cfg.showrooms);
 
-    /* 분양 섹션 */
+    /* 선택(optional) 홈페이지 안내 섹션 — cfg.franchise.enabled === true 일 때만 표시 */
     if (cfg.franchise) initFranchise(cfg.franchise);
   }
 
@@ -213,10 +213,10 @@
   }
 
   /* ---------- 4. 쇼룸 카드 · 다이얼로그 ---------- */
-  var POSTER_BIG = { menu3d: '3D', points: '信標', cinema: 'CINEMA 7', multilang: '5 LANG' };
+  var POSTER_BIG = { menu3d: '3D', points: 'POINTS', cinema: 'CINEMA 7', multilang: '5 LANG' };
   var POSTER_SUB = {
     menu3d: 'Crème Brûlée French Toast',
-    points: 'Sinpyo Points',
+    points: 'Membership Points',
     cinema: 'Seven Genres · AI Cinema',
     multilang: 'KO · EN · JA · ZH · FR'
   };
@@ -264,7 +264,6 @@
     });
 
     initRoom3D(sh.items.menu3d);
-    initPoints(sh.items.points);
     initCinema(sh.items.cinema);
     initMultilang(sh.items.multilang);
   }
@@ -331,73 +330,6 @@
     function endDrag() { dragging = false; }
     stage.addEventListener('pointerup', endDrag);
     stage.addEventListener('pointercancel', endDrag);
-  }
-
-  /* ---------- 4-2. 신표(Sinpyo) 적립 쇼룸 ---------- */
-  function initPoints(item) {
-    var card = document.getElementById('pdCard');
-    if (!card) return;
-    var rules = (item && item.rules) || { cardRate: 0.01, cashRate: 0.02, minRedeem: 3000, startBalance: 2400, demoAmounts: [5000, 10000, 20000] };
-    var bal = document.getElementById('pdBalance');
-    var bar = document.getElementById('pdBar');
-    var barWrap = document.getElementById('pdBarWrap');
-    var need = document.getElementById('pdNeed');
-    var hint = document.getElementById('pdHint');
-    var msg = document.getElementById('pdMsg');
-    var tabs = $$('.pd-tab', card);
-    var amts = $$('.pd-amt', card);
-    var btnEarn = document.getElementById('pdEarn');
-    var btnReset = document.getElementById('pdReset');
-
-    var st = { balance: rules.startBalance, mode: 'card', amount: 10000 };
-
-    function ratePct() { return st.mode === 'card' ? Math.round(rules.cardRate * 100) : Math.round(rules.cashRate * 100); }
-    function preview() { return Math.round(st.amount * (st.mode === 'card' ? rules.cardRate : rules.cashRate)); }
-
-    function render() {
-      bal.textContent = fmt(st.balance);
-      var pct = Math.min(100, (st.balance / rules.minRedeem) * 100);
-      bar.style.width = pct.toFixed(1) + '%';
-      if (barWrap) barWrap.setAttribute('aria-valuenow', String(st.balance));
-      var left = Math.max(0, rules.minRedeem - st.balance);
-      if (need) need.textContent = left > 0 ? fmt(left) + 'P 남음' : '사용 가능';
-      if (hint) hint.setAttribute('aria-label', '3,000P부터 사용할 수 있어요. ' + (left > 0 ? fmt(left) + 'P 남음' : '사용 가능'));
-      tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-mode') === st.mode ? 'true' : 'false'); });
-      amts.forEach(function (a) { a.setAttribute('aria-pressed', Number(a.getAttribute('data-amt')) === st.amount ? 'true' : 'false'); });
-    }
-    function setMsg(html) { if (msg) msg.innerHTML = html; }
-
-    tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        st.mode = t.getAttribute('data-mode');
-        render();
-        setMsg(fmt(st.amount) + '원 · ' + (st.mode === 'card' ? '카드' : '현금') + ' 적립 ' + ratePct() + '% → <b>' + fmt(preview()) + 'P</b> 적립 예정');
-      });
-    });
-    amts.forEach(function (a) {
-      a.addEventListener('click', function () {
-        st.amount = Number(a.getAttribute('data-amt'));
-        render();
-        setMsg(fmt(st.amount) + '원 · ' + (st.mode === 'card' ? '카드' : '현금') + ' 적립 ' + ratePct() + '% → <b>' + fmt(preview()) + 'P</b> 적립 예정');
-      });
-    });
-    if (btnEarn) {
-      btnEarn.addEventListener('click', function () {
-        var gain = preview();
-        st.balance += gain;
-        render();
-        setMsg(fmt(st.amount) + '원 적립 완료 · <b>+' + fmt(gain) + 'P</b> (' + (st.mode === 'card' ? '카드' : '현금') + ' ' + ratePct() + '%) · 보유 ' + fmt(st.balance) + 'P');
-      });
-    }
-    if (btnReset) {
-      btnReset.addEventListener('click', function () {
-        st.balance = rules.startBalance; st.mode = 'card'; st.amount = 10000;
-        render();
-        setMsg('결제 금액을 고르고 적립하기를 눌러 보세요.');
-      });
-    }
-    render();
-    setMsg('결제 금액을 고르고 적립하기를 눌러 보세요.');
   }
 
   /* ---------- 4-3. AI 시네마 ---------- */
@@ -498,11 +430,12 @@
     }
   }
 
-  /* ---------- 5. 분양 섹션 (P3) ---------- */
+  /* ---------- 5. 선택 홈페이지 안내 섹션 (기본 숨김 · cfg.franchise.enabled=false) ---------- */
   function initFranchise(fr) {
     var sec = document.getElementById('franchise');
     if (!sec) return;
     if (fr.enabled === false) { sec.hidden = true; return; }
+    sec.hidden = false;
     var t = document.getElementById('franchiseTitle'); if (t && fr.title) t.innerHTML = fr.title;
     var lead = $('.franchise-lead', sec); if (lead && fr.body) lead.textContent = fr.body;
     var btn = document.getElementById('btnFranchise'); if (btn && fr.cta) btn.textContent = fr.cta;
@@ -538,7 +471,7 @@
         order: ['menu3d', 'points', 'cinema', 'multilang'],
         items: {
           menu3d: { enabled: true, no: '01', eyebrow: '3D Menu', title: '3D 메뉴판', oneLine: '대표 한 접시를 손끝으로 기울여 보는 3D 디지털 메뉴판.', trigger: '▶ 3D 보기', triggerPause: '일시정지' },
-          points: { enabled: true, no: '02', eyebrow: 'Sinpyo Points', title: '신표 적립', oneLine: '적립 조회부터 적립까지, 손님 손끝의 신표(Sinpyo) UI 미리보기.' },
+          points: { enabled: true, no: '02', eyebrow: 'Membership Points', title: '멤버십 적립', oneLine: '방문할수록 쌓이는 브런치나인 포인트 적립과 사용을 미리 체험해 보세요.' },
           cinema: { enabled: true, no: '03', eyebrow: 'AI Cinema', title: 'AI 시네마', oneLine: '브런치나인이 만든 AI 단편 — 일곱 장르 상영관.' },
           multilang: { enabled: true, no: '04', eyebrow: '5 Languages · QR · Games', title: '4개국어 QR · 미니게임', oneLine: 'KO·EN·JA·ZH·FR 즉시 전환과 매장 미니게임 한 벌.' }
         }

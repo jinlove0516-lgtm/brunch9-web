@@ -395,18 +395,6 @@
     </div>
   </section>
 
-  <!-- 08 · FRANCHISE (분양 템플릿 1섹션 · 판매·결제 아님) -->
-  <section class="franchise" id="franchise" aria-labelledby="franchiseTitle">
-    <div class="wrap franchise-inner">
-      <p class="eyebrow eyebrow-light">For Business Owners · 분양 안내</p>
-      <h2 class="serif-title" id="franchiseTitle">이 모델하우스를<br>내 매장에 분양받기.</h2>
-      <p class="franchise-lead">고급 타이포와 여백, 3D 메뉴판·신표 적립·AI 시네마·5개국어 QR까지. 같은 모델하우스를 사장님 매장의 이름으로 분양합니다. 상호·컬러·메뉴·연락처·쇼룸 ON/OFF는 설정 파일 하나로 바뀝니다.</p>
-      <div class="franchise-actions">
-        <button class="btn btn-solid" type="button" id="btnFranchise" data-cta="franchise">분양 카탈로그 미리보기</button>
-        <span class="franchise-note">정식 판매·결제 전 카탈로그 미리보기입니다.</span>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-foot">
@@ -416,7 +404,6 @@
       <img class="brand-word" src="assets/wordmark-ko-cream.webp" width="644" height="118" alt="브런치나인">
     </div>
     <p class="foot-line">브런치나인 · 대표 장우진 · 사업자등록번호 697-02-02785 · 서울특별시 강서구 공항대로 212, 문영퀸즈파크 11차 1층 126호</p>
-    <p class="foot-saas">신표(Sinpyo) 적립 · 매장 홈페이지 — <a href="#franchise" data-cta="franchise_footer">분양 안내 보기 <span aria-hidden="true">→</span></a></p>
     <p class="foot-copy">© 2026 BRUNCH NINE. All rights reserved.</p>
   </div>
 </footer>
@@ -444,42 +431,24 @@
   </div>
 </dialog>
 
-<!-- Room 02 · Sinpyo Points -->
+<!-- Room 02 · Membership Points -->
 <dialog class="room-dialog" id="dlg-points" aria-labelledby="dlgPointsTitle">
   <div class="room-panel">
     <header class="rp-head">
       <div>
-        <p class="eyebrow eyebrow-light">Room 02 · Sinpyo Points</p>
-        <h3 class="serif-title" id="dlgPointsTitle">한 번의 적립이, 다시 찾는 이유가 됩니다.</h3>
+        <p class="eyebrow eyebrow-light">Room 02 · Membership Points</p>
+        <h3 class="serif-title" id="dlgPointsTitle">방문할수록 쌓이는 브런치나인 포인트</h3>
       </div>
-      <button class="room-close" type="button" data-room-close aria-label="신표 적립 쇼룸 닫기">×</button>
+      <button class="room-close" type="button" data-room-close aria-label="멤버십 적립 쇼룸 닫기">×</button>
     </header>
-    <div class="points-demo">
-      <div class="pd-card" id="pdCard">
-        <p class="pd-brand"><span class="pd-hanja">信標</span> <b>신표</b> <span class="pd-en">Sinpyo</span></p>
-        <p class="pd-label">내 포인트</p>
-        <p class="pd-balance"><span id="pdBalance">2,400</span><i>P</i></p>
-        <div class="pd-progress" role="progressbar" aria-labelledby="pdHint" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="2400" id="pdBarWrap"><span id="pdBar"></span></div>
-        <p class="pd-hint" id="pdHint">3,000P부터 사용할 수 있어요 · <b id="pdNeed">600P 남음</b></p>
-
-        <div class="pd-tabs" role="tablist" aria-label="적립 방식">
-          <button type="button" role="tab" class="pd-tab" data-mode="card" aria-selected="true">카드 적립 1%</button>
-          <button type="button" role="tab" class="pd-tab" data-mode="cash" aria-selected="false">현금 적립 2%</button>
-        </div>
-
-        <div class="pd-amounts" role="group" aria-label="결제 금액">
-          <button type="button" class="pd-amt" data-amt="5000">5,000원</button>
-          <button type="button" class="pd-amt" data-amt="10000" aria-pressed="true">10,000원</button>
-          <button type="button" class="pd-amt" data-amt="20000">20,000원</button>
-        </div>
-
-        <div class="pd-actions">
-          <button type="button" class="btn btn-solid" id="pdEarn">적립하기</button>
-          <button type="button" class="btn btn-line pd-reset" id="pdReset">처음으로</button>
-        </div>
-        <p class="pd-msg" id="pdMsg" role="status" aria-live="polite">결제 금액을 고르고 적립하기를 눌러 보세요.</p>
-      </div>
-      <p class="pd-note">신표 적립 UI 체험용 데모입니다. 실제 적립 정보가 아니며, 매장 상표·개인정보는 담지 않았습니다.</p>
+    <div class="mp-card">
+      <p class="mp-brand"><b>브런치나인</b> <span class="mp-en">MEMBERSHIP POINTS</span></p>
+      <ul class="mp-rules">
+        <li><span class="mp-no" aria-hidden="true">01</span><span>카드 결제 1% 적립 · 현금 결제 2% 적립</span></li>
+        <li><span class="mp-no" aria-hidden="true">02</span><span>3,000P부터 현금처럼 바로 사용</span></li>
+        <li><span class="mp-no" aria-hidden="true">03</span><span>매장 카운터에서 적립 후 온라인에서 즉시 조회</span></li>
+      </ul>
+      <a class="btn btn-solid mp-cta" href="https://brunch9.kr/points/" data-cta="points_lookup">내 적립금 조회하기 <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </dialog>
@@ -549,21 +518,6 @@
         <ul class="ml-games" id="mlGames" aria-label="매장 미니게임"></ul>
       </div>
     </div>
-  </div>
-</dialog>
-
-<!-- Franchise Catalog preview dialog (판매/결제 아님) -->
-<dialog class="room-dialog room-dialog--catalog" id="dlg-catalog" aria-labelledby="dlgCatalogTitle">
-  <div class="room-panel">
-    <header class="rp-head">
-      <div>
-        <p class="eyebrow eyebrow-light">Catalog Preview · 판매·결제 아님</p>
-        <h3 class="serif-title" id="dlgCatalogTitle">분양 카탈로그 · 미리보기</h3>
-      </div>
-      <button class="room-close" type="button" data-room-close aria-label="분양 카탈로그 닫기">×</button>
-    </header>
-    <ul class="catalog-list" id="catalogList"></ul>
-    <p class="catalog-note">이 화면은 카탈로그 미리보기이며, 라이브 판매·결제가 아닙니다.</p>
   </div>
 </dialog>
 

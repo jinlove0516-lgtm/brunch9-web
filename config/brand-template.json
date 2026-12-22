@@ -3,7 +3,7 @@
     "name": "Champagne Editorial · Brunch Nine",
     "version": "1.0.0",
     "updated": "2026-12-22",
-    "note": "상호·컬러·메뉴·연락처·쇼룸 ON/OFF를 이 파일 하나로 분리한 분양 템플릿입니다. 코드(index.html·styles.css·script.js)는 고치지 않고 이 파일만 바꿔 다른 매장 이름으로 갈아끼웁니다."
+    "note": "상호·컬러·메뉴·연락처·쇼룸 ON/OFF를 이 파일 하나로 분리한 매장 홈페이지 템플릿입니다. 코드(index.html·styles.css·script.js)는 고치지 않고 이 파일만 바꿔 다른 매장 이름으로 갈아끼웁니다."
   },
   "brand": {
     "key": "brunch9",
@@ -196,25 +196,12 @@
       "points": {
         "enabled": true,
         "no": "02",
-        "eyebrow": "Sinpyo Points",
-        "title": "신표 적립",
-        "oneLine": "적립 조회부터 적립까지, 손님 손끝의 신표(Sinpyo) UI 미리보기.",
-        "dialogTitle": "한 번의 적립이, 다시 찾는 이유가 됩니다.",
-        "dialogLead": "신표 적립 화면을 그대로 체험해 보세요. 데모이며 매장 상표·개인정보는 담지 않았습니다.",
-        "brand": "신표",
-        "brandEn": "Sinpyo",
-        "brandHanja": "信標",
-        "rules": {
-          "cardRate": 0.01,
-          "cashRate": 0.02,
-          "minRedeem": 3000,
-          "startBalance": 2400,
-          "demoAmounts": [
-            5000,
-            10000,
-            20000
-          ]
-        }
+        "eyebrow": "Membership Points",
+        "title": "멤버십 적립",
+        "oneLine": "방문할수록 쌓이는 브런치나인 포인트 — 내 적립금을 바로 조회해 보세요.",
+        "dialogTitle": "방문할수록 쌓이는 브런치나인 포인트",
+        "dialogLead": "카드 결제 1% 적립 · 현금 결제 2% 적립, 3,000P부터 현금처럼 바로 사용.",
+        "lookupUrl": "https://brunch9.kr/points/"
       },
       "cinema": {
         "enabled": true,
@@ -399,16 +386,16 @@
     }
   },
   "franchise": {
-    "enabled": true,
-    "eyebrow": "For Business Owners · 분양 안내",
-    "title": "이 모델하우스를<br>내 매장에 분양받기.",
-    "body": "고급 타이포와 여백, 3D 메뉴판·신표 적립·AI 시네마·5개국어 QR까지. 같은 모델하우스를 사장님 매장의 이름으로 분양합니다. 상호·컬러·메뉴·연락처·쇼룸 ON/OFF는 설정 파일 하나로 바뀝니다.",
-    "cta": "분양 카탈로그 미리보기",
+    "enabled": false,
+    "eyebrow": "For Business Owners · 홈페이지 안내",
+    "title": "이 홈페이지를<br>내 매장에.",
+    "body": "고급 타이포와 여백, 3D 메뉴판·멤버십 적립·AI 시네마·5개국어 QR까지. 같은 홈페이지를 사장님 매장의 이름으로. 상호·컬러·메뉴·연락처·쇼룸 ON/OFF는 설정 파일 하나로 바뀝니다.",
+    "cta": "카탈로그 미리보기",
     "note": "정식 판매·결제 전 카탈로그 미리보기입니다.",
-    "catalogTitle": "분양 카탈로그 · 미리보기",
+    "catalogTitle": "카탈로그 · 미리보기",
     "catalogItems": [
       "고급 타이포·컬러 시스템 — Champagne Editorial (딥 에메랄드 · 크림 · 샴페인)",
-      "기능 쇼룸 4방 — 3D 메뉴판 · 신표 적립 · AI 시네마 · 다국어 QR·미니게임",
+      "기능 쇼룸 4방 — 3D 메뉴판 · 멤버십 적립 · AI 시네마 · 다국어 QR·미니게임",
       "설정 파일 1개(config/brand-template.json)로 상호·컬러·메뉴·연락처·쇼룸 ON/OFF 교체",
       "GA4 전환 이벤트 기본 탑재 — cta_click · showroom_open",
       "BGM 기본 OFF · 정적 자산 경량화 — 모바일 초기 전송 ≤2.2MB 목표"
