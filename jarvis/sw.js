@@ -6,7 +6,7 @@
    · 같은 출처의 아이콘·매니페스트: 캐시 먼저(있으면 바로), 없으면 받아서 저장
    · Worker API(다른 출처)와 그 밖의 요청: 손대지 않고 브라우저에 그대로 맡긴다
 */
-const CACHE = 'jarvis-20261222m';
+const CACHE = 'jarvis-20261222n';
 const SHELL = ['./', './index.html', './manifest.json', './manifest-xmas.json', './icon-192.png', './icon-512.png', './icon-180.png',
   './icon-xmas-192.png', './icon-xmas-512.png', './icon-xmas-maskable-512.png', './apple-touch-icon-xmas.png'];
 
@@ -57,4 +57,32 @@ self.addEventListener('fetch', (event) => {
       });
     })
   );
+});
+
+/* ══ v3.7.2 — 페이지 대신 /api/chat 을 호출하는 SW 프록시 ══
+   백그라운드 탭이 프리즈되면 Chrome 은 페이지의 in-flight fetch 를 abort 하고 타이머를 멈춘다(14회전 무로그 멈춤의 원인:
+   Cloudflare outcome=canceled 7건, wall 6~25초). SW 는 자기 프리즈 정책을 따르므로 fetch 와 타이머가 계속 살아 있고,
+   탭이 깨어나면 결과를 돌려준다. 타이머로 클라 하드 컷(<= 42초)을 SW 안에서 보장한다. */
+self.addEventListener('message', (event) => {
+  const d = event.data || {};
+  if (!d || (d.type !== 'jarvis-chat-fetch' && d.type !== 'jarvis-chat-ping')) return;
+  const port = (event.ports && event.ports[0]) || null;
+  const reply = (msg) => { try { if (port) port.postMessage(msg); else if (event.source) event.source.postMessage(msg); } catch (e) {} };
+  if (d.type === 'jarvis-chat-ping') { reply({ type: 'jarvis-chat-pong', id: d.id }); return; }
+  const job = (async () => {
+    const ac = new AbortController();
+    let timedOut = false;
+    const cap = Math.min(Math.max(1000, Number(d.timeoutMs) || 42000), 42000);
+    const to = setTimeout(() => { timedOut = true; try { ac.abort(); } catch (e) {} }, cap);
+    try {
+      const r = await fetch(d.url, { method: 'POST', headers: d.headers || {}, body: d.body, signal: ac.signal });
+      const text = await r.text();
+      clearTimeout(to);
+      reply({ type: 'jarvis-chat-result', id: d.id, ok: true, status: r.status, text: text });
+    } catch (e) {
+      clearTimeout(to);
+      reply({ type: 'jarvis-chat-result', id: d.id, ok: false, aborted: timedOut, error: String((e && e.name) || e) });
+    }
+  })();
+  try { event.waitUntil(job); } catch (e) {}
 });
