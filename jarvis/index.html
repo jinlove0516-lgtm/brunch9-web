@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.9 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.0 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,6 +883,8 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>클라 타이머 스로틀 근절·해외 USD 표 키워드 감지·플레이스홀더 오탐 수정·6) 보안 표 열 배치 검사(v3.7.0)</b> 
+          <b>클라이언트 중단 타이머</b>가 백그라운드·원격 Chrome 스로틀에 걸려 42~52초 예산이 147~218초에야 발화하던 문제(12회전 8건 1,328.6초 = 전체 79.3%)를     <b>Web Worker 타이머 + 1초 performance.now() 경과 체크 + visibilitychange/focus/pageshow 복귀 즉시 중단 + AbortSignal.timeout 백스톱</b> 으로 막아 <b>reqMs + 5,000ms 하드 컷</b>으로 끊습니다. <b>incomplete_table</b> 은 <b>4) 해외 USD 표</b>의 확정 계산 수치($금액·원 순마진)를 필수 키워드로 뽑아 구독 가격(14.99 등)으로 채운 표를 잡고, <b>플레이스홀더</b>는 <b>셀 전체가 단독 플레이스홀더(확인 안 됨·TBD·미정·미확인·-)</b> 일 때만 집계해 "동의 미확인 시" 류 문장 오탐을 없앴으며, <b>6) 0순위 보안 표</b>는 <b>'현재 상태' 열 12행 모두 '실증 PASS'</b> 처럼 <b>열 배치</b>까지 확인합니다.<br>
           <b>표 내용(데이터 행·필수 키워드)·표 순서 감사·대형 초안 part2 재시도 생략(v3.6.9)</b> <b>incomplete_table</b> 내용 감사를 <b>열·머리행</b>에서 <b>데이터 행 수(최소 N행) · 필수 셀 키워드(실증 PASS·133/133 등) · 표 등장 순서</b>까지 넓혔습니다. 안건이 정한 최소 행(예: 녹음 표 24행)보다 적거나, 필수 셀 키워드가 없거나(예: 0순위 보안 표 전 행 "적용 완료"·실증 PASS 0건), 필수 표가 안건 순서(1→2→3→4→5→6)와 다르게 나오면 <b>incomplete_table / table_order</b> 로 품질 게이트·의장 마감·최종 검증에 정직하게 표시합니다. <b>10,000자 초과</b> 대형 안건은 초안 <b>part2</b> 도 실패 시 재시도(20초) 없이 <b>곧바로 이어쓰기(doc_continue)</b>로 넘어갑니다.<br>
           <b>제목 잘림 수정·표 내용 미달(incomplete_table) 검증·대형 초안 part1 2,200토큰(v3.6.8)</b> 번호 섹션 헤더(<b>1) 가격·VAT·요금제명 통일 결정표</b> 같은 조각)를 문서 제목으로 오인해 제목이 잘리던 버그를 고쳐 <b>안건 제목·주제를 우선</b> 채택합니다. <b>tableAudit</b> 이 이제 표 제목·행 수만 보지 않고 <b>표별 최소 열 수 · 필수 열 이름 · 플레이스홀더(확인 안 됨 등) 남발</b>을 <b>incomplete_table</b> 로 잡아 품질 게이트에 정직하게 표시합니다(2열 보안표·임의 4열 녹음표를 6/6 통과시키지 않음). 대형 안건 초안 분할은 파트당 <b>2,800→2,200토큰</b>으로 줄이고, <b>10,000자 초과</b> 안건에서 part1 이 실패하면 낭비 재시도 없이 <b>곧바로 단일 초안 폴백 + 이어쓰기(doc_continue)</b>로 넘어갑니다.<br>
           <b>6버튼 내용 통일·10배 산술 검산·뮤즈 카피 분리·무관 출처 차단(v3.6.7)</b> <b>결과물 복사 · .md 저장 · PDF 저장 · 카톡 공유 · 메일 공유 · 문자 공유</b> 6개 버튼이 모두 단일 원본 <b>buildCanonicalDoc</b> 하나를 씁니다 — 같은 정제 제목 + 같은 마크다운 본문. 제목이 두 번 찍히던 <b>"…사업기획서 - …사업기획서"</b> 중복을 원천 제거하고, 카톡/문자/메일이 길 때 표 행 중간을 몰래 자르지 않고 <b>[요약본 — 전체 본문은 클립보드에 복사됨]</b>으로 명확히 구분합니다. 추정 매출 표(객단가 × 예상 구독자 수 × 유지율 = 월 매출)를 자동 검산해 <b>10% 이상 오차 — 특히 10배/0.1배 오기(10,000원×10,000명×80% = 8,000만 원을 8억 원으로 적은 것)</b>를 찾아 자동 교정하고 품질 경고 배너를 띄웁니다. 뮤즈 카피(고객 접점 카피·짧은 FAQ)는 판매·랜딩·홍보 문서에만 붙이고 <b>사업기획서·브리핑·가격표·대본</b>에서는 기본 OFF, 안건과 무관한 출처(예: 인플루언서 월구독 기획서의 제주 감귤 농가 블로그)는 <b>제외하고 "관련 출처 확인 불가"</b>로 표기합니다.<br>
@@ -1424,10 +1426,72 @@
     return out;
   }
   const TABLE_PLACEHOLDER_RE = /확인\s*안\s*됨|확인되지\s*않음|확인\s*불가|미확인|추후\s*확정|추후\s*결정|TBD|미정|N\/A|추가\s*확인\s*필요/g;
+  /* ══ v3.7.0 — 플레이스홀더는 '셀 전체가 단독 플레이스홀더'일 때만 집계(부분 문자열 오탐 제거)
+     + 키워드 '열 배치' 검사(상태 열 안에 실증 PASS 가 최소 N행) ══ */
+  const TABLE_PLACEHOLDER_CELL_RE = /^[(\[（【]?\s*(?:확인\s*안\s*됨|확인되지\s*않음|확인\s*불가|미확인|추후\s*확정|추후\s*결정|TBD|미정|N\/A|추가\s*확인\s*필요)\s*[)\]）】]?$/i;
+  const TABLE_PLACEHOLDER_DASH_RE = /^(?:-+|\.{2,}|\?{2,})$/;
+  function _tableRowCells(line){
+    let x = String(line || '').trim();
+    if(x.charAt(0) === '|') x = x.slice(1);
+    if(x.charAt(x.length - 1) === '|') x = x.slice(0, -1);
+    return x.split('|').map(c => String(c || '').replace(/\*\*|__|`|~/g, '').replace(/^\s+|\s+$/g, ''));
+  }
+  function _tablePlaceholderCounts(bodyText, phForbidden){
+    const rows = String(bodyText || '').split('\n').slice(2).filter(l => /^\s*\|/.test(l));
+    let ph = 0, dashSkipped = 0;
+    for(const rl of rows){
+      if(/합계|총계|소계/.test(rl)) continue;
+      const cells = _tableRowCells(rl);
+      let rowPh = 0, rowDash = 0;
+      for(const c of cells){
+        const v = String(c || '').replace(/^["“”'‘’]+|["“”'‘’]+$/g, '').replace(/[.。]+$/, '').trim();
+        if(TABLE_PLACEHOLDER_CELL_RE.test(v)) rowPh++;
+        else if(TABLE_PLACEHOLDER_DASH_RE.test(v)) rowDash++;
+      }
+      ph += rowPh;
+      /* 단독 대시(-)는 같은 행에 2칸 이상(값 미기입 행)일 때만 플레이스홀더로 집계 — '해당 없음' 한 칸 대시(완성 문서) 오탐 방지 */
+      if(rowDash > 0){
+        if(rowDash >= 2) ph += rowDash;
+        else dashSkipped++;
+      }
+    }
+    return {ph: ph, dashSkipped: dashSkipped};
+  }
+  function _tableColPlaceIssues(bodyText, spec){
+    const issues = [];
+    const checks = (spec && spec.columnChecks) || [];
+    if(!checks.length) return issues;
+    const lines = String(bodyText || '').split('\n').filter(l => /^\s*\|/.test(l));
+    if(lines.length < 3) return issues;
+    const head = _tableRowCells(lines[0]);
+    const dataRows = lines.slice(2).filter(l => !/합계|총계|소계/.test(l));
+    for(const ck of checks){
+      const wantCol = _kwNorm(ck.col);
+      const wantKw = _kwNorm(ck.keyword);
+      if(!wantCol || !wantKw) continue;
+      let ci = -1;
+      for(let k = 0; k < head.length; k++){ if(_kwNorm(head[k]).indexOf(wantCol) >= 0){ ci = k; break; } }
+      if(ci < 0){
+        issues.push('열 배치 오류: \'' + ck.col + '\' 열이 표 머리행에 없음 — \'' + ck.keyword + '\'를 그 열에 최소 ' + (ck.minCount || dataRows.length || 1) + '행 적어야 함');
+        continue;
+      }
+      let hit = 0;
+      for(const rl of dataRows){
+        const cells = _tableRowCells(rl);
+        if(_kwNorm(cells[ci] || '').indexOf(wantKw) >= 0) hit++;
+      }
+      const need = ck.minCount || dataRows.length || 1;
+      if(hit < need){
+        issues.push('열 배치 오류: \'' + ck.col + '\' 열의 \'' + ck.keyword + '\' ' + hit + '/' + need + '행 — 문서 다른 곳에 흩어져 있어도 그 열에 있어야 함');
+      }
+    }
+    return issues;
+  }
   const TABLE_COL_OPTIONAL = {'비고':1,'메모':1,'기타':1,'번호':1,'순번':1,'no':1,'참고':1};
   function _colKey(x){ return String(x || '').replace(/\([^)]*\)/g, '').replace(/[\s*_`~:：·•\-–—()\[\]{}<>"'“”‘’.,!?…|$]+/g, '').toLowerCase(); }
   /* v3.6.8 — 표 하나의 내용 미달(incomplete_table): 최소 열 수 · 필수 열 이름 · 플레이스홀더 남발
-     v3.6.9 — ① 데이터 행 < minRows ② requiredKeywords 미출현 추가 */
+     v3.6.9 — ① 데이터 행 < minRows ② requiredKeywords 미출현 추가
+     v3.7.0 — ③ 플레이스홀더는 셀 단독일 때만 ④ 키워드 열 배치(columnChecks) 검사 */
   function tableIncompleteIssues(tb, colSpec, agenda, spec, fullText){
     const issues = [];
     const cols = Number(tb && tb.cols) || 0;
@@ -1443,8 +1507,9 @@
         issues.push('필수 열 이름 ' + miss.length + '/' + reqCols.length + '개 누락(' + miss.slice(0, 4).join(' · ') + ')');
       }
     }
-    const phCount = (bodyText.match(TABLE_PLACEHOLDER_RE) || []).length;
     const phForbidden = /미확정\s*표현\s*금지|(?:확인\s*안\s*됨|TBD|추후\s*확정)[^\n]{0,24}금지|금지[^\n]{0,24}(?:확인\s*안\s*됨|TBD|추후\s*확정)/.test(String(agenda || ''));
+    /* v3.7.0 — 셀 전체가 단독 플레이스홀더일 때만 집계(12회전 6) 표 조치 칸 "동의 미확인 시 데이터 전송 금지" 의 '미확인' 오탐 제거) */
+    const phCount = _tablePlaceholderCounts(bodyText, phForbidden).ph;
     if(phCount >= 2 || (phCount >= 1 && phForbidden)){
       issues.push('플레이스홀더 ' + phCount + '개(확인 안 됨 등)' + (phForbidden ? ' — 안건이 미확정 표현 금지' : ''));
     }
@@ -1462,6 +1527,9 @@
       const miss = kws.filter(k => hay.indexOf(_kwNorm(k)) < 0);
       if(miss.length) issues.push('필수 키워드 ' + miss.length + '/' + kws.length + '개 미출현(' + miss.slice(0, 6).join(' · ') + (miss.length > 6 ? ' 등' : '') + ')');
     }
+    /* v3.7.0 — 키워드 '열 배치' 검사(문서 전체 출현이 아니라 지정한 열 좌표 안에서 센다) */
+    const placeIssues = _tableColPlaceIssues(bodyText, spec);
+    for(const pi of placeIssues) issues.push(pi);
     return issues;
   }
   /* v3.6.9 — 안건이 정한 표 등장 순서(expectedOrder)와 문서 실제 순서 대조 */
@@ -1547,7 +1615,8 @@
     }
     return {required: req, present: present, missing: missing, matches: matches, tableCount: tables.length, brokenRows: brokenRows,
             incomplete_table: incomplete, incompleteCount: incomplete.length, colSpecs: colSpecs,
-            tableSpecs: specs, expectedOrder: expectedOrder, tableOrderIssues: orderIssues, tableOrderCount: orderIssues.length};
+            tableSpecs: specs, expectedOrder: expectedOrder, tableOrderIssues: orderIssues, tableOrderCount: orderIssues.length,
+            columnChecks: specs.reduce((a, sp) => a.concat((sp.columnChecks || []).map(ck => Object.assign({num: sp.num, title: sp.title}, ck))), [])};
   }
   /* ══ v3.6.4 — 안건이 표별로 명시한 행 수·항목(예: "0순위 보안 조건 표 — 12항목" + ①~⑫)을 읽고 대조한다.
      안건에 없는 행(20항목)을 늘리거나 임의 항목을 지어내는 오변질을 검증·품질 게이트에서 잡는다. ══ */
@@ -1610,11 +1679,14 @@
       const rows0 = best ? best.rows : null;
       const minRows = _parseSpecMinRows(win, rows0);
       const requiredKeywords = _parseSpecKeywords(win);
+      /* v3.7.0 — 열 배치 규칙(columnChecks): "'현재 상태' 열은 12행 모두 '실증 PASS'로 적고" */
+      const columnChecks = _parseSpecColumnChecks(win);
       const items0 = best ? best.items : [];
-      if(rows0 != null || items0.length || minRows != null || requiredKeywords.length){
+      if(rows0 != null || items0.length || minRows != null || requiredKeywords.length || columnChecks.length){
         const spec = {num: r.num, title: title, rows: rows0, items: items0};
         if(minRows != null) spec.minRows = minRows;
         if(requiredKeywords.length) spec.requiredKeywords = requiredKeywords;
+        if(columnChecks.length) spec.columnChecks = columnChecks;
         out.push(spec);
       }
     }
@@ -1727,7 +1799,34 @@
     /* ⑤ "분당 판가: 29.00 / 23.00 / 19.83원" 같은 라벨 값 목록 */
     const re5 = /(?:분당\s*판가|판가|단가)[^\n:：]{0,12}[:：]\s*([0-9][0-9.,]*(?:\s*\/\s*[0-9][0-9.,]+)+)\s*원?/g;
     while((m = re5.exec(win))){ m[1].split('/').forEach(v => add(v.trim())); }
+    /* ⑥ v3.7.0 — 해외 USD 확정 계산 라인("· 미끼 $19: Gumroad 수수료 $3.25 · 순수입 $15.75 · 순마진 22,049원 / Etsy …")의
+       $금액·원 금액을 필수 키워드로 뽑는다. 12회전 4) 표가 구독 4종(14.99/24.99/12.99/39.99)으로 통째로 틀렸는데도
+       행 수(4)·열(8)·머리행 이름만 맞아 통과하던 허점을 막는다. */
+    const re6 = /^[ \t]*[·•\-]?[ \t]*[^·•\-\n:：]{1,16}?\$\s?\d[\d.,]*\s*[:：][^\n]*$/gm;
+    while((m = re6.exec(win))){
+      const ln = m[0];
+      let d; const dol = /\$\s?(\d[\d.,]*)/g;
+      while((d = dol.exec(ln))) add('$' + d[1].replace(/[.,]+$/, ''));
+      const won = /(\d[\d,]*)\s*원/g;
+      while((d = won.exec(ln))) add(d[1]);
+    }
     return kws;
+  }
+  /* ══ v3.7.0 — "'현재 상태' 열은 12행 모두 '실증 PASS'로 적고" 같은 열 배치 규칙을 읽는다 ══ */
+  function _parseSpecColumnChecks(win){
+    const out = [];
+    const text = String(win || '');
+    const re = /['"“]?([가-힣A-Za-z0-9()\s]{2,20}?)['"”]?\s*열(?:은|는)?\s*(?:(\d{1,2})\s*행\s*)?모두\s*['"“]?([^'"”\n(]{2,24}?)['"”]?\s*(?:\([^)\n]{0,80}\))?\s*(?:로|으로)\s*(?:적|표기|채)/g;
+    let m;
+    while((m = re.exec(text))){
+      const col = String(m[1] || '').replace(/^['"“\s]+|['"”\s]+$/g, '').trim();
+      const kw = String(m[3] || '').trim();
+      const n = m[2] ? parseInt(m[2], 10) : 0;
+      if(col.length >= 2 && kw.length >= 2 && out.length < 8 && !out.some(x => x.col === col && x.keyword === kw)){
+        out.push({col: col, keyword: kw, minCount: (n >= 2 && n <= 60) ? n : 0});
+      }
+    }
+    return out;
   }
   function _kwNorm(s){ return String(s || '').toLowerCase().replace(/\s+/g, '').replace(/[^0-9a-z가-힣\/.]+/g, ''); }
   function _specNorm(s){ return String(s || '').toLowerCase().replace(/[^0-9a-z가-힣]+/g, ''); }
@@ -3641,6 +3740,71 @@
     }catch(e){}
   }
 
+  /* ══ v3.7.0 — 클라 중단 워치독(chatOnce 전용) ══
+     12회전 실측: setTimeout(doAbort, reqMs+5000) 이 원격 Chrome/백그라운드 탭 스로틀에 걸려 42~52초 예산이 147~218초에야 발화(3.5~4.4배 지연)
+     → client timeout 8건 1,328.6초(전체 1,675.9초의 79.3%) 낭비. setTimeout 단독 의존 금지.
+     ① Web Worker 타이머(페이지 타이머 스로틀 예외) ② 1초 간격 performance.now() 경과 체크(setInterval)
+     ③ visibilitychange · focus · pageshow 복귀 즉시 경과 검사. 실경과가 limitMs 를 넘으면 doAbort(why) 를 한 번만 부른다. */
+  let _jarvisAbortWorkerUrl = null;
+  function _jarvisAbortWorkerSrc(){
+    return 'self.onmessage=function(e){var d=e.data||{};if(d&&d.type==="arm"){setTimeout(function(){self.postMessage({type:"fire",id:d.id});},Math.max(0,Number(d.ms)||0));}};';
+  }
+  function armClientAbortWatchdog(limitMs, doAbort){
+    const now = () => (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    const st = now();
+    const lim = Math.max(0, Number(limitMs) || 0);
+    let fired = false, disposed = false;
+    const fire = (why) => {
+      if(fired || disposed) return;
+      fired = true;
+      const info = {why: String(why || ''), elapsed_ms: Math.round(now() - st), limit_ms: lim, at: Date.now()};
+      try{ window.__jarvisLastAbort = info; }catch(e){}
+      try{ doAbort(String(why || '')); }catch(e){}
+    };
+    const check = (why) => { if(!fired && !disposed && (now() - st) >= lim) fire(why); };
+    let toId = null, ivId = null, w = null;
+    /* ① setTimeout 보조(스로틀이 없으면 가장 정확 — 스로틀 시 늦게 와도 나머지 경로가 먼저 끊는다) */
+    try{ toId = setTimeout(() => check('timeout'), lim + 1); }catch(e){}
+    /* ② 1초 간격 경과 체크 — 실제 호출(42~57초)은 1,000ms 간격, 짧은 테스트 예산이면 그에 맞춰 촘촘히 */
+    try{ ivId = setInterval(() => check('interval'), Math.min(1000, Math.max(20, Math.floor(lim / 4)))); }catch(e){}
+    /* ③ Web Worker 타이머 — 페이지 타이머 스로틀 밖에서 발화 */
+    try{
+      if(typeof Worker !== 'undefined' && typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL){
+        if(!_jarvisAbortWorkerUrl) _jarvisAbortWorkerUrl = URL.createObjectURL(new Blob([_jarvisAbortWorkerSrc()], {type: 'text/javascript'}));
+        w = new Worker(_jarvisAbortWorkerUrl);
+        w.onmessage = (e) => { if(e && e.data && e.data.type === 'fire') check('worker'); };
+        w.onerror = () => {};
+        w.postMessage({type: 'arm', ms: lim, id: 'wd'});
+      }
+    }catch(e){ w = null; }
+    /* ④ 탭 복귀 즉시 검사 */
+    const onReturn = (ev) => {
+      const t = ev && ev.type;
+      check(t === 'focus' ? 'focus' : t === 'pageshow' ? 'pageshow' : 'visibility');
+    };
+    try{
+      if(typeof document !== 'undefined' && document.addEventListener){
+        document.addEventListener('visibilitychange', onReturn);
+        window.addEventListener('focus', onReturn);
+        window.addEventListener('pageshow', onReturn);
+      }
+    }catch(e){}
+    const dispose = () => {
+      disposed = true;
+      try{ if(toId != null) clearTimeout(toId); }catch(e){}
+      try{ if(ivId != null) clearInterval(ivId); }catch(e){}
+      try{ if(w){ w.terminate(); w = null; } }catch(e){}
+      try{
+        if(typeof document !== 'undefined' && document.removeEventListener){
+          document.removeEventListener('visibilitychange', onReturn);
+          window.removeEventListener('focus', onReturn);
+          window.removeEventListener('pageshow', onReturn);
+        }
+      }catch(e){}
+    };
+    return {dispose: dispose, check: () => check('manual'), isFired: () => fired, limitMs: lim};
+  }
+
   /* ─ 한 번의 호출 — 실패 코드를 돌려준다 ─ */
   async function chatOnce(provider, messages, maxTokens, json, images, timeoutMs, modelOverride){
     const tStart = Date.now();
@@ -3652,13 +3816,17 @@
     /* v3.6.6 — 서버 안전 벽시계(55초) 아래 클라이언트 호출 상한: 어떤 호출도 52초를 넘기지 않는다 */
     const reqMs = Math.max(5000, Math.min(Number(timeoutMs) || 45000, CLIENT_SAFE_CALL_MS));
     const ctl = new AbortController();
-    let aborted = false;
-    const doAbort = () => { if(!aborted){ aborted = true; try{ ctl.abort(); }catch(e){} } };
-    /* v3.6.1 — 서버 deadline_ms 보다 5초 늦게 끊는다: 서버가 502 JSON(serverChain)을 돌려줄 여유를 남겨 자동 재시도가 살아나게 */
-    const to = setTimeout(doAbort, reqMs + 5000);
-    /* v3.6.6 — 백그라운드 탭 스로틀 대비: 타이머가 밀린 채 탭이 다시 보이면 벽시계 기준으로 즉시 중단한다 */
-    const onVis = () => { try{ if(!document.hidden && (Date.now() - tStart) > reqMs + 5000) doAbort(); }catch(e){} };
-    try{ if(typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', onVis); }catch(e){}
+    let aborted = false, abortVia = '';
+    const doAbort = (why) => { if(!aborted){ aborted = true; abortVia = String(why || ''); try{ ctl.abort(); }catch(e){} } };
+    /* ══ v3.7.0 — 클라 타이머 스로틀 근절 ══
+       서버 deadline_ms 보다 5초 늦게끊는 기준은 유지하되, setTimeout 단독 의존을 버리고 실경과(reqMs + 5,000ms) 기준 하드 컷.
+       Web Worker 타이머 + 1초 performance.now() 체크 + visibilitychange/focus/pageshow 복귀 즉시 검사 + AbortSignal.timeout 백스톱. */
+    const abortLimit = reqMs + 5000;
+    const wd = armClientAbortWatchdog(abortLimit, doAbort);
+    let nativeSig = null;
+    try{ if(typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') nativeSig = AbortSignal.timeout(abortLimit); }catch(e){}
+    let abortSig = ctl.signal;
+    try{ if(nativeSig && typeof AbortSignal.any === 'function') abortSig = AbortSignal.any([ctl.signal, nativeSig]); }catch(e){ abortSig = ctl.signal; }
     try{
       const payload = {provider, model, max_tokens:maxTokens, temperature:0.4, json: !!json};
       /* v3.6.0 — 서버가 재시도·폴백 체인 전체를 클라이언트 예산 안에 끝내도록 남은 시간을 알려준다 */
@@ -3679,7 +3847,7 @@
         method:'POST',
         headers:{'Content-Type':'application/json'},
         body: JSON.stringify(payload),
-        signal: ctl.signal
+        signal: abortSig
       });
       const j = await r.json().catch(() => null);
       if(!j){
@@ -3703,13 +3871,14 @@
       return j;
     }catch(e){
       if(e && e.policyBlocked) throw e;   /* 정책 차단은 재시도·다른 엔진 대체 없이 즉시 멈춘다 */
-      const code = (e && e.name === 'AbortError') ? 'timeout' : 'network';
+      /* v3.7.0 — 네이티브 AbortSignal.timeout 백스톱은 TimeoutError 로 거절된다 → timeout 으로 정규화 */
+      const code = (e && (e.name === 'AbortError' || e.name === 'TimeoutError' || aborted)) ? 'timeout' : 'network';
       /* v3.6.5 — 서버 응답 없이 끝난 실패를 클라이언트 감사에 남기고, noServer 표식을 달아 전체 예산 3중 재시도를 막는다 */
-      logClientFail('chat_' + code, {provider: provider, task: (messages && messages.task) || '', code: code, elapsed_ms: Date.now() - tStart, deadline_ms: reqMs});
-      return {ok:false, code: code, provider, noServer: true, clientFail: true, deadlineMs: reqMs};
+      /* v3.7.0 — 어느 워치독 경로가 끊었는지(worker·interval·visibility·focus·timeout·native) 감사 phase 에 남긴다 */
+      logClientFail('chat_' + code, {provider: provider, task: (messages && messages.task) || '', code: code, elapsed_ms: Date.now() - tStart, deadline_ms: reqMs, phase: abortVia ? ('abort:' + abortVia) : (nativeSig && e && e.name === 'TimeoutError' ? 'abort:native' : '')});
+      return {ok:false, code: code, provider, noServer: true, clientFail: true, deadlineMs: reqMs, abortVia: abortVia || (e && e.name === 'TimeoutError' ? 'native' : '')};
     }finally{
-      clearTimeout(to);
-      try{ if(typeof document !== 'undefined' && document.removeEventListener) document.removeEventListener('visibilitychange', onVis); }catch(e){}
+      try{ wd.dispose(); }catch(e){}
     }
   }
 
