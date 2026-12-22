@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.1 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.2 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -882,6 +882,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>최종본 보완 재작성 → 섹션 교체 패치·중복 제거 가드(v3.6.2)</b> 4단계 클로드 최종 재검증이 치명을 잡았을 때 닷츠가 <b>문서 전체를 다시 쓰지 않고 지적된 섹션만 @@PATCH 블록으로 교체</b>합니다. v3.6.1에서는 전체 재작성 응답이 기존 본문 뒤에 표 묶음을 덧붙여 제목·표가 두 벌(28,648자)이 됐는데, 이제 고칠 섹션만 받아 제자리에서 바꾸고, 전체 재작성 응답이 오더라도 <b>중복 제목·중복 표 제거 가드</b>가 한 벌만 남깁니다. 패치 결과에서 깨진 표 행은 자동 복원하고, 곧바로 클로드 2차 재검증으로 치명 해소를 확인합니다. 서버는 최종 보완 재작성 요청에 <b>문서 섹션 목록과 안건 확정값</b>을 함께 넣어 개수·수치를 다시 세어 맞추게 합니다.<br>
           <b>최종본 보완 재작성 타임아웃 수정·2차 재검증 연결(v3.6.1)</b> 4단계 클로드 최종 재검증이 치명을 잡았을 때 닷츠가 문서를 다시 고치는 <b>보완 재작성 예산을 60초→110초</b>로 올렸습니다(서버 호출 상한 108.5초 · 클라이언트 대기 115초). 클라이언트가 서버 응답보다 먼저 끊지 않도록 여유를 붙여, 서버가 돌려준 502(serverChain)를 받아 자동 재시도가 살아나게 했습니다. 재작성본이 반영되면 <b>클로드 2차 재검증</b>을 자동으로 다시 돌려 남은 치명을 확인하고, 치명이 남으면 최대 2회까지 다시 고칩니다. 그래도 남으면 품질 검사는 '보완 필요'로 정직하게 표시합니다. 또한 2단계 초안·4단계 최종 조립 같은 대형 문서 호출 예산을 65초→95초로 올리고, 자동 재시도가 예산을 0.85배로 줄이지 않게(같은 예산으로) 고쳤습니다.<br>
           <b>안건 절단 해제·표 품질 게이트·최종 재검증(v3.6.0)</b> 서버가 안건을 4,000자에서 자르던 제한을 <b>16,000자</b>로 올려 필수 표·뒤쪽 지시가 모델에 끝까지 도달합니다. 글자 수 옆에 상한(16,000자)과 초과 경고를 표시합니다. 표·비교표 문서는 출력 토큰 한도를 올렸고, 이어쓰기 seam에서 깨진 마크다운 표 행을 자동으로 한 행으로 복원합니다. 품질 검사는 이제 안건의 <b>[필수 표] 번호·제목이 실제 마크다운 표(| … |)로 존재하는지</b>와 표 행 깨짐·문서 잘림을 기계 검증해, 2개 이상 빠지거나 잘렸으면 절대 '통과'라고 표시하지 않고 <b>보완 필요 + 실제 누락 표 이름</b>을 적습니다. 4단계 최종본에 <b>클로드 최종 재검증</b>을 한 번 더 돌려 치명이 남으면 의장이 '완성·정확히 맞췄다'고 마감하지 못하게 막습니다. 팩트체커는 OpenAI 웹검색을 우선하고(무료 Gemini 그라운딩 헛호출 제거) 출처 0건이면 '출처 확인 불가'로 정직하게 표시합니다. 실시간 검색은 안건 앞 600자를 통째로 보내지 않고 제목·핵심 명사를 추출해 무관 출처 오염을 줄입니다. 엔진이 잠시 멈추면 서버가 백오프 재시도·다른 모델·다른 공급자 폴백·서킷브레이커로 한 요청 안에서 복구하며, 화면에는 오류 코드·엔진명·이전 전환 표기를 내보내지 않습니다.<br>
           <b>1단계 팩트 정리 · 듀엣(Gemini)</b> 웹 검색 + 첨부 자료 + 사실 카드로 팩트 브리핑을 만듭니다. 추가 의견 라운드에서는 그 지시가 맞는지 먼저 따집니다.<br>
@@ -1412,6 +1413,223 @@
       out.push(lines[i]); i++;
     }
     return {text: out.join('\n'), fixed: fixed};
+  }
+
+  /* ══ v3.6.2 — 중복 섹션·표 제거 가드 + 섹션 교체 패치(최종본 보완 재작성) ══
+     v3.6.1에서 최종 보완 재작성이 문서 전체를 다시 쓰다가 기존 본문 뒤에 표 묶음을 덧붙여
+     제목·표가 두 벌이 됐다(문서 28,648자). v3.6.2는 ① 클로드가 지적한 섹션만 @@PATCH 블록으로
+     받아 제자리에서 교체하고(문서 전체 재출력 금지), ② 전체 재작성 응답이 오면 중복 제목·표를
+     한 벌만 남긴다(dedup 가드). */
+  function _secKey(s){
+    return String(s || '').toLowerCase()
+      .replace(/^#{1,6}\s+/, '')
+      .replace(/^\s*(?:\d{1,2}\s*[.)]|[①②③④⑤⑥⑦⑧⑨⑩]|[가-힣]\s*[.)])\s*/, '')
+      .replace(/[\s*_`~:：·•\-–—()\[\]{}<>"'“”‘’.,!?…|]+/g, '')
+      .trim();
+  }
+  function _tblSig(headerLine){
+    return String(headerLine || '').trim().replace(/^\|/, '').replace(/\|$/, '').split('|')
+      .map(c => c.replace(/[\s*_`~:：·•\-–—()\[\]{}<>"'“”‘’.,!?…]+/g, '').toLowerCase()).join('|');
+  }
+  function _secBigrams(k){
+    const s = String(k || ''); const o = {};
+    for(let i = 0; i < s.length - 1; i++){ const g = s.slice(i, i + 2); o[g] = (o[g] || 0) + 1; }
+    return o;
+  }
+  function _secSim(a, b){
+    const A = _secBigrams(a), B = _secBigrams(b);
+    const ka = Object.keys(A), kb = Object.keys(B);
+    if(!ka.length || !kb.length) return 0;
+    let inter = 0; ka.forEach(g => { if(B[g]) inter++; });
+    return inter / Math.max(ka.length, kb.length);
+  }
+  /* 중복 제목·중복 표 제거 가드 — 첫 등장을 남기고 뒤에 덧붙은 사본을 지운다 */
+  function dedupSections(body, agenda){
+    let text = String(body || '').replace(/\r/g, '');
+    const removed = {headings: [], tables: 0, empty: 0};
+    const isH = l => /^\s{0,3}#{1,4}\s+\S/.test(l);
+    const lvlOf = l => (((l.match(/^\s{0,3}(#{1,4})\s+/) || ['', ''])[1]) || '').length;
+    /* ① 같은 제목 섹션이 두 번 나오면 뒤엣것을 지운다 */
+    {
+      const lines = text.split('\n');
+      const seen = {}; const drop = new Array(lines.length).fill(false);
+      for(let i = 0; i < lines.length; i++){
+        if(!isH(lines[i])) continue;
+        const k = _secKey(lines[i]);
+        if(!k) continue;
+        if(seen[k] != null){
+          const L = lvlOf(lines[i]); let j = i + 1;
+          while(j < lines.length && !(isH(lines[j]) && lvlOf(lines[j]) <= L)) j++;
+          for(let x = i; x < j; x++) drop[x] = true;
+          removed.headings.push(lines[i].trim().slice(0, 60));
+          i = j - 1;
+        } else seen[k] = i;
+      }
+      if(removed.headings.length) text = lines.filter((_, i) => !drop[i]).join('\n');
+    }
+    /* ② 이미 나온 표와 머리행이 같은 표(3열 이상)가 또 나오면 뒤엣것을 지운다.
+         ②-b 이미 앞 표가 채운 안건 필수 표를 같은 제목·토큰으로 또 채우는 표도 중복으로 지운다. */
+    {
+      const lines = text.split('\n');
+      const sepRe = /^\s*\|?\s*:?-{2,}/;
+      const isRow = l => /^\s*\|/.test(l);
+      const reqs = (agenda && typeof parseRequiredTables === 'function') ? parseRequiredTables(agenda) : [];
+      const matchedReq = {};
+      const seen = {}; const drop = new Array(lines.length).fill(false);
+      let i = 0;
+      while(i < lines.length - 1){
+        if(isRow(lines[i]) && sepRe.test(lines[i + 1])){
+          let j = i + 2;
+          while(j < lines.length && isRow(lines[j])) j++;
+          const sig = _tblSig(lines[i]);
+          const cols = sig.split('|').length;
+          let reqDup = false;
+          if(cols >= 3 && reqs.length && typeof _reqTokens === 'function'){
+            let heading = '';
+            for(let k = i - 1; k >= 0 && k >= i - 8; k--){ const t = lines[k].trim(); if(/^#{1,4}\s+/.test(t)){ heading = t.replace(/^#+\s*/, ''); break; } }
+            const raw = heading + '\n' + lines.slice(i, j).join('\n');
+            const rawLower = raw.toLowerCase(); const hay = _reqNorm(raw);
+            for(const r of reqs){
+              const toks = _reqTokens(r.title);
+              if(toks.length && toks.every(tk => _reqHit(tk, hay, rawLower))){
+                if(matchedReq[r.title]) reqDup = true;
+                matchedReq[r.title] = 1;
+              }
+            }
+          }
+          if(cols >= 3 && (seen[sig] || reqDup)){
+            for(let x = i; x < j; x++) drop[x] = true;
+            removed.tables++;
+          } else if(cols >= 3) seen[sig] = i;
+          i = j; continue;
+        }
+        i++;
+      }
+      if(removed.tables) text = lines.filter((_, i) => !drop[i]).join('\n');
+    }
+    /* ③ 표가 빠져 속이 빈 고아 제목 줄을 지운다(하위 소제목이 있으면 그대로 둔다) */
+    {
+      const lines = text.split('\n'); const out = [];
+      for(let i = 0; i < lines.length; i++){
+        if(isH(lines[i])){
+          const L0 = lvlOf(lines[i]);
+          let j = i + 1, has = false;
+          while(j < lines.length && !(isH(lines[j]) && lvlOf(lines[j]) <= L0)){ const t = lines[j].trim(); if(t && t !== '---') has = true; j++; }
+          if(!has){ removed.empty++; i = j - 1; continue; }
+        }
+        out.push(lines[i]);
+      }
+      text = out.join('\n');
+    }
+    text = text.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    return {text: text, removed: removed};
+  }
+  /* @@PATCH ... @@END 블록만 읽는다 — 블록 밖 설명·인사는 버린다 */
+  function parseSectionPatches(reply){
+    const raw = String(reply || '').replace(/\r/g, '');
+    const blocks = [];
+    const re = /@@PATCH[^\n]*\n([\s\S]*?)@@END/g;
+    let m;
+    while((m = re.exec(raw))){
+      let content = String(m[1] || '').trim();
+      if(content.length < 20) continue;
+      let ls = content.split('\n');
+      let hi = -1;
+      for(let k = 0; k < Math.min(ls.length, 5); k++){ if(/^\s{0,3}#{1,4}\s+\S/.test(ls[k])){ hi = k; break; } }
+      if(hi > 0) ls = ls.slice(hi);
+      const heading = hi >= 0 ? ls[0].trim() : '';
+      const title = heading ? heading.replace(/^\s{0,3}#{1,4}\s+/, '').replace(/\s+#+\s*$/, '').trim() : '';
+      blocks.push({title: title, heading: heading, content: ls.join('\n').trim()});
+    }
+    return {blocks: blocks, hasMarker: /@@PATCH/.test(raw)};
+  }
+  /* 각 @@PATCH 블록을 문서의 해당 섹션 자리에서 교체한다(문서 끝에 덧붙이지 않는다) */
+  function applySectionPatches(body, blocks, agenda){
+    let lines = String(body || '').replace(/\r/g, '').split('\n');
+    const out = {body: '', applied: [], unmatched: []};
+    const isH = l => /^\s{0,3}#{1,4}\s+\S/.test(l);
+    const lvlOf = l => (((l.match(/^\s{0,3}(#{1,4})\s+/) || ['', ''])[1]) || '').length;
+    const titleOf = l => String(l || '').replace(/^\s{0,3}#{1,4}\s+/, '').replace(/\s+#+\s*$/, '').trim();
+    const heads = () => lines.map((l, i) => isH(l) ? {i: i, lvl: lvlOf(l), key: _secKey(titleOf(l)), title: titleOf(l)} : null).filter(Boolean);
+    const findHead = (key) => {
+      const hs = heads();
+      for(const h of hs){ if(h.key && h.key === key) return h.i; }
+      for(const h of hs){ if(h.key && h.key.length >= 6 && key.length >= 6 && (h.key.indexOf(key) >= 0 || key.indexOf(h.key) >= 0)) return h.i; }
+      let best = -1, bs = 0;
+      for(const h of hs){ const s = _secSim(h.key, key); if(s > bs && s >= 0.55){ bs = s; best = h.i; } }
+      return best;
+    };
+    const sectionEnd = (hi) => {
+      const L = lvlOf(lines[hi]); let j = hi + 1;
+      while(j < lines.length && !(isH(lines[j]) && lvlOf(lines[j]) <= L)) j++;
+      return j;
+    };
+    /* 제목이 안건의 필수 표 제목으로 바뀐 패치 — 그 표가 지금 들어 있는 섹션을 찾는다 */
+    const reqSection = (key) => {
+      if(!agenda || typeof tableAudit !== 'function') return -1;
+      const aud = tableAudit(lines.join('\n'), agenda);
+      for(const mt of (aud.matches || [])){
+        const rk = _secKey(mt.title);
+        if(!rk) continue;
+        if(rk === key || rk.indexOf(key) >= 0 || key.indexOf(rk) >= 0 || _secSim(rk, key) >= 0.55){
+          const tl = Number(mt.line) - 1;
+          for(let k = Math.min(tl, lines.length - 1); k >= 0; k--){ if(isH(lines[k])) return k; }
+        }
+      }
+      /* 제목이 어긋나 tableAudit 이 못 잡은 필수 표 — 토큰이 가장 많이 겹치는 표의 섹션을 찾는다 */
+      if(typeof parseRequiredTables === 'function' && typeof extractMarkdownTables === 'function'){
+        const reqs = parseRequiredTables(agenda);
+        const rq = reqs.find(r => { const rk = _secKey(r.title); return rk && (rk === key || rk.indexOf(key) >= 0 || key.indexOf(rk) >= 0 || _secSim(rk, key) >= 0.55); });
+        if(rq && typeof _reqTokens === 'function'){
+          const toks = _reqTokens(rq.title);
+          if(toks.length >= 2){
+            const tables = extractMarkdownTables(lines.join('\n'));
+            let best = null, bs = 0;
+            for(const t of tables){
+              const raw = String(t.heading || '') + '\n' + t.text;
+              const hay = _reqNorm(raw), rl = raw.toLowerCase();
+              const hit = toks.filter(tk => _reqHit(tk, hay, rl)).length / toks.length;
+              if(hit > bs){ bs = hit; best = t; }
+            }
+            if(best && bs >= 0.6){
+              for(let k = Math.min(best.line, lines.length - 1); k >= 0; k--){ if(isH(lines[k])) return k; }
+            }
+          }
+        }
+      }
+      return -1;
+    };
+    for(const b of blocks){
+      const content = String(b.content || '').trim();
+      if(content.length < 20) continue;
+      let cl = content.split('\n');
+      let hi = -1;
+      for(let k = 0; k < Math.min(cl.length, 5); k++){ if(isH(cl[k])){ hi = k; break; } }
+      const bTitle = hi >= 0 ? titleOf(cl[hi]) : String(b.title || '');
+      const bKey = _secKey(bTitle);
+      if(!bKey){ out.unmatched.push(String(bTitle || '?').slice(0, 40)); continue; }
+      let target = findHead(bKey);
+      if(target < 0) target = reqSection(bKey);
+      if(target >= 0){
+        const end = sectionEnd(target);
+        const oldLvl = lvlOf(lines[target]);
+        let repl = (hi >= 0) ? cl.slice(hi) : [lines[target]].concat(cl);
+        if(hi >= 0 && lvlOf(repl[0]) !== oldLvl) repl[0] = repl[0].replace(/^\s{0,3}#{1,4}/, '#'.repeat(oldLvl));
+        lines = lines.slice(0, target).concat(repl, [''], lines.slice(end));
+        out.applied.push(bTitle.slice(0, 40));
+      } else if(hi >= 0){
+        /* 문서에 없는 새 섹션 — '## 바로 실행' 앞에 넣는다(표 중복이면 dedup 이 지운다) */
+        let ins = -1;
+        for(let k = 0; k < lines.length; k++){ if(isH(lines[k]) && /바로\s*실행/.test(titleOf(lines[k]))){ ins = k; break; } }
+        if(ins < 0) for(let k = 0; k < lines.length; k++){ if(isH(lines[k]) && /참고\s*출처/.test(titleOf(lines[k]))){ ins = k; break; } }
+        if(ins >= 0){
+          lines = lines.slice(0, ins).concat(cl, [''], lines.slice(ins));
+          out.applied.push(bTitle.slice(0, 40));
+        } else out.unmatched.push(bTitle.slice(0, 40));
+      } else out.unmatched.push(bTitle.slice(0, 40));
+    }
+    out.body = lines.join('\n');
+    return out;
   }
 
 
@@ -3262,7 +3480,7 @@
       if(q.refusalRemoved) bits.push('엔진 거절 문구 ' + q.refusalRemoved + '줄 제거');
       if(q.factOk != null) bits.push(q.factOk ? ((q.factSources || 0) > 0 ? ('팩트체커 웹 검증 · 출처 ' + q.factSources + '건') : '팩트체커 출처 확인 불가 (출처 0건 · 검증 미확인)') : ('팩트체커 응답 없음' + (q.factNote ? '(' + String(q.factNote).slice(0, 40) + ')' : '')));
       if(q.tableRequired) bits.push('필수 표 ' + (q.tablePresent || 0) + '/' + q.tableRequired + ' 실표 존재' + ((q.tableMissing || 0) ? ' (누락 ' + q.tableMissing + ')' : ''));
-      if(q.finalVerifyCritical != null) bits.push('최종 클로드 재검증 ' + (q.finalVerifyCritical ? ('치명 ' + q.finalVerifyCritical + '건 미해결') : (q.finalVerifyParsed === false ? '응답 잘림' : '치명 0건')) + (q.finalVerifyRepaired ? ' (보완 재작성 ' + (q.finalVerifyRepairRounds || 1) + '회 반영' + (q.finalVerifyRepairMs ? ' · ' + fmtSec(q.finalVerifyRepairMs) : '') + ')' : ''));
+      if(q.finalVerifyCritical != null) bits.push('최종 클로드 재검증 ' + (q.finalVerifyCritical ? ('치명 ' + q.finalVerifyCritical + '건 미해결') : (q.finalVerifyParsed === false ? '응답 잘림' : '치명 0건')) + (q.finalVerifyRepaired ? ' (보완 ' + (q.finalVerifyPatchMode === 'surgical' ? '섹션 패치 ' + (q.finalVerifyPatchApplied || 0) + '개' : '재작성') + ' ' + (q.finalVerifyRepairRounds || 1) + '회 반영' + (q.finalVerifyRepairMs ? ' · ' + fmtSec(q.finalVerifyRepairMs) : '') + (q.finalVerifyDedupHeadings || q.finalVerifyDedupTables ? ' · 중복 제거 제목 ' + (q.finalVerifyDedupHeadings || 0) + '·표 ' + (q.finalVerifyDedupTables || 0) : '') + ')' : ''));
       if(q.jargonRemoved) bits.push('검수 메모 ' + q.jargonRemoved + '종 제거');
       if(q.researchTotal) bits.push('리서치 팩트 반영 ' + (q.researchHits || 0) + '/' + q.researchTotal + '건 · 참고 출처 ' + (q.sourceCount || 0) + '건' + (q.hasSources ? '' : ' (섹션 없음)'));
       if(q.urlScrubbed) bits.push('리서치에 없는 URL ' + q.urlScrubbed + '건 제거');
@@ -4546,13 +4764,48 @@
             vq = await continueDocIfCut(vq, FINAL_REPAIR_MS);
             if(vq && vq.ok && vq.reply){
               bump(vq);
-              const vfixed = splitTitle(cleanDoc(vq.reply), agenda);
-              if(vfixed.body.length > body.length * 0.5){
-                body = vfixed.body;
-                if(vfixed.title) title = vfixed.title;
+              let applied = null;
+              /* ══ v3.6.2 — 섹션 교체 패치(@@PATCH) 우선: 클로드가 지적한 섹션만 받아 제자리에서 교체 ══ */
+              const vp = parseSectionPatches(vq.reply);
+              if(vp.blocks.length){
+                const ap = applySectionPatches(body, vp.blocks, agenda);
+                if(ap.applied.length && ap.body && ap.body.length >= body.length * 0.6){
+                  const dg = dedupSections(ap.body, agenda);
+                  const rbf = repairBrokenTables(dg.text);
+                  body = rbf.text;
+                  finalVerify.patchMode = 'surgical';
+                  finalVerify.patchApplied = (finalVerify.patchApplied || 0) + ap.applied.length;
+                  finalVerify.patchUnmatched = ap.unmatched.length;
+                  finalVerify.patchTitles = (finalVerify.patchTitles || []).concat(ap.applied).slice(0, 8);
+                  finalVerify.dedupHeadings = (finalVerify.dedupHeadings || 0) + dg.removed.headings.length;
+                  finalVerify.dedupTables = (finalVerify.dedupTables || 0) + dg.removed.tables;
+                  if(rbf.fixed) finalVerify.brokenRowsFixed = (finalVerify.brokenRowsFixed || 0) + rbf.fixed;
+                  applied = {mode:'surgical', count: ap.applied.length, dedupH: dg.removed.headings.length, dedupT: dg.removed.tables, unmatched: ap.unmatched.length};
+                }
+              }
+              if(!applied && !vp.hasMarker){
+                /* 레거시: 전체 문서 재작성 응답 → 중복 제목·표 제거 가드(dedup)를 거쳐 반영(패치 표식이 있으면 레거시로 쓰지 않는다) */
+                const vfixed = splitTitle(cleanDoc(vq.reply), agenda);
+                const dg = dedupSections(vfixed.body, agenda);
+                if(dg.text.length > body.length * 0.5 && dg.text.replace(/\s/g, '').length >= body.replace(/\s/g, '').length * 0.45){
+                  const rbf = repairBrokenTables(dg.text);
+                  body = rbf.text;
+                  if(vfixed.title) title = vfixed.title;
+                  finalVerify.patchMode = 'full-dedup';
+                  finalVerify.dedupHeadings = (finalVerify.dedupHeadings || 0) + dg.removed.headings.length;
+                  finalVerify.dedupTables = (finalVerify.dedupTables || 0) + dg.removed.tables;
+                  if(rbf.fixed) finalVerify.brokenRowsFixed = (finalVerify.brokenRowsFixed || 0) + rbf.fixed;
+                  applied = {mode:'full-dedup', count: 1, dedupH: dg.removed.headings.length, dedupT: dg.removed.tables};
+                }
+              }
+              if(applied){
                 finalVerify.repaired = true;
                 finalVerify.repairRounds = repRound;
                 finalVerify.repairMs = Math.round(performance.now() - tRep);
+                setSay(vRow, (applied.mode === 'surgical'
+                  ? ('섹션 교체 패치 ' + applied.count + '개 반영(' + (finalVerify.patchTitles || []).slice(0, 2).join(' / ') + (applied.unmatched ? ' · 미일치 ' + applied.unmatched : '') + ')')
+                  : '전체 재작성 반영(중복 제거)')
+                  + (applied.dedupH || applied.dedupT ? (' · 중복 제거 제목 ' + applied.dedupH + '·표 ' + applied.dedupT) : '') + ' — 다시 검증합니다', '');
                 /* 수정본을 다시 한 번 최종 검증해 [치명] 해소 여부를 확인한다 */
                 let vRes2 = await chatWithFallback('claude', 'openai', 'gpt-4o-mini',
                   {task:'verify_final', level: level, data:{title: title, body: body}}, 1400, true, null, 60000);
@@ -4569,7 +4822,7 @@
                   break;
                 }
               } else {
-                setSay(vRow, '보완 재작성본이 짧아 원본을 유지했습니다' + (repRound < 2 ? ' — 다시 시도합니다' : '') + '.', 'err');
+                setSay(vRow, (vp.blocks.length ? '섹션 교체 패치의 섹션 제목을 문서에서 찾지 못했습니다' : '보완 재작성본이 짧아 원본을 유지했습니다') + (repRound < 2 ? ' — 다시 시도합니다.' : '.'), 'err');
               }
             } else {
               setSay(vRow, '보완 재작성 응답 없음(' + ((vq && vq.code) || 'error') + ')' + (repRound < 2 ? ' — 다시 시도합니다.' : ' — 원본을 유지합니다.'), 'err');
@@ -4582,7 +4835,7 @@
         const vMissing = Math.max((finalVerify.missingTables || []).length, finalAuditNow.missing.length);
         const vClean = finalVerify.ok && finalVerify.parsed && !finalVerify.critical.length && vMissing === 0 && finalAuditNow.brokenRows === 0 && !(fRes && fRes.truncated);
         const vLine = vClean
-          ? ('최종본 검증 통과 — 필수 표 ' + finalAuditNow.present.length + '/' + finalAuditNow.required.length + ' 실표 존재 · 치명 0건' + (finalVerify.repaired ? ' (재작성 ' + (finalVerify.repairRounds || 1) + '회 반영)' : ''))
+          ? ('최종본 검증 통과 — 필수 표 ' + finalAuditNow.present.length + '/' + finalAuditNow.required.length + ' 실표 존재 · 치명 0건' + (finalVerify.repaired ? ' (보완 ' + (finalVerify.patchMode === 'surgical' ? '섹션 패치 ' + (finalVerify.patchApplied || 0) + '개' : '재작성') + ' ' + (finalVerify.repairRounds || 1) + '회 반영)' : ''))
           : ('최종본 검증: 보완 필요 — 미해결 치명 ' + (finalVerify.critical ? finalVerify.critical.length : 0) + '건 · 누락 표 ' + vMissing + '건' + (finalVerify.critical && finalVerify.critical.length ? ' (' + finalVerify.critical.slice(0,2).map(x => x.problem.slice(0,34)).join(' / ') + ')' : '') + (finalVerify.parsed === false ? ' · 검증 응답이 JSON으로 끝나지 않음' : ''));
         setSay(vRow, vLine, vClean ? '' : 'err');
         if(finalVerify.ok) seatDone('cross', '최종본 재검증 ' + fmtSec(finalVerify.ms) + (vClean ? ' · 치명 0건' : ' · 보완 필요 ' + (finalVerify.critical.length + vMissing) + '건'));
@@ -4800,6 +5053,8 @@
                      finalVerifyCritical: (finalVerify.critical || []).length, finalVerifyParsed: finalVerify.parsed !== false, finalVerifyVerdict: finalVerify.verdict || '',
                      finalVerifyRepaired: !!finalVerify.repaired, finalVerifyMissing: (finalVerify.missingTables || []).length, finalVerifyTableAudit: finalVerify.tableAudit || null,
                      finalVerifyRepairRounds: finalVerify.repairRounds || 0, finalVerifyRepairMs: finalVerify.repairMs || 0,
+                     finalVerifyPatchMode: finalVerify.patchMode || '', finalVerifyPatchApplied: finalVerify.patchApplied || 0, finalVerifyPatchUnmatched: finalVerify.patchUnmatched || 0, finalVerifyPatchTitles: finalVerify.patchTitles || [],
+                     finalVerifyDedupHeadings: finalVerify.dedupHeadings || 0, finalVerifyDedupTables: finalVerify.dedupTables || 0, finalVerifyBrokenRowsFixed: finalVerify.brokenRowsFixed || 0,
                      repairWhy: (function(){ var w=[]; if(bannedHits.length) w.push('추상어 '+bannedHits.length); if(dups.length) w.push('중복 '+dups.length); if(drift.length) w.push('가격 '+drift.length); if(loose.length) w.push('근거없는 수치 '+loose.length); if(missing.length) w.push('빠진 항목 '+missing.join('/')); return w; })(),
                      copyUsed: useInfo ? useInfo.used : null, copyTotal: useInfo ? useInfo.total : null, copyStripped: copyStripped,
                      coverOk: Math.max(0, items.length - covMiss.length), coverAll: items.length,
