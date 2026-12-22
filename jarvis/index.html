@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.4 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.5 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,6 +883,11 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>비동기 Job 27초 deadline 클램프·waitChatJob 최종 GET 회수·이어쓰기 seam 겹침만 제거·표 감사 중복 매칭 금지(v3.7.5)</b> 
+          비동기 chat-job 경로의 서버 deadline 을 <b>27초</b>로 조이고 하드 abort 를 <b>25초</b>로 낮춰 <b>30초 waitUntil 컷 전에 반드시 504로 마감</b>합니다(r17에서 running 으로 남은 job 3건 → 0건). 
+<b>waitChatJob</b> 은 탭 프리즈로 폴링 예산이 통째로 점프해도 <b>return 직전 최종 1회 GET</b> 으로 이미 완료된 결과를 회수하고, 
+이어쓰기(doc_continue) 첫머리가 기존 본문 끝과 겹치면 <b>겹친 접두사만 잘라내고 신규 텍스트를 이어 붙이며</b>(r17 2차 4,343자 통째 폐기 → 4,283자 채택), 
+필수 표 감사는 <b>이미 다른 번호에 배정된 표의 재사용을 금지(usedTables)</b>해 5) 녹음 표를 3) PG 표로 오매칭하던 가짜 6/6 을 없앴습니다(실제 5/6 · 3) PG 표 누락 적발).<br>
           <b>chat-job 기본 경로 — 202 즉시 반환 + 짧은 간격 폴링·보완 컨텍스트 축소·표 순서 자동 재정렬·표 단위 기계 재검증(v3.7.4)</b> 
           모든 호출을 <b>POST /api/chat-job(202 즉시 반환)·GET /api/chat-job?id= 짧은 간격(600ms) 폴링</b> 기본 경로로 바꿔, 탭 프리즈로 100초대 대기(16회전 5회 합 549초 = 전체의 44.7%)가 반복되던 문제를 없앴습니다. 표 1장 보완(repair) 호출은 그 표의 안건 스펙+최소 문맥만 실어 <b>보완 컨텍스트를 67.9% 축소</b>(r16 6호출 110,811토큰 → 약 75,186토큰 절감 추정)하고, 패치 삽입 후 <b>표 순서 자동 재정렬(reorderSpecTables)</b>로 <b>1→2→3→4→5→6</b> 순서를 강제하며, 패치 직후 <b>표 단위 기계 재검증(auditTableSpecs)</b>으로 미달 표만 1회 재보완합니다.<br>
           <b>Job + D1 폴링 회수 — 끊긴 호출은 재호출 없이 서버 완료 결과로 회수·최종 보완 표 1장씩 패치·부분 초안 최종단 금지(v3.7.3)</b> 
@@ -1587,16 +1592,39 @@
       }
       return null;
     };
+    /* ══ v3.7.5 — 필수 표 매칭 중복 금지(usedTables Set · 배타 배정) ══
+       r17: 3) PG 순마진·BEP 표가 문서에 없는데 5) 녹음 원가·보너스 표 본문의 'PG(원)·순마진(원)·BEP' 열 글자에
+       토큰이 걸려 3)으로 오매칭 → 같은 표가 3)·5)에 두 번 붙어 가짜 6/6 이 됐다(실제 5/6).
+       ① 1차 — 표 제목(헤딩)에 그 번호의 토큰이 모두 있는 표를 먼저 배정(제목이 맞는 표가 소유자)
+       ② 2차 — 남은 번호만, 아직 배정되지 않은 표의 본문 토큰으로 매칭(한 표는 한 번호에만)
+       이미 다른 번호에 배정된 표는 재사용하지 않는다(usedTables). */
+    const _hitToksAll = (t, toks, headingOnly) => {
+      const raw = headingOnly ? String(t.heading || '') : (String(t.heading || '') + '\n' + String(t.text || ''));
+      if(!raw) return false;
+      const rawLower = raw.toLowerCase();
+      const hay = _reqNorm(raw);
+      return toks.length > 0 && toks.every(tk => _reqHit(tk, hay, rawLower));
+    };
+    const usedTables = new Set();
+    const assignedTable = new Map();
     for(const r of req){
       const toks = _reqTokens(r.title);
-      let hit = null, hitT = null;
       for(const t of tables){
-        const raw = String(t.heading || '') + '\n' + String(t.text || '');
-        const rawLower = raw.toLowerCase();
-        const hay = _reqNorm(raw);
-        const okToks = toks.filter(tk => _reqHit(tk, hay, rawLower));
-        if(toks.length > 0 && okToks.length === toks.length){ hit = {title: t.heading || r.title, line: t.line + 1}; hitT = t; break; }
+        if(usedTables.has(t.line)) continue;
+        if(_hitToksAll(t, toks, true)){ assignedTable.set(String(r.num), t); usedTables.add(t.line); break; }
       }
+    }
+    for(const r of req){
+      if(assignedTable.has(String(r.num))) continue;
+      const toks = _reqTokens(r.title);
+      for(const t of tables){
+        if(usedTables.has(t.line)) continue;
+        if(_hitToksAll(t, toks, false)){ assignedTable.set(String(r.num), t); usedTables.add(t.line); break; }
+      }
+    }
+    for(const r of req){
+      const hitT = assignedTable.get(String(r.num)) || null;
+      const hit = hitT ? {title: hitT.heading || r.title, line: hitT.line + 1} : null;
       if(hit){
         present.push(r); matches.push({num: r.num, title: r.title, table: hit.title, line: hit.line});
         /* v3.6.8 — 제목·행 수만 맞고 내용이 빈약한 표(2열 보안표·임의 4열 녹음표)를 incomplete_table 로 잡는다
@@ -1762,10 +1790,17 @@
     let tb = null;
     try{
       const tables = extractMarkdownTables(text);
+      /* v3.7.5 — 이미 다른 번호에 배정된 표는 재사용 금지(usedTables): 제목이 비슷하다고 남의 표를 끌어오지 않는다 */
+      const usedLines = new Set();
+      for(const m of (aud.matches || [])){ if(String(m.num) !== n && m.line != null) usedLines.add(String(m.line)); }
       if(mt) tb = tables.find(t => (t.line + 1) === mt.line) || null;
       if(!tb && title){
         const k = _reqNorm(title);
-        tb = tables.find(t => { const h = _reqNorm(t.heading || ''); return h && (h.indexOf(k) >= 0 || k.indexOf(h) >= 0); }) || null;
+        tb = tables.find(t => {
+          if(usedLines.has(String(t.line + 1))) return false;
+          const h = _reqNorm(t.heading || '');
+          return h && (h.indexOf(k) >= 0 || k.indexOf(h) >= 0);
+        }) || null;
       }
     }catch(e){}
     if(tb){
@@ -4146,7 +4181,7 @@
   const JOB_POLL_MAX_MS = 60000;     /* v3.7.4 — 비동기 Job 기본 경로: 서버 deadline 38초 + 여유 */
   const JOB_POLL_INTERVAL_MS = 600;  /* v3.7.4 — 기본 경로 짧은 간격 폴링 */
   const JOB_ASYNC_DEFAULT = true;    /* v3.7.4 — POST /api/chat-job(202) → GET /api/chat-job?id= 폴링 기본 경로 */
-  const _jobPollStats = {recovered: 0, chars: 0, polls: 0, errors: 0, asyncJobs: 0, asyncChars: 0};
+  const _jobPollStats = {recovered: 0, chars: 0, polls: 0, errors: 0, asyncJobs: 0, asyncChars: 0, finalGets: 0};
   let _reqSeq = 0;
   function newReqId(){
     try{
@@ -4204,11 +4239,8 @@
     const t0 = Date.now();
     const limit = Math.max(1500, Math.min(Number(maxMs) || JOB_POLL_MAX_MS, 75000));
     let tries = 0;
-    while(Date.now() - t0 < limit){
-      tries++;
-      try{ _jobPollStats.polls++; }catch(e){}
-      let j = null;
-      try{ j = await fetchChatJob(jobId); }catch(e){ j = {status: 'network'}; }
+    /* v3.7.5 — 상태 판정을 한 곳에 모은다(루프 안과 루프 밖 최종 GET 이 같은 기준을 쓴다) */
+    const settle = (j) => {
       if(j && j.status === 'done'){
         const resp = (j.response && typeof j.response === 'object') ? j.response : null;
         if(resp) return {kind: resp.ok ? 'ok' : 'error', res: Object.assign({}, resp, {jobId: jobId, jobPolls: tries, jobElapsedMs: j.elapsed_ms || 0, jobAsync: true}), polls: tries};
@@ -4220,13 +4252,37 @@
         return {kind: 'error', res: Object.assign({}, resp, {ok: false, jobId: jobId, jobError: true, serverChain: true, jobPolls: tries, jobAsync: true, attempts: (resp.attempts == null ? 1 : resp.attempts)}), polls: tries};
       }
       if(j && (j.status === 'not_found' || j.status === 'http_401' || j.status === 'http_429' || j.status === 'http_400')){
+        return {kind: 'gone', res: null, notFound: j.status === 'not_found'};
+      }
+      return null;
+    };
+    const oneGet = async () => {
+      tries++;
+      try{ _jobPollStats.polls++; }catch(e){}
+      let j = null;
+      try{ j = await fetchChatJob(jobId); }catch(e){ j = {status: 'network'}; }
+      return j;
+    };
+    while(Date.now() - t0 < limit){
+      const j = await oneGet();
+      const r = settle(j);
+      if(r){
         /* POST 응답이 끊긴 직후 조회하면 서버 chat_jobs 등록 직전일 수 있다 — 2.5초까지는 재조회 */
-        if(j.status === 'not_found' && (Date.now() - t0) < 2500){ await sleepMs(JOB_POLL_INTERVAL_MS); continue; }
-        return {kind: 'gone', res: null};
+        if(r.notFound && (Date.now() - t0) < 2500){ await sleepMs(JOB_POLL_INTERVAL_MS); continue; }
+        return r;
       }
       await sleepMs(Math.min(JOB_POLL_INTERVAL_MS, Math.max(300, Number((j && j.poll_after_ms) || JOB_POLL_INTERVAL_MS))));
     }
-    return {kind: 'timeout', res: null};
+    /* ══ v3.7.5 — 루프 예산 만료 직후, return 전에 최종 1회 GET 확인 ══
+       r17 1차: 탭 프리즈(~73초)로 while(Date.now()-t0 < limit) 가 통째로 점프해 이미 done 인 job 을
+       GET 0회로 버렸다(job_poll_timeout). 프리즈 뒤에도 서버에는 완성 결과가 있으므로
+       루프 밖에서 마지막 GET 을 반드시 1회 보내 done·error 를 즉시 회수한다. */
+    try{ _jobPollStats.finalGets = (_jobPollStats.finalGets || 0) + 1; }catch(e){}
+    const jF = await oneGet();
+    const rF = settle(jF);
+    if(rF && rF.kind !== 'gone') return rF;
+    if(rF && rF.kind === 'gone') return {kind: 'timeout', res: null, finalGet: true, finalStatus: (jF && jF.status) || ''};
+    return {kind: 'timeout', res: null, finalGet: true};
   }
 
   /* ─ 한 번의 호출 — 실패 코드를 돌려준다 ─ */
@@ -4583,6 +4639,39 @@
     out.total_tokens = Number(a.total_tokens || 0) + Number(b.total_tokens || 0);
     return out;
   }
+  /* ══ v3.7.5 — 이어쓰기 seam 겹침 다듬기(seamOverlapTrim) ══
+     r17 2차: doc_continue 첫 60자가 part2 마지막 행("| 일회성 프로(일반) | 199,000 | …")을 반복하자
+     종전 가드 partial.indexOf(add.slice(0,60)) < 0 가 이어쓰기 4,343자 통째를 버렸다.
+     이제 겹치는 접두사(12~600자)만 잘라내고 나머지 신규 텍스트를 이어 붙인다(stripped.length > 40 이면 채택). */
+  function seamOverlapTrim(partial, add){
+    const p = String(partial || '').replace(/\s+$/, '');
+    const a = String(add || '').trim();
+    if(!a) return {overlap: 0, stripped: '', partial: p};
+    let ov = 0;
+    const maxOv = Math.min(600, a.length - 1);
+    for(let k = maxOv; k >= 12; k--){
+      if(p.length >= k && p.slice(p.length - k) === a.slice(0, k)){ ov = k; break; }
+    }
+    if(!ov){
+      /* 본문 끝이 아니어도 이미 본문 안에 있는 첫 60자 덩어리 — 그 덩어리(연속 일치분)만 겹침으로 본다 */
+      const probe = a.slice(0, 60);
+      if(probe.length >= 40){
+        const at = p.indexOf(probe);
+        if(at >= 0){
+          let k = 60;
+          while(k < a.length && at + k < p.length && p.charAt(at + k) === a.charAt(k)) k++;
+          ov = k;
+        }
+      }
+    }
+    /* v3.7.5b — 겹침이 행 중간에서 끝나면(예: r17 2차: 셀 공백에서 60자가 끊김) 남은 텍스트 앞 공백을 지우거나
+       줄바꿈을 넣으면 표 행이 깨진다 → 남은 원문을 그대로(stripped) 두고 join '' 로 바로 잇는다.
+       줄 단위 겹침이면 남은 원문이 '\n…' 로 시작하므로 join '' 로도 줄이 맞는다. */
+    const rest = ov > 0 ? a.slice(ov) : a;
+    const stripped = rest.replace(/^\s*```(?:md|markdown)?\s*/i, '');
+    const join = ov > 0 ? '' : '\n';
+    return {overlap: ov, stripped: stripped, strippedTrim: stripped.trim().length, join: join, partial: p};
+  }
   async function continueDocIfCut(res, timeoutMs, modelOverride){
     if(!(res && res.ok && res.reply && res.finish_reason === 'length')) return res;
     /* v3.6.5 — 이어쓰기 호출은 DOC_CONTINUE_MS(45초) 를 넘기지 않는다 */
@@ -4590,15 +4679,22 @@
     let partial = String(res.reply).replace(/\s+$/, '');
     let usage = res.usage || null;
     let contChars = 0, contCalls = 0, fin = res.finish_reason, lastCont = null;
+    let seamTrimmed = 0, seamDropped = 0;
     for(let pass = 0; pass < 2 && fin === 'length'; pass++){
       const tail = partial.slice(-5000);
       const c = await chatOnce(res.provider || 'openai', {task:'doc_continue', data:{partial: tail}}, 2000, false, null, contMs, modelOverride);   /* v3.7.1 2800→2000(예산 30초) */
       if(c && c.ok && c.reply){
         const add = String(c.reply).replace(/^\s*```(?:md|markdown)?\s*/i, '').replace(/```\s*$/, '').trim();
-        if(add.length >= 40 && partial.indexOf(add.slice(0, 60)) < 0){
-          partial = partial + '\n' + add;
-          contChars += add.length; contCalls++; usage = usageSum(usage, c.usage); fin = c.finish_reason || 'stop'; lastCont = c;
-          continue;
+        if(add.length >= 40){
+          /* v3.7.5 — 종전엔 첫 60자가 본문에 겹치면 이어쓰기 전체를 거부했다. 이제 겹침만 잘라내고 신규분을 붙인다. */
+          const st = seamOverlapTrim(partial, add);
+          const addNew = (st.overlap > 0) ? st.stripped : add;
+          if((st.overlap > 0 ? st.strippedTrim : addNew.length) > 40){
+            partial = partial + (st.join || '') + addNew;
+            if(st.overlap > 0){ seamTrimmed++; seamDropped += st.overlap; }
+            contChars += addNew.length; contCalls++; usage = usageSum(usage, c.usage); fin = c.finish_reason || 'stop'; lastCont = c;
+            continue;
+          }
         }
       }
       break;
@@ -4610,7 +4706,7 @@
       return Object.assign({}, res, {
         reply: trimmed, continued: true, contChars: contChars, contCalls: contCalls,
         tableSeamFixed: rep.fixed, finish_reason: fin, truncated: fin === 'length',
-        contRes: lastCont, usage: usage
+        contRes: lastCont, usage: usage, seamTrimmed: seamTrimmed, seamDropped: seamDropped
       });
     }
     return Object.assign({}, res, {reply: partial, truncated: true, tableSeamFixed: rep.fixed});
@@ -7153,7 +7249,7 @@ function sanitizeSourceSection(body, agenda){
                      draftPartialRecovered: !!(dRes && dRes.draftPartialRecovered),
                      verifyRepairCalls: finalVerify.repairCalls || 0, verifyRepairBatches: finalVerify.repairBatches || 0,
                      jobRecovered: _jobPollStats.recovered, jobRecoveredChars: _jobPollStats.chars, jobPollCount: _jobPollStats.polls, jobPollErrors: _jobPollStats.errors,
-                     jobAsync: _jobPollStats.asyncJobs || 0, jobAsyncChars: _jobPollStats.asyncChars || 0, jobAsyncDefault: JOB_ASYNC_DEFAULT,
+                     jobAsync: _jobPollStats.asyncJobs || 0, jobAsyncChars: _jobPollStats.asyncChars || 0, jobAsyncDefault: JOB_ASYNC_DEFAULT, jobFinalGets: _jobPollStats.finalGets || 0, docSeamTrimmed: (fRes && fRes.seamTrimmed) || 0, docSeamDropped: (fRes && fRes.seamDropped) || 0,
                      tableReaudits: finalVerify.tableReaudits || 0, tableResupplement: finalVerify.tableResupplement || 0, tableResupplementOk: !!finalVerify.tableResupplementOk,
                      tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null};
       if(_jobPollStats.recovered) mtg.lines.push({role:'artifact', round:'Job 회수', text:'· 끊긴 호출 ' + _jobPollStats.recovered + '건을 서버 완료 결과로 회수(' + _jobPollStats.chars + '자 · LLM 재호출 0회 · 폴링 ' + _jobPollStats.polls + '회)', engine:'시스템'});
