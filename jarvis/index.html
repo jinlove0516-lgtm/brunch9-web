@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.2 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.3 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -882,6 +882,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>최종 검증 응답 잘림 수정·정직 표기(v3.6.3)</b> 4단계 클로드 최종 재검증(<b>verify_final</b>) 응답이 JSON 으로 끝나지 않고 잘리면 Claude 엔진이 응답을 이어서 판단하지 못했습니다. 이제 verify_final 은 <b>출력 토큰 상한을 최소 2,600</b>(기본 1,400→2,600·재시도 3,200)으로 올리고, 프롬프트가 <b>간결 JSON 스키마(치명 3개·문자 60자·전체 800자 이내·한 줄로 닫기)</b>를 강제합니다. 응답이 <b>잘렸거나(finish_reason=length) JSON 파싱에 실패</b>하면 서버·클라이언트가 <b>자동으로 1회 재시도</b>합니다. 그래도 판정이 성립하지 않으면 화면에 "미해결 치명 0건"으로 표시하지 않고 <b>"판정 불가 (응답 불완전)"</b>으로 정직하게 적고, 품질 검사는 <b>보완 필요</b>를 유지하며 의장의 가짜 완료 마감도 막습니다.<br>
           <b>최종본 보완 재작성 → 섹션 교체 패치·중복 제거 가드(v3.6.2)</b> 4단계 클로드 최종 재검증이 치명을 잡았을 때 닷츠가 <b>문서 전체를 다시 쓰지 않고 지적된 섹션만 @@PATCH 블록으로 교체</b>합니다. v3.6.1에서는 전체 재작성 응답이 기존 본문 뒤에 표 묶음을 덧붙여 제목·표가 두 벌(28,648자)이 됐는데, 이제 고칠 섹션만 받아 제자리에서 바꾸고, 전체 재작성 응답이 오더라도 <b>중복 제목·중복 표 제거 가드</b>가 한 벌만 남깁니다. 패치 결과에서 깨진 표 행은 자동 복원하고, 곧바로 클로드 2차 재검증으로 치명 해소를 확인합니다. 서버는 최종 보완 재작성 요청에 <b>문서 섹션 목록과 안건 확정값</b>을 함께 넣어 개수·수치를 다시 세어 맞추게 합니다.<br>
           <b>최종본 보완 재작성 타임아웃 수정·2차 재검증 연결(v3.6.1)</b> 4단계 클로드 최종 재검증이 치명을 잡았을 때 닷츠가 문서를 다시 고치는 <b>보완 재작성 예산을 60초→110초</b>로 올렸습니다(서버 호출 상한 108.5초 · 클라이언트 대기 115초). 클라이언트가 서버 응답보다 먼저 끊지 않도록 여유를 붙여, 서버가 돌려준 502(serverChain)를 받아 자동 재시도가 살아나게 했습니다. 재작성본이 반영되면 <b>클로드 2차 재검증</b>을 자동으로 다시 돌려 남은 치명을 확인하고, 치명이 남으면 최대 2회까지 다시 고칩니다. 그래도 남으면 품질 검사는 '보완 필요'로 정직하게 표시합니다. 또한 2단계 초안·4단계 최종 조립 같은 대형 문서 호출 예산을 65초→95초로 올리고, 자동 재시도가 예산을 0.85배로 줄이지 않게(같은 예산으로) 고쳤습니다.<br>
           <b>안건 절단 해제·표 품질 게이트·최종 재검증(v3.6.0)</b> 서버가 안건을 4,000자에서 자르던 제한을 <b>16,000자</b>로 올려 필수 표·뒤쪽 지시가 모델에 끝까지 도달합니다. 글자 수 옆에 상한(16,000자)과 초과 경고를 표시합니다. 표·비교표 문서는 출력 토큰 한도를 올렸고, 이어쓰기 seam에서 깨진 마크다운 표 행을 자동으로 한 행으로 복원합니다. 품질 검사는 이제 안건의 <b>[필수 표] 번호·제목이 실제 마크다운 표(| … |)로 존재하는지</b>와 표 행 깨짐·문서 잘림을 기계 검증해, 2개 이상 빠지거나 잘렸으면 절대 '통과'라고 표시하지 않고 <b>보완 필요 + 실제 누락 표 이름</b>을 적습니다. 4단계 최종본에 <b>클로드 최종 재검증</b>을 한 번 더 돌려 치명이 남으면 의장이 '완성·정확히 맞췄다'고 마감하지 못하게 막습니다. 팩트체커는 OpenAI 웹검색을 우선하고(무료 Gemini 그라운딩 헛호출 제거) 출처 0건이면 '출처 확인 불가'로 정직하게 표시합니다. 실시간 검색은 안건 앞 600자를 통째로 보내지 않고 제목·핵심 명사를 추출해 무관 출처 오염을 줄입니다. 엔진이 잠시 멈추면 서버가 백오프 재시도·다른 모델·다른 공급자 폴백·서킷브레이커로 한 요청 안에서 복구하며, 화면에는 오류 코드·엔진명·이전 전환 표기를 내보내지 않습니다.<br>
@@ -2309,10 +2310,11 @@
     const whoBot = gen ? '담당자' : '노바';
     let out = Object.assign({}, chair);
     /* v3.6.0 — 최종 클로드 검증 [치명]·필수 표 누락·문서 잘림이 남으면 허위 완료 마감을 차단한다 */
-    if(docTruth && ((docTruth.unresolvedCritical || 0) > 0 || (docTruth.tableMissing || 0) > 0 || docTruth.truncated || (docTruth.brokenRows || 0) > 0)){
+    if(docTruth && ((docTruth.unresolvedCritical || 0) > 0 || (docTruth.tableMissing || 0) > 0 || docTruth.truncated || (docTruth.brokenRows || 0) > 0 || docTruth.verifyUnparsed)){
       const why = [];
       if((docTruth.unresolvedCritical || 0) > 0) why.push('미해결 치명 ' + docTruth.unresolvedCritical + '건');
       if((docTruth.tableMissing || 0) > 0) why.push('필수 표 누락 ' + docTruth.tableMissing + '/' + (docTruth.tableRequired || 0) + '건');
+      if(docTruth.verifyUnparsed) why.push('최종 검증 판정 불가(응답 불완전)');
       if(docTruth.truncated) why.push('문서 잘림');
       if((docTruth.brokenRows || 0) > 0) why.push('표 행 깨짐 ' + docTruth.brokenRows + '행');
       const truth = '최종 검증 결과: ' + why.join(' · ') + ' — 보완 필요. ';
@@ -3463,6 +3465,7 @@
     if((q.tableMissing || 0) >= 2) hardBad.push('필수 표 ' + (q.tablePresent || 0) + '/' + (q.tableRequired || 0) + '만 존재(누락 ' + q.tableMissing + ')');
     if(q.docTruncated || q.docFinish === 'length') hardBad.push('문서 잘림(finish_reason=length)');
     if((q.finalVerifyCritical || 0) > 0) hardBad.push('최종 검증 미해결 치명 ' + q.finalVerifyCritical + '건');
+    if(q.finalVerifyParsed === false) hardBad.push('최종 검증 판정 불가(응답 불완전)');
     if(q.brokenRows) hardBad.push('표 행 깨짐 ' + q.brokenRows + '행');
     const fail = bad.length || hardBad.length;
     qEl.innerHTML = fail
@@ -3480,7 +3483,7 @@
       if(q.refusalRemoved) bits.push('엔진 거절 문구 ' + q.refusalRemoved + '줄 제거');
       if(q.factOk != null) bits.push(q.factOk ? ((q.factSources || 0) > 0 ? ('팩트체커 웹 검증 · 출처 ' + q.factSources + '건') : '팩트체커 출처 확인 불가 (출처 0건 · 검증 미확인)') : ('팩트체커 응답 없음' + (q.factNote ? '(' + String(q.factNote).slice(0, 40) + ')' : '')));
       if(q.tableRequired) bits.push('필수 표 ' + (q.tablePresent || 0) + '/' + q.tableRequired + ' 실표 존재' + ((q.tableMissing || 0) ? ' (누락 ' + q.tableMissing + ')' : ''));
-      if(q.finalVerifyCritical != null) bits.push('최종 클로드 재검증 ' + (q.finalVerifyCritical ? ('치명 ' + q.finalVerifyCritical + '건 미해결') : (q.finalVerifyParsed === false ? '응답 잘림' : '치명 0건')) + (q.finalVerifyRepaired ? ' (보완 ' + (q.finalVerifyPatchMode === 'surgical' ? '섹션 패치 ' + (q.finalVerifyPatchApplied || 0) + '개' : '재작성') + ' ' + (q.finalVerifyRepairRounds || 1) + '회 반영' + (q.finalVerifyRepairMs ? ' · ' + fmtSec(q.finalVerifyRepairMs) : '') + (q.finalVerifyDedupHeadings || q.finalVerifyDedupTables ? ' · 중복 제거 제목 ' + (q.finalVerifyDedupHeadings || 0) + '·표 ' + (q.finalVerifyDedupTables || 0) : '') + ')' : ''));
+      if(q.finalVerifyCritical != null) bits.push('최종 클로드 재검증 ' + (q.finalVerifyCritical ? ('치명 ' + q.finalVerifyCritical + '건 미해결') : (q.finalVerifyParsed === false ? '판정 불가 (응답 불완전)' : '치명 0건')) + (q.finalVerifyRepaired ? ' (보완 ' + (q.finalVerifyPatchMode === 'surgical' ? '섹션 패치 ' + (q.finalVerifyPatchApplied || 0) + '개' : '재작성') + ' ' + (q.finalVerifyRepairRounds || 1) + '회 반영' + (q.finalVerifyRepairMs ? ' · ' + fmtSec(q.finalVerifyRepairMs) : '') + (q.finalVerifyDedupHeadings || q.finalVerifyDedupTables ? ' · 중복 제거 제목 ' + (q.finalVerifyDedupHeadings || 0) + '·표 ' + (q.finalVerifyDedupTables || 0) : '') + ')' : '') + (q.finalVerifyRetried ? ' · 재시도 ' + q.finalVerifyRetried + '회' : ''));
       if(q.jargonRemoved) bits.push('검수 메모 ' + q.jargonRemoved + '종 제거');
       if(q.researchTotal) bits.push('리서치 팩트 반영 ' + (q.researchHits || 0) + '/' + q.researchTotal + '건 · 참고 출처 ' + (q.sourceCount || 0) + '건' + (q.hasSources ? '' : ' (섹션 없음)'));
       if(q.urlScrubbed) bits.push('리서치에 없는 URL ' + q.urlScrubbed + '건 제거');
@@ -4723,7 +4726,7 @@
       }
 
       /* ══ v3.6.0 · 4단계 최종본 클로드 재검증 — 누락 표·수치 불일치·잘림을 최종본에서 다시 잡는다 ══ */
-      let finalVerify = {ok:false, parsed:false, verdict:'', critical:[], issues:[], missingTables:[], ms:0, repaired:false, calls:0, repairRounds:0, repairMs:0};
+      let finalVerify = {ok:false, parsed:false, verdict:'', critical:[], issues:[], missingTables:[], ms:0, repaired:false, calls:0, repairRounds:0, repairMs:0, retried:0};
       const parseFinalVerify = (raw) => {
         const j = jsonFrom(raw);
         const parsed = !!(j && typeof j === 'object');
@@ -4742,11 +4745,30 @@
         setSeats(['cross'], '4단계 최종본 재검증');
         const vRow = sayRow('cross', '4단계 · 최종본 재검증(클로드)', 'claude', '클로드(Anthropic)');
         const tv = performance.now();
-        let vRes = await chatWithFallback('claude', 'openai', 'gpt-4o-mini',
-          {task:'verify_final', level: level, data:{title: title, body: body}}, 1400, true, null, 60000);
-        finalVerify.calls++;
-        finalVerify.ok = bump(vRes);
-        let fv = finalVerify.ok ? parseFinalVerify(vRes.reply) : {parsed:false, verdict:'', critical:[], issues:[], missingTables:[]};
+        /* ══ v3.6.3 — verify_final 응답 잘림 대응: 출력 토큰 1400→2600 · 예산 60→85초 ·
+           응답이 JSON 으로 끝나지 않거나 잘렸으면(truncated) 토큰 3200 으로 자동 1회 재시도 ══ */
+        const runFinalVerify = async () => {
+          let res = await chatWithFallback('claude', 'openai', 'gpt-4o-mini',
+            {task:'verify_final', level: level, data:{title: title, body: body}}, 2600, true, null, 85000);
+          finalVerify.calls++;
+          let ok = bump(res);
+          let fv = ok ? parseFinalVerify(res.reply) : {parsed:false, verdict:'', critical:[], issues:[], missingTables:[]};
+          if(ok && (fv.parsed === false || res.truncated)){
+            const r2 = await chatWithFallback('claude', 'openai', 'gpt-4o-mini',
+              {task:'verify_final', level: level, data:{title: title, body: body}}, 3200, true, null, 85000);
+            finalVerify.calls++;
+            if(bump(r2)){
+              const fv2 = parseFinalVerify(r2.reply);
+              finalVerify.retried = (finalVerify.retried || 0) + 1;
+              if(fv2.parsed){ res = r2; fv = fv2; }
+            }
+          }
+          return {res: res, ok: ok, fv: fv};
+        };
+        const vFirst = await runFinalVerify();
+        let vRes = vFirst.res;
+        finalVerify.ok = vFirst.ok;
+        let fv = vFirst.fv;
         finalVerify = Object.assign(finalVerify, fv);
         if(fv.parsed && fv.critical.length){
           setSay(vRow, '최종본 검증: 치명 ' + fv.critical.length + '건 감지 → 닷츠가 반영해 다시 씁니다', 'err');
@@ -4806,12 +4828,10 @@
                   ? ('섹션 교체 패치 ' + applied.count + '개 반영(' + (finalVerify.patchTitles || []).slice(0, 2).join(' / ') + (applied.unmatched ? ' · 미일치 ' + applied.unmatched : '') + ')')
                   : '전체 재작성 반영(중복 제거)')
                   + (applied.dedupH || applied.dedupT ? (' · 중복 제거 제목 ' + applied.dedupH + '·표 ' + applied.dedupT) : '') + ' — 다시 검증합니다', '');
-                /* 수정본을 다시 한 번 최종 검증해 [치명] 해소 여부를 확인한다 */
-                let vRes2 = await chatWithFallback('claude', 'openai', 'gpt-4o-mini',
-                  {task:'verify_final', level: level, data:{title: title, body: body}}, 1400, true, null, 60000);
-                finalVerify.calls++;
-                if(bump(vRes2)){
-                  const fv2 = parseFinalVerify(vRes2.reply);
+                /* 수정본을 다시 한 번 최종 검증해 [치명] 해소 여부를 확인한다(v3.6.3 — 잘림 시 1회 재시도 포함) */
+                const vSecond = await runFinalVerify();
+                if(vSecond.ok){
+                  const fv2 = vSecond.fv;
                   if(fv2.parsed){
                     finalVerify = Object.assign(finalVerify, fv2, {repaired: true, calls: finalVerify.calls, repairRounds: repRound, repairMs: finalVerify.repairMs});
                     if(!finalVerify.critical.length) break;
@@ -4833,12 +4853,16 @@
         const finalAuditNow = tableAudit(body, agenda);
         finalVerify.tableAudit = {required: finalAuditNow.required.length, present: finalAuditNow.present.length, missing: finalAuditNow.missing.map(x => x.title), brokenRows: finalAuditNow.brokenRows};
         const vMissing = Math.max((finalVerify.missingTables || []).length, finalAuditNow.missing.length);
+        /* v3.6.3 — 응답이 잘려 JSON 판정이 성립하지 않으면 '미해결 치명 0건'으로 표시하지 않고 '판정 불가 (응답 불완전)'로 정직 표기 */
+        const vUnparsed = !(finalVerify.ok && finalVerify.parsed);
         const vClean = finalVerify.ok && finalVerify.parsed && !finalVerify.critical.length && vMissing === 0 && finalAuditNow.brokenRows === 0 && !(fRes && fRes.truncated);
         const vLine = vClean
           ? ('최종본 검증 통과 — 필수 표 ' + finalAuditNow.present.length + '/' + finalAuditNow.required.length + ' 실표 존재 · 치명 0건' + (finalVerify.repaired ? ' (보완 ' + (finalVerify.patchMode === 'surgical' ? '섹션 패치 ' + (finalVerify.patchApplied || 0) + '개' : '재작성') + ' ' + (finalVerify.repairRounds || 1) + '회 반영)' : ''))
-          : ('최종본 검증: 보완 필요 — 미해결 치명 ' + (finalVerify.critical ? finalVerify.critical.length : 0) + '건 · 누락 표 ' + vMissing + '건' + (finalVerify.critical && finalVerify.critical.length ? ' (' + finalVerify.critical.slice(0,2).map(x => x.problem.slice(0,34)).join(' / ') + ')' : '') + (finalVerify.parsed === false ? ' · 검증 응답이 JSON으로 끝나지 않음' : ''));
+          : (vUnparsed
+            ? ('최종본 검증: 판정 불가 (응답 불완전) — ' + (finalVerify.ok ? '검증 응답이 JSON으로 끝나지 않음' : '검증 응답 없음') + ((finalVerify.retried || 0) ? ' · 재시도 ' + finalVerify.retried + '회' : '') + ' · 필수 표 ' + finalAuditNow.present.length + '/' + finalAuditNow.required.length + ' 실표 존재' + (finalAuditNow.brokenRows ? ' · 표 행 깨짐 ' + finalAuditNow.brokenRows + '행' : ''))
+            : ('최종본 검증: 보완 필요 — 미해결 치명 ' + (finalVerify.critical ? finalVerify.critical.length : 0) + '건 · 누락 표 ' + vMissing + '건' + (finalVerify.critical && finalVerify.critical.length ? ' (' + finalVerify.critical.slice(0,2).map(x => x.problem.slice(0,34)).join(' / ') + ')' : '')));
         setSay(vRow, vLine, vClean ? '' : 'err');
-        if(finalVerify.ok) seatDone('cross', '최종본 재검증 ' + fmtSec(finalVerify.ms) + (vClean ? ' · 치명 0건' : ' · 보완 필요 ' + (finalVerify.critical.length + vMissing) + '건'));
+        if(finalVerify.ok) seatDone('cross', '최종본 재검증 ' + fmtSec(finalVerify.ms) + (vClean ? ' · 치명 0건' : (vUnparsed ? ' · 판정 불가 (응답 불완전)' : ' · 보완 필요 ' + (finalVerify.critical.length + vMissing) + '건')));
         else seatWarn('cross', '최종본 재검증 응답 없음 — 표 기계 검사로 판정');
         mtg.lines.push({role:'cross', round:'4단계 · 최종본 재검증(클로드)', text: '· ' + vLine + (finalVerify.issues && finalVerify.issues.length ? '\n· 보완 지적: ' + finalVerify.issues.slice(0,3).join(' / ') : ''), engine:'클로드'});
         saveMtgNow(mtg);
@@ -4995,13 +5019,14 @@
       const finalAuditForChair = tableAudit(body, agenda);
       const finalTruth = {
         unresolvedCritical: (finalVerify.critical || []).length,
+        verifyUnparsed: !(finalVerify.ok && finalVerify.parsed),
         tableMissing: finalAuditForChair.missing.length,
         tableRequired: finalAuditForChair.required.length,
         tablePresent: finalAuditForChair.present.length,
         brokenRows: finalAuditForChair.brokenRows,
         truncated: !!(fRes && fRes.truncated)
       };
-      const chairSpec = (retry) => ({task:'chair', level: level, data:{title: title, body: body, fixes: fixes, useInfo: useInfo, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, buildInfo: buildInfo, buildChars: build ? build.length : 0, finalVerify: {verdict: finalVerify.verdict, critical: finalVerify.critical || [], issues: finalVerify.issues || [], missingTables: finalVerify.missingTables || [], tableMissing: finalTruth.tableMissing, tableRequired: finalTruth.tableRequired, truncated: finalTruth.truncated}, retry: !!retry}});
+      const chairSpec = (retry) => ({task:'chair', level: level, data:{title: title, body: body, fixes: fixes, useInfo: useInfo, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, buildInfo: buildInfo, buildChars: build ? build.length : 0, finalVerify: {ok: !!finalVerify.ok, parsed: finalVerify.parsed !== false, verdict: finalVerify.verdict, critical: finalVerify.critical || [], issues: finalVerify.issues || [], missingTables: finalVerify.missingTables || [], tableMissing: finalTruth.tableMissing, tableRequired: finalTruth.tableRequired, truncated: finalTruth.truncated, verifyRetry: finalVerify.retried || 0}, retry: !!retry}});
       const chairRes = await chatWithFallback('openai', 'gemini', null, chairSpec(false), 750, true, null, 45000);
       bump(chairRes);
       let chair = parseChair(chairRes && chairRes.ok ? chairRes.reply : '', agenda);
@@ -5052,7 +5077,7 @@
                      tableMissingTitles: finalAudit.missing.map(x => x.title), tableMatches: finalAudit.matches, brokenRows: finalAudit.brokenRows,
                      finalVerifyCritical: (finalVerify.critical || []).length, finalVerifyParsed: finalVerify.parsed !== false, finalVerifyVerdict: finalVerify.verdict || '',
                      finalVerifyRepaired: !!finalVerify.repaired, finalVerifyMissing: (finalVerify.missingTables || []).length, finalVerifyTableAudit: finalVerify.tableAudit || null,
-                     finalVerifyRepairRounds: finalVerify.repairRounds || 0, finalVerifyRepairMs: finalVerify.repairMs || 0,
+                     finalVerifyRepairRounds: finalVerify.repairRounds || 0, finalVerifyRepairMs: finalVerify.repairMs || 0, finalVerifyRetried: finalVerify.retried || 0,
                      finalVerifyPatchMode: finalVerify.patchMode || '', finalVerifyPatchApplied: finalVerify.patchApplied || 0, finalVerifyPatchUnmatched: finalVerify.patchUnmatched || 0, finalVerifyPatchTitles: finalVerify.patchTitles || [],
                      finalVerifyDedupHeadings: finalVerify.dedupHeadings || 0, finalVerifyDedupTables: finalVerify.dedupTables || 0, finalVerifyBrokenRowsFixed: finalVerify.brokenRowsFixed || 0,
                      repairWhy: (function(){ var w=[]; if(bannedHits.length) w.push('추상어 '+bannedHits.length); if(dups.length) w.push('중복 '+dups.length); if(drift.length) w.push('가격 '+drift.length); if(loose.length) w.push('근거없는 수치 '+loose.length); if(missing.length) w.push('빠진 항목 '+missing.join('/')); return w; })(),
@@ -5098,7 +5123,7 @@
       const part = mtg.participation || participation();
       const qAudit = tableAudit(body, agenda);
       const qLeft = qualityScan(body).length + dupScan(body).length + priceDrift(body).length + looseClaims(body).length + missingParts(body, kind, agenda, note).length
-        + ((qAudit.missing.length >= 2) ? 1 : 0) + ((fRes && fRes.truncated) ? 1 : 0) + ((finalVerify.critical || []).length ? 1 : 0) + (qAudit.brokenRows ? 1 : 0);
+        + ((qAudit.missing.length >= 2) ? 1 : 0) + ((fRes && fRes.truncated) ? 1 : 0) + ((finalVerify.critical || []).length ? 1 : 0) + ((finalVerify.parsed === false) ? 1 : 0) + (qAudit.brokenRows ? 1 : 0);
       livePhase.textContent = (qLeft ? '완성(보완 필요 ' + qLeft + '건) · ' : '완성 · ') + part.text;
       liveK.className = 'live-k done';
       const totalMs = Math.round(performance.now() - startedAt);
