@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.3 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.4 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,6 +883,8 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>chat-job 기본 경로 — 202 즉시 반환 + 짧은 간격 폴링·보완 컨텍스트 축소·표 순서 자동 재정렬·표 단위 기계 재검증(v3.7.4)</b> 
+          모든 호출을 <b>POST /api/chat-job(202 즉시 반환)·GET /api/chat-job?id= 짧은 간격(600ms) 폴링</b> 기본 경로로 바꿔, 탭 프리즈로 100초대 대기(16회전 5회 합 549초 = 전체의 44.7%)가 반복되던 문제를 없앴습니다. 표 1장 보완(repair) 호출은 그 표의 안건 스펙+최소 문맥만 실어 <b>보완 컨텍스트를 67.9% 축소</b>(r16 6호출 110,811토큰 → 약 75,186토큰 절감 추정)하고, 패치 삽입 후 <b>표 순서 자동 재정렬(reorderSpecTables)</b>로 <b>1→2→3→4→5→6</b> 순서를 강제하며, 패치 직후 <b>표 단위 기계 재검증(auditTableSpecs)</b>으로 미달 표만 1회 재보완합니다.<br>
           <b>Job + D1 폴링 회수 — 끊긴 호출은 재호출 없이 서버 완료 결과로 회수·최종 보완 표 1장씩 패치·부분 초안 최종단 금지(v3.7.3)</b> 
           모든 /api/chat 호출에 고유 <b>req_id</b> 를 붙여 서버 D1 <b>chat_jobs</b> 에 기록하고, 탭 프리즈·타임아웃으로 응답을 받지 못하면 <b>재호출(비용 2배) 전에 GET /api/chat-job?req_id=… 로 폴링(최대 45초·2초 간격)</b> 해 서버에서 완성된 응답을 <b>그대로 회수</b>합니다(15회전: 27.1초에 완성된 part2 4,848자 유실 → 회수). <b>최종 검증 보완 패치</b>는 누락·미달 표를 <b>한 번에 한 표씩</b> @@PATCH 로 고치고, 초안이 출력 상한에서 잘린 채 이어쓰기까지 실패하면(부분 초안) <b>최종 단계를 진행하지 않고 멈춥니다</b>.<br>
           <b>무로그 멈춤 근절 — Service Worker 경유 호출·chat_enter·끊김(canceled) 감사·표 행 깨짐 자동 보정·표 미달 히트(v3.7.2)</b> 
@@ -1690,6 +1692,102 @@
       if(bn[1] === '빠진 필수 표') return tableAudit(bodyNow, agendaNow).missing.some(x => String(x.num) === bn[2]);
       return tableIssueHits(bodyNow, agendaNow).some(t => t.indexOf('표 내용 미달: ' + bn[2] + ')') === 0);
     }catch(e){ return true; }
+  }
+  /* ══ v3.7.4 — 표 순서 자동 재정렬(reorderSpecTables) ══
+     r16: 패치로 3) PG 표가 4) 해외 표 뒤에 들어가 표 순서 위반 1건. 패치 삽입 뒤 번호가 붙은
+     필수 표 섹션을 안건의 표 순서(1→2→3→4→5→6)대로 제자리에 다시 꽂는다.
+     번호·제목으로 식별되는 표 섹션 블록만 재배치하고 표 밖 본문·다른 섹션은 건드리지 않는다. */
+  function _rstNorm(s){ return String(s || '').toLowerCase().replace(/[^0-9a-z가-힣]+/g, ''); }
+  function reorderSpecTables(body, agenda){
+    const text = String(body || '');
+    let reqs = [], eo = [];
+    try{ reqs = parseRequiredTables(agenda) || []; }catch(e){}
+    try{ eo = parseTableExpectedOrder(agenda) || []; }catch(e){}
+    const order = (eo && eo.length >= 2) ? eo.map(x => String(x.num)) : reqs.map(r => String(r.num));
+    if(!order || order.length < 2) return {text: text, moved: 0, before: [], after: []};
+    const lines = text.replace(/\r/g, '').split('\n');
+    const blocks = [];
+    for(let i = 0; i < lines.length; i++){
+      const m = lines[i].match(/^(#{1,4})\s*(\d{1,2})\s*[).．.]\s*(.+?)\s*$/);
+      if(!m) continue;
+      const lvl = m[1].length, num = String(parseInt(m[2], 10)), title = m[3];
+      if(order.indexOf(num) < 0) continue;
+      const rq = reqs.find(r => String(r.num) === num);
+      if(rq){
+        const a = _rstNorm(rq.title), b = _rstNorm(title);
+        if(!(b && (b === a || b.indexOf(a) >= 0 || a.indexOf(b) >= 0 || _secSim(a, b) >= 0.5))) continue;
+      } else if(!/표/.test(title)) continue;
+      let end = lines.length;
+      for(let j = i + 1; j < lines.length; j++){
+        const hm = lines[j].match(/^(#{1,6})\s+/);
+        if(hm && hm[1].length <= lvl){ end = j; break; }
+        if(/^#{1,4}\s*\d{1,2}\s*[).．.]\s*\S/.test(lines[j])){ end = j; break; }
+      }
+      blocks.push({num: num, start: i, end: end});
+    }
+    if(blocks.length < 2) return {text: text, moved: 0, before: blocks.map(b => b.num), after: blocks.map(b => b.num)};
+    const before = blocks.map(b => b.num);
+    const sorted = blocks.slice().sort((a, b) => order.indexOf(a.num) - order.indexOf(b.num));
+    const after = sorted.map(b => b.num);
+    if(before.join(',') === after.join(',')) return {text: text, moved: 0, before: before, after: after};
+    let out = [], pos = 0, moved = 0;
+    for(let k = 0; k < blocks.length; k++){
+      out = out.concat(lines.slice(pos, blocks[k].start));
+      const curT = lines.slice(blocks[k].start, blocks[k].end).join('\n').replace(/\s+$/, '');
+      const newT = lines.slice(sorted[k].start, sorted[k].end).join('\n');
+      if(curT !== newT.replace(/\s+$/, '')) moved++;
+      out = out.concat(newT.split('\n'));
+      pos = blocks[k].end;
+    }
+    out = out.concat(lines.slice(pos));
+    return {text: out.join('\n'), moved: moved, before: before, after: after};
+  }
+  /* ══ v3.7.4 — 표 단위 기계 재검증(auditTableSpecs) ══
+     표 하나(번호)의 존재·열 수·데이터 행 수·필수 키워드·열 배치·플레이스홀더·행 깨짐을 다시 검사한다.
+     num 없이 부르면 필수 표 전체의 검사 배열을 돌려준다. */
+  function auditTableSpecs(body, agenda, num){
+    const text = String(body || '');
+    const aud = tableAudit(text, agenda);
+    const reqs = (aud && aud.required) || [];
+    if(num == null || num === '') return reqs.map(r => auditTableSpecs(text, agenda, r.num));
+    const n = String(num);
+    const rq = reqs.find(r => String(r.num) === n) || null;
+    const title = rq ? rq.title : '';
+    const mt = (aud.matches || []).find(m => String(m.num) === n);
+    const present = !!mt;
+    const inc = (aud.incomplete_table || []).find(x => x && x.code === 'incomplete_table' && String(x.num) === n) || null;
+    const issues = inc ? (inc.issues || []).slice() : [];
+    if(!present) issues.unshift('표 누락 — 문서에 ' + n + ') ' + title + ' 표가 없다');
+    let cols = 0, rows = 0, dataRows = 0, brokenRows = 0, ph = 0, keywordsMissing = [];
+    let tb = null;
+    try{
+      const tables = extractMarkdownTables(text);
+      if(mt) tb = tables.find(t => (t.line + 1) === mt.line) || null;
+      if(!tb && title){
+        const k = _reqNorm(title);
+        tb = tables.find(t => { const h = _reqNorm(t.heading || ''); return h && (h.indexOf(k) >= 0 || k.indexOf(h) >= 0); }) || null;
+      }
+    }catch(e){}
+    if(tb){
+      cols = tb.cols || 0;
+      const rowLines = String(tb.text || '').split('\n').slice(2).filter(l => /^\s*\|/.test(l));
+      rows = rowLines.length;
+      dataRows = rowLines.filter(l => !/합계|총계|소계/.test(l)).length;
+      brokenRows = tb.broken || 0;
+      try{ ph = _tablePlaceholderCounts(tb.text, false).ph; }catch(e){}
+      let sp = null;
+      try{ sp = (parseTableSpecs(agenda) || []).find(x => String(x.num) === n) || null; }catch(e){}
+      if(sp && (sp.requiredKeywords || []).length){
+        const hay = _kwNorm(String(tb.text || '') + '\n' + text);
+        keywordsMissing = sp.requiredKeywords.filter(k => hay.indexOf(_kwNorm(k)) < 0);
+      }
+    }
+    if(brokenRows > 0 && !issues.some(s => /깨짐/.test(s))) issues.push('표 행 깨짐 ' + brokenRows + '행');
+    return {num: n, title: title, present: present, ok: present && issues.length === 0, issues: issues.slice(0, 8),
+      cols: cols, rows: rows, dataRows: dataRows, brokenRows: brokenRows, placeholders: ph, keywordsMissing: keywordsMissing,
+      hit: !present
+        ? ('빠진 필수 표: ' + n + ') ' + title + ' — 문서에 없다. @@PATCH 새 섹션 "## ' + n + ') ' + title + '" 로 이 표 전체(머리행·구분행·모든 데이터 행)를 만들어 추가하라')
+        : ('표 내용 미달: ' + n + ') ' + title + ' — ' + issues.join(' · ') + '. @@PATCH 새 섹션 "## ' + n + ') ' + title + '" 로 이 표 전체(머리행·구분행·모든 데이터 행)를 안건의 확정 수치·필수 키워드·최소 행 수 그대로 다시 써라')};
   }
   function tableIssueHits(bodyNow, agenda){
     const out = [];
@@ -4045,9 +4143,10 @@
      15회전: 서버는 part2 응답을 27.1초에 정상 완성(4,848자)했지만 탭 프리즈로 15.2초에 끊긴 요청의 응답은
      페이지에 닿지 못해 유실됐다 → 이어쓰기 0자 · 표 1/6 · 치명 3건. 재호출(비용 2배!) 전에 서버 chat_jobs 에
      남은 같은 req_id 결과를 GET /api/chat-job?req_id=… 로 폴링해 그대로 회수한다(LLM 재호출 0회). */
-  const JOB_POLL_MAX_MS = 45000;
-  const JOB_POLL_INTERVAL_MS = 2000;
-  const _jobPollStats = {recovered: 0, chars: 0, polls: 0, errors: 0};
+  const JOB_POLL_MAX_MS = 60000;     /* v3.7.4 — 비동기 Job 기본 경로: 서버 deadline 38초 + 여유 */
+  const JOB_POLL_INTERVAL_MS = 600;  /* v3.7.4 — 기본 경로 짧은 간격 폴링 */
+  const JOB_ASYNC_DEFAULT = true;    /* v3.7.4 — POST /api/chat-job(202) → GET /api/chat-job?id= 폴링 기본 경로 */
+  const _jobPollStats = {recovered: 0, chars: 0, polls: 0, errors: 0, asyncJobs: 0, asyncChars: 0};
   let _reqSeq = 0;
   function newReqId(){
     try{
@@ -4059,7 +4158,7 @@
     return 'rq' + Date.now().toString(36) + '_' + (++_reqSeq).toString(36) + Math.random().toString(36).slice(2, 8);
   }
   async function fetchChatJob(reqId){
-    const r = await apiFetch('/api/chat-job?req_id=' + encodeURIComponent(reqId), {method:'GET'});
+    const r = await apiFetch('/api/chat-job?id=' + encodeURIComponent(reqId), {method:'GET'});
     if(r.status === 404) return {status: 'not_found'};
     if(r.status === 400 || r.status === 401 || r.status === 429) return {status: 'http_' + r.status};
     if(!r.ok) return {status: 'http_' + r.status};
@@ -4094,6 +4193,40 @@
       await sleepMs(Math.min(2500, Math.max(300, Number((j && j.poll_after_ms) || JOB_POLL_INTERVAL_MS))));
     }
     return null;
+  }
+
+
+  /* ══ v3.7.4 — 비동기 Job 기본 경로 대기(짧은 간격 폴링) ══
+     POST /api/chat-job 이 202 {job_id} 를 즉시 돌려주면 GET /api/chat-job?id= 를 600ms 간격으로 폴링한다.
+     탭이 얼어 중간 폴링이 끊겨도 다음 폴링이 같은 job_id 로 이어받는다 — LLM 재호출 0회. */
+  async function waitChatJob(jobId, maxMs){
+    if(!jobId) return null;
+    const t0 = Date.now();
+    const limit = Math.max(1500, Math.min(Number(maxMs) || JOB_POLL_MAX_MS, 75000));
+    let tries = 0;
+    while(Date.now() - t0 < limit){
+      tries++;
+      try{ _jobPollStats.polls++; }catch(e){}
+      let j = null;
+      try{ j = await fetchChatJob(jobId); }catch(e){ j = {status: 'network'}; }
+      if(j && j.status === 'done'){
+        const resp = (j.response && typeof j.response === 'object') ? j.response : null;
+        if(resp) return {kind: resp.ok ? 'ok' : 'error', res: Object.assign({}, resp, {jobId: jobId, jobPolls: tries, jobElapsedMs: j.elapsed_ms || 0, jobAsync: true}), polls: tries};
+        return {kind: 'gone', res: null};
+      }
+      if(j && j.status === 'error'){
+        const resp = (j.response && typeof j.response === 'object') ? j.response : {ok: false, code: j.error_code || 'job_error'};
+        try{ _jobPollStats.errors++; }catch(e){}
+        return {kind: 'error', res: Object.assign({}, resp, {ok: false, jobId: jobId, jobError: true, serverChain: true, jobPolls: tries, jobAsync: true, attempts: (resp.attempts == null ? 1 : resp.attempts)}), polls: tries};
+      }
+      if(j && (j.status === 'not_found' || j.status === 'http_401' || j.status === 'http_429' || j.status === 'http_400')){
+        /* POST 응답이 끊긴 직후 조회하면 서버 chat_jobs 등록 직전일 수 있다 — 2.5초까지는 재조회 */
+        if(j.status === 'not_found' && (Date.now() - t0) < 2500){ await sleepMs(JOB_POLL_INTERVAL_MS); continue; }
+        return {kind: 'gone', res: null};
+      }
+      await sleepMs(Math.min(JOB_POLL_INTERVAL_MS, Math.max(300, Number((j && j.poll_after_ms) || JOB_POLL_INTERVAL_MS))));
+    }
+    return {kind: 'timeout', res: null};
   }
 
   /* ─ 한 번의 호출 — 실패 코드를 돌려준다 ─ */
@@ -4139,35 +4272,86 @@
       if(ctxNote) payload.note = ctxNote;
       if(images && images.length && (provider === 'openai' || provider === 'gemini' || provider === 'claude')) payload.images = images;
       let j = null;
-      if(useSW){
-        /* v3.7.2 — SW 경유: 페이지가 프리즈돼도 요청·타이머가 살아남는다 */
-        const hdrs = {'Content-Type':'application/json'};
-        if(jarvisPin) hdrs['x-jarvis-pin'] = jarvisPin;
-        if(jarvisUid) hdrs['x-jarvis-uid'] = jarvisUid;
-        viaSW = true;
-        const swr = await swChatFetch(API_BASE + '/api/chat', hdrs, JSON.stringify(payload), abortLimit);
-        if(swr.status === 401) lockApp('PIN이 맞지 않습니다. 다시 넣어 주세요.');
-        else if(swr.status === 429) lockApp('PIN을 여러 번 틀렸습니다. 10분 뒤 다시 시도해 주세요.');
-        try{ j = JSON.parse(swr.text); }catch(e){ j = null; }
-      } else {
-        const r = await apiFetch('/api/chat', {
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body: JSON.stringify(payload),
-          signal: abortSig
-        });
-        j = await r.json().catch(() => null);
+      /* ══ v3.7.4 — 기본 경로: 비동기 Job (POST /api/chat-job → 202 즉시 반환 → GET /api/chat-job?id= 짧은 간격 폴링) ══
+         r16: 동기 /api/chat 기본 경로는 탭 프리즈 시 100초대 대기(5회 합 549초 = 전체의 44.7%)를 만들었다.
+         이제 작업을 서버에 먼저 던지고(202 즉시) 클라는 결과만 짧은 간격(600ms)으로 받는다.
+         탭이 얼어도 202·작업은 서버에 있으므로 재호출(비용 2배)은 없다. 구 Worker(404·405·501)는 기존 동기 경로로 폴백. */
+      let legacySync = !JOB_ASYNC_DEFAULT;
+      let jobId = null;
+      if(JOB_ASYNC_DEFAULT){
+        let post = null;
+        try{
+          const r = await apiFetch('/api/chat-job', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify(payload),
+            signal: abortSig
+          });
+          const pj = await r.json().catch(() => null);
+          post = {status: r.status, json: pj};
+        }catch(e){
+          /* POST 응답을 못 받은 경우(끊김·네트워크): 서버에 도착했을 수 있어 같은 req_id 로 조회한다 */
+          post = {status: 0, json: null, err: e};
+        }
+        if(post.status === 404 || post.status === 405 || post.status === 501){
+          legacySync = true;   /* 구 Worker(v3.7.2 이하) — 기존 동기 /api/chat 로 폴백 */
+        } else if(post.json && post.json.status === 'running' && post.json.job_id){
+          jobId = post.json.job_id;
+        } else if(post.json){
+          if(post.status === 200 && post.json.response && typeof post.json.response === 'object'){
+            j = post.json.response;   /* 같은 req_id 완료 결과 replay(LLM 0) */
+          } else {
+            j = post.json;            /* 4xx 오류 JSON */
+          }
+        } else if(post.status === 0){
+          jobId = reqId;       /* POST 중 끊김 → 서버에 같은 req_id job 이 있으면 회수 */
+        }
+        if(jobId){
+          try{ wd.dispose(); }catch(e){}   /* 비동기 Job 대기는 폴링 예산(JOB_POLL_MAX_MS)이 지킨다 */
+          const wj = await waitChatJob(jobId, JOB_POLL_MAX_MS);
+          if(wj && wj.kind === 'ok'){
+            j = wj.res;
+            try{ _jobPollStats.asyncJobs = (_jobPollStats.asyncJobs || 0) + 1; if(j && j.reply) _jobPollStats.asyncChars = (_jobPollStats.asyncChars || 0) + j.reply.length; }catch(e){}
+          } else if(wj && wj.kind === 'error'){
+            j = wj.res;
+            try{ logClientFail('chat_' + String(j.code || 'job_error'), {provider: provider, task: (messages && messages.task) || '', code: String(j.code || 'job_error'), elapsed_ms: Date.now() - tStart, deadline_ms: reqMs, phase: 'job_async_error'}); }catch(e){}
+          } else {
+            j = null;
+            try{ logClientFail('chat_timeout', {provider: provider, task: (messages && messages.task) || '', code: 'job_poll_timeout', elapsed_ms: Date.now() - tStart, deadline_ms: reqMs, phase: 'job_async_poll_timeout'}); }catch(e){}
+          }
+        }
       }
-      /* v3.7.3 — 같은 req_id 가 이미 실행 중(202 dedup)이면 그 job 완료를 폴링해 회수한다 */
-      if(j && j.status === 'running' && j.job_id){
-        const recRun = await recoverChatJob(reqId, JOB_POLL_MAX_MS);
-        if(recRun && recRun.kind === 'ok'){
-          j = recRun.res;
-          try{ logClientFail('chat_job_recovered', {provider: provider, task: (messages && messages.task) || '', code: 'job_recovered', elapsed_ms: Date.now() - tStart, deadline_ms: reqMs, phase: 'polls' + (j.jobPolls || 1)}); }catch(e){}
-        } else if(recRun && recRun.kind === 'error'){
-          j = recRun.res;
+      if(legacySync){
+        if(useSW){
+          /* v3.7.2 — SW 경유: 페이지가 프리즈돼도 요청·타이머가 살아남는다 */
+          const hdrs = {'Content-Type':'application/json'};
+          if(jarvisPin) hdrs['x-jarvis-pin'] = jarvisPin;
+          if(jarvisUid) hdrs['x-jarvis-uid'] = jarvisUid;
+          viaSW = true;
+          const swr = await swChatFetch(API_BASE + '/api/chat', hdrs, JSON.stringify(payload), abortLimit);
+          if(swr.status === 401) lockApp('PIN이 맞지 않습니다. 다시 넣어 주세요.');
+          else if(swr.status === 429) lockApp('PIN을 여러 번 틀렸습니다. 10분 뒤 다시 시도해 주세요.');
+          try{ j = JSON.parse(swr.text); }catch(e){ j = null; }
         } else {
-          j = null;
+          const r = await apiFetch('/api/chat', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify(payload),
+            signal: abortSig
+          });
+          j = await r.json().catch(() => null);
+        }
+        /* v3.7.3 — 같은 req_id 가 이미 실행 중(202 dedup)이면 그 job 완료를 폴링해 회수한다 */
+        if(j && j.status === 'running' && j.job_id){
+          const recRun = await recoverChatJob(reqId, JOB_POLL_MAX_MS);
+          if(recRun && recRun.kind === 'ok'){
+            j = recRun.res;
+            try{ logClientFail('chat_job_recovered', {provider: provider, task: (messages && messages.task) || '', code: 'job_recovered', elapsed_ms: Date.now() - tStart, deadline_ms: reqMs, phase: 'polls' + (j.jobPolls || 1)}); }catch(e){}
+          } else if(recRun && recRun.kind === 'error'){
+            j = recRun.res;
+          } else {
+            j = null;
+          }
         }
       }
       if(!j){
@@ -6444,7 +6628,14 @@ function sanitizeSourceSection(body, agenda){
       }
 
       /* ══ v3.6.0 · 4단계 최종본 클로드 재검증 — 누락 표·수치 불일치·잘림을 최종본에서 다시 잡는다 ══ */
+      /* ══ v3.7.4 — 최종 검증 전 표 순서 자동 재정렬(조립·패치로 어긋난 순서를 1→2→…→6 으로) ══ */
+      let tableReorderPre = null;
+      try{
+        const _ro0 = reorderSpecTables(body, agenda);
+        if(_ro0 && _ro0.moved){ body = _ro0.text; tableReorderPre = {moved: _ro0.moved, before: _ro0.before, after: _ro0.after}; }
+      }catch(e){}
       let finalVerify = {ok:false, parsed:false, verdict:'', critical:[], issues:[], missingTables:[], ms:0, repaired:false, calls:0, repairRounds:0, repairMs:0, retried:0};
+      if(tableReorderPre){ finalVerify.tableReordered = (finalVerify.tableReordered || 0) + tableReorderPre.moved; finalVerify.tableOrderFixed = tableReorderPre.before.join('→') + ' ⇒ ' + tableReorderPre.after.join('→'); }
       const parseFinalVerify = (raw) => {
         const j = jsonFrom(raw);
         const parsed = !!(j && typeof j === 'object');
@@ -6523,8 +6714,12 @@ function sanitizeSourceSection(body, agenda){
               if(batch.length === 1 && /^(빠진 필수 표|표 내용 미달):/.test(batch[0]) && !tableHitStillOpen(batch[0], body, agenda)) continue;
               const isSingleTable = batch.length === 1 && /^(빠진 필수 표|표 내용 미달):/.test(batch[0]);
               const batchTok = isSingleTable ? Math.max(docMaxTokens(kind, 'repair', agenda), 5200) : docMaxTokens(kind, 'repair', agenda);
+              /* v3.7.4 — 단일 표 보완은 compact: 서버가 그 표 스펙+최소 문맥만 넣어 프롬프트를 조립한다(research·fact 미전송) */
+              const vqData = isSingleTable
+                ? {title: title, body: body, hits: batch, finalRepair: true, compactRepair: true}
+                : {title: title, body: body, hits: batch, research: research, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, finalRepair: true};
               let vq = await chatWithFallback('openai', 'gemini', null,
-                {task:'repair', data:{title: title, body: body, hits: batch, research: research, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, finalRepair: true}},
+                {task:'repair', data: vqData},
                 batchTok, false, null, FINAL_REPAIR_MS);
               vq = await continueDocIfCut(vq, FINAL_REPAIR_MS);
               finalVerify.repairCalls = (finalVerify.repairCalls || 0) + 1;
@@ -6568,6 +6763,55 @@ function sanitizeSourceSection(body, agenda){
                 }
                 if(applied){
                   roundApplied++; lastApplied = applied;
+                  /* ══ v3.7.4 — 패치 삽입 후 표 순서 자동 재정렬(1→2→3→4→5→6) ══ */
+                  try{
+                    const ro = reorderSpecTables(body, agenda);
+                    if(ro && ro.moved){
+                      body = ro.text;
+                      finalVerify.tableReordered = (finalVerify.tableReordered || 0) + ro.moved;
+                      finalVerify.tableOrderFixed = ro.before.join('→') + ' ⇒ ' + ro.after.join('→');
+                    }
+                  }catch(e){}
+                  /* ══ v3.7.4 — 표 단위 기계 재검증(auditTableSpecs) → 미달이면 그 표만 1회 재보완 ══ */
+                  if(isSingleTable){
+                    const tn = (String(batch[0]).match(/^(?:빠진 필수 표|표 내용 미달):\s*(\d{1,2})\s*[).．.]/) || [])[1];
+                    if(tn){
+                      let ta = auditTableSpecs(body, agenda, tn);
+                      finalVerify.tableReaudits = (finalVerify.tableReaudits || 0) + 1;
+                      if(!ta.ok){
+                        setSay(vRow, '표 ' + tn + ') 기계 재검증 미달(' + String((ta.issues || [])[0] || '').slice(0, 44) + ') → 이 표만 한 번 더 고칩니다', 'err');
+                        let rq2 = await chatWithFallback('openai', 'gemini', null,
+                          {task:'repair', data:{title: title, body: body, hits: [ta.hit], finalRepair: true, compactRepair: true}},
+                          batchTok, false, null, FINAL_REPAIR_MS);
+                        rq2 = await continueDocIfCut(rq2, FINAL_REPAIR_MS);
+                        finalVerify.tableResupplement = (finalVerify.tableResupplement || 0) + 1;
+                        finalVerify.repairCalls = (finalVerify.repairCalls || 0) + 1;
+                        if(rq2 && rq2.ok && rq2.reply){
+                          bump(rq2);
+                          const vp2 = parseSectionPatches(rq2.reply);
+                          if(vp2.blocks.length){
+                            const ap2 = applySectionPatches(body, vp2.blocks, agenda);
+                            if(ap2.applied.length && ap2.body && ap2.body.length >= body.length * 0.6){
+                              const dg2 = dedupSections(ap2.body, agenda);
+                              const rbf2 = repairBrokenTables(dg2.text);
+                              body = fixBrokenTableRows(rbf2.text).text;
+                              finalVerify.patchApplied = (finalVerify.patchApplied || 0) + ap2.applied.length;
+                              finalVerify.patchTitles = (finalVerify.patchTitles || []).concat(ap2.applied).slice(0, 8);
+                              try{
+                                const ro2 = reorderSpecTables(body, agenda);
+                                if(ro2 && ro2.moved){ body = ro2.text; finalVerify.tableReordered = (finalVerify.tableReordered || 0) + ro2.moved; }
+                              }catch(e){}
+                            }
+                          }
+                        }
+                        ta = auditTableSpecs(body, agenda, tn);
+                        finalVerify.tableResupplementOk = !!ta.ok;
+                        setSay(vRow, '표 ' + tn + ') 1회 재보완 ' + (ta.ok ? '완료 — 기계 재검증 통과' : '뒤에도 미달(' + String((ta.issues || [])[0] || '').slice(0, 40) + ')'), ta.ok ? '' : 'err');
+                      }
+                      finalVerify.tableReaudit = finalVerify.tableReaudit || {};
+                      finalVerify.tableReaudit[tn] = {ok: !!ta.ok, present: !!ta.present, issues: (ta.issues || []).slice(0, 4)};
+                    }
+                  }
                   setSay(vRow, (applied.mode === 'surgical'
                     ? ('섹션 교체 패치 ' + applied.count + '개 반영(' + (finalVerify.patchTitles || []).slice(0, 2).join(' / ') + (applied.unmatched ? ' · 미일치 ' + applied.unmatched : '') + ')')
                     : '전체 재작성 반영(중복 제거)')
@@ -6613,6 +6857,7 @@ function sanitizeSourceSection(body, agenda){
         finalVerify.ms = Math.round(performance.now() - tv);
         const finalAuditNow = tableAudit(body, agenda);
         finalVerify.tableAudit = {required: finalAuditNow.required.length, present: finalAuditNow.present.length, missing: finalAuditNow.missing.map(x => x.title), missingNums: finalAuditNow.missing.map(x => x.num), brokenRows: finalAuditNow.brokenRows, incomplete: (finalAuditNow.incomplete_table || []).length, order: (finalAuditNow.tableOrderIssues || []).length};
+        try{ finalVerify.tableAuditSpecs = auditTableSpecs(body, agenda); }catch(e){}
         finalVerify.missingRecovered = (finalVerify.missingTablesBefore || []).length - finalAuditNow.missing.length;
         const vSpecAudit = tableSpecAudit(body, agenda);
         finalVerify.specIssues = vSpecAudit.issues;
@@ -6907,7 +7152,10 @@ function sanitizeSourceSection(body, agenda){
                      draftSplit: !!(dRes && dRes.draftSplit), draftSplitParts: (dRes && dRes.splitParts) || 0, draftSplitChars: (dRes && dRes.splitChars) || null, draftSplitPart2Failed: (dRes && dRes.splitPart2Failed) || '',
                      draftPartialRecovered: !!(dRes && dRes.draftPartialRecovered),
                      verifyRepairCalls: finalVerify.repairCalls || 0, verifyRepairBatches: finalVerify.repairBatches || 0,
-                     jobRecovered: _jobPollStats.recovered, jobRecoveredChars: _jobPollStats.chars, jobPollCount: _jobPollStats.polls, jobPollErrors: _jobPollStats.errors};
+                     jobRecovered: _jobPollStats.recovered, jobRecoveredChars: _jobPollStats.chars, jobPollCount: _jobPollStats.polls, jobPollErrors: _jobPollStats.errors,
+                     jobAsync: _jobPollStats.asyncJobs || 0, jobAsyncChars: _jobPollStats.asyncChars || 0, jobAsyncDefault: JOB_ASYNC_DEFAULT,
+                     tableReaudits: finalVerify.tableReaudits || 0, tableResupplement: finalVerify.tableResupplement || 0, tableResupplementOk: !!finalVerify.tableResupplementOk,
+                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null};
       if(_jobPollStats.recovered) mtg.lines.push({role:'artifact', round:'Job 회수', text:'· 끊긴 호출 ' + _jobPollStats.recovered + '건을 서버 완료 결과로 회수(' + _jobPollStats.chars + '자 · LLM 재호출 0회 · 폴링 ' + _jobPollStats.polls + '회)', engine:'시스템'});
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
