@@ -2,7 +2,7 @@
   "_comment": "월간 인기 메뉴 데이터. 매일 아침 이지나인(OKPOS) 집계 후 이 파일의 year/month/items/texts만 바꿔 커밋·푸시하면 사이트에 바로 반영됩니다. items.count는 그 달 누적 판매 수, items.rank는 1~5. updated는 집계일(YYYY-MM-DD). texts는 월·타이틀·부제·배지·단위의 4개 언어 문구.",
   "year": 2026,
   "month": 12,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "items": [
     {
       "rank": 1,
@@ -12,17 +12,17 @@
     {
       "rank": 2,
       "menu": "dual-sampler",
-      "count": 57
+      "count": 58
     },
     {
       "rank": 3,
       "menu": "aglio-e-olio-linguine",
-      "count": 36
+      "count": 40
     },
     {
       "rank": 4,
       "menu": "pollock-roe-garlic-linguine",
-      "count": 27
+      "count": 28
     },
     {
       "rank": 5,
