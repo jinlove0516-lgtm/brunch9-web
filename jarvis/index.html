@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.4 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.5 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -882,6 +882,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>4단계 무응답·무감사 공백 근본 패치(v3.6.5)</b> 4단계 최종 조립을 <b>거대 문서 1회 재생성(115초) 대신 검수·교차검증 지적을 섹션 교체 패치(@@PATCH)로 초안 위에 제자리 반영</b>하는 기본 경로로 바꾸고, 실패하면 전체 final 호출(안전 예산 65초) → 2단계 초안 폴백 순서로 내려갑니다. 단일 호출 예산을 <b>안전 벽시계 상한(서버 75초)</b> 안으로 자르고, 응답 없이 끝난 실패는 <b>전체 예산 3중 재시도 대신 짧은 재시도 1회</b>만 합니다. 대형 문서 호출은 서버가 <b>수신 즉시 chat_start 감사 행</b>을 남기고, 브라우저가 끊은 실패는 <b>/api/clientlog(kind:client)</b>로 기록해 무응답 구간을 사후 추적할 수 있습니다.<br>
           <b>최종 조립 폴백 표 복구·타임아웃 동기화·표 항목 가드(v3.6.4)</b> 4단계 최종 조립이 무응답으로 끝나 2단계 초안으로 폴백할 때, 초안을 그대로 결과물로 올리지 않고 <b>tableAudit 으로 누락된 필수 표를 감지해 그 섹션만 @@PATCH 로 강제 재생성</b>(최대 2회)해 병합합니다. 4단계 대형 호출은 <b>최종 조립 115초·보완 110초</b>로 서버 예산(TASK_BUDGET_MS)과 클라이언트 중단 타이머(+5초)를 맞춥니다. 안건이 정한 표의 <b>행 수·항목(예: 0순위 보안 조건 표 12항목)</b>을 넘기거나 임의 항목(20항목 등)을 지어내면 프롬프트·최종 검증·품질 검사에서 경고하고 재작성합니다.<br>
           <b>최종 검증 응답 잘림 수정·정직 표기(v3.6.3)</b> 4단계 클로드 최종 재검증(<b>verify_final</b>) 응답이 JSON 으로 끝나지 않고 잘리면 Claude 엔진이 응답을 이어서 판단하지 못했습니다. 이제 verify_final 은 <b>출력 토큰 상한을 최소 2,600</b>(기본 1,400→2,600·재시도 3,200)으로 올리고, 프롬프트가 <b>간결 JSON 스키마(치명 3개·문자 60자·전체 800자 이내·한 줄로 닫기)</b>를 강제합니다. 응답이 <b>잘렸거나(finish_reason=length) JSON 파싱에 실패</b>하면 서버·클라이언트가 <b>자동으로 1회 재시도</b>합니다. 그래도 판정이 성립하지 않으면 화면에 "미해결 치명 0건"으로 표시하지 않고 <b>"판정 불가 (응답 불완전)"</b>으로 정직하게 적고, 품질 검사는 <b>보완 필요</b>를 유지하며 의장의 가짜 완료 마감도 막습니다.<br>
           <b>최종본 보완 재작성 → 섹션 교체 패치·중복 제거 가드(v3.6.2)</b> 4단계 클로드 최종 재검증이 치명을 잡았을 때 닷츠가 <b>문서 전체를 다시 쓰지 않고 지적된 섹션만 @@PATCH 블록으로 교체</b>합니다. v3.6.1에서는 전체 재작성 응답이 기존 본문 뒤에 표 묶음을 덧붙여 제목·표가 두 벌(28,648자)이 됐는데, 이제 고칠 섹션만 받아 제자리에서 바꾸고, 전체 재작성 응답이 오더라도 <b>중복 제목·중복 표 제거 가드</b>가 한 벌만 남깁니다. 패치 결과에서 깨진 표 행은 자동 복원하고, 곧바로 클로드 2차 재검증으로 치명 해소를 확인합니다. 서버는 최종 보완 재작성 요청에 <b>문서 섹션 목록과 안건 확정값</b>을 함께 넣어 개수·수치를 다시 세어 맞추게 합니다.<br>
@@ -1748,6 +1749,40 @@
   }
 
 
+
+  /* ══ v3.6.5 — 4단계 '섹션별 최종 조립' 헬퍼 ══
+     거대 문서를 통째로 다시 쓰지 않고, 검수·교차검증 지적을 @@PATCH 섹션 교체 블록으로 받아 초안 위에 제자리 반영한다.
+     실패(no_hits·무응답·no_patch·미반영·표 악화)하면 ok:false 를 돌려주고, 호출부가 전체 final → 초안 폴백으로 내려간다. */
+  async function finalSurgicalAssemble(opts){
+    const agenda = (opts && opts.agenda) || '';
+    const kind = (opts && opts.kind) || 'price';
+    const research = (opts && opts.research) || '';
+    const fact = (opts && opts.fact) || {ok:false};
+    const merged = String((opts && opts.merged) || '');
+    const hits = Array.isArray(opts && opts.hits) ? opts.hits.slice(0, 14) : [];
+    const out = {body: '', applied: 0, unmatched: 0, replyChars: 0, ok: false, code: '', ms: 0, hits: hits.length, res: null};
+    if(!hits.length || !merged){ out.code = 'no_hits'; return out; }
+    const tS = performance.now();
+    let res = await chatOnce('openai', {task:'repair', data:{title: (splitTitle(merged, agenda).title || String(agenda || '').slice(0, 40)), body: merged, hits: hits, research: research, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, finalRepair: true, finalPatch: true}}, docMaxTokens(kind, 'repair', agenda), false, null, DOC_FINAL_PATCH_MS);
+    out.ms = Math.round(performance.now() - tS);
+    out.res = res || null;
+    if(!res || !res.ok || !res.reply){ out.code = (res && res.code) || 'error'; return out; }
+    out.replyChars = String(res.reply || '').length;
+    const pv = parseSectionPatches(res.reply);
+    if(!pv.blocks.length){ out.code = 'no_patch'; return out; }
+    const ap = applySectionPatches(merged, pv.blocks, agenda);
+    out.applied = ap.applied.length; out.unmatched = ap.unmatched.length;
+    if(!out.applied || !ap.body || ap.body.length < merged.length * 0.6){ out.code = 'unapplied'; return out; }
+    const dg = dedupSections(ap.body, agenda);
+    const rbf = repairBrokenTables(dg.text);
+    const cand = rbf.text;
+    const taAfter = tableAudit(cand, agenda), taBefore = tableAudit(merged, agenda);
+    if(taAfter.missing.length > taBefore.missing.length){ out.code = 'table_worse'; return out; }
+    out.body = cleanDoc(cand);
+    out.ok = !!out.body;
+    if(!out.ok) out.code = 'empty';
+    return out;
+  }
 
   /* ══ v3.6.4 — 최종 조립 무응답 폴백 시 필수 표 복구 가드(헬퍼) ══
      4단계 최종 조립이 실패해 2단계 초안이 결과물이 될 때 초안을 그대로 올리지 않는다.
@@ -3273,8 +3308,27 @@
     }catch(e){ return null; }
   }
 
+  /* ══ v3.6.5 — 클라이언트 감사 로그 ══
+     서버는 요청이 도중에 끊기면 자기 catch(감사 행)에 도달하지 못해 jarvis_audit·jarvis_attempts 에 0행이 남는다.
+     브라우저에서 응답 없이 끝난 호출(timeout·network·bad_response)을 /api/clientlog(kind:'client')로 보내
+     서버 수신 행(chat_start)과 짝을 맞춰 무응답의 위치를 특정할 수 있게 한다. 실패해도 회의를 막지 않는다(best-effort). */
+  function logClientFail(event, info){
+    try{
+      const o = info || {};
+      const payload = {event: String(event || 'chat_fail').slice(0, 32), provider: o.provider || '', task: o.task || '',
+        code: o.code || '', elapsed_ms: Math.max(0, Math.round(Number(o.elapsed_ms) || 0)),
+        deadline_ms: Math.round(Number(o.deadline_ms) || 0), chars: (ctxAgenda ? ctxAgenda.length : 0), phase: o.phase || ''};
+      const h = {'Content-Type': 'application/json'};
+      if(jarvisPin) h['x-jarvis-pin'] = jarvisPin;
+      if(jarvisUid) h['x-jarvis-uid'] = jarvisUid;
+      /* keepalive — 탭이 얼거나 닫혀도 전송이 살아남게 */
+      fetch(API_BASE + '/api/clientlog', {method:'POST', headers: h, body: JSON.stringify(payload), keepalive: true}).catch(function(){});
+    }catch(e){}
+  }
+
   /* ─ 한 번의 호출 — 실패 코드를 돌려준다 ─ */
   async function chatOnce(provider, messages, maxTokens, json, images, timeoutMs, modelOverride){
+    const tStart = Date.now();
     const model = modelOverride || (provider === 'gemini' ? ENGINES.gemini.model
       : provider === 'meta' ? ENGINES.meta.model
       : provider === 'ms' ? ENGINES.ms.model
@@ -3305,8 +3359,12 @@
         body: JSON.stringify(payload),
         signal: ctl.signal
       });
-      const j = await r.json().catch(() => ({ok:false, code:'bad_response'}));
-      if(!j) return {ok:false, code:'bad_response', provider};
+      const j = await r.json().catch(() => null);
+      if(!j){
+        /* v3.6.5 — 응답이 JSON 이 아니면(예: Cloudflare 524 HTML) 서버 감사가 없는 실패다 — 클라이언트 감사에 남긴다 */
+        logClientFail('chat_bad_response', {provider: provider, task: (messages && messages.task) || '', code: 'bad_response', elapsed_ms: Date.now() - tStart, deadline_ms: timeoutMs || 45000});
+        return {ok:false, code:'bad_response', provider, noServer:true, clientFail:true};
+      }
       if(j.blocked){
         const err = new Error(j.message || '이 안건은 진행할 수 없습니다.');
         err.policyBlocked = true; err.reason = j.reason || '';
@@ -3323,7 +3381,10 @@
       return j;
     }catch(e){
       if(e && e.policyBlocked) throw e;   /* 정책 차단은 재시도·다른 엔진 대체 없이 즉시 멈춘다 */
-      return {ok:false, code: (e && e.name === 'AbortError') ? 'timeout' : 'network', provider};
+      const code = (e && e.name === 'AbortError') ? 'timeout' : 'network';
+      /* v3.6.5 — 서버 응답 없이 끝난 실패를 클라이언트 감사에 남기고, noServer 표식을 달아 전체 예산 3중 재시도를 막는다 */
+      logClientFail('chat_' + code, {provider: provider, task: (messages && messages.task) || '', code: code, elapsed_ms: Date.now() - tStart, deadline_ms: timeoutMs || 45000});
+      return {ok:false, code: code, provider, noServer: true, clientFail: true};
     }finally{
       clearTimeout(to);
     }
@@ -3373,6 +3434,21 @@
       }
       return first;
     }
+    /* ══ v3.6.5 — 서버 응답조차 없이 끝난 실패(noServer)는 구버전 Worker 오인 재시도를 금지 ══
+       종전에는 같은 전체 예산으로 다시 걸어 115초×3=360초(관제 305초) 무감사 공백이 됐다.
+       짧은 예산(CHAT_SHORT_RETRY_MS)으로 딱 한 번만 다시 걸고 실패하면 그대로 돌려준다. */
+    if(first && first.noServer){
+      if(!canRetry(first.code)) return first;
+      const shortT = Math.min(t, CHAT_SHORT_RETRY_MS);
+      if(shortT < 5000) return first;
+      const again = await chatOnce(provider, messages, maxTokens, json, images, shortT, modelOverride);
+      if(again){
+        again.retried = true; again.shortRetry = true;
+        if(!again.firstCode) again.firstCode = first.code || '';
+        if(!again.ok && !again.code) again.code = first.code;
+      }
+      return again || first;
+    }
     /* 구버전 Worker(롤링 기간) 안전망 — 기존 재시도 */
     if(!canRetry(first && first.code)) return first;
     let mo = modelOverride;
@@ -3395,6 +3471,8 @@
     const res = await chat(primary, messages, maxTokens, json, images, timeoutMs);
     if((res && res.ok) || !fallback) return res;
     if(res && (res.serverChain || typeof res.attempts === 'number')) return res;
+    /* v3.6.5 — 서버에 닿지도 못한 실패(noServer)는 다른 공급자로 같은 전체 예산을 또 쓰지 않는다 */
+    if(res && res.noServer) return res;
     const alt = await chatOnce(fallback, messages, maxTokens, json, null, timeoutMs || 45000, fbModel);
     if(alt && alt.ok){
       alt.fallbackFrom = primary;
@@ -3413,13 +3491,18 @@
     const req = (typeof parseRequiredTables === 'function') ? parseRequiredTables(t).length : 0;
     return kind === 'price' || req >= 1 || /\[필수\s*표|비교표|가격표|매트릭스|배분표/.test(t);
   }
-  /* ══ v3.6.4 — 4단계 대형 문서 호출 타임아웃 동기화 ══
-     서버 TASK_BUDGET_MS(worker)와 같은 값으로 맞추고, 클라이언트 중단 타이머는 chatOnce 가 +5초 뒤에 끊는다.
-     원격 브라우저 스로틀·대형 문서에서도 서버가 502/응답을 돌려줄 여유를 남긴다. */
-  const DOC_FINAL_MS = 115000;
-  const DOC_REPAIR_MS = 110000;
-  const DOC_ITEM_REPAIR_MS = 110000;
-  const DOC_CONTINUE_MS = 60000;
+  /* ══ v3.6.5 — 무응답·무감사 공백 근본 패치: 단일 호출 예산을 실측 안전 상한 안으로 자른다 ══
+     6~8회전 실측: 서버 감사에 남은 성공 호출 최대 ms 는 68.2초, 예산 85~115초 호출은 서버 감사 0행으로 소실됐다.
+     서버 TASK_BUDGET_MS 와 같은 값으로 맞추고(CHAT_SAFE_WALL_MS 75초 상한), 클라이언트 중단 타이머는 chatOnce 가 +5초 뒤에 끊는다. */
+  const DOC_FINAL_MS = 65000;        /* v3.6.5 115000→65000: 전체 재생성 폴백 전용 */
+  const DOC_FINAL_PATCH_MS = 60000;  /* v3.6.5 신규: 4단계 섹션별 @@PATCH 최종 조립(기본 경로) */
+  const DOC_DRAFT_MS = 75000;        /* v3.6.5 95000→75000 */
+  const DOC_REPAIR_MS = 70000;       /* v3.6.5 110000→70000 */
+  const DOC_ITEM_REPAIR_MS = 70000;  /* v3.6.5 110000→70000 */
+  const DOC_CONTINUE_MS = 45000;     /* v3.6.5 60000→45000 */
+  const DOC_BUILD_MS = 60000;        /* v3.6.5 90000→60000 */
+  const DOC_VERIFY_MS = 75000;       /* v3.6.5 85000→75000 */
+  const CHAT_SHORT_RETRY_MS = 20000; /* v3.6.5: 서버 응답조차 못 받은 실패(noServer)의 재시도 예산 — 전체 예산 재시도 금지 */
   function docMaxTokens(kind, stage, agenda){
     const big = (kind === 'spec' || kind === 'script');
     /* v3.6.0 — 표·비교표 문서는 잘림·seam 깨짐을 막기 위해 출력 상한을 올린다(Worker 상한 12,000) */
@@ -3455,12 +3538,14 @@
   }
   async function continueDocIfCut(res, timeoutMs, modelOverride){
     if(!(res && res.ok && res.reply && res.finish_reason === 'length')) return res;
+    /* v3.6.5 — 이어쓰기 호출은 DOC_CONTINUE_MS(45초) 를 넘기지 않는다 */
+    const contMs = Math.min(Number(timeoutMs) || DOC_CONTINUE_MS, DOC_CONTINUE_MS);
     let partial = String(res.reply).replace(/\s+$/, '');
     let usage = res.usage || null;
     let contChars = 0, contCalls = 0, fin = res.finish_reason, lastCont = null;
     for(let pass = 0; pass < 2 && fin === 'length'; pass++){
       const tail = partial.slice(-5000);
-      const c = await chatOnce(res.provider || 'openai', {task:'doc_continue', data:{partial: tail}}, 2600, false, null, timeoutMs || 60000, modelOverride);
+      const c = await chatOnce(res.provider || 'openai', {task:'doc_continue', data:{partial: tail}}, 2600, false, null, contMs, modelOverride);
       if(c && c.ok && c.reply){
         const add = String(c.reply).replace(/^\s*```(?:md|markdown)?\s*/i, '').replace(/```\s*$/, '').trim();
         if(add.length >= 40 && partial.indexOf(add.slice(0, 60)) < 0){
@@ -4570,17 +4655,17 @@
       const cRow = sayRow('copy', '2단계 · 카피(뮤즈)', 'meta', '뮤즈(Meta)');
       const draftData = {research: research, attTxt: attTxt, prevArt: prevArt, note: note};
       const pair = await Promise.all([
-        chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft', agenda), false, imgs, 95000),
+        chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft', agenda), false, imgs, DOC_DRAFT_MS),
         chatCopy({task:'copy', data: draftData})
       ]);
       let dRes = pair[0];
       const cRes = pair[1];
-      dRes = await continueDocIfCut(dRes, 95000);
+      dRes = await continueDocIfCut(dRes, DOC_DRAFT_MS);
       /* v3.6.0 — 이어쓰기로도 잘림이 남으면 검수 전에 한 번 다시 생성한다 */
       if(dRes && dRes.ok && dRes.truncated){
         if(dRes.usage){ if(!mtg.acc[dRes.provider]) mtg.acc[dRes.provider] = {in:0,out:0}; addUsage(mtg.acc[dRes.provider], dRes.usage); }
         let dRetry = await chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft', agenda), false, imgs, 65000);
-        dRetry = await continueDocIfCut(dRetry, 95000);
+        dRetry = await continueDocIfCut(dRetry, DOC_DRAFT_MS);
         if(dRetry && dRetry.ok && dRetry.reply){ dRetry.truncationRetry = true; dRes = dRetry; }
       }
       stageMs[2] = Math.round(performance.now() - t2);
@@ -4734,23 +4819,53 @@
       const fixes = [reviewFixes, crossFixes].filter(Boolean).join('\n') || '(지적 없음 — 그대로 완성)';
       const t4 = performance.now();
       const fRow = sayRow('artifact', '4단계 · 최종 조립', 'openai', '닷츠(GPT)');
-      let fRes = await chatWithFallback('openai', 'gemini', null,
-        {task:'final', level: level, data:{research: research, draft: draft, copy: copy, fixes: fixes, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, reviewCount: review.issues.length, prevArt: prevArt, note: note}},
-        docMaxTokens(kind, 'final', agenda), false, null, DOC_FINAL_MS);
-      fRes = await continueDocIfCut(fRes, DOC_FINAL_MS);
-      /* v3.6.0 — 최종본이 잘렸으면 클로드 최종 재검증 전에 한 번 다시 생성 */
-      if(fRes && fRes.ok && fRes.truncated){
-        if(fRes.usage){ if(!mtg.acc[fRes.provider]) mtg.acc[fRes.provider] = {in:0,out:0}; addUsage(mtg.acc[fRes.provider], fRes.usage); }
-        let fRetry = await chatWithFallback('openai', 'gemini', null,
+      /* ══ v3.6.5 — 4단계 최종 조립 재설계 ══
+         거대 문서 1회 재생성(구 115초 예산 — 실측상 서버 감사 0행으로 소실) 대신
+         ① 3단계 검수·3.5단계 교차검증 지적을 '섹션 교체 패치(@@PATCH)'로 받아 초안 위에 제자리 반영(기본 경로·짧은 호출)
+         ② 패치가 안 되면(또는 지적 0건이면) 기존 전체 final 호출을 안전 예산(DOC_FINAL_MS 65초)으로 한 번
+         ③ 그래도 응답이 없으면 2단계 초안 + recoverFallbackTables(v3.6.4 가드) */
+      const finalFixHits = [];
+      review.issues.forEach((x, i) => finalFixHits.push((i + 1) + '. [' + x.level + '] ' + (x.where ? x.where + ' — ' : '') + x.problem + (x.fix ? ' → ' + x.fix : '')));
+      (cross && cross.issues ? cross.issues : []).forEach((x, i) => finalFixHits.push('C' + (i + 1) + '. [교차검증·' + x.level + '] ' + x.problem + (x.fix ? ' → ' + x.fix : '')));
+      try{ tableAudit(merged, agenda).missing.forEach(x => finalFixHits.push('빠진 필수 표: ' + x.title)); }catch(e){}
+      const finalStageBudget = 210000;
+      const finalOverBudget = () => (performance.now() - t4) > finalStageBudget;
+      let fRes = null, finalPatch = null, finalMode = '';
+      let body = '';
+      /* ① 섹션별 @@PATCH 최종 조립 — 지적된 섹션만 다시 받아 제자리 교체 */
+      if(finalFixHits.length){
+        livePhase.textContent = '4단계 · 최종 조립(섹션별 패치)';
+        const sa = await finalSurgicalAssemble({merged: merged, agenda: agenda, kind: kind, research: research, fact: fact, hits: finalFixHits});
+        if(sa.res) bump(sa.res);
+        finalPatch = {applied: sa.applied, unmatched: sa.unmatched, ms: sa.ms, replyChars: sa.replyChars, ok: sa.ok, code: sa.code || ''};
+        if(sa.ok && sa.body){
+          body = sa.body; finalMode = 'surgical';
+          mtg.lines.push({role:'artifact', round:'4단계 · 최종 조립(섹션별 패치)', text: '· 검수·교차검증 지적 ' + finalFixHits.length + '건 → 섹션 교체 패치 ' + sa.applied + '개를 초안에 제자리 반영(미일치 ' + sa.unmatched + ' · 응답 ' + sa.replyChars + '자)', engine:'닷츠'});
+          saveMtgNow(mtg);
+        }
+      }
+      /* ② 섹션 패치 실패 시 전체 final (안전 예산 65초) — 단계 예산 안에서만 */
+      if(!body && !finalOverBudget()){
+        livePhase.textContent = '4단계 · 최종 조립(전체 재생성)';
+        fRes = await chatWithFallback('openai', 'gemini', null,
           {task:'final', level: level, data:{research: research, draft: draft, copy: copy, fixes: fixes, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, reviewCount: review.issues.length, prevArt: prevArt, note: note}},
           docMaxTokens(kind, 'final', agenda), false, null, DOC_FINAL_MS);
-        fRetry = await continueDocIfCut(fRetry, DOC_FINAL_MS);
-        if(fRetry && fRetry.ok && fRetry.reply){ fRetry.truncationRetry = true; fRes = fRetry; }
+        fRes = await continueDocIfCut(fRes, DOC_FINAL_MS);
+        /* v3.6.0 — 최종본이 잘렸으면 클로드 최종 재검증 전에 한 번 다시 생성 (v3.6.5: 단계 예산 안에서만) */
+        if(fRes && fRes.ok && fRes.truncated && !finalOverBudget()){
+          if(fRes.usage){ if(!mtg.acc[fRes.provider]) mtg.acc[fRes.provider] = {in:0,out:0}; addUsage(mtg.acc[fRes.provider], fRes.usage); }
+          let fRetry = await chatWithFallback('openai', 'gemini', null,
+            {task:'final', level: level, data:{research: research, draft: draft, copy: copy, fixes: fixes, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, reviewCount: review.issues.length, prevArt: prevArt, note: note}},
+            docMaxTokens(kind, 'final', agenda), false, null, DOC_FINAL_MS);
+          fRetry = await continueDocIfCut(fRetry, DOC_FINAL_MS);
+          if(fRetry && fRetry.ok && fRetry.reply){ fRetry.truncationRetry = true; fRes = fRetry; }
+        }
+        if(bump(fRes)){ const fb = cleanDoc(fRes.reply); if(fb){ body = fb; finalMode = 'full'; } }
       }
-      let body = '', finalFailed = false;
-      if(bump(fRes)) body = cleanDoc(fRes.reply);
+      /* ③ 최종 조립 실패 → 2단계 초안 폴백 */
+      let finalFailed = false;
       if(!body){ body = merged; finalFailed = true; }
-      else seatDone('plan', '최종 조립 ' + body.replace(/\s/g, '').length + '자');
+      else seatDone('plan', '최종 조립 ' + body.replace(/\s/g, '').length + '자' + (finalMode === 'surgical' ? ' · 섹션 패치 ' + (finalPatch ? finalPatch.applied : 0) + '개' : ''));
       const parsed = splitTitle(body, agenda);
       body = parsed.body;
       let title = parsed.title;
@@ -4783,7 +4898,11 @@
             ? (' — 누락 필수 표 ' + finalFallbackRecovery.missingBefore.length + '개를 감지해 섹션 패치 ' + finalFallbackRecovery.patchApplied + '개로 복구(남은 누락 ' + finalFallbackRecovery.missingAfter.length + '개)')
             : (' — 누락 필수 표 ' + finalFallbackRecovery.missingBefore.length + '개 복구 실패'))
         : '';
-      setSay(fRow, finalFailed ? ('최종 조립 응답이 없어 2단계 초안을 결과물로 올립니다.' + recoveryNote) : ('최종 완제품을 조립했습니다.' + cutNote), (finalFailed || (fRes && fRes.truncated)) ? 'err' : '');
+      setSay(fRow, finalFailed ? ('최종 조립 응답이 없어 2단계 초안을 결과물로 올립니다.' + recoveryNote)
+        : (finalMode === 'surgical'
+            ? ('검수·교차검증 지적을 섹션 패치 ' + (finalPatch ? finalPatch.applied : 0) + '개로 반영해 최종 완제품을 조립했습니다.' + (finalPatch && finalPatch.unmatched ? ' (미일치 ' + finalPatch.unmatched + ')' : ''))
+            : ('최종 완제품을 조립했습니다.' + cutNote)),
+        (finalFailed || (fRes && fRes.truncated)) ? 'err' : '');
       if(fRes && (fRes.continued || fRes.truncated)) mtg.lines.push({role:'artifact', round:'4단계 · 최종 조립', text: fRes.continued ? ('· 출력 상한(finish_reason=length) 감지 → 끊긴 지점부터 이어 써서 완결(' + fRes.contChars + '자 추가 · 문서 ' + body.replace(/\s/g, '').length.toLocaleString() + '자)') : '· 출력 상한에서 잘렸고 이어쓰기에 실패했습니다 — 문서 끝부분이 빠졌을 수 있습니다', engine:'시스템'});
       hoChip(fRow, '닷츠 → 노바 · 문서 ' + body.replace(/\s/g, '').length.toLocaleString() + '자' + (copy && copyApplies(kind) ? ' · 카피 ' + (copyLines(copy).length) + '줄' : ''));
 
@@ -4800,8 +4919,8 @@
         livePhase.textContent = '4단계 · 품질 수정(추상어 교체)';
         const qRow = sayRow('artifact', '품질 수정', 'openai', '닷츠(GPT)');
         const repHits = bannedHits.concat(dups.map(d => '같은 문장 반복: ' + d)).concat(drift.map(d => '없는 가격 조건: ' + d)).concat(loose.map(d => '근거 없는 수치·혜택: ' + d)).concat(missing.map(d => '빠진 항목: ' + d));
-        let qRes = await chat('openai', {task:'repair', data:{title: title, body: body, hits: repHits, research: research, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}}}, docMaxTokens(kind, 'repair', agenda), false, null, 90000);
-        qRes = await continueDocIfCut(qRes, 90000);
+        let qRes = await chat('openai', {task:'repair', data:{title: title, body: body, hits: repHits, research: research, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}}}, docMaxTokens(kind, 'repair', agenda), false, null, DOC_REPAIR_MS);
+        qRes = await continueDocIfCut(qRes, DOC_REPAIR_MS);
         if(qRes && qRes.ok && qRes.reply){
           bump(qRes);
           const fixed = splitTitle(cleanDoc(qRes.reply), agenda);
@@ -4965,13 +5084,13 @@
            응답이 JSON 으로 끝나지 않거나 잘렸으면(truncated) 토큰 3200 으로 자동 1회 재시도 ══ */
         const runFinalVerify = async () => {
           let res = await chatWithFallback('claude', 'openai', 'gpt-4o-mini',
-            {task:'verify_final', level: level, data:{title: title, body: body}}, 2600, true, null, 85000);
+            {task:'verify_final', level: level, data:{title: title, body: body}}, 2600, true, null, DOC_VERIFY_MS);
           finalVerify.calls++;
           let ok = bump(res);
           let fv = ok ? parseFinalVerify(res.reply) : {parsed:false, verdict:'', critical:[], issues:[], missingTables:[]};
           if(ok && (fv.parsed === false || res.truncated)){
             const r2 = await chatWithFallback('claude', 'openai', 'gpt-4o-mini',
-              {task:'verify_final', level: level, data:{title: title, body: body}}, 3200, true, null, 85000);
+              {task:'verify_final', level: level, data:{title: title, body: body}}, 3200, true, null, DOC_VERIFY_MS);
             finalVerify.calls++;
             if(bump(r2)){
               const fv2 = parseFinalVerify(r2.reply);
@@ -5116,7 +5235,7 @@
           const sv = salvageHtml(html);
           if(sv && htmlOk(sv)){ html = sv; salvaged = 1; }
         };
-        bRes = await chatOnce('openai', buildSpec('main', 2800), 2600, false, null, 90000, gptModel);
+        bRes = await chatOnce('openai', buildSpec('main', 2800), 2600, false, null, DOC_BUILD_MS, gptModel);
         let html = (bRes && bRes.ok) ? String(bRes.reply || '') : '';
         trySalvage();
         buildTries = 1;
@@ -5141,7 +5260,7 @@
             ? '첫 출력이 화면·입력·버튼이 모자랍니다(버튼 ' + fl.btns + '·입력 ' + fl.fields + ')'
             : (timedOut ? '응답이 88초 제한을 넘겼습니다' : '첫 출력이 잘렸거나 비었습니다');
           setSay(bRow, why + ' — ' + (light ? '스펙을 압축해 경량으로 다시 만듭니다…' : '골격을 강제해 한 번 더 만듭니다…'), '');
-          const lightBuild = () => chatOnce('openai', buildSpec(light ? 'light' : 'strong', light ? 1600 : 1200), light ? 2200 : 1800, false, null, 90000, gptModel);
+          const lightBuild = () => chatOnce('openai', buildSpec(light ? 'light' : 'strong', light ? 1600 : 1200), light ? 2200 : 1800, false, null, DOC_BUILD_MS, gptModel);
           bRes = await lightBuild();
           /* 빈 응답·순간 오류(25자 응답 등)는 같은 프롬프트로 한 번 더 — 시도 횟수를 낭비하지 않는다 */
           if(!bRes || !bRes.ok || String(bRes.raw != null ? bRes.raw : (bRes.reply || '')).length < 200) bRes = await lightBuild();
@@ -5324,7 +5443,8 @@
                      factOk: fact.ok, factSources: fact.sources.length, factEngine: fact.engine, factMs: fact.ms, factNote: fact.note,
                      researchHits: resCov.hits, researchTotal: resCov.total, researchSample: resCov.sample,
                      sourceCount: researchSources(research, fact).length, hasSources: /##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body), urlScrubbed: urlScrubbed, genLeakRemoved: genLeakRemoved,
-                     docFinish: (fRes && fRes.finish_reason) || null, docContinued: !!(fRes && fRes.continued), docTruncated: !!(fRes && fRes.truncated)};
+                     docFinish: (fRes && fRes.finish_reason) || null, docContinued: !!(fRes && fRes.continued), docTruncated: !!(fRes && fRes.truncated),
+                     finalMode: finalMode, finalPatchApplied: (finalPatch ? (finalPatch.applied || 0) : 0), finalPatchUnmatched: (finalPatch ? (finalPatch.unmatched || 0) : 0), finalPatchMs: (finalPatch ? (finalPatch.ms || 0) : 0)};
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
       /* 저장 공간을 지키려고 오래된 버전의 HTML 본문은 버린다(최근 4개 유지) */
