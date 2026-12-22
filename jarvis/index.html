@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.5 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.6 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -882,6 +882,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>55초 안전상한·대형 초안 분할·가드레일 삭제어 수정(v3.6.6)</b> 서버 단일 호출 안전 벽시계를 <b>75초→55초</b>로 낮추고, deadline 3초 전(≤52초)에 업스트림 호출을 강제로 중단해 <b>서버 catch→감사(chat error TIMEOUT, ctx.waitUntil)→502 JSON</b>이 Cloudflare 외부 절단보다 먼저 확실히 돌게 했습니다. 대형 안건(6,000자 초과 또는 초안 출력 상한 3,000토큰 초과)은 2단계 초안을 <b>part1(뼈대+앞쪽 필수 표) / part2(뒤쪽 필수 표+결론·참고 출처·바로 실행)</b>로 나눠 각 호출을 2,800토큰·42초 안에 끝냅니다(part2 실패 시 part1을 자동 이어쓰기, part1 실패 시 단일 호출 폴백). 클라이언트 fetch 중단도 백그라운드 탭 타이머 밀림에 대비해 <b>AbortController + 탭 복귀 시 벽시계 검사</b>를 추가하고, 응답 없는 실패(noServer)는 짧은 재시도 1회 뒤 안내를 명확히 합니다. 제주들불축제 ①회전에서 가드레일 문구 <b>"외부 발송·제출·게시·결제 금지"</b>의 '제출'이 삭제어로 오인돼 「4. 최종 판정 및 제출 전 필수 수정」 섹션이 통째로 지워지던 결함을 고쳐, <b>가드레일·시스템 규칙·부정 행동 지침 문구는 삭제어로 등록하지 않습니다</b>.<br>
           <b>4단계 무응답·무감사 공백 근본 패치(v3.6.5)</b> 4단계 최종 조립을 <b>거대 문서 1회 재생성(115초) 대신 검수·교차검증 지적을 섹션 교체 패치(@@PATCH)로 초안 위에 제자리 반영</b>하는 기본 경로로 바꾸고, 실패하면 전체 final 호출(안전 예산 65초) → 2단계 초안 폴백 순서로 내려갑니다. 단일 호출 예산을 <b>안전 벽시계 상한(서버 75초)</b> 안으로 자르고, 응답 없이 끝난 실패는 <b>전체 예산 3중 재시도 대신 짧은 재시도 1회</b>만 합니다. 대형 문서 호출은 서버가 <b>수신 즉시 chat_start 감사 행</b>을 남기고, 브라우저가 끊은 실패는 <b>/api/clientlog(kind:client)</b>로 기록해 무응답 구간을 사후 추적할 수 있습니다.<br>
           <b>최종 조립 폴백 표 복구·타임아웃 동기화·표 항목 가드(v3.6.4)</b> 4단계 최종 조립이 무응답으로 끝나 2단계 초안으로 폴백할 때, 초안을 그대로 결과물로 올리지 않고 <b>tableAudit 으로 누락된 필수 표를 감지해 그 섹션만 @@PATCH 로 강제 재생성</b>(최대 2회)해 병합합니다. 4단계 대형 호출은 <b>최종 조립 115초·보완 110초</b>로 서버 예산(TASK_BUDGET_MS)과 클라이언트 중단 타이머(+5초)를 맞춥니다. 안건이 정한 표의 <b>행 수·항목(예: 0순위 보안 조건 표 12항목)</b>을 넘기거나 임의 항목(20항목 등)을 지어내면 프롬프트·최종 검증·품질 검사에서 경고하고 재작성합니다.<br>
           <b>최종 검증 응답 잘림 수정·정직 표기(v3.6.3)</b> 4단계 클로드 최종 재검증(<b>verify_final</b>) 응답이 JSON 으로 끝나지 않고 잘리면 Claude 엔진이 응답을 이어서 판단하지 못했습니다. 이제 verify_final 은 <b>출력 토큰 상한을 최소 2,600</b>(기본 1,400→2,600·재시도 3,200)으로 올리고, 프롬프트가 <b>간결 JSON 스키마(치명 3개·문자 60자·전체 800자 이내·한 줄로 닫기)</b>를 강제합니다. 응답이 <b>잘렸거나(finish_reason=length) JSON 파싱에 실패</b>하면 서버·클라이언트가 <b>자동으로 1회 재시도</b>합니다. 그래도 판정이 성립하지 않으면 화면에 "미해결 치명 0건"으로 표시하지 않고 <b>"판정 불가 (응답 불완전)"</b>으로 정직하게 적고, 품질 검사는 <b>보완 필요</b>를 유지하며 의장의 가짜 완료 마감도 막습니다.<br>
@@ -2186,6 +2187,29 @@
     }
     return w;
   }
+  /* ══ v3.6.6 — 가드레일·시스템 규칙·부정 행동 지침은 '삭제어 선언'이 아니다 ══
+     guardNote() 는 가드레일 입력을 '금지: ' 접두어로 감싼다. 그 안의 행동 제약
+     ("외부 발송·제출·게시·결제 금지")을 제외어 선언으로 오인해 '제출'·'게시'·'발송'·'결제' 가
+     삭제어로 등록되자, 제주들불축제 ①회전에서 「4. 최종 판정 및 제출 전 필수 수정」 섹션이
+     통째로 삭제됐다(문서 10건·HTML 4건). 행동 제약·가드레일 문구와 행동 낱말은 원천 제외한다. */
+  const EX_GUARD_ACTION = /^(?:외부\s*)?(?:발송|전송|제출|게시|결제|전화|업로드|발행|배포|등록|계약|가입|구매|신청|예약|메일|문자|공개|실행|송금|이체|광고\s*집행|게시물)$/;
+  const EX_GUARD_CONSTRAINT = /(?:하지\s*말|하지\s*마|하지\s*않|하지\s*못|말라|말\s*것|금지(?:한다|한다|다|입니다|함)?\s*[.!]?\s*$|절대\s*(?:금지|하지)|실행하지|건드리지|보내지\s*마|바꾸지\s*마)/;
+  function exIsGuardrailLine(line){
+    const s = String(line || '').trim();
+    if(!s) return false;
+    if(/^\[?\s*(?:규칙|가드레일|시스템\s*규칙|행동\s*제약|하지\s*말\s*것|주의\s*사항|프로젝트\s*가드레일)\s*\]?/.test(s)) return true;
+    if(EX_GUARD_CONSTRAINT.test(s)) return true;
+    if(/외부\s*(?:발송|전송|게시|제출)|발송\s*[·,/]\s*제출|제출\s*[·,/]\s*게시|게시\s*[·,/]\s*결제/.test(s)) return true;
+    return false;
+  }
+  function exIsGuardrailToken(tok){
+    const t = String(tok || '').replace(/^[\s'"“”‘’「」]+|[\s'"“”‘’「」]+$/g, '').trim();
+    if(!t) return false;
+    if(EX_GUARD_CONSTRAINT.test(t)) return true;
+    const core = t.replace(/\s*(?:금지|제외|말\s*것|하지\s*말|하지\s*마)\s*$/g, '').replace(/^외부\s*/, '').trim();
+    if(EX_GUARD_ACTION.test(core)) return true;
+    return false;
+  }
   function explicitExclusions(text){
     const out = [];
     const add = (w, strict) => {
@@ -2202,15 +2226,20 @@
     String(text || '').split(/\n/).forEach(rawLine => {
       /* 절 단위로 '남겨라' 지시가 있는 절은 통째로 건너뛴다 */
       const line = rawLine.split(/(?<=[,;；])\s*/).filter(c => !KEEP_RE.test(c)).join(' ');
+      /* v3.6.6 — 가드레일·시스템 규칙·부정 행동 지침 줄은 삭제어 선언으로 읽지 않는다 (KEEP 절 제거 뒤에 검사) */
+      if(!line || exIsGuardrailLine(line)) return;
       /* 줄머리 또는 구분자 뒤의 '금지·제외·제외어·금지어' + 콜론 + 목록만 선언으로 읽는다 */
       const g = line.match(/(?:^|[\s;·(\[【\-])(?:금지어|제외어|금지|제외)\s*[:：]\s*(.+)$/);
       if(!g) return;
+      if(exIsGuardrailLine(g[1])) return;
       g[1].split(/[,，、/·]/).forEach(tok => {
         let t = tok.trim();
         const q = /^['"“”‘’「」]/.test(t);
         t = t.replace(/^['"“”‘’「」]+|['"“”‘’「」]+$/g, '').trim();
         if(!t) return;
         t = t.replace(/\s+(?:문구|표현|기준|잔재|용어|단어|관련|내용|언급|표기|섹션|항목)$/, '').trim();
+        /* v3.6.6 — 행동 제약 낱말(발송·제출·게시·결제 등)·'…금지' 토막은 삭제어로 넣지 않는다 */
+        if(exIsGuardrailToken(t)) return;
         add(t, q);
       });
     });
@@ -3334,13 +3363,20 @@
       : provider === 'ms' ? ENGINES.ms.model
       : provider === 'claude' ? ENGINES.claude.model
       : gptModel);
+    /* v3.6.6 — 서버 안전 벽시계(55초) 아래 클라이언트 호출 상한: 어떤 호출도 52초를 넘기지 않는다 */
+    const reqMs = Math.max(5000, Math.min(Number(timeoutMs) || 45000, CLIENT_SAFE_CALL_MS));
     const ctl = new AbortController();
+    let aborted = false;
+    const doAbort = () => { if(!aborted){ aborted = true; try{ ctl.abort(); }catch(e){} } };
     /* v3.6.1 — 서버 deadline_ms 보다 5초 늦게 끊는다: 서버가 502 JSON(serverChain)을 돌려줄 여유를 남겨 자동 재시도가 살아나게 */
-    const to = setTimeout(() => ctl.abort(), (timeoutMs || 45000) + 5000);
+    const to = setTimeout(doAbort, reqMs + 5000);
+    /* v3.6.6 — 백그라운드 탭 스로틀 대비: 타이머가 밀린 채 탭이 다시 보이면 벽시계 기준으로 즉시 중단한다 */
+    const onVis = () => { try{ if(!document.hidden && (Date.now() - tStart) > reqMs + 5000) doAbort(); }catch(e){} };
+    try{ if(typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', onVis); }catch(e){}
     try{
       const payload = {provider, model, max_tokens:maxTokens, temperature:0.4, json: !!json};
       /* v3.6.0 — 서버가 재시도·폴백 체인 전체를 클라이언트 예산 안에 끝내도록 남은 시간을 알려준다 */
-      if(timeoutMs) payload.deadline_ms = Math.max(5000, Math.min(115000, timeoutMs));
+      if(timeoutMs) payload.deadline_ms = reqMs;
       if(messages && !Array.isArray(messages) && messages.task){
         /* v3.5.2 — system·user 프롬프트는 Worker 서버가 task 별로 조립한다(공개 소스에 프롬프트 없음) */
         payload.task = messages.task;
@@ -3362,8 +3398,8 @@
       const j = await r.json().catch(() => null);
       if(!j){
         /* v3.6.5 — 응답이 JSON 이 아니면(예: Cloudflare 524 HTML) 서버 감사가 없는 실패다 — 클라이언트 감사에 남긴다 */
-        logClientFail('chat_bad_response', {provider: provider, task: (messages && messages.task) || '', code: 'bad_response', elapsed_ms: Date.now() - tStart, deadline_ms: timeoutMs || 45000});
-        return {ok:false, code:'bad_response', provider, noServer:true, clientFail:true};
+        logClientFail('chat_bad_response', {provider: provider, task: (messages && messages.task) || '', code: 'bad_response', elapsed_ms: Date.now() - tStart, deadline_ms: reqMs});
+        return {ok:false, code:'bad_response', provider, noServer:true, clientFail:true, deadlineMs: reqMs};
       }
       if(j.blocked){
         const err = new Error(j.message || '이 안건은 진행할 수 없습니다.');
@@ -3383,10 +3419,11 @@
       if(e && e.policyBlocked) throw e;   /* 정책 차단은 재시도·다른 엔진 대체 없이 즉시 멈춘다 */
       const code = (e && e.name === 'AbortError') ? 'timeout' : 'network';
       /* v3.6.5 — 서버 응답 없이 끝난 실패를 클라이언트 감사에 남기고, noServer 표식을 달아 전체 예산 3중 재시도를 막는다 */
-      logClientFail('chat_' + code, {provider: provider, task: (messages && messages.task) || '', code: code, elapsed_ms: Date.now() - tStart, deadline_ms: timeoutMs || 45000});
-      return {ok:false, code: code, provider, noServer: true, clientFail: true};
+      logClientFail('chat_' + code, {provider: provider, task: (messages && messages.task) || '', code: code, elapsed_ms: Date.now() - tStart, deadline_ms: reqMs});
+      return {ok:false, code: code, provider, noServer: true, clientFail: true, deadlineMs: reqMs};
     }finally{
       clearTimeout(to);
+      try{ if(typeof document !== 'undefined' && document.removeEventListener) document.removeEventListener('visibilitychange', onVis); }catch(e){}
     }
   }
 
@@ -3441,11 +3478,15 @@
       if(!canRetry(first.code)) return first;
       const shortT = Math.min(t, CHAT_SHORT_RETRY_MS);
       if(shortT < 5000) return first;
+      /* v3.6.6 — 짧은 재시도 1회 전에 화면 안내 */
+      try{ const lp = document.getElementById('livePhase'); if(lp) lp.textContent = '응답이 없어 짧게 한 번 더 시도합니다…'; }catch(e){}
       const again = await chatOnce(provider, messages, maxTokens, json, images, shortT, modelOverride);
       if(again){
         again.retried = true; again.shortRetry = true;
         if(!again.firstCode) again.firstCode = first.code || '';
         if(!again.ok && !again.code) again.code = first.code;
+        /* v3.6.6 — 짧은 재시도까지 응답이 없으면 안내 문구를 따로 표시(errText) */
+        if(!again.ok) again.noServerRetryFailed = true;
       }
       return again || first;
     }
@@ -3494,21 +3535,40 @@
   /* ══ v3.6.5 — 무응답·무감사 공백 근본 패치: 단일 호출 예산을 실측 안전 상한 안으로 자른다 ══
      6~8회전 실측: 서버 감사에 남은 성공 호출 최대 ms 는 68.2초, 예산 85~115초 호출은 서버 감사 0행으로 소실됐다.
      서버 TASK_BUDGET_MS 와 같은 값으로 맞추고(CHAT_SAFE_WALL_MS 75초 상한), 클라이언트 중단 타이머는 chatOnce 가 +5초 뒤에 끊는다. */
-  const DOC_FINAL_MS = 65000;        /* v3.6.5 115000→65000: 전체 재생성 폴백 전용 */
-  const DOC_FINAL_PATCH_MS = 60000;  /* v3.6.5 신규: 4단계 섹션별 @@PATCH 최종 조립(기본 경로) */
-  const DOC_DRAFT_MS = 75000;        /* v3.6.5 95000→75000 */
-  const DOC_REPAIR_MS = 70000;       /* v3.6.5 110000→70000 */
-  const DOC_ITEM_REPAIR_MS = 70000;  /* v3.6.5 110000→70000 */
-  const DOC_CONTINUE_MS = 45000;     /* v3.6.5 60000→45000 */
-  const DOC_BUILD_MS = 60000;        /* v3.6.5 90000→60000 */
-  const DOC_VERIFY_MS = 75000;       /* v3.6.5 85000→75000 */
+  /* ══ v3.6.6 — 55초 안전 상한 + 대형 초안 분할 ══
+     9회전 실측: 75초 예산 draft 호출 4/4가 chat_start 만 남기고 소실 → 서버 안전 상한 55초(강제 abort 52초)로 낮추고,
+     대형 안건은 초안을 part1/part2(각 2,800토큰·42초)로 나눠 1회 호출이 40~50초 안에 끝나게 한다. */
+  const DOC_FINAL_MS = 52000;        /* v3.6.6 65000→52000 */
+  const DOC_FINAL_PATCH_MS = 48000;  /* v3.6.6 60000→48000: 4단계 섹션별 @@PATCH 최종 조립(기본 경로) */
+  const DOC_DRAFT_MS = 50000;        /* v3.6.6 75000→50000: 단일 초안 1회 호출 상한 */
+  const DOC_DRAFT_PART_MS = 42000;   /* v3.6.6 신규: 대형 초안 분할 part1/part2 1회 호출 예산 */
+  const DOC_REPAIR_MS = 50000;       /* v3.6.6 70000→50000 */
+  const DOC_ITEM_REPAIR_MS = 50000;  /* v3.6.6 70000→50000 */
+  const DOC_CONTINUE_MS = 40000;     /* v3.6.6 45000→40000 */
+  const DOC_BUILD_MS = 48000;        /* v3.6.6 60000→48000 */
+  const DOC_VERIFY_MS = 50000;       /* v3.6.6 75000→50000 */
   const CHAT_SHORT_RETRY_MS = 20000; /* v3.6.5: 서버 응답조차 못 받은 실패(noServer)의 재시도 예산 — 전체 예산 재시도 금지 */
+  const CLIENT_SAFE_CALL_MS = 52000; /* v3.6.6 — 서버 CHAT_SAFE_WALL_MS(55초) 아래 클라이언트 호출 상한 */
+  const DRAFT_SPLIT_AGENDA_CHARS = 6000; /* v3.6.6 — 안건이 6,000자 초과면 대형 */
+  const DRAFT_SPLIT_TOKEN_LIMIT = 3000;  /* 또는 단일 draft 출력 상한이 3,000토큰 초과면 대형 */
+  const DRAFT_PART_TOKENS = 2800;        /* 분할 파트당 출력 상한 */
+  function draftSingleCap(kind, agenda){
+    const big = (kind === 'spec' || kind === 'script');
+    if(isTableHeavyAgenda(agenda, kind)) return 5200;
+    if(big) return 4000;
+    return 3000;
+  }
+  function needsDraftSplit(agenda, kind){
+    return String(agenda || '').length > DRAFT_SPLIT_AGENDA_CHARS || draftSingleCap(kind, agenda) > DRAFT_SPLIT_TOKEN_LIMIT;
+  }
   function docMaxTokens(kind, stage, agenda){
     const big = (kind === 'spec' || kind === 'script');
+    /* v3.6.6 — 대형 초안은 한 파트(2,800토큰)씩 나눠 받는다 */
+    if(stage === 'draft' && needsDraftSplit(agenda, kind)) return DRAFT_PART_TOKENS;
     /* v3.6.0 — 표·비교표 문서는 잘림·seam 깨짐을 막기 위해 출력 상한을 올린다(Worker 상한 12,000) */
     if(isTableHeavyAgenda(agenda, kind)){
       switch(stage){
-        case 'draft': return 5200;
+        case 'draft': return draftSingleCap(kind, agenda);
         case 'final': return 6800;
         case 'repair': return 8000;
         case 'edit_copy': return 5200;
@@ -3518,7 +3578,7 @@
       }
     }
     switch(stage){
-      case 'draft': return big ? 4000 : 3200;
+      case 'draft': return draftSingleCap(kind, agenda);
       case 'final': return big ? 4800 : 4000;
       case 'repair': return big ? 5200 : 3600;
       case 'edit_copy': return big ? 4600 : 3600;
@@ -3545,7 +3605,7 @@
     let contChars = 0, contCalls = 0, fin = res.finish_reason, lastCont = null;
     for(let pass = 0; pass < 2 && fin === 'length'; pass++){
       const tail = partial.slice(-5000);
-      const c = await chatOnce(res.provider || 'openai', {task:'doc_continue', data:{partial: tail}}, 2600, false, null, contMs, modelOverride);
+      const c = await chatOnce(res.provider || 'openai', {task:'doc_continue', data:{partial: tail}}, 2800, false, null, contMs, modelOverride);
       if(c && c.ok && c.reply){
         const add = String(c.reply).replace(/^\s*```(?:md|markdown)?\s*/i, '').replace(/```\s*$/, '').trim();
         if(add.length >= 40 && partial.indexOf(add.slice(0, 60)) < 0){
@@ -3569,9 +3629,50 @@
     return Object.assign({}, res, {reply: partial, truncated: true, tableSeamFixed: rep.fixed});
   }
 
-  function errText(code){
+  /* ══ v3.6.6 — 대형 초안 분할(part1 뼈대+앞쪽 필수 표 → part2 뒤쪽 표+결론) ══
+     part2 가 실패하면 part1 을 doc_continue 로 이어 써서 완결을 시도하고, 그래도 실패하면 part1(잘림 표시)을 넘긴다.
+     part1 자체가 실패하면 ok:false 를 돌려 호출부가 일반 단일 draft 로 폴백한다. */
+  async function draftLargeSplit(draftData, level, imgs, kind, agenda){
+    const t0 = performance.now();
+    const p1 = await chatWithFallback('openai', 'gemini', null,
+      {task:'draft', level: level, data: Object.assign({}, draftData, {draftPart:'part1'})},
+      DRAFT_PART_TOKENS, false, imgs, DOC_DRAFT_PART_MS);
+    if(!(p1 && p1.ok && p1.reply)){
+      return {res: p1, parts: 0, failedPart: 'part1'};
+    }
+    const stripHead = s => String(s || '').replace(/\s*<!--\s*계속\s*-->\s*$/g, '').trim();
+    const p1Text = stripHead(p1.reply);
+    const p2 = await chatWithFallback('openai', 'gemini', null,
+      {task:'draft', level: level, data: Object.assign({}, draftData, {draftPart:'part2', partial: p1Text})},
+      DRAFT_PART_TOKENS, false, imgs, DOC_DRAFT_PART_MS);
+    if(p2 && p2.ok && p2.reply){
+      const p2Text = stripHead(p2.reply);
+      const combined = (p1Text + '\n\n' + p2Text).trim();
+      const usage = usageSum(usageSum(null, p1.usage), p2.usage);
+      const fin = p2.finish_reason || 'stop';
+      const res = Object.assign({}, p2, {
+        reply: combined, usage: usage, ms: Math.round(performance.now() - t0),
+        draftSplit: true, splitParts: 2, splitChars: [p1Text.length, p2Text.length],
+        finish_reason: fin, truncated: fin === 'length' || !!p2.truncated
+      });
+      return {res: res, parts: 2};
+    }
+    /* part2 실패 → part1을 doc_continue 로 이어 써서 완결 시도 */
+    let cont = null;
+    try{ cont = await continueDocIfCut(Object.assign({}, p1, {reply: p1Text, finish_reason: 'length', truncated: true}), DOC_CONTINUE_MS); }catch(e){ cont = null; }
+    if(cont && cont.ok && cont.reply && String(cont.reply).length > p1Text.length + 60){
+      return {res: Object.assign({}, cont, {draftSplit: true, splitParts: 1, splitChars: [p1Text.length, String(cont.reply).length - p1Text.length],
+        splitPart2Failed: (p2 && p2.code) || 'error', ms: Math.round(performance.now() - t0)}), parts: 1, part2Failed: true};
+    }
+    return {res: Object.assign({}, p1, {reply: p1Text, draftSplit: true, splitParts: 1, splitChars: [p1Text.length, 0],
+      splitPart2Failed: (p2 && p2.code) || 'error', truncated: true, finish_reason: 'length', ms: Math.round(performance.now() - t0)}), parts: 1, part2Failed: true};
+  }
+
+  function errText(code, res){
     /* v3.6.0 — 기술 코드·엔진명 비노출. 정중한 안내 + 자동 재시도 1회(chat) */
     if(code === 'refusal') return '법령·약관상 진행할 수 없는 요청으로 판단되어 이 단계를 건너뜁니다.';
+    /* v3.6.6 — noServer 짧은 재시도까지 실패: 안내를 명확히 */
+    if(res && res.noServerRetryFailed) return '응답이 없어 짧게 한 번 다시 시도했지만 답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.';
     if(code === 'quota' || code === 'upstream_auth' || code === 'provider_not_configured') return '지금 AI 연결이 잠시 원활하지 않습니다. 잠시 후 자동으로 다시 시도합니다.';
     return '지금 AI 엔진이 잠시 붐빕니다. 잠시 후 자동으로 다시 시도합니다.';
   }
@@ -4635,7 +4736,7 @@
         seatDone('research', fmtSec(stageMs[1]) + (altTag(res) || (res.retried ? ' · 재시도 성공' : '')) + (follow ? ' · 지시 검증' : ' · 팩트 정리'));
         seatBubble('research', research.replace(/^#+\s*.*$/gm, '').trim());
       }else{
-        setSay(row, errText((res && res.code) || 'error') + ' — 리서치 없이 사실 카드로 진행합니다.', 'err');
+        setSay(row, errText((res && res.code) || 'error', res) + ' — 리서치 없이 사실 카드로 진행합니다.', 'err');
         seatFail('research', '응답 없음');
       }
       mtg.research = research;
@@ -4654,17 +4755,37 @@
       const dRow = sayRow('draft', '2단계 · 초안(닷츠)', 'openai', '닷츠(GPT)');
       const cRow = sayRow('copy', '2단계 · 카피(뮤즈)', 'meta', '뮤즈(Meta)');
       const draftData = {research: research, attTxt: attTxt, prevArt: prevArt, note: note};
-      const pair = await Promise.all([
-        chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft', agenda), false, imgs, DOC_DRAFT_MS),
-        chatCopy({task:'copy', data: draftData})
-      ]);
-      let dRes = pair[0];
-      const cRes = pair[1];
-      dRes = await continueDocIfCut(dRes, DOC_DRAFT_MS);
-      /* v3.6.0 — 이어쓰기로도 잘림이 남으면 검수 전에 한 번 다시 생성한다 */
-      if(dRes && dRes.ok && dRes.truncated){
+      /* v3.6.6 — 대형 안건(6,000자 초과 또는 초안 출력 상한 3,000토큰 초과): 초안을 part1/part2로 나눠 42초 안에 */
+      const draftSplit = needsDraftSplit(agenda, kind);
+      let dRes, cRes, draftSplitInfo = null;
+      if(draftSplit){
+        livePhase.textContent = '2단계 · 닷츠가 대형 초안을 앞/뒤로 나눠 씁니다 (뮤즈 카피 동시)';
+        const splitP = draftLargeSplit(draftData, level, imgs, kind, agenda);
+        const copyP = chatCopy({task:'copy', data: draftData});
+        draftSplitInfo = await splitP;
+        cRes = await copyP;
+        dRes = draftSplitInfo.res;
+        if(!(dRes && dRes.ok && dRes.reply)){
+          /* part1 실패 → 일반 단일 호출로 한 번 더(50초 상한) */
+          draftSplitInfo.fallbackSingle = true;
+          dRes = await chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft', agenda), false, imgs, DOC_DRAFT_MS);
+          dRes = await continueDocIfCut(dRes, DOC_DRAFT_MS);
+        }else{
+          dRes = await continueDocIfCut(dRes, DOC_CONTINUE_MS);
+        }
+      }else{
+        const pair = await Promise.all([
+          chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft', agenda), false, imgs, DOC_DRAFT_MS),
+          chatCopy({task:'copy', data: draftData})
+        ]);
+        dRes = pair[0];
+        cRes = pair[1];
+        dRes = await continueDocIfCut(dRes, DOC_DRAFT_MS);
+      }
+      /* v3.6.0 — 이어쓰기로도 잘림이 남으면 검수 전에 한 번 다시 생성한다 (v3.6.6: 분할 모드는 단일 재생성 대신 그대로 둔다) */
+      if(dRes && dRes.ok && dRes.truncated && !draftSplit){
         if(dRes.usage){ if(!mtg.acc[dRes.provider]) mtg.acc[dRes.provider] = {in:0,out:0}; addUsage(mtg.acc[dRes.provider], dRes.usage); }
-        let dRetry = await chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft', agenda), false, imgs, 65000);
+        let dRetry = await chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft', agenda), false, imgs, DOC_DRAFT_MS);
         dRetry = await continueDocIfCut(dRetry, DOC_DRAFT_MS);
         if(dRetry && dRetry.ok && dRetry.reply){ dRetry.truncationRetry = true; dRes = dRetry; }
       }
@@ -4677,11 +4798,15 @@
         draft = stripRefusal(cleanDoc(dRes.reply)).text;
         if(leakW.length){ const gd = gateText(draft, leakW); if(gd.removed){ draft = gd.text; leakRemoved += gd.removed; } }
         setSay(dRow, draft, '', 'draft');
-        seatDone('plan', fmtSec(stageMs[2]) + ' · 초안 ' + draft.replace(/\s/g, '').length + '자' + (dRes.continued ? ' · 이어쓰기 ' + dRes.contChars + '자' : '') + (dRes.truncated ? ' · 출력 상한에서 잘림' : '') + (altTag(dRes) || (dRes.retried ? ' · 재시도 성공' : '')));
+        seatDone('plan', fmtSec(stageMs[2]) + ' · 초안 ' + draft.replace(/\s/g, '').length + '자'
+          + (dRes.draftSplit ? ' · 분할 ' + (dRes.splitParts || 1) + '파트' + (dRes.splitChars ? ' (' + dRes.splitChars.filter(Boolean).join('+') + '자)' : '') : '')
+          + (dRes.splitPart2Failed ? ' · part2 실패→이어쓰기' : '')
+          + (dRes.continued ? ' · 이어쓰기 ' + dRes.contChars + '자' : '') + (dRes.truncated ? ' · 출력 상한에서 잘림' : '') + (altTag(dRes) || (dRes.retried ? ' · 재시도 성공' : '')));
         seatBubble('plan', draft.replace(/^#+\s*.*$/gm, '').trim());
+        if(dRes.draftSplit) mtg.lines.push({role:'artifact', round:'2단계 · 초안 분할', text:'· v3.6.6 대형 초안 분할 — part1 ' + ((dRes.splitChars && dRes.splitChars[0]) || 0) + '자 + ' + ((dRes.splitParts || 1) > 1 ? ('part2 ' + ((dRes.splitChars && dRes.splitChars[1]) || 0) + '자') : ('이어쓰기(part2 실패: ' + (dRes.splitPart2Failed || '-') + ')')) + ' · 1회 호출 42초 안전 예산', engine:'시스템'});
         if(dRes.continued || dRes.truncated) mtg.lines.push({role:'artifact', round:'2단계 · 초안', text: dRes.continued ? ('· 출력 상한(finish_reason=length) 감지 → 끊긴 지점부터 이어 써서 완결(' + dRes.contChars + '자 추가)') : '· 출력 상한에서 잘렸고 이어쓰기에 실패했습니다 — 초안 끝부분이 빠졌을 수 있습니다', engine:'시스템'});
       }else{
-        setSay(dRow, errText((dRes && dRes.code) || 'error'), 'err');
+        setSay(dRow, errText((dRes && dRes.code) || 'error', dRes), 'err');
         seatFail('plan', '초안 실패');
       }
       if(bump(cRes)){
@@ -4692,10 +4817,10 @@
         seatDone('mkt', '카피 ' + copy.replace(/\s/g, '').length + '자');
         seatBubble('mkt', copy.replace(/^#+\s*.*$/gm, '').trim());
       }else{
-        setSay(cRow, errText((cRes && cRes.code) || 'error') + ' — 카피 없이 초안만 씁니다.', 'err');
+        setSay(cRow, errText((cRes && cRes.code) || 'error', cRes) + ' — 카피 없이 초안만 씁니다.', 'err');
         seatFail('mkt', '카피 실패');
       }
-      if(!draft) throw new Error('2단계 초안을 받지 못했습니다 (' + ((dRes && dRes.code) || 'error') + ')');
+      if(!draft) throw new Error('2단계 초안을 받지 못했습니다 (' + ((dRes && dRes.noServerRetryFailed) ? '응답 없음 — 짧은 재시도 1회 후에도 실패' : ((dRes && dRes.code) || 'error')) + ')');
       /* v3.5.8 — brief·price·check 문서에는 뮤즈 카피를 붙이지 않는다(merged·검수·교차검증에서 제외) */
       const merged = draft + (copy && copyApplies(kind) ? '\n\n## 고객 접점 카피 (뮤즈 — 4단계 결과물 안에 그대로 들어간다)\n\n' + copy : '');
       mtg.lines.push({role:'draft', round:'2단계 · 초안', text: draft, engine:'닷츠'});
@@ -4799,7 +4924,7 @@
         mtg.lines.push({role:'cross', round:'3.5단계 · 이종 교차검증(클로드)', text: (cross.parsed ? cross.text : '· 클로드 응답이 JSON 으로 끝나지 않았습니다(출력 상한) — 지적을 회의록에 넣지 못했습니다.'), engine:'클로드'});
         mtg.handoffs = (mtg.handoffs || []).concat([{stage:3, from:'클로드', to:'닷츠', text:'클로드 → 닷츠 · 교차검증 지적 ' + cross.issues.length + '건 · 맹점 ' + cross.blind.length + '개'}]);
       }else{
-        setSay(xRow, errText((xRes && xRes.code) || 'error') + ' — 이종 교차검증 없이 오르카 검수만 반영합니다.', 'err');
+        setSay(xRow, errText((xRes && xRes.code) || 'error', xRes) + ' — 이종 교차검증 없이 오르카 검수만 반영합니다.', 'err');
         seatFail('cross', '교차검증 응답 없음');
       }
       mtg.cross = {parsed: !!cross.parsed, issues: cross.issues.length, blind: cross.blind.length, ms: crossMs, ok: crossOk,
@@ -5111,7 +5236,7 @@
         if(fv.parsed && (fv.critical.length || specIssues.length)){
           setSay(vRow, '최종본 검증: 치명 ' + fv.critical.length + '건' + (specIssues.length ? ' · 표 항목 경고 ' + specIssues.length + '건' : '') + ' 감지 → 닷츠가 반영해 다시 씁니다', 'err');
           /* ══ v3.6.1 — 최종본 보완 재작성: 예산 60초 → 110초(서버 호출 상한 108.5초) · 최대 2회 · 반영 후 클로드 2차 재검증 ══ */
-          const FINAL_REPAIR_MS = 110000;
+          const FINAL_REPAIR_MS = 50000;
           const buildVHits = (fvNow) => (fvNow.critical || []).map((c, i) => 'V' + (i + 1) + '. [클로드 최종검증·치명] ' + c.problem + (c.fix ? ' → ' + c.fix : ''))
             .concat((fvNow.missingTables || []).map(t => '빠진 필수 표: ' + t))
             .concat((fvNow.specIssues || []).map(s => '표 항목 오류: ' + s)).join('\n');
@@ -5349,7 +5474,7 @@
           }
           mtg.lines.push({role:'face', round:'4단계 · 얼굴 감수(클로드)', text: '· 패치 ' + ap.applied.length + '건' + (ap.applied.length ? ': ' + ap.applied.join(' / ') : ' (손볼 곳 없음)') + (face.verdict ? '\n· ' + face.verdict : ''), engine:'클로드'});
         }else{
-          setSay(fsRow, errText((fRes && fRes.code) || 'error') + ' — 얼굴 감수 없이 그대로 둡니다.', 'err');
+          setSay(fsRow, errText((fRes && fRes.code) || 'error', fRes) + ' — 얼굴 감수 없이 그대로 둡니다.', 'err');
           seatWarn('cross', '교차검증 완료 · 얼굴 감수 응답 없음');
         }
       }
@@ -5444,7 +5569,8 @@
                      researchHits: resCov.hits, researchTotal: resCov.total, researchSample: resCov.sample,
                      sourceCount: researchSources(research, fact).length, hasSources: /##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body), urlScrubbed: urlScrubbed, genLeakRemoved: genLeakRemoved,
                      docFinish: (fRes && fRes.finish_reason) || null, docContinued: !!(fRes && fRes.continued), docTruncated: !!(fRes && fRes.truncated),
-                     finalMode: finalMode, finalPatchApplied: (finalPatch ? (finalPatch.applied || 0) : 0), finalPatchUnmatched: (finalPatch ? (finalPatch.unmatched || 0) : 0), finalPatchMs: (finalPatch ? (finalPatch.ms || 0) : 0)};
+                     finalMode: finalMode, finalPatchApplied: (finalPatch ? (finalPatch.applied || 0) : 0), finalPatchUnmatched: (finalPatch ? (finalPatch.unmatched || 0) : 0), finalPatchMs: (finalPatch ? (finalPatch.ms || 0) : 0),
+                     draftSplit: !!(dRes && dRes.draftSplit), draftSplitParts: (dRes && dRes.splitParts) || 0, draftSplitChars: (dRes && dRes.splitChars) || null, draftSplitPart2Failed: (dRes && dRes.splitPart2Failed) || ''};
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
       /* 저장 공간을 지키려고 오래된 버전의 HTML 본문은 버린다(최근 4개 유지) */
