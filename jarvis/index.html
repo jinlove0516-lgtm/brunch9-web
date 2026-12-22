@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.6 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.6.7 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -844,6 +844,7 @@
           </div>
           <div class="af-hist" id="afHist" hidden></div>
           <div class="af-q" id="afUse"></div>
+          <div class="af-q" id="afGate" hidden></div>
           <div class="af-q" id="afQ"></div>
         </div>
         <div class="live-concl" id="liveConcl" hidden>
@@ -882,6 +883,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>6버튼 내용 통일·10배 산술 검산·뮤즈 카피 분리·무관 출처 차단(v3.6.7)</b> <b>결과물 복사 · .md 저장 · PDF 저장 · 카톡 공유 · 메일 공유 · 문자 공유</b> 6개 버튼이 모두 단일 원본 <b>buildCanonicalDoc</b> 하나를 씁니다 — 같은 정제 제목 + 같은 마크다운 본문. 제목이 두 번 찍히던 <b>"…사업기획서 - …사업기획서"</b> 중복을 원천 제거하고, 카톡/문자/메일이 길 때 표 행 중간을 몰래 자르지 않고 <b>[요약본 — 전체 본문은 클립보드에 복사됨]</b>으로 명확히 구분합니다. 추정 매출 표(객단가 × 예상 구독자 수 × 유지율 = 월 매출)를 자동 검산해 <b>10% 이상 오차 — 특히 10배/0.1배 오기(10,000원×10,000명×80% = 8,000만 원을 8억 원으로 적은 것)</b>를 찾아 자동 교정하고 품질 경고 배너를 띄웁니다. 뮤즈 카피(고객 접점 카피·짧은 FAQ)는 판매·랜딩·홍보 문서에만 붙이고 <b>사업기획서·브리핑·가격표·대본</b>에서는 기본 OFF, 안건과 무관한 출처(예: 인플루언서 월구독 기획서의 제주 감귤 농가 블로그)는 <b>제외하고 "관련 출처 확인 불가"</b>로 표기합니다.<br>
           <b>55초 안전상한·대형 초안 분할·가드레일 삭제어 수정(v3.6.6)</b> 서버 단일 호출 안전 벽시계를 <b>75초→55초</b>로 낮추고, deadline 3초 전(≤52초)에 업스트림 호출을 강제로 중단해 <b>서버 catch→감사(chat error TIMEOUT, ctx.waitUntil)→502 JSON</b>이 Cloudflare 외부 절단보다 먼저 확실히 돌게 했습니다. 대형 안건(6,000자 초과 또는 초안 출력 상한 3,000토큰 초과)은 2단계 초안을 <b>part1(뼈대+앞쪽 필수 표) / part2(뒤쪽 필수 표+결론·참고 출처·바로 실행)</b>로 나눠 각 호출을 2,800토큰·42초 안에 끝냅니다(part2 실패 시 part1을 자동 이어쓰기, part1 실패 시 단일 호출 폴백). 클라이언트 fetch 중단도 백그라운드 탭 타이머 밀림에 대비해 <b>AbortController + 탭 복귀 시 벽시계 검사</b>를 추가하고, 응답 없는 실패(noServer)는 짧은 재시도 1회 뒤 안내를 명확히 합니다. 제주들불축제 ①회전에서 가드레일 문구 <b>"외부 발송·제출·게시·결제 금지"</b>의 '제출'이 삭제어로 오인돼 「4. 최종 판정 및 제출 전 필수 수정」 섹션이 통째로 지워지던 결함을 고쳐, <b>가드레일·시스템 규칙·부정 행동 지침 문구는 삭제어로 등록하지 않습니다</b>.<br>
           <b>4단계 무응답·무감사 공백 근본 패치(v3.6.5)</b> 4단계 최종 조립을 <b>거대 문서 1회 재생성(115초) 대신 검수·교차검증 지적을 섹션 교체 패치(@@PATCH)로 초안 위에 제자리 반영</b>하는 기본 경로로 바꾸고, 실패하면 전체 final 호출(안전 예산 65초) → 2단계 초안 폴백 순서로 내려갑니다. 단일 호출 예산을 <b>안전 벽시계 상한(서버 75초)</b> 안으로 자르고, 응답 없이 끝난 실패는 <b>전체 예산 3중 재시도 대신 짧은 재시도 1회</b>만 합니다. 대형 문서 호출은 서버가 <b>수신 즉시 chat_start 감사 행</b>을 남기고, 브라우저가 끊은 실패는 <b>/api/clientlog(kind:client)</b>로 기록해 무응답 구간을 사후 추적할 수 있습니다.<br>
           <b>최종 조립 폴백 표 복구·타임아웃 동기화·표 항목 가드(v3.6.4)</b> 4단계 최종 조립이 무응답으로 끝나 2단계 초안으로 폴백할 때, 초안을 그대로 결과물로 올리지 않고 <b>tableAudit 으로 누락된 필수 표를 감지해 그 섹션만 @@PATCH 로 강제 재생성</b>(최대 2회)해 병합합니다. 4단계 대형 호출은 <b>최종 조립 115초·보완 110초</b>로 서버 예산(TASK_BUDGET_MS)과 클라이언트 중단 타이머(+5초)를 맞춥니다. 안건이 정한 표의 <b>행 수·항목(예: 0순위 보안 조건 표 12항목)</b>을 넘기거나 임의 항목(20항목 등)을 지어내면 프롬프트·최종 검증·품질 검사에서 경고하고 재작성합니다.<br>
@@ -1915,10 +1917,11 @@
     if(note){ const kn = kindByText(String(note)); if(kn) return kn; }
     return isGeneralScope(agenda) ? 'brief' : 'plan';
   }
-  /* v3.5.8 — 뮤즈 카피(화면·버튼/사용자·운영자 안내 문구·짧은 FAQ)가 결과물에 실제로 들어가는 문서 종류.
-     brief(쉽게 설명·요약·브리핑)·price(가격표)·check(체크리스트)에는 카피를 붙이지 않는다. */
+  /* v3.6.7 — 뮤즈 카피(고객 접점 카피·화면·버튼/사용자·운영자 안내 문구·짧은 FAQ)는
+     판매·랜딩·홍보 문서(sell)에만 붙인다. 사업기획서(spec)·초안(plan)·브리핑(brief)·가격표(price)·
+     체크리스트(check)·대본(script)은 기본 OFF — 하단에 카피·짧은 FAQ가 억지로 붙지 않는다. */
   function copyApplies(kind){
-    return kind === 'script' || kind === 'sell' || kind === 'spec' || kind === 'plan';
+    return kind === 'sell';
   }
   /* v3.5.8 — brief·price·check 문서 끝에 모델이 임의로 붙인 뮤즈 카피 섹션을 결정론적으로 제거한다. */
   function stripCopySections(text, kind){
@@ -3867,6 +3870,9 @@
       if(q.urlScrubbed) bits.push('리서치에 없는 URL ' + q.urlScrubbed + '건 제거');
       if(q.genLeakRemoved) bits.push('일반 모드 내부 용어 ' + q.genLeakRemoved + '건 정리');
       if(q.copyStripped) bits.push('뮤즈 카피 섹션 ' + q.copyStripped + '개 제거');
+      if(q.arithFixes) bits.push('산술 검산 자동 교정 ' + q.arithFixes + '건' + ((q.arithNotes && q.arithNotes[0]) ? ' (' + String(q.arithNotes[0]).slice(0, 70) + ')' : ''));
+      if(q.arithFlags) bits.push('산술 재확인 필요 ' + q.arithFlags + '건');
+      if(q.sourcesDropped) bits.push('무관 출처 ' + q.sourcesDropped + '건 제외');
       bits.push(q.build ? '실행 완성품 ' + Number(q.buildChars || 0).toLocaleString() + '자' + (q.buildTries > 1 ? ' (시도 ' + q.buildTries + '회)' : '')
         : ('실행 완성품 없음(문서만)' + (q.buildFail ? ' — 빌드 실패' + (q.buildCode ? ': ' + q.buildCode : '') : '')));
       useEl.innerHTML = '<span class="q-copy">' + esc(bits.join(' · ')) + '</span>'
@@ -3968,8 +3974,12 @@
     lvEl.textContent = a.levelName || levelName(a.ver);
     lvEl.dataset.lv = String(levelOf(a.ver));
     document.getElementById('afVer').textContent = 'v' + a.ver + ' · ' + (a.at || TODAY);
-    document.getElementById('afTitle').textContent = a.title || agendaHead(m.agenda);
-    document.getElementById('afBody').innerHTML = mdToHtml(a.body || '');
+    /* v3.6.7 — 화면·PDF 모두 buildCanonicalDoc 단일 원본(정제 제목 + 게이트 본문)으로 그린다 */
+    const cdShow = (typeof buildCanonicalDoc === 'function') ? buildCanonicalDoc(m, a.ver) : null;
+    document.getElementById('afTitle').textContent = cdShow ? cdShow.title : (a.title || agendaHead(m.agenda));
+    document.getElementById('afBody').innerHTML = mdToHtml(cdShow ? cdShow.body : (a.body || ''));
+    const gateEl = document.getElementById('afGate');
+    if(gateEl){ const gh = gateBannerHtml(cdShow); gateEl.hidden = !gh; gateEl.innerHTML = gh; }
     const chg = document.getElementById('afChg');
     if((a.changes || []).length){
       chg.hidden = false;
@@ -4126,12 +4136,379 @@
     }else liveActs.hidden = true;
   }
 
-  function artifactFileText(m){
-    const a = ((m && m.artifacts) || []).slice(-1)[0];
-    if(!a) return '';
-    const acts = ((m.actions) || []).map((x, n) => `${n + 1}. ${x.what}${x.who ? ' [' + x.who + ']' : ''}${x.due ? ' (~' + x.due + ')' : ''}${x.cost ? ' · ' + x.cost : ''}${x.effect ? ' · 기대: ' + x.effect : ''}`).join('\n');
-    const decs = ((m.decisions) || []).map((x, n) => `${n + 1}. ${x.item}\n   선택: ${x.options || '-'}\n   노바 의견: ${x.recommend || '-'}`).join('\n');
-    return `# ${a.title || agendaHead(m.agenda)}\n\n- 안건: ${effectiveAgenda(m.agenda, m.goal || '')}\n- 만든 날: ${a.at || TODAY}\n- 버전: v${a.ver} · ${a.levelName || levelName(a.ver)}\n- 참여: ${m.participation ? String(m.participation.text).replace(/^참여 /, '') : '미기록'}\n${(a.changes || []).length ? '\n## ' + 'L' + Math.max(1, levelOf(a.ver) - 1) + ' → L' + levelOf(a.ver) + ' 변경점\n' + a.changes.map(x => '- ' + x).join('\n') + '\n' : ''}\n---\n\n${a.body}\n\n---\n\n## 실행 완성품 (HTML)\n${a.build && a.build.html ? '결과물 카드의 [💾 실행 파일 저장 (.html)]으로 받아 브라우저에서 열면 바로 동작합니다. (' + Number(a.build.html.length).toLocaleString() + '자)' : '(이번 버전에는 실행 파일 없음' + (a.buildFail ? ' — 빌드 실패' + (a.buildCode ? ': ' + a.buildCode : '') : '') + ')'}\n\n## 노바 의장 마감\n${m.conclusion || ''}\n\n## 핵심 승부처\n${m.winning || '(없음)'}\n\n## 대표님 결정 필요\n${decs || '(없음)'}\n\n## 액션 3\n${acts || '(없음)'}\n\n## 클로드 교차검증 (이종 AI)\n${(m.cross && m.cross.items && m.cross.items.length) ? m.cross.items.map(x => '- ' + x).join('\n') : (m.cross && m.cross.ok ? '- 교차검증 지적 없음' : '- (이번 회의에서 교차검증 없음)')}\n\n## 클로드 얼굴 감수\n${m.face ? (m.face.applied ? '완성품 패치 ' + m.face.applied + '건 적용' : '손볼 곳 없음') + (m.face.findings && m.face.findings.length ? ' (기계 점검: ' + m.face.findings.join(' · ') + ')' : '') : '(없음)'}\n`;
+/* ══════════════════════════════════════════════════════════════════════════
+   v3.6.7 — 문서 정확성 게이트 (클라이언트 index.html · 서버 worker.js 공용)
+   ① 10배 산술 오기 검산 게이트 — auditArithmetic / fixArithmeticDoc
+      · "객단가 × 예상 구독자 수 × 유지율 = 월 매출" 추정 매출 표와 "A × B = C" 식 자동 검산
+      · 10% 이상 오차: 10배/0.1배 오기는 자동 교정, 그 밖은 재확인 표기 + 품질 경고
+   ② 무관 출처 혼입 차단 필터 — sourceRelevance / sanitizeSourceSection
+      · 출처 제목·URL과 안건 핵심 키워드 겹침 검사 → 0개(또는 무관 비중 과다)면 제외
+      · 남는 출처가 없으면 "관련 출처 확인 불가" 표기
+   ══════════════════════════════════════════════════════════════════════════ */
+var ARITH_UNIT_ = { 조: 1e12, 억: 1e8, 만: 1e4, 천: 1e3 };
+
+function arithNum(cell){
+  var raw = String(cell == null ? '' : cell);
+  if(/검산\s*:|⚠/.test(raw)) raw = raw.split(/\(?\s*검산\s*:|\(?\s*⚠/)[0];
+  var t = raw.replace(/[×xX*]/g, '').replace(/[원₩명개건회%]|달러/g, '').replace(/\s/g, '').replace(/\u00a0/g, '');
+  if(!/\d/.test(t)) return null;
+  var total = 0, any = false;
+  var re = /([0-9]+(?:[.,][0-9]+)?)(조|억|만|천)?/g, m;
+  while((m = re.exec(t))){
+    var num = parseFloat(m[1].replace(/,/g, ''));
+    if(!isFinite(num)) continue;
+    total += num * (m[2] ? ARITH_UNIT_[m[2]] : 1);
+    any = true;
+  }
+  return any ? total : null;
+}
+
+function arithRate(cell){
+  var s = String(cell == null ? '' : cell);
+  var n = arithNum(s);
+  if(n == null) return null;
+  if(/%/.test(s)) return n;
+  return (n > 0 && n <= 1) ? n * 100 : n;
+}
+
+function arithComma(v){
+  var r = Math.round(v);
+  return String(r).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function arithFmt(n, sample){
+  var src = String(sample || '');
+  var suffix = /\s원/.test(src) ? ' 원' : (/원/.test(src) ? '원' : ' 원');
+  var r = Math.round(n);
+  if(r >= 1e12){
+    var jo = Math.floor(r / 1e12), eok1 = Math.round((r % 1e12) / 1e8);
+    return jo + '조' + (eok1 ? ' ' + eok1 + '억' : '') + suffix;
+  }
+  if(r >= 1e8){
+    var eok = Math.floor(r / 1e8), man = Math.round((r % 1e8) / 1e4);
+    return eok + '억' + (man ? ' ' + arithComma(man) + '만' : '') + suffix;
+  }
+  if(r >= 1e4){
+    var mm = r / 1e4;
+    var mtxt = (Math.abs(mm - Math.round(mm)) < 1e-9) ? arithComma(mm) : (String(Math.round(mm * 10) / 10).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+    return mtxt + '만' + suffix;
+  }
+  return arithComma(r) + suffix;
+}
+
+function arithTables(text){
+  var lines = String(text || '').replace(/\r/g, '').split('\n');
+  var out = [], i = 0;
+  while(i < lines.length){
+    var isRow = /^\s*\|.*\|\s*$/.test(lines[i]);
+    var isSep = (i + 1 < lines.length) && /^\s*\|[\s:|-]*-[\s:|-]*\|\s*$/.test(lines[i + 1]);
+    if(isRow && isSep){
+      var start = i;
+      var head = lines[i].trim().replace(/^\||\|$/g, '').split('|').map(function(c){ return c.trim(); });
+      i += 2;
+      var rows = [];
+      while(i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])){
+        rows.push({ line: i, cells: lines[i].trim().replace(/^\||\|$/g, '').split('|').map(function(c){ return c.trim(); }) });
+        i++;
+      }
+      out.push({ start: start, end: i, head: head, rows: rows });
+    } else i++;
+  }
+  return out;
+}
+
+function arithCols(head){
+  var h = head.map(function(x){ return String(x || '').replace(/\*\*/g, '').trim(); });
+  function find(re, neg){
+    for(var i = 0; i < h.length; i++){ if(re.test(h[i]) && !(neg && neg.test(h[i]))) return i; }
+    return -1;
+  }
+  return {
+    price: find(/객단가|단가|판매가|상품가|이용료|구독료|월\s*요금|요금|가격|ARPU|인당|1인당/, /매출|수익/),
+    count: find(/인원|구독자|고객\s*수|회원\s*수|사용자\s*수|가입자|이용자\s*수|판매\s*수량|건수|수량|\(명\)/),
+    rate:  find(/유지율|전환율|달성률|재구독률|확률|비율|유지\s*율|전환\s*율/),
+    rev:   find(/월\s*매출|예상\s*매출|매출\s*추정|매출\s*액|월\s*수익|예상\s*수익|매출액|월\s*구독\s*매출|구독\s*매출|월\s*매출액/, /객단가|단가/)
+  };
+}
+
+/* 추정 매출 표·방정식 줄을 검산해 10% 이상 오차(10배/0.1배 포함)를 찾는다 */
+function auditArithmetic(text){
+  var src = String(text || '');
+  var tables = arithTables(src);
+  var issues = [], checked = 0;
+  tables.forEach(function(tb, ti){
+    var cols = arithCols(tb.head);
+    if(cols.price < 0 || cols.count < 0 || cols.rev < 0) return;
+    if(cols.rev === cols.price || cols.rev === cols.count) return;
+    tb.rows.forEach(function(r){
+      var cells = r.cells;
+      if(cols.rev >= cells.length || cols.price >= cells.length || cols.count >= cells.length) return;
+      var revRaw = cells[cols.rev];
+      if(/검산\s*:|⚠/.test(revRaw)) return;
+      var price = arithNum(cells[cols.price]);
+      var count = arithNum(cells[cols.count]);
+      var stated = arithNum(revRaw);
+      if(price == null || count == null || stated == null) return;
+      if(price <= 0 || count <= 0 || stated <= 0) return;
+      var ratePct = 100;
+      if(cols.rate >= 0 && cols.rate < cells.length){
+        var rr = arithRate(cells[cols.rate]);
+        if(rr != null && rr > 0) ratePct = rr;
+      }
+      var expected = price * count * ratePct / 100;
+      if(!(expected > 0)) return;
+      checked++;
+      var ratio = stated / expected;
+      if(Math.abs(ratio - 1) <= 0.10) return;
+      var kind = (ratio >= 8 && ratio <= 12) ? 'x10' : (ratio >= 0.08 && ratio <= 0.12) ? 'x0.1' : 'mismatch';
+      var expr = (cells[cols.price] + ' × ' + cells[cols.count] + (cols.rate >= 0 ? ' × ' + cells[cols.rate] : '') + ' = ' + arithFmt(expected, revRaw)).replace(/\s+/g, ' ').trim();
+      issues.push({ table: ti, line: r.line, row: cells[0] || '', col: cols.rev, from: revRaw, to: arithFmt(expected, revRaw), stated: stated, expected: expected, ratio: ratio, kind: kind, expr: expr });
+    });
+  });
+  /* 방정식 한 줄 검산 — "10,000원 × 10,000명 × 80% = 8억 원" */
+  src.split('\n').forEach(function(ln, li){
+    if(/^\s*\|/.test(ln)) return;
+    if(!/[×xX*]/.test(ln) || !/=/.test(ln)) return;
+    if(/https?:|`/.test(ln)) return;
+    var mm = ln.match(/^\s*(?:[-*·]\s*)?([^=]+?)\s*=\s*([^=\n]+)$/);
+    if(!mm) return;
+    var left = mm[1], right = mm[2];
+    if(!/원|명|%/.test(left) || !/원/.test(right)) return;
+    var parts = left.split(/\s*[×xX*]\s*/).map(function(x){ return x.trim(); }).filter(Boolean);
+    if(parts.length < 2) return;
+    var prod = 1, okAll = true, hasAmt = false;
+    parts.forEach(function(p){
+      var c = p.replace(/\([^)]*\)/g, ' ').trim();
+      var n = arithNum(c);
+      if(n == null){ okAll = false; return; }
+      if(/%/.test(c)) n = n / 100; else if(/원/.test(c)) hasAmt = true;
+      prod *= n;
+    });
+    if(!okAll || !hasAmt || !(prod > 0)) return;
+    var stated = arithNum(right);
+    if(stated == null || stated <= 0) return;
+    var ratio2 = stated / prod;
+    if(Math.abs(ratio2 - 1) <= 0.10) return;
+    var kind2 = (ratio2 >= 8 && ratio2 <= 12) ? 'x10' : (ratio2 >= 0.08 && ratio2 <= 0.12) ? 'x0.1' : 'mismatch';
+    checked++;
+    issues.push({ table: -1, line: li, row: '', col: -1, from: right.trim(), to: arithFmt(prod, right), stated: stated, expected: prod, ratio: ratio2, kind: kind2, expr: left.trim() + ' = ' + arithFmt(prod, right), eqRight: right });
+  });
+  return { issues: issues, checked: checked };
+}
+
+/* 10배/0.1배 오기는 자동 교정(표 아래 각주 + 배너), 그 밖의 >10% 오차는 재확인 표기 */
+function fixArithmeticDoc(text){
+  var out = String(text || '');
+  var audit = auditArithmetic(out);
+  var fixes = [], flags = [];
+  if(!audit.issues.length) return { text: out, fixes: [], flags: [], checked: audit.checked };
+  var lines = out.replace(/\r/g, '').split('\n');
+  var tables = arithTables(out);
+  var byLine = {};
+  audit.issues.forEach(function(it){ if(it.table >= 0) byLine[it.line] = it; });
+  var tableFoot = {};
+  Object.keys(byLine).forEach(function(k){
+    var it = byLine[k];
+    var cells = lines[it.line].trim().replace(/^\||\|$/g, '').split('|').map(function(c){ return c.trim(); });
+    if(it.col < 0 || it.col >= cells.length) return;
+    if(it.kind === 'x10' || it.kind === 'x0.1'){
+      cells[it.col] = it.to;
+      it.fixed = true;
+      it.note = (it.row ? '[' + it.row + '] ' : '') + '월 매출 ' + it.from + ' → ' + it.to + ' (' + it.expr + ')';
+      fixes.push(it);
+    } else {
+      cells[it.col] = it.from + ' (⚠ 검산: ' + it.to + ')';
+      it.flag = true;
+      it.note = (it.row ? '[' + it.row + '] ' : '') + '월 매출 ' + it.from + ' vs 계산 ' + it.to + ' (' + it.expr + ')';
+      flags.push(it);
+    }
+    lines[it.line] = '| ' + cells.join(' | ') + ' |';
+    if(it.table >= 0){
+      tableFoot[it.table] = tableFoot[it.table] || { fix: [], flag: [] };
+      (it.fixed ? tableFoot[it.table].fix : tableFoot[it.table].flag).push(it.note);
+    }
+  });
+  audit.issues.forEach(function(it){
+    if(it.table !== -1) return;
+    if(it.kind === 'x10' || it.kind === 'x0.1'){
+      lines[it.line] = lines[it.line].replace(/(=\s*)([^=\n]+)$/, function(m0, p1, p2){ return p1 + it.to; });
+      it.fixed = true; it.note = it.expr; fixes.push(it);
+    } else { it.flag = true; it.note = it.expr; flags.push(it); }
+  });
+  var ins = [];
+  Object.keys(tableFoot).forEach(function(ti){
+    var tb = tables[+ti];
+    if(!tb) return;
+    var ft = tableFoot[ti];
+    var notes = [];
+    if(ft.fix.length) notes.push('> ⚠️ 산술 검산 자동 교정: ' + ft.fix.join(' · '));
+    if(ft.flag.length) notes.push('> ⚠️ 산술 재확인 필요: ' + ft.flag.join(' · '));
+    if(notes.length) ins.push({ at: tb.end, lines: ['', notes.join('\n')] });
+  });
+  ins.sort(function(a, b){ return b.at - a.at; });
+  ins.forEach(function(x){ lines.splice.apply(lines, [x.at, 0].concat(x.lines)); });
+  var text2 = lines.join('\n').replace(/\n{3,}/g, '\n\n');
+  return { text: text2, fixes: fixes, flags: flags, checked: audit.checked };
+}
+
+/* ── ② 무관 출처 혼입 차단 필터 ── */
+var SRC_STOP = ['기반','대한','위한','관련','관련된','관한','통해','그리고','또는','있는','없는','어떻게','무엇','언제','어디','누가','해줘','해주세요','알려줘','작성','만들어','만들','정리','정리해','분석','검토','계획서','기획서','기획안','제안서','보고서','사업기획서','사업계획서','사업계획','사업','서비스','플랫폼','시장','전략','방법','방안','아이디어','초안','문서','자료','내용','주제','문제','개선','방향','목표','실행','운영','관리','고객','사용자','매출','수익','예산','일정','주세요','써줘','짜줘','뽑아','브런치나인','브런치9','대표님'];
+
+function srcKwTokens(s){
+  return String(s || '').toLowerCase().replace(/https?:\/\/\S+/g, ' ').replace(/[^0-9a-z가-힣]+/g, ' ')
+    .split(/\s+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length >= 2; });
+}
+
+function agendaKeywords(agenda){
+  var out = [];
+  srcKwTokens(agenda).forEach(function(w){
+    if(w.length >= 2 && SRC_STOP.indexOf(w) < 0 && out.indexOf(w) < 0) out.push(w);
+  });
+  return out.slice(0, 24);
+}
+
+function sourceKeywords(title){
+  var out = [];
+  srcKwTokens(title).forEach(function(w){
+    if(w.length >= 2 && SRC_STOP.indexOf(w) < 0 && out.indexOf(w) < 0) out.push(w);
+  });
+  return out.slice(0, 16);
+}
+
+function sourceRelevance(title, url, agenda){
+  var aKeys = agendaKeywords(agenda);
+  var host = '';
+  try { host = new URL(String(url || '')).hostname.replace(/^www\./, ''); } catch(e){}
+  var srcText = (String(title || '') + ' ' + decodeURIComponent(String(url || '')) + ' ' + host).toLowerCase();
+  if(!aKeys.length) return { ok: true, hits: [], ratio: 1, reason: 'no_keywords' };
+  var hits = aKeys.filter(function(k){ return srcText.indexOf(k) >= 0; });
+  var sKeys = sourceKeywords(title);
+  var ratio = sKeys.length ? (hits.length / sKeys.length) : (hits.length ? 1 : 0);
+  var ok = hits.length >= 1 && (hits.length >= 2 || ratio >= 0.25);
+  return { ok: ok, hits: hits, ratio: Math.round(ratio * 100) / 100, sKeys: sKeys.length };
+}
+
+function sanitizeSourceSection(body, agenda){
+  var src = String(body == null ? '' : body);
+  var lines = src.replace(/\r/g, '').split('\n');
+  var hi = -1;
+  for(var i = 0; i < lines.length; i++){
+    if(/^##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(lines[i])){ hi = i; break; }
+  }
+  if(hi < 0) return { text: src, dropped: 0, kept: 0, changed: false };
+  var end = lines.length;
+  for(var j = hi + 1; j < lines.length; j++){
+    if(/^##\s+/.test(lines[j])){ end = j; break; }
+  }
+  var bodyLines = lines.slice(hi + 1, end);
+  var entries = [];
+  bodyLines.forEach(function(ln){
+    var t = ln.trim();
+    if(!t) return;
+    var um = t.match(/https?:\/\/[^\s)\]}'"]+/);
+    if(!um) return;
+    var url = um[0].replace(/[.,;:]+$/, '');
+    var title = t.replace(um[0], '').replace(/^(?:\d+[.)]|[-*·])\s*/, '').replace(/[\s—–\-|:]+$/, '').replace(/^[\s—–\-|:]+/, '').trim();
+    if(!title) title = url;
+    entries.push({ title: title, url: url });
+  });
+  if(!entries.length) return { text: src, dropped: 0, kept: 0, changed: false };
+  var kept = [], dropped = 0;
+  entries.forEach(function(e){
+    var r = sourceRelevance(e.title, e.url, agenda);
+    if(r.ok) kept.push(e); else dropped++;
+  });
+  if(!dropped) return { text: src, dropped: 0, kept: kept.length, changed: false };
+  var secLines;
+  if(kept.length){
+    secLines = [lines[hi]].concat(kept.map(function(e, k){ return (k + 1) + '. ' + e.title + ' — ' + e.url; }));
+  } else {
+    secLines = [lines[hi], '관련 출처 확인 불가 (안건과 무관한 출처 ' + dropped + '건 제외)'];
+  }
+  var out = lines.slice(0, hi).concat(secLines, lines.slice(end));
+  return { text: out.join('\n').replace(/\n{3,}/g, '\n\n'), dropped: dropped, kept: kept.length, changed: true };
+}
+
+  /* ══ v3.6.7 · 6버튼(복사·.md·PDF·카톡·메일·문자) 단일 원본 — buildCanonicalDoc(mtg) ══
+     · 정제 제목(중복 "A - A" 접기 · 본문 앞 중복 H1 제거) + 같은 마크다운 본문을 6버튼이 그대로 쓴다.
+     · 비-판매 문서의 뮤즈 카피 섹션 제거 · 10배 산술 오검 자동 교정 · 무관 출처 제외. */
+  function canonicalCleanTitle(raw, agenda){
+    let t = String(raw == null ? '' : raw).replace(/\r|\n/g, ' ').replace(/\*\*/g, '').replace(/^#+\s*/, '').replace(/\s+/g, ' ').trim();
+    t = t.replace(/\s*\(\s*(?:L\d\s*·[^)]*|v\d+\s*·[^)]*)\s*\)\s*$/i, '').trim();
+    const norm = x => String(x || '').replace(/[\s·:：\-–—|/()"'“”]+/g, '').toLowerCase();
+    for(let i = 0; i < 3; i++){
+      const m = t.match(/^(.{4,}?)\s*(?:-|–|—|\||\/)\s*(.+)$/);
+      if(!m) break;
+      if(norm(m[1]) === norm(m[2])){ t = m[1].trim(); continue; }
+      break;
+    }
+    if(!t) t = String(agenda || '').split('\n').map(s => s.trim()).filter(Boolean)[0] || '자비스 결과물';
+    return t.slice(0, 120);
+  }
+  function canonicalBodyText(raw, title){
+    let s = String(raw == null ? '' : raw).replace(/\r/g, '').trim();
+    const norm = x => String(x || '').replace(/[\s·:：\-–—|/()"'“”*#]+/g, '').toLowerCase();
+    const nt = norm(title);
+    const ntDup = norm(String(title).replace(/\s+/g, '') + String(title).replace(/\s+/g, ''));
+    let lines = s.split('\n');
+    while(lines.length && !lines[0].trim()) lines.shift();
+    for(let guard = 0; guard < 4 && lines.length; guard++){
+      const first = lines[0].trim();
+      const h = first.match(/^#{1,2}\s+(.+)$/);
+      const cand = (h ? h[1] : first).replace(/\*\*/g, '').trim();
+      const nc = norm(cand);
+      if(nc && (nc === nt || nc === ntDup || (nc.indexOf(nt) === 0 && nc.length <= nt.length + 2))){
+        lines.shift(); while(lines.length && !lines[0].trim()) lines.shift(); continue;
+      }
+      if(/^\(?\s*L[1-3]\s*·\s*v\d+/.test(first)){ lines.shift(); while(lines.length && !lines[0].trim()) lines.shift(); continue; }
+      break;
+    }
+    lines = lines.filter(ln => {
+      const m = ln.match(/^#\s+(.+?)\s*$/);
+      if(!m) return true;
+      const hc = norm(m[1].replace(/\*\*/g, '').trim());
+      return !(hc === nt || hc === ntDup);
+    });
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function buildCanonicalDoc(mtg, verOpt){
+    const m = mtg || {};
+    const arts = (m && m.artifacts) || [];
+    if(!arts.length) return null;
+    let a = (verOpt != null) ? arts.find(x => String(x.ver) === String(verOpt)) : null;
+    if(!a) a = arts[arts.length - 1];
+    if(!a) return null;
+    const agenda = (typeof effectiveAgenda === 'function') ? effectiveAgenda(m.agenda || '', m.goal || '') : String(m.agenda || '');
+    const kind = (m.quality && m.quality.kind) || ((typeof docKind === 'function') ? docKind(m.agenda || '', '') : '');
+    const title = canonicalCleanTitle(a.title || (typeof agendaHead === 'function' ? agendaHead(m.agenda) : '') || '자비스 결과물', m.agenda || '');
+    let body = canonicalBodyText(a.body, title);
+    let arith = { fixes: [], flags: [], checked: 0 };
+    try { const ar = fixArithmeticDoc(body); if(ar.fixes.length || ar.flags.length) body = ar.text; arith = ar; } catch(e){}
+    let sources = { dropped: 0, kept: 0, changed: false };
+    try { const sf = sanitizeSourceSection(body, agenda); if(sf.changed) body = sf.text; sources = sf; } catch(e){}
+    let copyRemoved = 0;
+    try {
+      if(typeof copyApplies === 'function' && !copyApplies(kind) && typeof stripCopySections === 'function'){
+        const cs = stripCopySections(body, kind);
+        if(cs.removed){ body = cs.text; copyRemoved = cs.removed; }
+      }
+    } catch(e){}
+    const meta = (a.levelName || levelName(a.ver)) + ' · v' + a.ver + (a.at ? ' · ' + a.at : '');
+    const text = '# ' + title + '\n\n(' + meta + ')\n\n' + body + '\n';
+    return { m: m, a: a, agenda: agenda, kind: kind, title: title, meta: meta, body: body, text: text, arith: arith, sources: sources, copyRemoved: copyRemoved };
+  }
+  function artifactFileText(m, verOpt){
+    const cd = buildCanonicalDoc(m, verOpt);
+    return cd ? cd.text : '';
+  }
+  function gateBannerHtml(cd){
+    if(!cd) return '';
+    const bits = [];
+    if(cd.arith && cd.arith.fixes && cd.arith.fixes.length) bits.push('⚠️ 산술 검산 자동 교정 ' + cd.arith.fixes.length + '건 — ' + cd.arith.fixes.map(x => x.note || x.expr).slice(0, 2).join(' / '));
+    if(cd.arith && cd.arith.flags && cd.arith.flags.length) bits.push('⚠️ 산술 재확인 필요 ' + cd.arith.flags.length + '건 — ' + cd.arith.flags.map(x => x.note || x.expr).slice(0, 2).join(' / '));
+    if(cd.sources && cd.sources.dropped) bits.push('무관 출처 ' + cd.sources.dropped + '건 제외' + (cd.sources.kept ? ' · 관련 출처 ' + cd.sources.kept + '건 유지' : ' — 관련 출처 확인 불가'));
+    if(cd.copyRemoved) bits.push('뮤즈 카피 섹션 ' + cd.copyRemoved + '개 제거(비-판매 문서)');
+    return bits.length ? '<span class="q-bad">' + esc(bits.join(' · ')) + '</span>' : '';
   }
 
   async function copyText(txt){
@@ -4150,38 +4527,56 @@
     }
   }
 
-  /* ══ v3.5.6 · 결과물 공유 4종 (PDF·카톡·메일·문자) — 브라우저 로컬 전용 · 외부 서버 전송 없음 · 추가 비용 0원 ══ */
+  /* ══ v3.6.7 · 결과물 공유 4종 — 모두 buildCanonicalDoc 단일 원본을 쓴다 ══ */
   function shareArtifact(){
     const m = currentMtg;
     if(!m || !(m.artifacts || []).length) return null;
-    const arts = m.artifacts;
-    const a = (shownArtVer != null && arts.find(x => String(x.ver) === String(shownArtVer))) || arts[arts.length - 1];
-    if(!a) return null;
-    const title = String(a.title || agendaHead(m.agenda) || '자비스 결과물').trim();
-    const meta = (a.levelName || levelName(a.ver)) + ' · v' + a.ver + (a.at ? ' · ' + a.at : '');
-    const body = String(a.body || '').trim();
-    return { m: m, a: a, title: title, meta: meta, body: body, text: title + '\n(' + meta + ')\n\n' + body };
+    return buildCanonicalDoc(m, shownArtVer);
   }
 
   function buildMailtoUrl(subject, body){
     return 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
-  /* 본문이 길면 URL 한도(약 1,800~2,000자) 안에 들어오는 최대 앞부분만 담고, 전체는 클립보드에 따로 복사해 둔다. */
+  const SHARE_SMS_MAX = 1000;        /* 문자 본문 안전 상한 — 넘으면 '명시적 요약본' + 전체 클립보드 복사 */
+  const SHARE_MAIL_URL_MAX = 1800;   /* mailto URL 한도 */
+  /* 길면 문장/표 경계에서 멈춘 '명시적 요약본'을 만든다 — 표 행 중간을 몰래 잘라내지 않는다 */
+  function buildShareExcerpt(text, maxChars){
+    const full = String(text || '');
+    if(full.length <= maxChars) return { text: full, truncated: false, shown: full.length };
+    const lines = full.split('\n');
+    const head = '[요약본 — 길어서 앞부분만 표시합니다. 전체 본문은 클립보드에 복사됨]';
+    const foot = '[여기까지 요약본 · 전체 본문 ' + full.length.toLocaleString() + '자는 클립보드에 붙여넣기 하세요]';
+    let used = head.length + foot.length + 4;
+    const buf = [];
+    for(let i = 0; i < lines.length; i++){
+      const ln = lines[i];
+      const addLen = ln.length + 1;
+      if(used + addLen > maxChars) break;
+      if(/^\s*\|.*\|\s*$/.test(ln) && i + 1 < lines.length && /^\s*\|[\s:|-]*-[\s:|-]*\|\s*$/.test(lines[i + 1])){
+        let tblLen = 0, j = i;
+        while(j < lines.length && /^\s*\|.*\|\s*$/.test(lines[j])){ tblLen += lines[j].length + 1; j++; }
+        if(used + tblLen > maxChars) break;
+      }
+      buf.push(ln); used += addLen;
+    }
+    while(buf.length && !buf[buf.length - 1].trim()) buf.pop();
+    return { text: [head].concat(buf, [''], [foot]).join('\n'), truncated: true, shown: used };
+  }
   function buildMailtoParts(p){
-    const MAX = 1800;
-    const subject = ('[자비스] ' + p.title).slice(0, 90);
-    const fullUrl = buildMailtoUrl(subject, p.text);
-    if(fullUrl.length <= MAX) return { subject: subject, body: p.text, url: fullUrl, truncated: false };
-    const note = '\n\n[전체 본문은 클립보드에 복사되었습니다 — 붙여넣기 하세요]';
-    let lo = 20, hi = p.text.length, best = null;
+    const MAX = SHARE_MAIL_URL_MAX;
+    const subject = ('[자비스] ' + String((p && p.title) || '')).slice(0, 90);
+    const fullText = String((p && p.text) || '');
+    const fullUrl = buildMailtoUrl(subject, fullText);
+    if(fullUrl.length <= MAX) return { subject: subject, body: fullText, url: fullUrl, truncated: false };
+    let lo = 200, hi = fullText.length, best = null;
     while(lo <= hi){
       const mid = (lo + hi) >> 1;
-      const b = p.text.slice(0, mid).replace(/\s+\S*$/, '') + '…' + note;
-      const u = buildMailtoUrl(subject, b);
-      if(u.length <= MAX){ best = { subject: subject, body: b, url: u, truncated: true }; lo = mid + 1; }
+      const ex = buildShareExcerpt(fullText, mid);
+      const u = buildMailtoUrl(subject, ex.text);
+      if(u.length <= MAX){ best = { subject: subject, body: ex.text, url: u, truncated: true }; lo = mid + 1; }
       else hi = mid - 1;
     }
-    if(!best){ const b = p.text.slice(0, 20) + '…' + note; best = { subject: subject, body: b, url: buildMailtoUrl(subject, b), truncated: true }; }
+    if(!best){ const ex = buildShareExcerpt(fullText, 200); best = { subject: subject, body: ex.text, url: buildMailtoUrl(subject, ex.text), truncated: true }; }
     return best;
   }
 
@@ -4193,14 +4588,11 @@
     /* iOS는 sms:&body=, 그 외 안드로이드·PC는 sms:?body= 호환 분기 */
     return 'sms:' + (isIOSDevice() ? '&' : '?') + 'body=' + encodeURIComponent(body);
   }
-  /* 문자는 앞부분 ~400자만 담고, 길면 전체 결과물을 클립보드에 먼저 복사한다. */
   function buildSmsParts(p){
-    const MAX = 400;
-    if(p.text.length <= MAX) return { body: p.text, url: buildSmsUrl(p.text), truncated: false };
-    const note = '\n\n[전체 결과물은 클립보드에 복사했습니다 — 붙여넣기 하세요]';
-    const prefix = p.text.slice(0, MAX).replace(/\s+\S*$/, '');
-    const body = prefix + '…' + note;
-    return { body: body, url: buildSmsUrl(body), truncated: true };
+    const fullText = String((p && p.text) || '');
+    if(fullText.length <= SHARE_SMS_MAX) return { body: fullText, url: buildSmsUrl(fullText), truncated: false, full: fullText };
+    const ex = buildShareExcerpt(fullText, SHARE_SMS_MAX);
+    return { body: ex.text, url: buildSmsUrl(ex.text), truncated: true, full: fullText };
   }
 
   /* mailto:/sms: 실행 — 기기에 등록된 메일·문자 앱을 연다(서버 전송 아님). */
@@ -4271,9 +4663,15 @@
   function urlHost(u){
     try { return new URL(u).hostname.replace(/^www\./, ''); } catch(e) { return '출처'; }
   }
-  function researchSources(research, fact){
+  function researchSources(research, fact, agenda){
     const out = [], seen = {};
-    const add = (title, url) => { if(!url || seen[url]) return; seen[url] = 1; out.push({title: String(title || urlHost(url)).slice(0, 72), url: String(url)}); };
+    const add = (title, url) => {
+      if(!url || seen[url]) return; seen[url] = 1;
+      const t = String(title || urlHost(url)).slice(0, 72);
+      /* v3.6.7 — 안건 핵심 키워드와 겹치지 않는 무관 출처(예: 제주 감귤 농가)는 자동 부착에서 제외 */
+      if(agenda && typeof sourceRelevance === 'function' && !sourceRelevance(t, url, agenda).ok) return;
+      out.push({title: t, url: String(url)});
+    };
     (fact && Array.isArray(fact.sources) ? fact.sources : []).forEach(x => { if(x && x.url) add(x.title || urlHost(x.url), x.url); });
     String(research || '').split('\n').forEach(line => {
       urlListFromText(line).forEach(u => {
@@ -4290,9 +4688,9 @@
     return '## 참고 출처\n' + sources.map((x, i) => (i + 1) + '. ' + x.title + ' — ' + x.url).join('\n');
   }
   /* v3.5.7 — L1 리서치·팩트체커에 없는 URL은 모델이 지어낸 것(세상에 있는 주소라도)으로 보고 본문에서 지운다 */
-  function scrubUnverifiedUrls(body, research, fact){
+  function scrubUnverifiedUrls(body, research, fact, agenda){
     const allowed = new Set();
-    researchSources(research, fact).forEach(x => {
+    researchSources(research, fact, agenda).forEach(x => {
       allowed.add(x.url);
       allowed.add(x.url.replace(/[?&]utm_source=[^&]+/, ''));
       allowed.add(x.url.replace(/\/+$/, ''));
@@ -4312,10 +4710,10 @@
     }
     return {text: t, removed: removed};
   }
-  function ensureSourceSection(body, research, fact){
+  function ensureSourceSection(body, research, fact, agenda){
     if(/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) return body;
-    const srcs = researchSources(research, fact);
-    const sec = srcs.length ? sourceSectionText(srcs) : '## 참고 출처\n확인된 출처 없음';
+    const srcs = researchSources(research, fact, agenda);
+    const sec = srcs.length ? sourceSectionText(srcs) : ('## 참고 출처\n' + (agenda ? '관련 출처 확인 불가' : '확인된 출처 없음'));
     if(/##\s*바로\s*실행/.test(body)) return body.replace(/(\n##\s*바로\s*실행)/, '\n\n' + sec + '\n$1');
     return body + '\n\n' + sec;
   }
@@ -5173,11 +5571,13 @@
       /* ── v3.5.7 · L1 리서치 사실·출처 최종 보강 + 미확인 URL 제거 + 일반 모드 내부 용어 정리(마지막 안전망) ── */
       /* v3.5.8 — 빌드 직전 마지막 안전망: brief·price·check 문서 끝 뮤즈 카피 섹션 제거 */
       { const cs2 = stripCopySections(body, kind); if(cs2.removed){ body = cs2.text; copyStripped += cs2.removed; } }
-      if(research && !/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) body = ensureSourceSection(body, research, fact);
+      if(research && !/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) body = ensureSourceSection(body, research, fact, agenda);
       let urlScrubbed = 0;
-      { const us = scrubUnverifiedUrls(body, research, fact); if(us.removed){ body = us.text; urlScrubbed = us.removed; } }
+      { const us = scrubUnverifiedUrls(body, research, fact, agenda); if(us.removed){ body = us.text; urlScrubbed = us.removed; } }
+      let srcFilterDropped = 0;
+      { const sfg = sanitizeSourceSection(body, agenda); if(sfg.changed){ body = sfg.text; srcFilterDropped += sfg.dropped; } }
       { const _rb = repairBrokenTables(body); if(_rb.fixed){ body = _rb.text; mtg.lines.push({role:'artifact', round:'표 행 복원', text:'· 이어쓰기 seam에서 쪼개진 표 행 ' + _rb.fixed + '줄을 한 행으로 복원', engine:'시스템'}); } }
-      if(research && !/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) body = ensureSourceSection(body, research, fact);
+      if(research && !/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) body = ensureSourceSection(body, research, fact, agenda);
       resCov = research ? researchCoverage(body, research) : {hits: 0, total: 0, sample: []};
       let genLeakRemoved = 0;
       if(genMode){
@@ -5534,6 +5934,28 @@
           (i + 1) + '. ' + a.what + (a.who ? ' — ' + a.who : '') + (a.due ? ' (~' + a.due + ')' : '')).join('\n');
       }
 
+      /* ── v3.6.7 문서 정확성 게이트: 10배 산술 검산 · 무관 출처 필터(마지막 안전망) ── */
+      let arithGate = {fixes: [], flags: [], checked: 0};
+      let srcGate = {dropped: srcFilterDropped, kept: 0, changed: false};
+      {
+        const agf = fixArithmeticDoc(body);
+        if(agf.fixes.length || agf.flags.length){
+          body = agf.text;
+          arithGate = agf;
+          const gNotes = agf.fixes.map(x => x.note || x.expr).concat(agf.flags.map(x => x.note || x.expr));
+          const gRow = sayRow('artifact', '4단계 · 산술 검산 게이트', 'lead', '시스템');
+          setSay(gRow, '산술 검산 게이트 — ' + (agf.fixes.length ? ('10배/0.1배 오기 ' + agf.fixes.length + '건 자동 교정') : '') + (agf.flags.length ? ((agf.fixes.length ? ' · ' : '') + '재확인 필요 ' + agf.flags.length + '건') : '') + ' (' + gNotes.slice(0, 2).join(' / ') + ')', agf.flags.length ? 'err' : '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 산술 검산 게이트', text: '· ' + gNotes.join('\n· '), engine:'시스템'});
+        }
+        const sfg2 = sanitizeSourceSection(body, agenda);
+        if(sfg2.changed){
+          body = sfg2.text;
+          srcGate = {dropped: srcGate.dropped + sfg2.dropped, kept: sfg2.kept, changed: true};
+          const sRow = sayRow('artifact', '4단계 · 출처 관련성 필터', 'lead', '시스템');
+          setSay(sRow, '안건과 무관한 출처 ' + sfg2.dropped + '건 제외' + (sfg2.kept ? ' · 관련 출처 ' + sfg2.kept + '건 유지' : ' — 관련 출처 확인 불가'), '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 출처 관련성 필터', text: '· 무관 출처 ' + sfg2.dropped + '건 제외 · 관련 출처 ' + sfg2.kept + '건 유지', engine:'시스템'});
+        }
+      }
       const ver = ((mtg.artifacts || []).length) + 1;
       const lv = levelOf(ver);
       const changes = prevArt ? changeLog(prevArt.body, body, note, items) : [];
@@ -5558,6 +5980,9 @@
                      fallbackRecovered: (finalFallbackRecovery ? finalFallbackRecovery.patchApplied : 0), fallbackMissingBefore: (finalFallbackRecovery ? finalFallbackRecovery.missingBefore : []), fallbackMissingAfter: (finalFallbackRecovery ? finalFallbackRecovery.missingAfter : []), fallbackRecoveryMs: (finalFallbackRecovery ? finalFallbackRecovery.ms : 0),
                      repairWhy: (function(){ var w=[]; if(bannedHits.length) w.push('추상어 '+bannedHits.length); if(dups.length) w.push('중복 '+dups.length); if(drift.length) w.push('가격 '+drift.length); if(loose.length) w.push('근거없는 수치 '+loose.length); if(missing.length) w.push('빠진 항목 '+missing.join('/')); return w; })(),
                      copyUsed: useInfo ? useInfo.used : null, copyTotal: useInfo ? useInfo.total : null, copyStripped: copyStripped,
+                     arithFixes: arithGate.fixes.length, arithFlags: arithGate.flags.length, arithChecked: arithGate.checked,
+                     arithNotes: arithGate.fixes.concat(arithGate.flags).map(x => String(x.note || x.expr || '')).slice(0, 4),
+                     sourcesDropped: (srcGate.dropped || 0), sourcesKept: (srcGate.kept || 0), srcFilterGate: !!srcGate.changed,
                      coverOk: Math.max(0, items.length - covMiss.length), coverAll: items.length,
                      off: offHits.length, build: !!build, buildChars: build ? build.length : 0, level: lv,
                      buildFail: !!(buildOn && !build), buildCode: build ? '' : (buildCode || (buildOn ? 'error' : 'skipped')),
@@ -5567,7 +5992,7 @@
                      facePatches: face.applied.length, faceMs: face.ms, faceParsed: face.parsed !== false, faceFindings: face.findings,
                      factOk: fact.ok, factSources: fact.sources.length, factEngine: fact.engine, factMs: fact.ms, factNote: fact.note,
                      researchHits: resCov.hits, researchTotal: resCov.total, researchSample: resCov.sample,
-                     sourceCount: researchSources(research, fact).length, hasSources: /##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body), urlScrubbed: urlScrubbed, genLeakRemoved: genLeakRemoved,
+                     sourceCount: researchSources(research, fact, agenda).length, hasSources: /##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body), urlScrubbed: urlScrubbed, genLeakRemoved: genLeakRemoved,
                      docFinish: (fRes && fRes.finish_reason) || null, docContinued: !!(fRes && fRes.continued), docTruncated: !!(fRes && fRes.truncated),
                      finalMode: finalMode, finalPatchApplied: (finalPatch ? (finalPatch.applied || 0) : 0), finalPatchUnmatched: (finalPatch ? (finalPatch.unmatched || 0) : 0), finalPatchMs: (finalPatch ? (finalPatch.ms || 0) : 0),
                      draftSplit: !!(dRes && dRes.draftSplit), draftSplitParts: (dRes && dRes.splitParts) || 0, draftSplitChars: (dRes && dRes.splitChars) || null, draftSplitPart2Failed: (dRes && dRes.splitPart2Failed) || ''};
@@ -5769,17 +6194,18 @@
   });
 
   document.getElementById('afCopy').addEventListener('click', async function(){
-    const m = currentMtg;
-    if(!m || !(m.artifacts || []).length) return;
-    const ok = await copyText(artifactFileText(m));
+    const p = shareArtifact();
+    if(!p) return;
+    const ok = await copyText(p.text);
     this.textContent = ok ? '✅ 복사 완료 — 붙여넣기 하세요' : '복사 실패 — 길게 눌러 선택';
     setTimeout(() => { this.textContent = '📄 결과물 복사'; }, 2400);
   });
 
-  /* v3.5.6 · 📑 PDF 저장 — 인쇄 전용 스타일(@media print)로 결과물만 A4 흰 배경 인쇄 → PDF로 저장 */
+  /* v3.6.7 · 📑 PDF 저장 — 화면 결과물 카드를 buildCanonicalDoc 원본으로 다시 그린 뒤 인쇄(제목·본문 동일) */
   document.getElementById('afPdf').addEventListener('click', function(){
     const p = shareArtifact();
     if(!p) return;
+    try{ showArt(p.m, p.a); }catch(e){}
     const prevTitle = document.title;
     try{
       document.title = ('자비스_' + p.title).replace(/[\\/:*?"<>|\n\r\t]/g, ' ').replace(/\s+/g, '_').slice(0, 60);
@@ -5791,24 +6217,24 @@
     catch(e){ restore(); toast('인쇄 창을 열 수 없습니다 — 브라우저 메뉴의 인쇄를 이용해 주세요.'); }
   });
 
-  /* v3.5.6 · 💬 카톡 공유 — 모바일은 OS 공유 시트, 미지원·실패 기기는 클립보드 복사 폴백 */
+  /* v3.6.7 · 💬 카톡 공유 — 같은 원본(p.text)을 OS 공유 시트로. title 필드를 따로 보내지 않는다:
+     카톡 등이 "제목 - 본문"으로 이어 붙여 제목이 두 번 찍히던 버그 원천 차단(제목은 본문 첫 줄 '# 제목'에 이미 있다). */
   document.getElementById('afKakao').addEventListener('click', async function(){
     const p = shareArtifact();
     if(!p) return;
     if(typeof navigator.share === 'function'){
       try{
-        await navigator.share({ title: p.title, text: p.text });
+        await navigator.share({ text: p.text });
         return;
       }catch(e){
-        if(e && e.name === 'AbortError') return;      /* 대표님이 공유를 취소한 경우 */
-        /* 그 밖의 예외(PC 크롬 등 공유 시트 미지원)는 클립보드 폴백으로 내려간다 */
+        if(e && e.name === 'AbortError') return;      /* 공유를 취소한 경우 */
       }
     }
     const ok = await copyText(p.text);
     toast(ok ? '결과물을 복사했어요! 카톡 채팅방에 붙여넣기 해 주세요.' : '복사에 실패했어요 — 결과물 카드의 [📄 결과물 복사]를 눌러 주세요.');
   });
 
-  /* v3.5.6 · ✉️ 메일 공유 — mailto: 생성. 길면 앞부분만 담고 전체는 클립보드에 복사 */
+  /* v3.6.7 · ✉️ 메일 공유 — 같은 원본. mailto URL 한도에 걸리면 '명시적 요약본'을 담고 전체는 클립보드에 복사 */
   document.getElementById('afMail').addEventListener('click', async function(){
     const p = shareArtifact();
     if(!p) return;
@@ -5818,14 +6244,14 @@
     const ok = openExternalUrl(mp.url);
     if(!ok){ toast('메일 앱을 열 수 없습니다 — 메일 본문에 결과물을 붙여넣어 보내 주세요.'); return; }
     if(mp.truncated){
-      toast(copied ? '본문이 길어 앞부분만 담았어요. 전체 결과물은 클립보드에 복사해 뒀어요 — 메일 본문에 붙여넣으세요.'
-                   : '본문이 길어 앞부분만 담았어요. 메일 본문에 전체 결과물을 붙여넣어 주세요.');
+      toast(copied ? '본문이 길어 요약본을 담았어요. 전체 본문은 클립보드에 복사해 뒀어요 — 메일 본문에 붙여넣으세요.'
+                   : '본문이 길어 요약본을 담았어요. 메일 본문에 전체 결과물을 붙여넣어 주세요.');
     }else{
       toast('메일 앱을 열었어요 — 받는 사람을 입력해 보내 주세요.');
     }
   });
 
-  /* v3.5.6 · 📱 문자 공유 — sms: 생성(iOS는 sms:&body= 분기). 길면 앞부분 ~400자만 담고 전체는 클립보드에 복사 */
+  /* v3.6.7 · 📱 문자 공유 — 같은 원본. 상한(1,000자)을 넘으면 '명시적 요약본' + 전체 클립보드 복사(몰래 자르기 금지) */
   document.getElementById('afSms').addEventListener('click', async function(){
     const p = shareArtifact();
     if(!p) return;
@@ -5835,8 +6261,8 @@
     const ok = openExternalUrl(sp.url);
     if(!ok){ toast('문자 앱을 열 수 없습니다 — 문자 내용을 복사해 붙여넣어 주세요.'); return; }
     if(sp.truncated){
-      toast(copied ? '문자가 길어 앞부분만 담았어요. 전체 결과물은 클립보드에 복사해 뒀어요 — 문자에 붙여넣으세요.'
-                   : '문자가 길어 앞부분만 담았어요. 문자에 전체 결과물을 붙여넣어 주세요.');
+      toast(copied ? '문자가 길어 요약본을 담았어요. 전체 본문은 클립보드에 복사해 뒀어요 — 문자에 붙여넣으세요.'
+                   : '문자가 길어 요약본을 담았어요. 문자에 전체 결과물을 붙여넣어 주세요.');
     }else{
       toast('문자 앱을 열었어요 — 받는 사람을 고르고 보내 주세요.');
     }
@@ -5855,14 +6281,14 @@
   });
 
   document.getElementById('afSave').addEventListener('click', function(){
-    const m = currentMtg;
-    if(!m || !(m.artifacts || []).length) return;
-    const a = m.artifacts.slice(-1)[0];
-    const base = ('자비스_' + (a.title || agendaHead(m.agenda) || '결과물'))
+    const p = shareArtifact();
+    if(!p) return;
+    const a = p.a;
+    const base = ('자비스_' + (p.title || agendaHead(p.m.agenda) || '결과물'))
       .replace(/[\\/:*?"<>|\n\r\t]/g, ' ').replace(/\s+/g, '_').slice(0, 56);
     const name = base + '_v' + a.ver + '.md';
     try{
-      const blob = new Blob([artifactFileText(m)], {type: 'text/markdown;charset=utf-8'});
+      const blob = new Blob([p.text], {type: 'text/markdown;charset=utf-8'});
       const url = URL.createObjectURL(blob);
       const el = document.createElement('a');
       el.href = url; el.download = name;
