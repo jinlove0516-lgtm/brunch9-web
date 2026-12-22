@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.0 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.1 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,6 +883,8 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>40초 504 보장·누락 표 복구·5) 녹음 표 고정 수치·6) 보안 표 PASS 수 키워드(v3.7.1)</b> 
+          모든 호출 예산을 <b>40초(클라 38초·doc_continue 30초)</b> 로 낮춰 42~52초 호출이 서버 응답 없이 클라 워치독 72~171초로만 끝나던 문제를 없앴고(≤40초 예산만 504 timeout504 JSON 정상), <b>최종 검증의 누락 표(finalVerifyTableAudit.missing)</b> 는 <b>번호·제목·최소행·필수열·필수키워드</b> 를 최우선 보완 패치 대상으로 강제 포함해 <b>새 섹션 @@PATCH</b> 를 안건의 표 순서 자리에 넣습니다. 대형 초안 part1/part2 는 <b>1,800토큰</b> 으로 줄이고, <b>5) 녹음 표</b> 는 확정 수치(판가·공급가·원가·순마진·BEP)를 <b>필수 키워드</b> 로 고정, <b>6) 보안 표</b> 는 각 행의 <b>PASS 수 비율</b>(16/16·17/17·9/9·8/8 등)까지 확인합니다.<br>
           <b>클라 타이머 스로틀 근절·해외 USD 표 키워드 감지·플레이스홀더 오탐 수정·6) 보안 표 열 배치 검사(v3.7.0)</b> 
           <b>클라이언트 중단 타이머</b>가 백그라운드·원격 Chrome 스로틀에 걸려 42~52초 예산이 147~218초에야 발화하던 문제(12회전 8건 1,328.6초 = 전체 79.3%)를     <b>Web Worker 타이머 + 1초 performance.now() 경과 체크 + visibilitychange/focus/pageshow 복귀 즉시 중단 + AbortSignal.timeout 백스톱</b> 으로 막아 <b>reqMs + 5,000ms 하드 컷</b>으로 끊습니다. <b>incomplete_table</b> 은 <b>4) 해외 USD 표</b>의 확정 계산 수치($금액·원 순마진)를 필수 키워드로 뽑아 구독 가격(14.99 등)으로 채운 표를 잡고, <b>플레이스홀더</b>는 <b>셀 전체가 단독 플레이스홀더(확인 안 됨·TBD·미정·미확인·-)</b> 일 때만 집계해 "동의 미확인 시" 류 문장 오탐을 없앴으며, <b>6) 0순위 보안 표</b>는 <b>'현재 상태' 열 12행 모두 '실증 PASS'</b> 처럼 <b>열 배치</b>까지 확인합니다.<br>
           <b>표 내용(데이터 행·필수 키워드)·표 순서 감사·대형 초안 part2 재시도 생략(v3.6.9)</b> <b>incomplete_table</b> 내용 감사를 <b>열·머리행</b>에서 <b>데이터 행 수(최소 N행) · 필수 셀 키워드(실증 PASS·133/133 등) · 표 등장 순서</b>까지 넓혔습니다. 안건이 정한 최소 행(예: 녹음 표 24행)보다 적거나, 필수 셀 키워드가 없거나(예: 0순위 보안 표 전 행 "적용 완료"·실증 PASS 0건), 필수 표가 안건 순서(1→2→3→4→5→6)와 다르게 나오면 <b>incomplete_table / table_order</b> 로 품질 게이트·의장 마감·최종 검증에 정직하게 표시합니다. <b>10,000자 초과</b> 대형 안건은 초안 <b>part2</b> 도 실패 시 재시도(20초) 없이 <b>곧바로 이어쓰기(doc_continue)</b>로 넘어갑니다.<br>
@@ -1618,6 +1620,35 @@
             tableSpecs: specs, expectedOrder: expectedOrder, tableOrderIssues: orderIssues, tableOrderCount: orderIssues.length,
             columnChecks: specs.reduce((a, sp) => a.concat((sp.columnChecks || []).map(ck => Object.assign({num: sp.num, title: sp.title}, ck))), [])};
   }
+  /* ══ v3.7.1 — finalVerifyTableAudit.missing 누락 표를 '최우선 패치/생성 대상'으로 강제 포함시키는 히트 목록 ══
+     13회전: part2 실패로 1)·2) 표가 빠졌는데(4/6) verify_final 보완 패치 5개는 '이미 있는 표'(3·4·5·6)만 고쳐 누락 표가
+     복구되지 않았다. 기계 감사(tableAudit.missing)로 누락 표를 찾아 번호·제목·최소행·필수열·필수키워드까지
+     '@@PATCH 새 섹션' 지시로 만들고, Claude missing_tables 에만 있는 제목도 보완한다. */
+  function missingTableHits(bodyNow, agenda, fvNow){
+    const out = [];
+    let aud = null;
+    try{ aud = tableAudit(bodyNow, agenda); }catch(e){}
+    const specOf = (num) => { try{ for(const sp of parseTableSpecs(agenda)){ if(String(sp.num) === String(num)) return sp; } }catch(e){} return null; };
+    const colOf = (title) => { try{ for(const cs of parseTableColSpecs(agenda)){ const a = _reqNorm(cs.title), b = _reqNorm(title); if(a && b && (a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0)) return cs; } }catch(e){} return null; };
+    const mk = (num, title) => {
+      const sp = specOf(num), cs = colOf(title);
+      let extra = '';
+      if(sp && (sp.minRows || sp.rows || (sp.items && sp.items.length))) extra += ' · 최소 ' + (sp.minRows || sp.rows || sp.items.length) + '행';
+      if(cs && cs.cols && cs.cols.length) extra += ' · 필수 열 ' + cs.minCols + '열(' + cs.cols.join(' | ') + ')';
+      if(sp && (sp.requiredKeywords || []).length) extra += ' · 필수 키워드 ' + sp.requiredKeywords.slice(0, 12).join(' · ');
+      return '빠진 필수 표: ' + num + ') ' + title + ' — 문서에 없다. @@PATCH 새 섹션 "## ' + num + ') ' + title + '" 로 이 표 전체(머리행·구분행·모든 데이터 행)를 만들어 추가하라' + extra;
+    };
+    for(const r of ((aud && aud.missing) || [])) out.push(mk(r.num, r.title));
+    for(const t of ((fvNow && fvNow.missingTables) || [])){
+      const key = _reqNorm(t);
+      if(!key || out.some(x => _reqNorm(x).indexOf(key) >= 0)) continue;
+      let rq = null;
+      try{ rq = parseRequiredTables(agenda).find(r => { const rk = _reqNorm(r.title); return rk && (rk.indexOf(key) >= 0 || key.indexOf(rk) >= 0); }); }catch(e){}
+      if(rq) out.push(mk(rq.num, rq.title));
+      else out.push('빠진 필수 표: ' + t);
+    }
+    return out;
+  }
   /* ══ v3.6.4 — 안건이 표별로 명시한 행 수·항목(예: "0순위 보안 조건 표 — 12항목" + ①~⑫)을 읽고 대조한다.
      안건에 없는 행(20항목)을 늘리거나 임의 항목을 지어내는 오변질을 검증·품질 게이트에서 잡는다. ══ */
   const TABLE_SPEC_CIRC = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬','⑭','⑮','⑯','⑰','⑱','⑲','⑳'];
@@ -1790,11 +1821,13 @@
       const qRe = /['"“]([^'"”\n]{2,80})['"”]/g; let q;
       while((q = qRe.exec(m[0]))){ addRatioIds(q[1]); if(/실증\s*PASS/.test(q[1])) add('실증 PASS'); }
     }
-    /* ④ "→ S01 16/16 PASS" 대응표의 S모듈 */
+    /* ④ "→ S01 16/16 PASS" 대응표의 S모듈 + PASS 수(비율)
+       v3.7.1 — S모듈만 뽑고 '16/16' 같은 PASS 수를 안 뽑아 13회전 6) 표가 PASS 수 없이 통과했다 → 비율도 필수 키워드로 */
     const re4 = /→[^\n]*/g;
     while((m = re4.exec(win))){
       const sRe = /\bS\d{2}\b/g; let sd;
       while((sd = sRe.exec(m[0]))) add(sd[0]);
+      addRatioIds(m[0]);
     }
     /* ⑤ "분당 판가: 29.00 / 23.00 / 19.83원" 같은 라벨 값 목록 */
     const re5 = /(?:분당\s*판가|판가|단가)[^\n:：]{0,12}[:：]\s*([0-9][0-9.,]*(?:\s*\/\s*[0-9][0-9.,]+)+)\s*원?/g;
@@ -1809,6 +1842,20 @@
       while((d = dol.exec(ln))) add('$' + d[1].replace(/[.,]+$/, ''));
       const won = /(\d[\d,]*)\s*원/g;
       while((d = won.exec(ln))) add(d[1]);
+    }
+    /* ⑦ v3.7.1 — "아래 값을 한 글자도 바꾸지 말고 그대로 옮겨라" 표(5) 녹음 표 등)의 고정 수치.
+       13회전 5) 표가 3회전 연속 15행·임의 재계산 수치로 나왔다. 안건 확정값(판가·공급가·원가·순마진·BEP)을
+       필수 키워드로 고정해 임의 계산을 잡는다. PG(수수료, 100 미만)는 부분 문자열 오탐이 커서 제외,
+       쉼표(1,000 이상)·소수(BEP)·500 이상만 고른다(최대 24개). */
+    if(/한\s*글자도\s*바꾸지\s*말고/.test(win)){
+      const re7 = /(?:^|[·|])\s*(?:분당\s*)?(판가|공급가|원가|순마진|BEP)\s*([0-9][0-9,.]*)/g;
+      let k7 = 0;
+      while((m = re7.exec(win)) && k7 < 24){
+        const val = String(m[2] || '').replace(/[.,]+$/, '');
+        const num = parseFloat(val.replace(/,/g, ''));
+        if(!isFinite(num) || num <= 0 || val.length < 2) continue;
+        if(val.indexOf(',') >= 0 || val.indexOf('.') >= 0 || num >= 500){ add(val); k7++; }
+      }
     }
     return kws;
   }
@@ -2117,10 +2164,56 @@
         lines = lines.slice(0, target).concat(repl, [''], lines.slice(end));
         out.applied.push(bTitle.slice(0, 40));
       } else if(hi >= 0){
-        /* 문서에 없는 새 섹션 — '## 바로 실행' 앞에 넣는다(표 중복이면 dedup 이 지운다) */
+        /* ══ v3.7.1 — 누락된 필수 표의 새 섹션은 안건의 표 순서 자리에 넣는다 ══
+           13회전: 문서 끝에 덧붙이면 표 순서(1→2→3→4→5→6) 위반. 기대 순서에서 이 표 '다음에 나오는 이미 있는 표' 섹션 앞에,
+           없으면 '이전 표' 섹션 끝에 삽입한다. 표와 무관한 새 섹션은 기존처럼 '## 바로 실행' 앞. */
         let ins = -1;
-        for(let k = 0; k < lines.length; k++){ if(isH(lines[k]) && /바로\s*실행/.test(titleOf(lines[k]))){ ins = k; break; } }
-        if(ins < 0) for(let k = 0; k < lines.length; k++){ if(isH(lines[k]) && /참고\s*출처/.test(titleOf(lines[k]))){ ins = k; break; } }
+        try{
+          if(agenda && typeof parseTableExpectedOrder === 'function' && typeof tableAudit === 'function'){
+            const eo = parseTableExpectedOrder(agenda) || [];
+            if(eo.length >= 2){
+              const bk = _secKey(bTitle);
+              const aud = tableAudit(lines.join('\n'), agenda);
+              const mtOf = (n, t) => {
+                const rk = _secKey(t), nk = String(n);
+                return (aud.matches || []).find(x => {
+                  const xk = _secKey(x.title);
+                  return String(x.num) === nk || (rk && xk && (xk === rk || xk.indexOf(rk) >= 0 || rk.indexOf(xk) >= 0 || _secSim(xk, rk) >= 0.55));
+                });
+              };
+              const headBefore = (lineNo) => { const tl = Number(lineNo) - 1; for(let k = Math.min(tl, lines.length - 1); k >= 0; k--){ if(isH(lines[k])) return k; } return -1; };
+              let ei = -1;
+              for(let e = 0; e < eo.length; e++){
+                const ek = _secKey(eo[e].title);
+                if(!ek) continue;
+                if(ek === bk || ek.indexOf(bk) >= 0 || bk.indexOf(ek) >= 0 || _secSim(ek, bk) >= 0.55){ ei = e; break; }
+              }
+              if(ei < 0){
+                for(let e = 0; e < eo.length; e++){
+                  const mt = mtOf(eo[e].num, eo[e].title);
+                  if(mt){ const ek = _secKey(mt.title); if(ek && (ek === bk || ek.indexOf(bk) >= 0 || bk.indexOf(ek) >= 0)){ ei = e; break; } }
+                }
+              }
+              if(ei >= 0){
+                for(let e = ei + 1; e < eo.length; e++){
+                  const mt = mtOf(eo[e].num, eo[e].title);
+                  if(mt){ const h = headBefore(mt.line); if(h >= 0){ ins = h; break; } }
+                }
+                if(ins < 0){
+                  for(let e = ei - 1; e >= 0; e--){
+                    const mt = mtOf(eo[e].num, eo[e].title);
+                    if(mt){ const h = headBefore(mt.line); if(h >= 0){ ins = sectionEnd(h); break; } }
+                  }
+                }
+              }
+            }
+          }
+        }catch(e){}
+        if(ins < 0){
+          /* 문서에 없는 새 섹션 — '## 바로 실행' 앞에 넣는다(표 중복이면 dedup 이 지운다) */
+          for(let k = 0; k < lines.length; k++){ if(isH(lines[k]) && /바로\s*실행/.test(titleOf(lines[k]))){ ins = k; break; } }
+          if(ins < 0) for(let k = 0; k < lines.length; k++){ if(isH(lines[k]) && /참고\s*출처/.test(titleOf(lines[k]))){ ins = k; break; } }
+        }
         if(ins >= 0){
           lines = lines.slice(0, ins).concat(cl, [''], lines.slice(ins));
           out.applied.push(bTitle.slice(0, 40));
@@ -3990,23 +4083,24 @@
   /* ══ v3.6.5 — 무응답·무감사 공백 근본 패치: 단일 호출 예산을 실측 안전 상한 안으로 자른다 ══
      6~8회전 실측: 서버 감사에 남은 성공 호출 최대 ms 는 68.2초, 예산 85~115초 호출은 서버 감사 0행으로 소실됐다.
      서버 TASK_BUDGET_MS 와 같은 값으로 맞추고(CHAT_SAFE_WALL_MS 75초 상한), 클라이언트 중단 타이머는 chatOnce 가 +5초 뒤에 끊는다. */
-  /* ══ v3.6.6 — 55초 안전 상한 + 대형 초안 분할 ══
-     9회전 실측: 75초 예산 draft 호출 4/4가 chat_start 만 남기고 소실 → 서버 안전 상한 55초(강제 abort 52초)로 낮추고,
-     대형 안건은 초안을 part1/part2(각 2,200토큰·42초, v3.6.8)로 나눠 1회 호출이 40~50초 안에 끝나게 한다. */
-  const DOC_FINAL_MS = 52000;        /* v3.6.6 65000→52000 */
-  const DOC_FINAL_PATCH_MS = 48000;  /* v3.6.6 60000→48000: 4단계 섹션별 @@PATCH 최종 조립(기본 경로) */
-  const DOC_DRAFT_MS = 50000;        /* v3.6.6 75000→50000: 단일 초안 1회 호출 상한 */
-  const DOC_DRAFT_PART_MS = 42000;   /* v3.6.6 신규: 대형 초안 분할 part1/part2 1회 호출 예산 */
-  const DOC_REPAIR_MS = 50000;       /* v3.6.6 70000→50000 */
-  const DOC_ITEM_REPAIR_MS = 50000;  /* v3.6.6 70000→50000 */
-  const DOC_CONTINUE_MS = 40000;     /* v3.6.6 45000→40000 */
-  const DOC_BUILD_MS = 48000;        /* v3.6.6 60000→48000 */
-  const DOC_VERIFY_MS = 50000;       /* v3.6.6 75000→50000 */
+  /* ══ v3.7.1 — 40초 504 보장: 모든 호출 예산 ≤38초(doc_continue 30초) + 1회 출력 상한 축소 ══
+     13회전 실측: deadline 40초 이하(callTimeout ≤37초)만 HTTP 504 timeout504 JSON 이 돌아왔고(4773 37.2초 · 4784/4794 17.2초),
+     deadline 42~52초 8건은 서버 응답 0행인 채 클라 워치독 72~171초로만 끝났다. 클라 예산을 38초로 낮춰 서버 callTimeout 을
+     35초 이내로 고정(504 JSON 이 36초 안에 도착 → 스로틀 대기 자체가 사라짐). 1회 출력 토큰도 줄여 35초 안에 끝나게 한다. */
+  const DOC_FINAL_MS = 38000;        /* v3.7.1 52000→38000 */
+  const DOC_FINAL_PATCH_MS = 38000;  /* v3.7.1 48000→38000: 4단계 섹션별 @@PATCH 최종 조립(기본 경로) */
+  const DOC_DRAFT_MS = 38000;        /* v3.7.1 50000→38000: 단일 초안 1회 호출 상한 */
+  const DOC_DRAFT_PART_MS = 38000;   /* v3.7.1 42000→38000: 대형 초안 분할 part1/part2 1회 호출 예산 */
+  const DOC_REPAIR_MS = 38000;       /* v3.7.1 50000→38000 */
+  const DOC_ITEM_REPAIR_MS = 38000;  /* v3.7.1 50000→38000 */
+  const DOC_CONTINUE_MS = 30000;     /* v3.7.1 40000→30000: 이어쓰기 예산 단축 */
+  const DOC_BUILD_MS = 38000;        /* v3.7.1 48000→38000 */
+  const DOC_VERIFY_MS = 38000;       /* v3.7.1 50000→38000 */
   const CHAT_SHORT_RETRY_MS = 20000; /* v3.6.5: 서버 응답조차 못 받은 실패(noServer)의 재시도 예산 — 전체 예산 재시도 금지 */
-  const CLIENT_SAFE_CALL_MS = 52000; /* v3.6.6 — 서버 CHAT_SAFE_WALL_MS(55초) 아래 클라이언트 호출 상한 */
+  const CLIENT_SAFE_CALL_MS = 38000; /* v3.7.1 52000→38000 — 서버 CHAT_SAFE_WALL_MS(40초) 아래 클라이언트 호출 상한 */
   const DRAFT_SPLIT_AGENDA_CHARS = 6000; /* v3.6.6 — 안건이 6,000자 초과면 대형 */
   const DRAFT_SPLIT_TOKEN_LIMIT = 3000;  /* 또는 단일 draft 출력 상한이 3,000토큰 초과면 대형 */
-  const DRAFT_PART_TOKENS = 2200;        /* v3.6.8 2800→2200: 분할 파트당 출력 상한(42초 안에 끝나게) */
+  const DRAFT_PART_TOKENS = 1800;        /* v3.7.1 2200→1800: 분할 파트당 출력 상한(35초 안에 끝나게 — 13회전 part1 37.8초) */
   const DRAFT_PART_NO_RETRY_CHARS = 10000; /* v3.6.8 — 이 길이 초과 대형 안건은 part1 실패 시 자동 재시도 없이 곧바로 단일 draft 폴백 */
   function draftSingleCap(kind, agenda){
     const big = (kind === 'spec' || kind === 'script');
@@ -4019,28 +4113,29 @@
   }
   function docMaxTokens(kind, stage, agenda){
     const big = (kind === 'spec' || kind === 'script');
-    /* v3.6.6 — 대형 초안은 한 파트(2,200토큰, v3.6.8)씩 나눠 받는다 */
+    /* v3.6.6 — 대형 초안은 한 파트(1,800토큰, v3.7.1)씩 나눠 받는다 */
     if(stage === 'draft' && needsDraftSplit(agenda, kind)) return DRAFT_PART_TOKENS;
-    /* v3.6.0 — 표·비교표 문서는 잘림·seam 깨짐을 막기 위해 출력 상한을 올린다(Worker 상한 12,000) */
+    /* v3.6.0 — 표·비교표 문서는 잘림·seam 깨짐을 막기 위해 출력 상한을 올린다(Worker 상한 12,000)
+       v3.7.1 — 예산 38초(callTimeout 35초)에 맞게 상한을 줄인다: 13회전 repair 6,824자 44.8초·build 13,053자 41.4초는 35초를 넘겼다 */
     if(isTableHeavyAgenda(agenda, kind)){
       switch(stage){
         case 'draft': return draftSingleCap(kind, agenda);
-        case 'final': return 6800;
-        case 'repair': return 8000;
-        case 'edit_copy': return 5200;
-        case 'item_repair': return 6400;
-        case 'edit_jargon': return 6000;
-        default: return 6000;
+        case 'final': return 3600;
+        case 'repair': return 3400;
+        case 'edit_copy': return 3000;
+        case 'item_repair': return 3400;
+        case 'edit_jargon': return 3200;
+        default: return 3400;
       }
     }
     switch(stage){
       case 'draft': return draftSingleCap(kind, agenda);
-      case 'final': return big ? 4800 : 4000;
-      case 'repair': return big ? 5200 : 3600;
-      case 'edit_copy': return big ? 4600 : 3600;
-      case 'item_repair': return big ? 5200 : 3800;
-      case 'edit_jargon': return big ? 5000 : 3800;
-      default: return big ? 4800 : 4000;
+      case 'final': return big ? 3600 : 3000;
+      case 'repair': return big ? 3600 : 3000;
+      case 'edit_copy': return big ? 3200 : 3000;
+      case 'item_repair': return big ? 3600 : 3000;
+      case 'edit_jargon': return big ? 3400 : 3000;
+      default: return big ? 3400 : 3000;
     }
   }
   function usageSum(a, b){
@@ -4061,7 +4156,7 @@
     let contChars = 0, contCalls = 0, fin = res.finish_reason, lastCont = null;
     for(let pass = 0; pass < 2 && fin === 'length'; pass++){
       const tail = partial.slice(-5000);
-      const c = await chatOnce(res.provider || 'openai', {task:'doc_continue', data:{partial: tail}}, 2800, false, null, contMs, modelOverride);
+      const c = await chatOnce(res.provider || 'openai', {task:'doc_continue', data:{partial: tail}}, 2000, false, null, contMs, modelOverride);   /* v3.7.1 2800→2000(예산 30초) */
       if(c && c.ok && c.reply){
         const add = String(c.reply).replace(/^\s*```(?:md|markdown)?\s*/i, '').replace(/```\s*$/, '').trim();
         if(add.length >= 40 && partial.indexOf(add.slice(0, 60)) < 0){
@@ -6120,12 +6215,17 @@ function sanitizeSourceSection(body, agenda){
         /* v3.6.4 — 안건이 정한 표 행 수·항목(예: 12항목) 초과·임의 항목을 기계로도 감지해 재작성 루프에 넣는다 */
         let specIssues = tableSpecAudit(body, agenda).issues;
         finalVerify.specIssues = specIssues;
-        if(fv.parsed && (fv.critical.length || specIssues.length)){
+        let missNow0 = [];
+        try{ missNow0 = tableAudit(body, agenda).missing || []; }catch(e){}
+        finalVerify.missingTablesBefore = missNow0.map(x => x.num + ') ' + x.title);
+        /* v3.7.1 — 치명이 없어도 필수 표가 빠졌으면 보완 패치 루프를 돈다(누락 표 복구) */
+        if(fv.parsed && (fv.critical.length || specIssues.length || missNow0.length)){
           setSay(vRow, '최종본 검증: 치명 ' + fv.critical.length + '건' + (specIssues.length ? ' · 표 항목 경고 ' + specIssues.length + '건' : '') + ' 감지 → 닷츠가 반영해 다시 씁니다', 'err');
           /* ══ v3.6.1 — 최종본 보완 재작성: 예산 60초 → 110초(서버 호출 상한 108.5초) · 최대 2회 · 반영 후 클로드 2차 재검증 ══ */
-          const FINAL_REPAIR_MS = 50000;
-          const buildVHits = (fvNow) => (fvNow.critical || []).map((c, i) => 'V' + (i + 1) + '. [클로드 최종검증·치명] ' + c.problem + (c.fix ? ' → ' + c.fix : ''))
-            .concat((fvNow.missingTables || []).map(t => '빠진 필수 표: ' + t))
+          const FINAL_REPAIR_MS = 38000;   /* v3.7.1 50000→38000 */
+          /* v3.7.1 — 누락 표(finalVerifyTableAudit.missing)를 최우선 패치 대상으로 강제 포함(missingTableHits) */
+          const buildVHits = (fvNow) => missingTableHits(body, agenda, fvNow)
+            .concat((fvNow.critical || []).map((c, i) => 'V' + (i + 1) + '. [클로드 최종검증·치명] ' + c.problem + (c.fix ? ' → ' + c.fix : '')))
             .concat((fvNow.specIssues || []).map(s => '표 항목 오류: ' + s)).join('\n');
           let vhits = buildVHits(finalVerify);
           for(let repRound = 1; repRound <= 2; repRound++){
@@ -6206,7 +6306,8 @@ function sanitizeSourceSection(body, agenda){
         }
         finalVerify.ms = Math.round(performance.now() - tv);
         const finalAuditNow = tableAudit(body, agenda);
-        finalVerify.tableAudit = {required: finalAuditNow.required.length, present: finalAuditNow.present.length, missing: finalAuditNow.missing.map(x => x.title), brokenRows: finalAuditNow.brokenRows, incomplete: (finalAuditNow.incomplete_table || []).length, order: (finalAuditNow.tableOrderIssues || []).length};
+        finalVerify.tableAudit = {required: finalAuditNow.required.length, present: finalAuditNow.present.length, missing: finalAuditNow.missing.map(x => x.title), missingNums: finalAuditNow.missing.map(x => x.num), brokenRows: finalAuditNow.brokenRows, incomplete: (finalAuditNow.incomplete_table || []).length, order: (finalAuditNow.tableOrderIssues || []).length};
+        finalVerify.missingRecovered = (finalVerify.missingTablesBefore || []).length - finalAuditNow.missing.length;
         const vSpecAudit = tableSpecAudit(body, agenda);
         finalVerify.specIssues = vSpecAudit.issues;
         finalVerify.specAudit = vSpecAudit.specs;
@@ -6253,7 +6354,7 @@ function sanitizeSourceSection(body, agenda){
           const sv = salvageHtml(html);
           if(sv && htmlOk(sv)){ html = sv; salvaged = 1; }
         };
-        bRes = await chatOnce('openai', buildSpec('main', 2800), 2600, false, null, DOC_BUILD_MS, gptModel);
+        bRes = await chatOnce('openai', buildSpec('main', 2800), 2000, false, null, DOC_BUILD_MS, gptModel);   /* v3.7.1 2600→2000(예산 38초) */
         let html = (bRes && bRes.ok) ? String(bRes.reply || '') : '';
         trySalvage();
         buildTries = 1;
@@ -6278,7 +6379,7 @@ function sanitizeSourceSection(body, agenda){
             ? '첫 출력이 화면·입력·버튼이 모자랍니다(버튼 ' + fl.btns + '·입력 ' + fl.fields + ')'
             : (timedOut ? '응답이 88초 제한을 넘겼습니다' : '첫 출력이 잘렸거나 비었습니다');
           setSay(bRow, why + ' — ' + (light ? '스펙을 압축해 경량으로 다시 만듭니다…' : '골격을 강제해 한 번 더 만듭니다…'), '');
-          const lightBuild = () => chatOnce('openai', buildSpec(light ? 'light' : 'strong', light ? 1600 : 1200), light ? 2200 : 1800, false, null, DOC_BUILD_MS, gptModel);
+          const lightBuild = () => chatOnce('openai', buildSpec(light ? 'light' : 'strong', light ? 1600 : 1200), light ? 1800 : 1450, false, null, DOC_BUILD_MS, gptModel);   /* v3.7.1 2200/1800→1800/1450 */
           bRes = await lightBuild();
           /* 빈 응답·순간 오류(25자 응답 등)는 같은 프롬프트로 한 번 더 — 시도 횟수를 낭비하지 않는다 */
           if(!bRes || !bRes.ok || String(bRes.raw != null ? bRes.raw : (bRes.reply || '')).length < 200) bRes = await lightBuild();
