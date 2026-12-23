@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.0 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.1 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,6 +883,9 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>truncated @@PATCH 보호·@@PATCH 잔재 위생·C 소표 제목 복구(v3.8.1)</b> 
+          v3.8.1 — r23 시도 4는 309.2초로 완주했지만 repair 응답이 finish_reason=length로 잘리며 <b>@@PATCH 3개 중 2개만 @@END로 닫혀</b>(3번째 블록 `## 근거 / ### 3) PG 순마진·BEP 표 …` 미종결), 클라가 그 블록을 버린 채 다음 단계로 넘어가 <b>3) PG 순마진·BEP 표가 최종 문서에서 사라졌습니다</b>. 이제 <b>parseSectionPatches 가 열림/닫힘 개수를 세고 미종결 블록을 unclosed 로 돌려주며</b>, 미종결 블록은 절대 적용하지 않고 ① 닫힌 블록만 반영한 뒤 ② 미종결 블록이 가리킨 표 번호 중 아직 비어 있는 표를 <b>한 표 compact 로 딱 1회 재호출(retryUnclosedPatch)</b>해 채웁니다. 
+          문서 저장·렌더 전 <b>stripPatchMarkers</b> 로 본문에 남은 @@PATCH / @@END 줄을 자동 제거하고, <b>C 소표 제목</b>이 `) 월 무료 분수 차등 소표` 처럼 앞 라벨이 잘려 들어오면 <b>fixSubtableHeadings</b> 가 안건 소표 스펙(라벨 C)으로 `#### C) …` 를 복구하고 감사에 남깁니다.<br>
           <b>안건 필수 문구 기계 검사·출처 줄 추상어 오탐 제거·최종 검증 오탐 가드·폴링 스로틀 면역·보완 배치 병렬(v3.8.0)</b> 
           v3.8.0 — r22(1,030.9초)는 job 합 546.2초 + 대기 496.7초였고, 그중 <b>478.3초가 백그라운드 탭 setTimeout 스로틀</b>(600ms 폴링이 1분에 1번으로 밀려 job 종료 뒤 60~110초를 놀았다)이었습니다. 이제 <b>waitChatJob·recoverChatJob 폴링 간격과 재시도 대기는 Web Worker 타이머(sleepTimerMs)</b> 로 재 스로틀 밖에서 깨웁니다. 
 <b>최종 검증 보완 배치를 동시 2개까지 병렬 실행</b>(runParallelLimited · VERIFY_REPAIR_CONCURRENCY)해 63.4초 직렬 배치를 가장 느린 배치 하나로 줄였고, 안건이 <b>"문서 본문에 … 문구를 넣어라/포함하라"로 못 박은 문구를 agendaRequiredPhrases·missingParts</b> 가 기계로 확인해 빠지면 보완 히트로 올립니다. 
@@ -2688,24 +2691,119 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     text = text.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
     return {text: text, removed: removed};
   }
-  /* @@PATCH ... @@END 블록만 읽는다 — 블록 밖 설명·인사는 버린다 */
+  /* @@PATCH ... @@END 블록만 읽는다 — 블록 밖 설명·인사는 버린다
+     v3.8.1 — 줄 단위 상태기계로 재작성: 열림(@@PATCH)·닫힘(@@END) 개수를 세고 미종결 블록을 unclosed 로 돌려준다.
+     r23: repair 응답이 finish_reason=length 로 잘리며 @@PATCH 3개 · @@END 2개가 왔다. 3번째 블록
+     ('## 근거 / ### 3) PG 순마진·BEP 표 …')이 닫히지 않아 버려졌고, 그 표가 최종 문서에서 사라졌다.
+     이제 닫히지 않은 블록은 절대 blocks(적용 대상)에 넣지 않는다 — 기존 표를 덮어쓰지 않는다. */
+  function _patchBlockFromContent(content){
+    const c = String(content || '').trim();
+    if(c.length < 20) return null;
+    let ls = c.split('\n');
+    let hi = -1;
+    for(let k = 0; k < Math.min(ls.length, 5); k++){ if(/^\s{0,3}#{1,4}\s+\S/.test(ls[k])){ hi = k; break; } }
+    if(hi > 0) ls = ls.slice(hi);
+    const heading = hi >= 0 ? ls[0].trim() : '';
+    const title = heading ? heading.replace(/^\s{0,3}#{1,4}\s+/, '').replace(/\s+#+\s*$/, '').trim() : '';
+    return {title: title, heading: heading, content: ls.join('\n').trim(), chars: c.length};
+  }
   function parseSectionPatches(reply){
     const raw = String(reply || '').replace(/\r/g, '');
     const blocks = [];
-    const re = /@@PATCH[^\n]*\n([\s\S]*?)@@END/g;
-    let m;
-    while((m = re.exec(raw))){
-      let content = String(m[1] || '').trim();
-      if(content.length < 20) continue;
-      let ls = content.split('\n');
-      let hi = -1;
-      for(let k = 0; k < Math.min(ls.length, 5); k++){ if(/^\s{0,3}#{1,4}\s+\S/.test(ls[k])){ hi = k; break; } }
-      if(hi > 0) ls = ls.slice(hi);
-      const heading = hi >= 0 ? ls[0].trim() : '';
-      const title = heading ? heading.replace(/^\s{0,3}#{1,4}\s+/, '').replace(/\s+#+\s*$/, '').trim() : '';
-      blocks.push({title: title, heading: heading, content: ls.join('\n').trim()});
+    const unclosed = [];
+    const lines = raw.split('\n');
+    let cur = null, openCount = 0, endCount = 0, strayEnd = 0;
+    const flushOpen = () => {
+      if(cur === null) return;
+      const t = String(cur.join('\n')).trim();
+      const b = _patchBlockFromContent(t);
+      unclosed.push(b ? {title: b.title, heading: b.heading, content: b.content, chars: b.chars} : {title: '', heading: '', content: t.slice(0, 200), chars: t.length});
+      cur = null;
+    };
+    for(let i = 0; i < lines.length; i++){
+      const ln = lines[i];
+      if(/^\s{0,3}@@PATCH\b/.test(ln)){ flushOpen(); cur = []; openCount++; continue; }
+      if(/^\s{0,3}@@END\b/.test(ln)){
+        endCount++;
+        if(cur === null){ strayEnd++; continue; }
+        const b = _patchBlockFromContent(cur.join('\n'));
+        cur = null;
+        if(b) blocks.push({title: b.title, heading: b.heading, content: b.content});
+        continue;
+      }
+      if(cur !== null) cur.push(ln);
     }
-    return {blocks: blocks, hasMarker: /@@PATCH/.test(raw)};
+    flushOpen();
+    return {blocks: blocks, hasMarker: /@@PATCH/.test(raw), openCount: openCount, endCount: endCount, unclosed: unclosed, strayEnd: strayEnd};
+  }
+  /* ══ v3.8.1 — 미종결 @@PATCH 블록 보호: 폐기된 블록이 가리킨 표 번호를 찾아 1회만 작은 단위로 재호출 ══
+     미종결 블록 본문의 '### N) …' 헤딩(또는 블록 제목)에서 표 번호를 뽑는다. */
+  function unclosedPatchTableNums(reply){
+    const out = [];
+    const add = (n) => { n = String(parseInt(n, 10)); if(/^\d{1,2}$/.test(n) && out.indexOf(n) < 0) out.push(n); };
+    let pv = null;
+    try{ pv = parseSectionPatches(reply); }catch(e){ pv = {unclosed: []}; }
+    for(const u of (pv.unclosed || [])){
+      const hm = String(u.heading || u.title || '').match(/^#{1,4}\s*(\d{1,2})\s*[).．.]\s*\S/);
+      if(hm) add(hm[1]);
+      const t = String(u.content || '');
+      const re = /^[ \t]{0,3}#{1,4}\s*(\d{1,2})\s*[).．.]\s*\S/gm;
+      let m; while((m = re.exec(t))) add(m[1]);
+    }
+    return out.slice(0, 6);
+  }
+  /* 아직 비어 있는 표(볼 때마다 tableAuditSpecs 로 다시 확인)만 히트로 올린다 — 이미 있는 표는 덮어쓰지 않는다. */
+  function unclosedRetryHits(reply, bodyNow, agendaNow, batchHits){
+    const nums = unclosedPatchTableNums(reply);
+    if(!nums.length && Array.isArray(batchHits)){
+      for(const h of batchHits){
+        const m = String(h || '').match(/^(?:빠진 필수 표|표 내용 미달):\s*(\d{1,2})\s*[)．.]/);
+        if(m){ const n = String(parseInt(m[1], 10)); if(nums.indexOf(n) < 0) nums.push(n); }
+      }
+    }
+    const out = [];
+    for(const n of nums){
+      try{
+        const sp = auditTableSpecs(bodyNow, agendaNow, n);
+        if(sp && sp.title && sp.ok !== true && sp.hit) out.push(sp.hit);
+      }catch(e){}
+    }
+    return out.slice(0, 2);
+  }
+  /* 잘린 repair 응답의 미종결 블록 때문에 비워진 표를 한 표 compact(작은 출력)로 딱 1회 재호출해 채운다.
+     반환: {body, tried, applied, hits, titles, ms} — 재호출 응답도 닫히지 않은 블록은 그대로 버린다. */
+  async function retryUnclosedPatch(opts){
+    const o = opts || {};
+    const res = {body: String(o.body || ''), tried: 0, applied: 0, hits: 0, titles: [], ms: 0};
+    const t0 = performance.now();
+    let hits = [];
+    try{ hits = unclosedRetryHits(o.reply, res.body, o.agenda, o.batchHits); }catch(e){ hits = []; }
+    res.hits = hits.length;
+    if(!hits.length) return res;
+    for(const h of hits){
+      res.tried++;
+      let rq = null;
+      try{
+        rq = await chatWithFallback('openai', 'gemini', null,
+          {task:'repair', data:{title: o.title || '', body: res.body, hits: [h], finalRepair: true, compactRepair: true}},
+          o.batchTok || 5200, false, null, o.timeoutMs || 38000);
+        rq = await continueDocIfCut(rq, o.timeoutMs || 38000);
+      }catch(e){ rq = null; }
+      if(!(rq && rq.ok && rq.reply)) continue;
+      if(typeof o.onUse === 'function'){ try{ o.onUse(rq); }catch(e){} }
+      const vp = parseSectionPatches(rq.reply);
+      if(!vp.blocks.length) continue;        /* 재호출도 미종결이면 적용하지 않는다 */
+      const ap = applySectionPatches(res.body, vp.blocks, o.agenda);
+      if(!(ap.applied.length && ap.body && ap.body.length >= res.body.length * 0.6)) continue;
+      const dg = dedupSections(ap.body, o.agenda);
+      const rbf = repairBrokenTables(dg.text);
+      res.body = fixBrokenTableRows(rbf.text).text;
+      res.applied += ap.applied.length;
+      res.titles = res.titles.concat(ap.applied).slice(0, 6);
+      try{ const ro = reorderSpecTables(res.body, o.agenda); if(ro && ro.moved) res.body = ro.text; }catch(e){}
+    }
+    res.ms = Math.round(performance.now() - t0);
+    return res;
   }
   /* 각 @@PATCH 블록을 문서의 해당 섹션 자리에서 교체한다(문서 끝에 덧붙이지 않는다) */
   function applySectionPatches(body, blocks, agenda){
@@ -2779,7 +2877,19 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       const bKey = _secKey(bTitle);
       if(!bKey){ out.unmatched.push(String(bTitle || '?').slice(0, 40)); continue; }
       let target = findHead(bKey);
-      if(target < 0) target = reqSection(bKey);
+      /* ══ v3.8.1 — 누락된 번호 표의 '새 섹션' 패치는 제목 유사도(reqSection)로 기존 표를 찾지 않는다.
+         r23 복구 실측: 3) 표가 빈 문서에 3) 패치(@@PATCH '## 3) PG 순마진·BEP 표')를 넣을 때 reqSection 의 토큰 유사도가
+         5) 녹음 표(토큰 pg·순마진·bep 3/3 일치)를 골라 5) 표 섹션을 통째로 덮어썼다(표 유실 · 기존 표 덮어쓰기 금지).
+         누락 번호면 안건 표 순서 자리에 새 섹션으로 넣는다. ══ */
+      let _missingNumBlock = false;
+      const _numM = String(bTitle || '').match(/^(\d{1,2})\s*[).．.]\s*\S/);
+      if(target < 0 && _numM && agenda){
+        try{
+          const _audM = tableAudit(lines.join('\n'), agenda);
+          _missingNumBlock = (_audM.missing || []).some(x => String(x.num) === String(parseInt(_numM[1], 10)));
+        }catch(e){}
+      }
+      if(target < 0 && !_missingNumBlock) target = reqSection(bKey);
       if(target >= 0){
         const end = sectionEnd(target);
         const oldLvl = lvlOf(lines[target]);
@@ -2921,9 +3031,20 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     if(!out.applied || !ap.body || ap.body.length < merged.length * 0.6){ out.code = 'unapplied'; return out; }
     const dg = dedupSections(ap.body, agenda);
     const rbf = repairBrokenTables(dg.text);
-    const cand = rbf.text;
+    let cand = rbf.text;
     const taAfter = tableAudit(cand, agenda), taBefore = tableAudit(merged, agenda);
     if(taAfter.missing.length > taBefore.missing.length){ out.code = 'table_worse'; return out; }
+    /* v3.8.1 — 최종 조립 응답이 잘렸으면(미종결 @@PATCH) 닫힌 블록만 반영 뒤 미종결 블록이 가리킨 빈 표를 1회 재호출 */
+    if(pv.unclosed.length || res.truncated === true || res.finish_reason === 'length'){
+      out.unclosedPatches = pv.unclosed.length;
+      try{
+        const ur = await retryUnclosedPatch({reply: res.reply, body: cand, title: (splitTitle(merged, agenda).title || String(agenda || '').slice(0, 40)), agenda: agenda, batchHits: hits, timeoutMs: DOC_FINAL_PATCH_MS});
+        if(ur && ur.tried){
+          out.retried = ur.tried; out.retryApplied = ur.applied || 0;
+          if(ur.applied && ur.body) cand = ur.body;
+        }
+      }catch(e){}
+    }
     out.body = cleanDoc(cand);
     out.ok = !!out.body;
     if(!out.ok) out.code = 'empty';
@@ -2941,7 +3062,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     let title = String((opts && opts.title) || '');
     let body = String((opts && opts.body) || '');
     const fa0 = tableAudit(body, agenda);
-    const rec = {missingBefore: fa0.missing.map(x => x.title), missingAfter: [], recovered: [], failed: [], rounds: 0, ms: 0, patchApplied: 0, unmatched: 0};
+    const rec = {missingBefore: fa0.missing.map(x => x.title), missingAfter: [], recovered: [], failed: [], rounds: 0, ms: 0, patchApplied: 0, unmatched: 0, unclosedPatches: 0, unclosedRetried: 0};
     if(!fa0.required.length || !fa0.missing.length) return {body: body, title: title, recovery: null};
     const tRec = performance.now();
     const recRow = (typeof sayRow === 'function') ? sayRow('artifact', '4단계 · 초안 누락 표 복구', 'openai', '닷츠(GPT)') : null;
@@ -2977,6 +3098,23 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
             rec.failed.push('round' + rr + ':unmatched');
             if(recRow && typeof setSay === 'function') setSay(recRow, '누락 표 복구 패치를 문서 섹션에 맞추지 못했습니다(미일치 ' + rap.unmatched.length + ' · 반영 ' + rap.applied.length + ')', 'err');
             break;
+          }
+          /* v3.8.1 — 복구 응답이 잘렸으면(미종결 @@PATCH) 닫힌 블록만 반영 뒤 미종결 블록이 가리킨 빈 표를 1회 재호출 */
+          if(rvp.unclosed.length || rq.truncated === true || rq.finish_reason === 'length'){
+            rec.unclosedPatches = (rec.unclosedPatches || 0) + rvp.unclosed.length;
+            try{
+              const ur = await retryUnclosedPatch({reply: rq.reply, body: body, title: title, agenda: agenda, batchHits: recHits, timeoutMs: DOC_REPAIR_MS, onUse: opts.onUse});
+              if(ur && ur.tried){
+                rec.unclosedRetried = (rec.unclosedRetried || 0) + ur.tried;
+                if(ur.applied && ur.body){
+                  body = ur.body;
+                  rec.patchApplied += ur.applied;
+                  rec.recovered = rec.recovered.concat(ur.titles || []).slice(0, 8);
+                }
+              }
+            }catch(e){}
+            leftTitles = tableAudit(body, agenda).missing.map(x => x.title);
+            rec.missingAfter = leftTitles.slice();
           }
         }else{
           rec.failed.push('round' + rr + ':no_patch');
@@ -5489,6 +5627,10 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         }
       }catch(e){}
     }
+    /* ══ v3.8.1 — @@PATCH 잔재·잘린 C 소표 제목 기계 감사 ══
+       r23: 최종 문서 5행에 '@@PATCH' 잔재, 93행 소표 제목이 ') 월 무료 분수 차등 소표' 로 깨졌다. */
+    try{ if(/^\s{0,3}@@(?:PATCH|END)\b/m.test(t)) miss.push('문서에 @@PATCH/@@END 표식 잔재'); }catch(e){}
+    try{ if(agenda && typeof _brokenSubtableHeadings === 'function'){ const bh = _brokenSubtableHeadings(t, agenda); if(bh.length) miss.push('소표 제목 깨짐: ' + String(bh[0].title).slice(0, 40)); } }catch(e){}
     /* v3.5.1 — 대본·검수 안건은 다음 편 예고·기술 검수 게이트 3종이 실제 문장으로 있어야 한다 */
     if(agenda && kind === 'script'){
       const extra = [];
@@ -6352,13 +6494,87 @@ function sanitizeSourceSection(body, agenda){
     return ch;
   }
 
+  /* ══ v3.8.1 — @@PATCH/@@END 텍스트 잔재 제거 위생 ══
+     r23 최종 문서 5행에 '@@PATCH' 문자열이 그대로 남았다(패치 응답이 본문 경로로 섞여 들어옴).
+     문서 저장·렌더 전에 @@PATCH / @@END 표식 줄을 자동 스트립한다 — 표·본문 내용 줄은 건드리지 않는다. */
+  function stripPatchMarkers(text){
+    const t = String(text == null ? '' : text).replace(/\r/g, '');
+    if(!/@@(?:PATCH|END)/.test(t)) return {text: t, removed: 0};
+    let removed = 0;
+    const lines = t.split('\n');
+    const out = [];
+    for(let i = 0; i < lines.length; i++){
+      let ln = lines[i];
+      if(/^\s{0,3}@@(?:PATCH|END)\b/.test(ln)){ removed++; continue; }
+      if(ln.indexOf('@@PATCH') >= 0 || ln.indexOf('@@END') >= 0){
+        ln = ln.replace(/@@(?:PATCH|END)\b/g, '').replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+$/, '');
+        removed++;
+        if(!ln.trim()) continue;
+      }
+      out.push(ln);
+    }
+    let nt = out.join('\n');
+    if(removed) nt = nt.replace(/\n{3,}/g, '\n\n').replace(/^\n+/, '');
+    return {text: nt, removed: removed};
+  }
+  /* ══ v3.8.1 — C 소표 제목 위생: `) 월 무료 분수 차등 소표` 처럼 앞 라벨(C)이 잘린 헤딩을 복구·감사 ══
+     r23 최종 문서 93행: '#### C) 월 무료 분수 차등 소표' 가 ') 월 무료 분수 차등 소표' 로 깨졌다.
+     안건 소표 스펙(_parseSpecSubtable → label 'C')과 아래 표의 열을 대조해 라벨을 되살린다. */
+  function _subSpecsFromAgenda(agenda){
+    const out = [];
+    try{
+      const specs = (typeof parseTableSpecs === 'function') ? (parseTableSpecs(agenda) || []) : [];
+      for(const sp of specs){ if(sp && sp.subtable) out.push(sp.subtable); }
+    }catch(e){}
+    return out;
+  }
+  function _brokenSubtableHeadings(text, agenda){
+    const lines = String(text || '').replace(/\r/g, '').split('\n');
+    const subs = _subSpecsFromAgenda(agenda);
+    if(!subs.length) return [];
+    const out = [];
+    for(let i = 0; i < lines.length; i++){
+      const ln = lines[i];
+      const mCut = ln.match(/^\s{0,3}(?:#{1,6}\s*)?\)\s*(\S.*)$/);
+      const mBare = !mCut ? ln.match(/^\s{0,3}([A-Za-z])\s*\)\s*(\S.*소표.*)$/) : null;
+      if(!mCut && !mBare) continue;
+      const title = mCut ? mCut[1].trim() : mBare[2].trim();
+      if(!title || title.length > 80 || title.indexOf('|') >= 0) continue;
+      const block = lines.slice(i, Math.min(lines.length, i + 14)).join('\n');
+      let label = '';
+      for(const sub of subs){
+        try{ if(typeof _findSubtable === 'function' && _findSubtable(block, sub)){ label = String(sub.label || ''); break; } }catch(e){}
+      }
+      if(!label && mBare) label = mBare[1];
+      if(!label && subs.length === 1) label = String(subs[0].label || '');
+      if(!label) continue;
+      out.push({i: i, title: title, label: label, fixed: '#### ' + label + ') ' + title});
+    }
+    return out;
+  }
+  function fixSubtableHeadings(text, agenda){
+    const t = String(text || '').replace(/\r/g, '');
+    const hits = _brokenSubtableHeadings(t, agenda);
+    if(!hits.length) return {text: t, fixed: 0, titles: []};
+    const lines = t.split('\n');
+    for(const h of hits) lines[h.i] = h.fixed;
+    return {text: lines.join('\n'), fixed: hits.length, titles: hits.map(h => h.fixed).slice(0, 4)};
+  }
+  /* 문서 저장·렌더 전 최종 위생 한 번에: @@PATCH 잔재 스트립 + C 소표 제목 복구 */
+  function hygieneDoc(text, agenda){
+    const sm = stripPatchMarkers(text);
+    const fh = fixSubtableHeadings(sm.text, agenda);
+    return {text: fh.text, patchLines: sm.removed, subFixed: fh.fixed, subTitles: fh.titles, changed: !!(sm.removed || fh.fixed)};
+  }
   function cleanDoc(text){
     const t = String(text || '')
       .replace(/^\s*```(markdown|md)?\s*/i, '').replace(/```\s*$/i, '')
       .replace(/\n{3,}/g, '\n\n')
       .trim();
     /* v3.6.0 — 이어쓰기 seam 등으로 한 행이 두 줄로 쪼개진 표를 자동 복원 */
-    return repairBrokenTables(t).text;
+    const rb = repairBrokenTables(t).text;
+    /* v3.8.1 — 본문에 섞여 들어온 @@PATCH / @@END 표식 줄은 저장 전에 스트립 */
+    return stripPatchMarkers(rb).text;
   }
 
   /* ══ v3.5.7 · L1 리서치 사실·수치·출처를 최종 결과물에 강제 반영 + '참고 출처' 자동 부착 ══ */
@@ -7265,6 +7481,15 @@ function sanitizeSourceSection(body, agenda){
               }
             }
             if(applied) bump(cRes); else itemFail = 'unapplied';
+            /* v3.8.1 — 항목 보강 응답이 잘렸으면(미종결 @@PATCH) 닫힌 블록만 반영 뒤 한 표 compact 로 1회 재호출 */
+            if(vp.unclosed.length || cRes.truncated === true || cRes.finish_reason === 'length'){
+              try{
+                const ur = await retryUnclosedPatch({reply: cRes.reply, body: body, title: title, agenda: agenda, batchHits: batch, timeoutMs: DOC_ITEM_REPAIR_MS, onUse: bump});
+                if(ur && ur.tried && ur.applied && ur.body){
+                  body = ur.body; itemRepairApplied += ur.applied; applied = true;
+                }
+              }catch(e){}
+            }
           }else{
             itemFail = String((cRes && cRes.code) || 'error');
           }
@@ -7546,6 +7771,22 @@ function sanitizeSourceSection(body, agenda){
                               }catch(e){}
                             }
                           }
+                          /* v3.8.1 — 재보완 응답도 잘렸으면(미종결 @@PATCH) 닫힌 블록만 반영 뒤 한 표 compact 로 1회 재호출 */
+                          if(vp2.unclosed.length || rq2.truncated === true || rq2.finish_reason === 'length'){
+                            finalVerify.unclosedPatches = (finalVerify.unclosedPatches || 0) + vp2.unclosed.length;
+                            try{
+                              const ur2 = await retryUnclosedPatch({reply: rq2.reply, body: body, title: title, agenda: agenda, batchHits: [ta.hit], batchTok: batchTok, timeoutMs: FINAL_REPAIR_MS, onUse: bump});
+                              if(ur2 && ur2.tried){
+                                finalVerify.unclosedRetried = (finalVerify.unclosedRetried || 0) + ur2.tried;
+                                finalVerify.unclosedRetryApplied = (finalVerify.unclosedRetryApplied || 0) + (ur2.applied || 0);
+                                if(ur2.applied && ur2.body && ur2.body.length >= body.length * 0.6){
+                                  body = ur2.body;
+                                  finalVerify.patchApplied = (finalVerify.patchApplied || 0) + ur2.applied;
+                                  finalVerify.patchTitles = (finalVerify.patchTitles || []).concat(ur2.titles || []).slice(0, 8);
+                                }
+                              }
+                            }catch(e){}
+                          }
                         }
                         ta = auditTableSpecs(body, agenda, tn);
                         finalVerify.tableResupplementOk = !!ta.ok;
@@ -7561,6 +7802,27 @@ function sanitizeSourceSection(body, agenda){
                     + (applied.dedupH || applied.dedupT ? (' · 중복 제거 제목 ' + applied.dedupH + '·표 ' + applied.dedupT) : '') + ' — 다음 지적을 이어서 고칩니다', '');
                 } else {
                   setSay(vRow, (vp.blocks.length ? '섹션 교체 패치의 섹션 제목을 문서에서 찾지 못했습니다' : '보완 재작성본이 짧아 원본을 유지했습니다') + (repRound < 2 ? ' — 다시 시도합니다.' : '.'), 'err');
+                }
+                /* ══ v3.8.1 — truncated @@PATCH 보호 ══
+                   r23: repair 응답이 @@PATCH 3개 · @@END 2개로 잘려 닫힌 2블록만 반영됐고, 미종결 3번째 블록이 가리킨
+                   3) PG 순마진·BEP 표가 비어 있던 채 다음 단계로 넘어갔다. 이제 미종결 블록은 버리고(적용 0),
+                   그 블록이 가리킨 표 중 아직 비어 있는 표만 한 표 compact 로 딱 1회 재호출해 채운다. */
+                if(vp.unclosed.length || vq.truncated === true || vq.finish_reason === 'length'){
+                  finalVerify.unclosedPatches = (finalVerify.unclosedPatches || 0) + vp.unclosed.length;
+                  try{
+                    const ur = await retryUnclosedPatch({reply: vq.reply, body: body, title: title, agenda: agenda, batchHits: batch, batchTok: batchTok, timeoutMs: FINAL_REPAIR_MS, onUse: bump});
+                    if(ur && ur.tried){
+                      finalVerify.unclosedRetried = (finalVerify.unclosedRetried || 0) + ur.tried;
+                      finalVerify.unclosedRetryApplied = (finalVerify.unclosedRetryApplied || 0) + (ur.applied || 0);
+                      if(ur.applied && ur.body && ur.body.length >= body.length * 0.6){
+                        body = ur.body; roundApplied++;
+                        finalVerify.patchMode = 'surgical';
+                        finalVerify.patchApplied = (finalVerify.patchApplied || 0) + ur.applied;
+                        finalVerify.patchTitles = (finalVerify.patchTitles || []).concat(ur.titles || []).slice(0, 8);
+                        setSay(vRow, '미종결 @@PATCH 블록 ' + vp.unclosed.length + '개 폐기 → 비워진 표를 한 표씩 재호출 ' + ur.applied + '개 복구(' + (ur.titles || []).join(' / ') + ')', '');
+                      }
+                    }
+                  }catch(e){}
                 }
               } else {
                 setSay(vRow, '보완 재작성 응답 없음(' + ((vq && vq.code) || 'error') + ')' + (repRound < 2 ? ' — 다시 시도합니다.' : ' — 원본을 유지합니다.'), 'err');
@@ -7846,6 +8108,16 @@ function sanitizeSourceSection(body, agenda){
           mtg.lines.push({role:'artifact', round:'4단계 · 출처 관련성 필터', text: '· 무관 출처 ' + sfg2.dropped + '건 제외 · 관련 출처 ' + sfg2.kept + '건 유지', engine:'시스템'});
         }
       }
+      /* ══ v3.8.1 — 저장·렌더 전 문서 위생: @@PATCH/@@END 잔재 줄 스트립 + 잘린 C 소표 제목 복구 ══
+         r23: 5행 '@@PATCH' 잔재 · 93행 ') 월 무료 분수 차등 소표'(앞 C 잘림). 여기서 한 번에 정리하고 감사에 남긴다. */
+      let docHygiene = {patchLines: 0, subFixed: 0, subTitles: []};
+      try{
+        const hy = hygieneDoc(body, agenda);
+        if(hy.changed){
+          body = hy.text; docHygiene = {patchLines: hy.patchLines, subFixed: hy.subFixed, subTitles: hy.subTitles || []};
+          mtg.lines.push({role:'artifact', round:'4단계 · 문서 위생', text: '· @@PATCH/@@END 잔재 ' + hy.patchLines + '줄 제거' + (hy.subFixed ? (' · 잘린 소표 제목 ' + hy.subFixed + '개 복구(' + (hy.subTitles || []).join(' / ') + ')') : ''), engine:'시스템'});
+        }
+      }catch(e){}
       const ver = ((mtg.artifacts || []).length) + 1;
       const lv = levelOf(ver);
       const changes = prevArt ? changeLog(prevArt.body, body, note, items) : [];
@@ -7896,7 +8168,7 @@ function sanitizeSourceSection(body, agenda){
                      jobRecovered: _jobPollStats.recovered, jobRecoveredChars: _jobPollStats.chars, jobPollCount: _jobPollStats.polls, jobPollErrors: _jobPollStats.errors,
                      jobAsync: _jobPollStats.asyncJobs || 0, jobAsyncChars: _jobPollStats.asyncChars || 0, jobAsyncDefault: JOB_ASYNC_DEFAULT, jobFinalGets: _jobPollStats.finalGets || 0, docSeamTrimmed: (fRes && fRes.seamTrimmed) || 0, docSeamDropped: (fRes && fRes.seamDropped) || 0, finalSkippedFull: finalSkipFull ? 1 : 0, itemRepairCalls: itemRepairCalls, itemRepairApplied: itemRepairApplied,
                      tableReaudits: finalVerify.tableReaudits || 0, tableResupplement: finalVerify.tableResupplement || 0, tableResupplementOk: !!finalVerify.tableResupplementOk,
-                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null};
+                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null, patchMarkerLines: docHygiene.patchLines, subHeadingFixed: docHygiene.subFixed, unclosedPatches: finalVerify.unclosedPatches || 0, unclosedRetried: finalVerify.unclosedRetried || 0, unclosedRetryApplied: finalVerify.unclosedRetryApplied || 0};
       if(_jobPollStats.recovered) mtg.lines.push({role:'artifact', round:'Job 회수', text:'· 끊긴 호출 ' + _jobPollStats.recovered + '건을 서버 완료 결과로 회수(' + _jobPollStats.chars + '자 · LLM 재호출 0회 · 폴링 ' + _jobPollStats.polls + '회)', engine:'시스템'});
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
