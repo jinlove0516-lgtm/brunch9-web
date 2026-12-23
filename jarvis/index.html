@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.7 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.8 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,12 +883,11 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
-          <b>repair·final·item_repair 비동기 예산 27초/25초 원복·모델 단위 회로 스킵 원복·copy 만 20/14초+차선 몫 6초 예약·재시도 상한·표 행 라벨·행 산술 검산(v3.7.7)</b> 
-          v3.7.7 — r19 실측에서 repair 24초/18초 + 차선 몫 6초 예약은 첫 후보를 <b>16.5초</b>, 차선을 <b>5.9초</b>에서 끊어 성공 구간(14.3~25.3초) 아래였고 repair 3연속 timeout → 회로 open 으로 이어졌습니다. 그래서 <b>repair·final·item_repair 는 비동기 deadline 27초·하드 abort 25초로 되돌리고 차선 몫 예약은 0</b>, 짧은 <b>copy 만 20초(abort 14초) + 차선 몫 6초 예약</b>을 유지합니다. 
-회로는 <b>모델 단위로만 스킵(skipped_open)</b> — gpt-4.1-mini 회로가 열려도 같은 provider 의 회로 closed 모델(gpt-4o-mini)은 계속 시도합니다. 
-클라는 회로가 열린 provider 로 자동 재시도를 걸지 않으며 같은 provider 타임아웃 연속 재시도도 <b>15분 2회</b>로 제한합니다. 
-단일 표 보완은 <b>compact 컨텍스트가 기본</b>, 4단계 item_repair 는 <b>빠진 항목 1개·잔재 1묶음의 @@PATCH 섹션 패치로 분할</b>, 섹션 패치가 504로 실패하면 전체 final 재생성은 생략합니다. 
-표 감사는 <b>정의줄이 요구한 필수 행 라벨</b>(2) UI·잠금 구조 비교표의 업그레이드 유도·결제·환불·해지·CS 운영 부담)과 <b>행 안 산술 검산</b>(공급가−PG−원가=순마진·PG=판가×요율·BEP=고정비÷순마진)·중복 행을 잡아 표 내용 오류를 복구 루프로 보냅니다.<br>
+          <b>repair timeout 직후 타 provider 단기 폴백(rescue)·섹션 번호 경계·표 감사 3건(C 소표 병합·본문 문구·빠진 행)·토큰 집계 단일 지점(v3.7.8)</b> 
+          v3.7.8 — r20 실측에서 repair 504 4건(25.2~25.3초 × 4 = 100.9초 = 전체의 19.5%)이 gpt-4.1-mini 25초 하드 abort 직후 같은 provider 의 gpt-4o-mini 가 skipped_after_error 로 건너뛰고, 남은 1.7초로는 gemini 후보가 remaining&lt;4500 게이트에 걸려 504 로 끝났습니다. 이제 <b>repair 가 timeout 으로 체인을 끝내면 30초 waitUntil 컷 안(28.8초 벽시계)에서 타 provider 후보 1개를 최대 3초 짧게 즉시 시도</b>합니다(회로는 모델 단위로만 확인 — provider 전체 스킵 없음). 
+<b>@@PATCH 섹션 끝 경계에 다음 번호 섹션(### 2) … 레벨이 달라도)을 추가</b>해, r20 문서처럼 1) 표만 '## 1)' 인 문서에서 표 1) 패치가 2)~6) 표를 삼켜 60% 가드에 막히던 결함(22/29행 고착)을 고쳤습니다. 
+표 감사는 <b>C 소표를 본표에 합친 '-' 칸(소표 병합)</b> · <b>안건이 '문서 본문에 … 포함하라'로 요구한 문구 누락</b> · <b>안건 예시 표와 대조한 빠진 행 라벨</b>을 따로 지적해 복구 프롬프트로 보냅니다. 
+토큰 집계는 <b>chatOnce 응답 도착 단일 지점</b>에서 응답마다 정확히 한 번 누적해 UI·telemetry·chat_jobs 행 합이 일치합니다(r20 차이 +34,587 = build 재시도 2회·continue_build·shell_repair 실패 호출).<br>
           <b>비동기 Job 27초 deadline 클램프·waitChatJob 최종 GET 회수·이어쓰기 seam 겹침만 제거·표 감사 중복 매칭 금지(v3.7.5)</b> 
           비동기 chat-job 경로의 서버 deadline 을 <b>27초</b>로 조이고 하드 abort 를 <b>25초</b>로 낮춰 <b>30초 waitUntil 컷 전에 반드시 504로 마감</b>합니다(r17에서 running 으로 남은 job 3건 → 0건). 
 <b>waitChatJob</b> 은 탭 프리즈로 폴링 예산이 통째로 점프해도 <b>return 직전 최종 1회 GET</b> 으로 이미 완료된 결과를 회수하고, 
@@ -1455,11 +1454,12 @@
     if(x.charAt(x.length - 1) === '|') x = x.slice(0, -1);
     return x.split('|').map(c => String(c || '').replace(/\*\*|__|`|~/g, '').replace(/^\s+|\s+$/g, ''));
   }
-  function _tablePlaceholderCounts(bodyText, phForbidden){
+  function _tablePlaceholderCounts(bodyText, phForbidden, skipLines){
     const rows = String(bodyText || '').split('\n').slice(2).filter(l => /^\s*\|/.test(l));
     let ph = 0, dashSkipped = 0;
     for(const rl of rows){
       if(/합계|총계|소계/.test(rl)) continue;
+      if(skipLines && skipLines.indexOf(rl) >= 0) continue;   /* v3.7.8 — 별도 소표를 합친 행(소표 병합)은 플레이스홀더로 세지 않는다 */
       const cells = _tableRowCells(rl);
       let rowPh = 0, rowDash = 0;
       for(const c of cells){
@@ -1511,6 +1511,118 @@
   /* v3.6.8 — 표 하나의 내용 미달(incomplete_table): 최소 열 수 · 필수 열 이름 · 플레이스홀더 남발
      v3.6.9 — ① 데이터 행 < minRows ② requiredKeywords 미출현 추가
      v3.7.0 — ③ 플레이스홀더는 셀 단독일 때만 ④ 키워드 열 배치(columnChecks) 검사 */
+  /* ══ v3.7.8 — 안건 스펙에서 '본문 포함 문구' · '별도 소표(열: …)' 요구를 읽는다 ══
+     r20 6) 표: "S07 해시 체인 14/14 PASS" 는 12행 대응표 어느 행에도 없는 문구라 표를 다시 써도 나오지 않는다.
+     r20 5) 표: 'C는 별도 소표(열: 티어 | 월 무료 분수 | 추가 원가(원/월) | 차감 후 월 구독 순마진(원))로 3행' → 본표 밖 소표 4열 3행. */
+  function _parseSpecDocPhrases(win){
+    const out = [];
+    const lines = String(win || '').replace(/\r/g, '').split('\n');
+    for(const ln of lines){
+      if(!/포함하라/.test(ln)) continue;
+      if(!/문서\s*본문|본문에/.test(ln)) continue;
+      const qRe = /['"“]([^'"”\n]{2,120})['"”]/g; let q;
+      while((q = qRe.exec(ln))){
+        const s = String(q[1]).replace(/\s+/g, ' ').trim();
+        if(s.length >= 4 && out.indexOf(s) < 0 && out.length < 8) out.push(s);
+      }
+    }
+    return out;
+  }
+  function _parseSpecSubtable(win){
+    const lines = String(win || '').replace(/\r/g, '').split('\n').filter(l => /별도\s*소표/.test(l));
+    for(const ln of lines){
+      const m = ln.match(/별도\s*소표\s*\(\s*열\s*[:：]\s*(.+?)\)\s*(?:로)?\s*(\d{1,2})\s*행/);
+      if(!m) continue;
+      const cols = String(m[1]).split('|').map(s => s.replace(/[.;:：]+$/, '').trim()).filter(Boolean);
+      if(cols.length < 2) continue;
+      const pre = ln.slice(0, ln.search(/별도\s*소표/));
+      const lm = pre.match(/([A-Za-z0-9가-힣]{1,6})\s*는\s*$/);
+      return {label: lm ? lm[1] : '소표', cols: cols.slice(0, 8), rows: parseInt(m[2], 10) || 0};
+    }
+    return null;
+  }
+  /* 별도 소표를 본표에 합친 행 감지 — 머리행 '구분' 열 값이 소표 라벨(예: C)이고 그 행에 단독 '-' 칸이 3개 이상 */
+  function _tableMergedSubRows(tb, sub){
+    if(!sub) return null;
+    const label = String(sub.label || '소표');
+    const out = {label: label, rowCount: 0, dashCells: 0, lines: []};
+    const lines = String((tb && tb.text) || '').split('\n').filter(l => /^\s*\|/.test(l));
+    if(lines.length < 3) return null;
+    const head = _tableRowCells(lines[0]);
+    let gi = -1;
+    for(let i = 0; i < head.length; i++){ if(String(head[i] || '').indexOf('구분') >= 0){ gi = i; break; } }
+    if(gi < 0) return null;
+    for(const rl of lines.slice(2)){
+      if(/^\s*\|?\s*:?-{2,}/.test(rl)) continue;
+      const cells = _tableRowCells(rl);
+      if(String(cells[gi] || '').trim() !== label) continue;
+      let dash = 0;
+      for(const c of cells){ if(TABLE_PLACEHOLDER_DASH_RE.test(String(c || '').trim())) dash++; }
+      if(dash >= 3){ out.rowCount++; out.dashCells += dash; out.lines.push(rl); }
+    }
+    return out.rowCount >= 2 ? out : null;
+  }
+  /* 문서 안에 별도 소표(요구 열 이름의 75% 이상 일치)가 있는지 */
+  function _findSubtable(text, sub){
+    if(!sub || !sub.cols || sub.cols.length < 2) return null;
+    const want = sub.cols.map(c => _colKey(c)).filter(Boolean);
+    const need = Math.max(2, Math.ceil(want.length * 0.75));
+    let tables = [];
+    try{ tables = extractMarkdownTables(text); }catch(e){ return null; }
+    for(const t of tables){
+      const head = _tableRowCells(String(t.header || ''));
+      const hk = head.map(c => _colKey(c)).join('|');
+      let hit = 0;
+      for(const w of want){ if(w && hk.indexOf(w) >= 0) hit++; }
+      if(hit >= need){
+        const dataRows = String(t.text || '').split('\n').slice(2).filter(l => /^\s*\|/.test(l)).length;
+        return {table: t, dataRows: dataRows, hit: hit};
+      }
+    }
+    return null;
+  }
+  /* 안건 예시 표(매트릭스)의 행 라벨 목록 — 표 1) 29기능 배분표처럼 안건이 표를 통째로 준 경우 */
+  function _agendaMatrixRowLabels(agenda, num){
+    const rqs = (typeof parseRequiredTables === 'function') ? parseRequiredTables(agenda) : [];
+    const rq = rqs.find(r => String(r.num) === String(num));
+    const title = rq ? rq.title : '';
+    const win = _tableSpecWindow(agenda, num, title);
+    const lines = String(win || '').replace(/\r/g, '').split('\n');
+    const out = [];
+    let i = 0;
+    while(i < lines.length - 1){
+      if(/^\s*\|/.test(lines[i]) && /^\s*\|?[\s:|-]+$/.test(lines[i + 1]) && lines[i + 1].indexOf('-') >= 0){
+        let j = i + 2;
+        const rows = [];
+        while(j < lines.length && /^\s*\|/.test(lines[j])){ rows.push(lines[j]); j++; }
+        if(rows.length >= 5){
+          for(const rl of rows){
+            if(/합계|총계|소계|^\s*\|?\s*:?-{2,}/.test(rl)) continue;
+            const cells = _tableRowCells(rl);
+            const lb = String(cells[0] || '').replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
+            if(lb.length >= 2 && out.indexOf(lb) < 0) out.push(lb);
+          }
+        }
+        i = j; continue;
+      }
+      i++;
+    }
+    return out;
+  }
+  /* 안건 예시 표의 행 라벨과 대조해 문서 표에 없는 '빠진 행'을 찾는다 */
+  function _missingRowLabels(agenda, num, tbText){
+    if(num == null || num === '') return [];
+    const want = _agendaMatrixRowLabels(agenda, num);
+    if(want.length < 5) return [];
+    const hay = _kwNorm(tbText);
+    const miss = [];
+    for(const lb of want){
+      const k = _kwNorm(String(lb).replace(/\(예정\)/g, '').replace(/\s+/g, ''));
+      if(!k || k.length < 2) continue;
+      if(hay.indexOf(k.slice(0, 24)) < 0) miss.push(lb);
+    }
+    return miss;
+  }
   function tableIncompleteIssues(tb, colSpec, agenda, spec, fullText){
     const issues = [];
     const cols = Number(tb && tb.cols) || 0;
@@ -1527,10 +1639,25 @@
       }
     }
     const phForbidden = /미확정\s*표현\s*금지|(?:확인\s*안\s*됨|TBD|추후\s*확정)[^\n]{0,24}금지|금지[^\n]{0,24}(?:확인\s*안\s*됨|TBD|추후\s*확정)/.test(String(agenda || ''));
-    /* v3.7.0 — 셀 전체가 단독 플레이스홀더일 때만 집계(12회전 6) 표 조치 칸 "동의 미확인 시 데이터 전송 금지" 의 '미확인' 오탐 제거) */
-    const phCount = _tablePlaceholderCounts(bodyText, phForbidden).ph;
+    /* ══ v3.7.8 — 별도 소표(예: 5) C 월 무료 분수 차등) 병합·누락 감사 ══ */
+    const subSpec = (spec && spec.subtable) ? spec.subtable : null;
+    const mergedSub = subSpec ? _tableMergedSubRows(tb, subSpec) : null;
+    /* v3.7.0 — 셀 전체가 단독 플레이스홀더일 때만 집계(12회전 6) 표 조치 칸 "동의 미확인 시 데이터 전송 금지" 의 '미확인' 오탐 제거)
+       v3.7.8 — 별도 소표를 합친 행의 '-' 칸은 플레이스홀더가 아니라 '소표 병합'으로 따로 지적한다 */
+    const phCount = _tablePlaceholderCounts(bodyText, phForbidden, mergedSub ? mergedSub.lines : null).ph;
     if(phCount >= 2 || (phCount >= 1 && phForbidden)){
       issues.push('플레이스홀더 ' + phCount + '개(확인 안 됨 등)' + (phForbidden ? ' — 안건이 미확정 표현 금지' : ''));
+    }
+    if(subSpec){
+      const subCols = (subSpec.cols || []).join(' | ');
+      const subNm = subSpec.label || '소표';
+      if(mergedSub){
+        issues.push(subNm + ' 소표 병합: 별도 소표 ' + mergedSub.rowCount + '행을 본표에 합쳐 - ' + mergedSub.dashCells + '칸 생성 — ' + subNm + ' 는 본표 밖 별도 소표(' + subCols + ') ' + (subSpec.rows || mergedSub.rowCount) + '행으로 분리하고 본표에서는 그 행을 뺀다');
+      } else {
+        const subHit = _findSubtable(String(fullText || bodyText), subSpec);
+        if(!subHit) issues.push(subNm + ' 소표 없음: 본표 밖에 별도 소표(' + subCols + ') ' + (subSpec.rows || 3) + '행이 있어야 한다');
+        else if(subSpec.rows && subHit.dataRows < subSpec.rows) issues.push(subNm + ' 소표 행 ' + subHit.dataRows + '개 — 안건은 ' + subSpec.rows + '행');
+      }
     }
     /* v3.6.9 — 최소 데이터 행 수 */
     const rowLines = bodyText.split('\n').slice(2).filter(l => /^\s*\|/.test(l));
@@ -1538,13 +1665,27 @@
     const minRows = spec ? (Number(spec.minRows) || Number(spec.rows) || 0) : 0;
     if(minRows >= 2 && dataRows < minRows){
       issues.push('데이터 행 ' + dataRows + '개 — 안건은 최소 ' + minRows + '행' + (spec.rows ? ' (' + spec.rows + '항목)' : ''));
+      /* v3.7.8 — 안건 예시 표와 대조해 어느 행이 빠졌는지 라벨로 짚는다 (r20 1) 표: 22행에서 9번 다음 10~16번 7행 누락) */
+      const missLb = _missingRowLabels(agenda, spec && spec.num, bodyText);
+      if(missLb.length) issues.push('빠진 행 ' + missLb.length + '개: ' + missLb.slice(0, 8).map(x => String(x).slice(0, 46)).join(' · ') + (missLb.length > 8 ? ' 등' : ''));
     }
     /* v3.6.9 — 필수 셀 키워드 */
     const kws = (spec && spec.requiredKeywords) || [];
+    let kwsMissed = [];
     if(kws.length){
       const hay = _kwNorm(bodyText + '\n' + String(fullText || ''));
       const miss = kws.filter(k => hay.indexOf(_kwNorm(k)) < 0);
+      kwsMissed = miss;
       if(miss.length) issues.push('필수 키워드 ' + miss.length + '/' + kws.length + '개 미출현(' + miss.slice(0, 6).join(' · ') + (miss.length > 6 ? ' 등' : '') + ')');
+    }
+    /* ══ v3.7.8 — 안건이 '문서 본문에 … 포함하라'로 요구한 문구 ══
+       r20 6): 'S07 해시 체인 14/14 PASS' 는 12행 대응표 어느 행에도 없는 문구라 표만 다시 써서는 나오지 않았다 → 표 밖 본문에 넣게 지시(누락 키워드가 이 문구에서 나온 경우에만) */
+    const docPh = (spec && Array.isArray(spec.docPhrases)) ? spec.docPhrases : [];
+    if(docPh.length && kwsMissed.length){
+      const dhay = _kwNorm(bodyText + '\n' + String(fullText || ''));
+      const dmiss = docPh.filter(ph => _kwNorm(ph).length > 0 && dhay.indexOf(_kwNorm(ph)) < 0
+        && kwsMissed.some(k => _kwNorm(ph).indexOf(_kwNorm(k)) >= 0));
+      if(dmiss.length) issues.push('본문 문구 누락: ' + dmiss.map(x => '"' + x + '"').join(' · ') + ' — 표가 아니라 문서 본문(섹션 본문·표 아래 문단)에 이 문구를 그대로 넣어야 함');
     }
     /* v3.7.0 — 키워드 '열 배치' 검사(문서 전체 출현이 아니라 지정한 열 좌표 안에서 센다) */
     const placeIssues = _tableColPlaceIssues(bodyText, spec);
@@ -1963,6 +2104,8 @@
       try{ ph = _tablePlaceholderCounts(tb.text, false).ph; }catch(e){}
       let sp = null;
       try{ sp = (parseTableSpecs(agenda) || []).find(x => String(x.num) === n) || null; }catch(e){}
+      /* v3.7.8 — 별도 소표를 합친 행(소표 병합)은 플레이스홀더에서 제외 */
+      if(sp && sp.subtable){ try{ const _ms = _tableMergedSubRows(tb, sp.subtable); if(_ms) ph = _tablePlaceholderCounts(tb.text, false, _ms.lines).ph; }catch(e){} }
       if(sp && (sp.requiredKeywords || []).length){
         const hay = _kwNorm(String(tb.text || '') + '\n' + text);
         keywordsMissing = sp.requiredKeywords.filter(k => hay.indexOf(_kwNorm(k)) < 0);
@@ -1973,7 +2116,8 @@
       cols: cols, rows: rows, dataRows: dataRows, brokenRows: brokenRows, placeholders: ph, keywordsMissing: keywordsMissing,
       hit: !present
         ? ('빠진 필수 표: ' + n + ') ' + title + ' — 문서에 없다. @@PATCH 새 섹션 "## ' + n + ') ' + title + '" 로 이 표 전체(머리행·구분행·모든 데이터 행)를 만들어 추가하라')
-        : ('표 내용 미달: ' + n + ') ' + title + ' — ' + issues.join(' · ') + '. @@PATCH 새 섹션 "## ' + n + ') ' + title + '" 로 이 표 전체(머리행·구분행·모든 데이터 행)를 안건의 확정 수치·필수 키워드·최소 행 수 그대로 다시 써라')};
+        : ('표 내용 미달: ' + n + ') ' + title + ' — ' + issues.join(' · ') + '. @@PATCH 새 섹션 "## ' + n + ') ' + title + '" 로 이 표 전체(머리행·구분행·모든 데이터 행)를 안건의 확정 수치·필수 키워드·최소 행 수 그대로 다시 써라'
+          + ' (빠진 행 목록이 있으면 그 행을 안건 스펙 순서대로 채우고, 소표 병합이면 본표 밖 별도 소표로 분리하고, 본문 문구 누락이면 그 문구를 섹션 본문에 그대로 넣는다)')};
   }
   function tableIssueHits(bodyNow, agenda){
     const out = [];
@@ -1983,7 +2127,8 @@
       if(!inc || inc.code !== 'incomplete_table') continue;
       const num = inc.num ? String(inc.num) : '', title = String(inc.title || '');
       out.push('표 내용 미달: ' + (num ? num + ') ' : '') + title + ' — ' + (inc.issues || []).join(' · ')
-        + '. @@PATCH 새 섹션 "## ' + (num ? num + ') ' : '') + title + '" 로 이 표 전체(머리행·구분행·모든 데이터 행)를 안건의 확정 수치·필수 키워드·최소 행 수 그대로 다시 써라');
+        + '. @@PATCH 새 섹션 "## ' + (num ? num + ') ' : '') + title + '" 로 이 표 전체(머리행·구분행·모든 데이터 행)를 안건의 확정 수치·필수 키워드·최소 행 수 그대로 다시 써라'
+        + ' (빠진 행 목록이 있으면 그 행을 안건 스펙 순서대로 채우고, 소표 병합이면 본표 밖 별도 소표로 분리하고, 본문 문구 누락이면 그 문구를 섹션 본문에 그대로 넣는다)');
     }
     for(const b of ((aud && aud.brokenTables) || [])){
       out.push('표 행 깨짐: ' + b.bad + '행 — 머리행 ' + b.cols + '열 vs 데이터 행 열 개수 불일치' + (b.heading ? ' (' + b.heading + ')' : '')
@@ -2056,13 +2201,18 @@
       const columnChecks = _parseSpecColumnChecks(win);
       /* v3.7.6 — 정의줄이 요구한 필수 행 라벨(2) UI·잠금 구조 비교표 = 플랜 카드 수·잠금 배지·업그레이드 유도·결제·환불·해지·CS 운영 부담) */
       const rowLabels = _specRowLabels(text, r.num, title);
+      /* v3.7.8 — '문서 본문에 … 포함하라' 문구 · '별도 소표(열: …)' 요구 */
+      const docPhrases = _parseSpecDocPhrases(win);
+      const subtable = _parseSpecSubtable(win);
       const items0 = best ? best.items : [];
-      if(rows0 != null || items0.length || minRows != null || requiredKeywords.length || columnChecks.length || rowLabels.length){
+      if(rows0 != null || items0.length || minRows != null || requiredKeywords.length || columnChecks.length || rowLabels.length || docPhrases.length || subtable){
         const spec = {num: r.num, title: title, rows: rows0, items: items0};
         if(minRows != null) spec.minRows = minRows;
         if(requiredKeywords.length) spec.requiredKeywords = requiredKeywords;
         if(columnChecks.length) spec.columnChecks = columnChecks;
         if(rowLabels.length) spec.rowLabels = rowLabels;
+        if(docPhrases.length) spec.docPhrases = docPhrases;
+        if(subtable) spec.subtable = subtable;
         out.push(spec);
       }
     }
@@ -2494,7 +2644,13 @@
     };
     const sectionEnd = (hi) => {
       const L = lvlOf(lines[hi]); let j = hi + 1;
-      while(j < lines.length && !(isH(lines[j]) && lvlOf(lines[j]) <= L)) j++;
+      /* v3.7.8 — 다음 번호 섹션(### 2) … 처럼 레벨이 달라도)도 경계로 본다.
+         r20: 문서 1) 표 제목이 '## 1)' 인데 2)~6) 은 '### 2)' 여서 ## 경계가 '## 참고 출처' 뿐이었고,
+         표 1) 패치가 2)~6) 표를 통째로 삼켜 본문 60% 가드에 막혀 한 번도 적용되지 않았다(22/29행 고착). */
+      while(j < lines.length && !(isH(lines[j]) && lvlOf(lines[j]) <= L)){
+        if(/^\s{0,3}#{1,4}\s*\d{1,2}\s*[).．.]\s*\S/.test(lines[j])) break;
+        j++;
+      }
       return j;
     };
     /* 제목이 안건의 필수 표 제목으로 바뀐 패치 — 그 표가 지금 들어 있는 섹션을 찾는다 */
@@ -4578,6 +4734,8 @@
       /* v3.6.0 — 서버 폴백 체인 응답(fallback_from·resolved_model)을 기존 클라이언트 표기와 호환 */
       if(j && j.fallback_from && !j.fallbackFrom) j.fallbackFrom = j.fallback_from;
       if(j && j.resolved_model && !j.resolvedModel) j.resolvedModel = j.resolved_model;
+      /* v3.7.8 — 이 응답(usage 포함)을 회의 누계에 한 번만 더한다(bump 성공 여부와 무관) */
+      _creditUsage(j, provider);
       /* 거절 한 줄로 답한 경우 — 내용으로 쓰지 않고 실패로 처리해 다른 엔진으로 넘긴다 */
       if(j.ok && isRefusalText(j.reply)){
         return {ok:false, code:'refusal', refusal:true, provider:provider, firstCode:'policy_text'};
@@ -4597,6 +4755,7 @@
         try{ logClientFail('chat_job_recovered', {provider: provider, task: (messages && messages.task) || '', code: 'job_recovered', elapsed_ms: Date.now() - tStart, deadline_ms: reqMs, phase: _phaseInfo + ' · polls' + (jj.jobPolls || 1)}); }catch(_e){}
         if(jj.fallback_from && !jj.fallbackFrom) jj.fallbackFrom = jj.fallback_from;
         if(jj.resolved_model && !jj.resolvedModel) jj.resolvedModel = jj.resolved_model;
+        _creditUsage(jj, provider);   /* v3.7.8 — 끊김 회수 응답도 같은 단일 지점에서 1회 누적 */
         if(jj.ok && isRefusalText(jj.reply)) return {ok:false, code:'refusal', refusal:true, provider:provider, firstCode:'policy_text'};
         return jj;
       }
@@ -4986,6 +5145,23 @@
     if(!acc || !u) return;
     acc.in += Number(u.prompt_tokens || 0);
     acc.out += Number(u.completion_tokens || 0);
+  }
+  /* ══ v3.7.8 — 토큰 집계 단일 지점(chatOnce 응답) ══
+     r20: UI 421,769토큰 vs chat_jobs 행 합 456,356 = +34,587 차이.
+     원인: 집계가 호출부 bump() 에만 있어 ① build 재시도 2회(14,081+13,589) ② continue_build(2,744)
+     ③ shell_repair 가 ok:false 로 끝난 호출(4,173) 의 usage 가 버려졌다(성공 처리된 마지막 호출만 더함).
+     이제 서버 응답(usage)이 도착하는 단일 지점 chatOnce 에서 응답마다 정확히 한 번 누적하고,
+     호출부의 addUsage(bump·재시도·script·shell_repair)는 제거한다 → chat_jobs 행 합과 일치. */
+  let _usageTargetAcc = null;   /* 진행 중 회의의 mtg.acc (회의 밖 호출은 누적하지 않는다) */
+  function _creditUsage(res, fallbackProvider){
+    try{
+      if(!res || res.ok !== true || !res.usage || res._usageCredited) return;
+      if(!_usageTargetAcc) return;
+      const pv = String(res.provider || fallbackProvider || 'openai');
+      if(!_usageTargetAcc[pv]) _usageTargetAcc[pv] = {in:0, out:0};
+      addUsage(_usageTargetAcc[pv], res.usage);
+      res._usageCredited = true;
+    }catch(e){}
   }
 
   function wonOf(acc){
@@ -6324,6 +6500,7 @@ function sanitizeSourceSection(body, agenda){
     };
     currentMtg = mtg;
     if(!mtg.acc) mtg.acc = emptyAcc();
+    _usageTargetAcc = mtg.acc;   /* v3.7.8 — 이 회의의 응답 usage 는 chatOnce 단일 지점에서 여기 누적 */
     if(!mtg.cntBy) mtg.cntBy = {openai:0, gemini:0, meta:0, ms:0, claude:0};
     if(!mtg.artifacts) mtg.artifacts = [];
     if(!mtg.lines) mtg.lines = [];
@@ -6382,8 +6559,7 @@ function sanitizeSourceSection(body, agenda){
     let hardNoted = false;
     const bump = (res) => {
       if(res && res.ok && res.reply){
-        if(!mtg.acc[res.provider]) mtg.acc[res.provider] = {in:0, out:0};
-        addUsage(mtg.acc[res.provider], res.usage);
+        /* v3.7.8 — usage 누적은 chatOnce 단일 지점(_creditUsage)에서 끝난다. bump 는 성공 표시만 */
         mtg.cntBy[res.provider] = (mtg.cntBy[res.provider] || 0) + 1;
         return true;
       }
@@ -6492,7 +6668,7 @@ function sanitizeSourceSection(body, agenda){
       }
       /* v3.6.0 — 이어쓰기로도 잘림이 남으면 검수 전에 한 번 다시 생성한다 (v3.6.6: 분할 모드는 단일 재생성 대신 그대로 둔다) */
       if(dRes && dRes.ok && dRes.truncated && !draftSplit){
-        if(dRes.usage){ if(!mtg.acc[dRes.provider]) mtg.acc[dRes.provider] = {in:0,out:0}; addUsage(mtg.acc[dRes.provider], dRes.usage); }
+        /* v3.7.8 — dRes usage 는 chatOnce 에서 이미 누적됨(중복 누적 제거) */
         let dRetry = await chatWithFallback('openai', 'gemini', null, {task:'draft', level: level, data: draftData}, docMaxTokens(kind, 'draft', agenda), false, imgs, DOC_DRAFT_MS);
         dRetry = await continueDocIfCut(dRetry, DOC_DRAFT_MS);
         if(dRetry && dRetry.ok && dRetry.reply){ dRetry.truncationRetry = true; dRes = dRetry; }
@@ -6709,7 +6885,7 @@ function sanitizeSourceSection(body, agenda){
         fRes = await continueDocIfCut(fRes, DOC_FINAL_MS);
         /* v3.6.0 — 최종본이 잘렸으면 클로드 최종 재검증 전에 한 번 다시 생성 (v3.6.5: 단계 예산 안에서만) */
         if(fRes && fRes.ok && fRes.truncated && !finalOverBudget()){
-          if(fRes.usage){ if(!mtg.acc[fRes.provider]) mtg.acc[fRes.provider] = {in:0,out:0}; addUsage(mtg.acc[fRes.provider], fRes.usage); }
+          /* v3.7.8 — fRes usage 는 chatOnce 에서 이미 누적됨(중복 누적 제거) */
           let fRetry = await chatWithFallback('openai', 'gemini', null,
             {task:'final', level: level, data:{research: research, draft: draft, copy: copy, fixes: fixes, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, reviewCount: review.issues.length, prevArt: prevArt, note: note}},
             docMaxTokens(kind, 'final', agenda), false, null, DOC_FINAL_MS);
@@ -7263,7 +7439,6 @@ function sanitizeSourceSection(body, agenda){
           const sb = await scriptBuild(html, title, agenda, note, exWords);
           if(sb && sb.ok){
             html = sb.html; buildScript = 1;
-            if(sb.usage) addUsage(mtg.acc.openai, sb.usage);
             mtg.cntBy.openai = (mtg.cntBy.openai || 0) + 1;
             mtg.lines.push({role:'artifact', round:'4단계 · 동작 스크립트', text:'· 화면 맞춤 스크립트 ' + sb.chars + '자 반영 — 탭 전환·복사·체크 저장·계산이 화면 값으로 동작합니다', engine:'닷츠'});
           }else{
@@ -7286,7 +7461,6 @@ function sanitizeSourceSection(body, agenda){
           const sr = await shellRepair(html);
           if(sr && sr.ok){
             html = sr.html;
-            if(sr.usage) addUsage(mtg.acc.openai, sr.usage);
             mtg.lines.push({role:'artifact', round:'4단계 · 동작 보수', text:'· 빠진 탭·스크립트를 붙였습니다(' + (sr.addChars || 0) + '자 추가) — 탭·복사·체크·계산이 동작합니다', engine:'닷츠'});
           }else{
             mtg.lines.push({role:'artifact', round:'4단계 · 동작 보수', text:'· 탭·스크립트가 빠진 화면이라 보수를 시도했지만 실패(' + ((sr && sr.code) || 'error') + ') — 화면 동작 미달로 표시', engine:'시스템'});
@@ -7550,6 +7724,9 @@ function sanitizeSourceSection(body, agenda){
           : ('여기서 멈췄습니다: ' + why + '\n지금까지 나온 발언과 결과물은 저장했습니다. 아래 [대표님 의견 반영]에 지시를 넣고 다시 누르면 이어서 새 레벨을 뽑습니다.'), 'err');
         mtg.lines = mtg.lines || [];
         mtg.lines.push({role:'lead', round:'중단', text: '· 중단 이유: ' + why, engine:'시스템'});
+        /* v3.7.8 — 중단 시에도 지금까지 누적된 토큰·원가를 저장한다(단일 지점 집계 반영) */
+        mtg.tokens = Object.keys(mtg.acc || {}).reduce((a, k) => a + ((mtg.acc[k] && mtg.acc[k].in) || 0) + ((mtg.acc[k] && mtg.acc[k].out) || 0), 0);
+        mtg.cost = '약 ' + wonOf(mtg.acc) + '원';
         try{
           apiFetch('/api/telemetry', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
             event:'error', lv: 'L' + (mtg.level || 1), ms: Math.round(performance.now() - startedAt), tokens: mtg.tokens || 0, agenda: String(agenda || '').slice(0, 120)
@@ -7570,6 +7747,7 @@ function sanitizeSourceSection(body, agenda){
         ? ('⛔ ' + why)
         : ('결과물을 끝내지 못했습니다 (' + why + '). 지금까지 단계는 저장했고, 다시 누르면 이어서 돕니다.'));
     }finally{
+      _usageTargetAcc = null;   /* v3.7.8 — 회의 밖 호출(Grill Me 질문 등)은 누적하지 않는다 */
       clearInterval(tick);
       state.running = false;
       runBtn.disabled = false;
