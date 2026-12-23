@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.6 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.7 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,10 +883,10 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
-          <b>task별 비동기 deadline 분리·회로 열림 provider 즉시 차선 전환·재시도 상한·표 행 라벨·행 산술 검산(v3.7.6)</b> 
-          비동기 chat-job 예산을 작업별로 나눠 <b>copy 20초(abort 14초) · repair·final·item_repair 24초(abort 18초)</b>, 나머지는 종전 27초를 유지하고, 
-분할 작업(copy·repair·final·item_repair)은 뒤에 다른 provider 후보가 남아 있으면 <b>그 몫 6초를 떼어 두고 먼저 후보를 끊어 같은 요청 안에서 차선 provider 로 폴백</b>합니다. 
-한 모델의 <b>회로가 열려 있으면 그 provider 전체를 이번 요청에서 건너뛰고</b>, 클라는 회로가 열린 provider 로 다시 걸지 않으며 같은 provider 타임아웃 연속 재시도도 <b>15분 2회</b>로 제한합니다. 
+          <b>repair·final·item_repair 비동기 예산 27초/25초 원복·모델 단위 회로 스킵 원복·copy 만 20/14초+차선 몫 6초 예약·재시도 상한·표 행 라벨·행 산술 검산(v3.7.7)</b> 
+          v3.7.7 — r19 실측에서 repair 24초/18초 + 차선 몫 6초 예약은 첫 후보를 <b>16.5초</b>, 차선을 <b>5.9초</b>에서 끊어 성공 구간(14.3~25.3초) 아래였고 repair 3연속 timeout → 회로 open 으로 이어졌습니다. 그래서 <b>repair·final·item_repair 는 비동기 deadline 27초·하드 abort 25초로 되돌리고 차선 몫 예약은 0</b>, 짧은 <b>copy 만 20초(abort 14초) + 차선 몫 6초 예약</b>을 유지합니다. 
+회로는 <b>모델 단위로만 스킵(skipped_open)</b> — gpt-4.1-mini 회로가 열려도 같은 provider 의 회로 closed 모델(gpt-4o-mini)은 계속 시도합니다. 
+클라는 회로가 열린 provider 로 자동 재시도를 걸지 않으며 같은 provider 타임아웃 연속 재시도도 <b>15분 2회</b>로 제한합니다. 
 단일 표 보완은 <b>compact 컨텍스트가 기본</b>, 4단계 item_repair 는 <b>빠진 항목 1개·잔재 1묶음의 @@PATCH 섹션 패치로 분할</b>, 섹션 패치가 504로 실패하면 전체 final 재생성은 생략합니다. 
 표 감사는 <b>정의줄이 요구한 필수 행 라벨</b>(2) UI·잠금 구조 비교표의 업그레이드 유도·결제·환불·해지·CS 운영 부담)과 <b>행 안 산술 검산</b>(공급가−PG−원가=순마진·PG=판가×요율·BEP=고정비÷순마진)·중복 행을 잡아 표 내용 오류를 복구 루프로 보냅니다.<br>
           <b>비동기 Job 27초 deadline 클램프·waitChatJob 최종 GET 회수·이어쓰기 seam 겹침만 제거·표 감사 중복 매칭 금지(v3.7.5)</b> 
