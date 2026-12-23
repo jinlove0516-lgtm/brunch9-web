@@ -158,25 +158,27 @@
             "genre": "우주 SF",
             "title": "ZERO GRADE",
             "titleEn": "제로 등급",
-            "status": "제작 중 · 3컷 티저",
+            "status": "제작 중 · EP.1 완성",
             "logline": "2189년 LV.0 폐기 정비공 제로. 해체하러 들어간 폐선은 아버지가 설계한 마지막 방주였고 — 0은 최하위가 아니라 모든 등급의 루트였다.",
             "colors": [
               "#0E2A3A",
               "#06141C",
               "#E7B04B"
-            ]
+            ],
+            "cover": "assets/cinema/zero-grade-cover.webp"
           },
           {
             "genre": "다크 하이 판타지",
-            "title": "ASHFIRE",
-            "titleEn": "잿불",
+            "title": "CINDERHEIR",
+            "titleEn": "",
             "status": "기획 완료",
             "logline": "재 청소부 루크의 손바닥엔 회색 재, 반악마라 F급. ‘재의 공물’로 선택된 그는 불 속에서 타지 않는다 — F는 실패가 아니라 처음(First)이었다.",
             "colors": [
               "#1C242B",
               "#0A0D10",
               "#C9D4DE"
-            ]
+            ],
+            "cover": "assets/cinema/cinderheir-cover.webp"
           },
           {
             "genre": "로맨스 · 계약결혼",
@@ -188,19 +190,21 @@
               "#141E33",
               "#0B1120",
               "#E2C486"
-            ]
+            ],
+            "cover": "assets/cinema/terms-vows-cover.webp"
           },
           {
             "genre": "현대 복수 · 회귀",
-            "title": "PROVENANCE",
-            "titleEn": "출처",
+            "title": "CHAIN OF TITLE",
+            "titleEn": "소유의 연쇄",
             "status": "기획 완료",
             "logline": "런던 경매사 감정사 노라 한. 스승에게 발견을 빼앗기고 위조범으로 몰려 죽었지만 3년 전 그 아침으로 회귀 — \"이번엔, 내가 네 집을 경매한다.\"",
             "colors": [
               "#14332D",
               "#071512",
               "#F4C7BE"
-            ]
+            ],
+            "cover": "assets/cinema/chain-of-title-cover.webp"
           },
           {
             "genre": "호러 · 생존 미스터리",
@@ -212,19 +216,21 @@
               "#DCE8E4",
               "#9FB9B3",
               "#8A1E1A"
-            ]
+            ],
+            "cover": "assets/cinema/the-standing-cover.webp"
           },
           {
             "genre": "이세계물",
-            "title": "THE PLUMB LINE",
-            "titleEn": "다림줄",
+            "title": "WEIRHOLD",
+            "titleEn": "웨어홀드",
             "status": "기획 완료 · EP.1~3",
-            "logline": "석회암 절벽 도시 웨어홀드, 400년 된 대수문. 15년 차 배관공이 다림줄 하나로 도시의 진실을 건드린다 — 주인공 마법 0회.",
+            "logline": "석회암 절벽 도시 웨어홀드, 400년 된 대수문. 15년 차 구조기술자 차 테오가 다림줄 하나로 도시의 진실을 건드린다 — 주인공 마법 0회.",
             "colors": [
               "#E6DFCE",
               "#B9B29E",
               "#1F3B3A"
-            ]
+            ],
+            "cover": "assets/cinema/weirhold-cover.webp"
           }
         ]
       },

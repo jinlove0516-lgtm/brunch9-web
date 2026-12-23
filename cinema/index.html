@@ -304,6 +304,30 @@ section.block{padding:86px 0 20px; position:relative;}
 .disclosure strong{display:block; margin-bottom:4px; font-weight:500; color:var(--teal-soft); font-size:.84rem; letter-spacing:.04em;}
 .disclosure p{margin:0; font-size:.82rem; color:var(--dim); line-height:1.75; word-break:keep-all;}
 
+/* ───────── slate · 7 genres ───────── */
+.slate{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 18px;}
+.slate-card{display:flex; flex-direction:column; gap:12px; min-width:0;}
+.slate-poster{
+  position:relative; display:block; aspect-ratio:9/16; border-radius:14px; overflow:hidden; background:#000;
+  border:1px solid var(--line-soft); box-shadow:0 18px 40px rgba(0,0,0,.45);
+}
+.slate-poster img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s var(--ease);}
+.slate-card:hover .slate-poster img{transform:scale(1.03);}
+.slate-card.is-live .slate-poster{border-color:rgba(147,211,206,.55); box-shadow:0 18px 46px rgba(0,0,0,.5), 0 0 0 1px rgba(147,211,206,.25);}
+.slate-badge{
+  position:absolute; left:10px; top:10px; z-index:2; padding:3px 10px; border-radius:999px;
+  font-size:.68rem; letter-spacing:.06em; background:rgba(7,9,10,.7); border:1px solid var(--line); color:var(--ink);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+.slate-badge--live{background:var(--teal); border-color:var(--teal); color:#06201F; font-weight:600;}
+.slate-body{display:flex; flex-direction:column; gap:3px;}
+.slate-no{margin:0; font-family:var(--display); font-size:.72rem; letter-spacing:.2em; color:var(--amber); text-transform:uppercase;}
+.slate-title{margin:0; font-family:var(--serif); font-weight:600; font-size:1rem; line-height:1.35; letter-spacing:.02em;}
+.slate-en{margin:0; font-family:var(--display); font-style:italic; font-size:.78rem; letter-spacing:.08em; color:var(--teal-soft);}
+.slate-status{margin:3px 0 0; font-size:.74rem; color:var(--dim); letter-spacing:.02em;}
+.slate-log{margin:2px 0 0; font-size:.8rem; line-height:1.72; color:var(--muted); word-break:keep-all;}
+.slate-note{margin:26px 0 0; padding-top:16px; border-top:1px solid var(--line-soft); font-size:.76rem; color:var(--muted); line-height:1.7; word-break:keep-all;}
+
 /* next */
 .next{padding:70px 0 90px;}
 .next-box{
@@ -375,6 +399,7 @@ section.block{padding:86px 0 20px; position:relative;}
   .hero-in{grid-template-columns:1fr; gap:26px;}
   .hero-poster{display:none;}
   .about{grid-template-columns:1fr; gap:34px;}
+  .slate{grid-template-columns:repeat(3,minmax(0,1fr));}
   .theater-panel{grid-template-columns:1fr; gap:18px; align-items:start;}
   .stage{height:min(58svh,560px); width:auto;}
   .theater-meta{max-width:none;}
@@ -383,6 +408,10 @@ section.block{padding:86px 0 20px; position:relative;}
 @media (max-width:640px){
   .bar-right .link{display:none;}
   .eps{grid-template-columns:1fr; gap:22px;}
+  .slate{grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 12px;}
+  .slate-title{font-size:.94rem;}
+  .slate-en{font-size:.72rem;}
+  .slate-log{font-size:.76rem; line-height:1.66;}
   .hero{padding:104px 0 46px;}
   .block{padding:64px 0 12px;}
   .foot-in{flex-direction:column; gap:18px;}
@@ -405,6 +434,7 @@ section.block{padding:86px 0 20px; position:relative;}
     <div class="bar-right">
       <a class="link" href="/">매장 홈</a>
       <a class="link" href="/showcase/">시그니처</a>
+      <a class="link" href="#lineup">라인업</a>
       <button class="cta" type="button" data-play="0" aria-label="문 앞에 두고 EP.1 재생">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
         EP.1 재생
@@ -495,6 +525,110 @@ section.block{padding:86px 0 20px; position:relative;}
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- LINEUP -->
+  <section class="block" id="lineup">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Slate</p>
+        <h2 class="sec-title">일곱 장르 라인업</h2>
+        <p class="sec-sub">심리 스릴러부터 이세계물까지 — 브런치나인 AI 시네마가 준비한 일곱 개의 상영관.</p>
+      </div>
+      <ol class="slate">
+        <li class="slate-card is-live">
+          <a class="slate-poster" href="#episodes" aria-label="《문 앞에 두고》 — 상영 중, 에피소드 보기">
+            <img src="/assets/cinema/door-ep1-cover.webp" width="720" height="1280" alt="《문 앞에 두고》 포스터 — 복도 문 사이로 서연이 초인종을 누르고 있다" loading="lazy">
+            <span class="slate-badge slate-badge--live">상영 중</span>
+          </a>
+          <div class="slate-body">
+            <p class="slate-no">01 · 심리 스릴러</p>
+            <h3 class="slate-title">문 앞에 두고</h3>
+            <p class="slate-en">LEAVE IT AT THE DOOR</p>
+            <p class="slate-status">공개 중 · EP.1·EP.2 (각 55초)</p>
+            <p class="slate-log">“벨만 누르지 마세요” 쪽지를 붙인 집에 매일 밤 00:41 초인종이 울린다. 홈캠에 찍힌 건 — 잠든 내가 문을 열고 벨을 누르는 나였다.</p>
+          </div>
+        </li>
+        <li class="slate-card">
+          <div class="slate-poster">
+            <img src="/assets/cinema/zero-grade-cover.webp" width="720" height="1280" alt="《ZERO GRADE》 포스터 — 우주선 조종석의 제로가 금빛 홀로그램 너머 폐선 방주를 바라본다" loading="lazy">
+            <span class="slate-badge">제작 중</span>
+          </div>
+          <div class="slate-body">
+            <p class="slate-no">02 · 우주 SF</p>
+            <h3 class="slate-title">ZERO GRADE</h3>
+            <p class="slate-en">제로 등급</p>
+            <p class="slate-status">제작 중 · EP.1 완성</p>
+            <p class="slate-log">2189년 LV.0 폐기 정비공 제로. 해체하러 들어간 폐선은 아버지가 설계한 마지막 방주였고 — 0은 최하위가 아니라 모든 등급의 루트였다.</p>
+          </div>
+        </li>
+        <li class="slate-card">
+          <div class="slate-poster">
+            <img src="/assets/cinema/cinderheir-cover.webp" width="720" height="1280" alt="《CINDERHEIR》 포스터 — 눈 내리는 성도 대성당 앞, 불 속에서 타지 않는 재 청소부 루크" loading="lazy">
+            <span class="slate-badge">기획 완료</span>
+          </div>
+          <div class="slate-body">
+            <p class="slate-no">03 · 다크 하이 판타지</p>
+            <h3 class="slate-title">CINDERHEIR</h3>
+            <p class="slate-status">기획 완료</p>
+            <p class="slate-log">재 청소부 루크의 손바닥엔 회색 재, 반악마라 F급. ‘재의 공물’로 선택된 그는 불 속에서 타지 않는다 — F는 실패가 아니라 처음(First)이었다.</p>
+          </div>
+        </li>
+        <li class="slate-card">
+          <div class="slate-poster">
+            <img src="/assets/cinema/terms-vows-cover.webp" width="720" height="1280" alt="《TERMS & VOWS》 포스터 — 밤의 금융가 스카이라인을 배경으로 계약서에 서명하는 두 사람" loading="lazy">
+            <span class="slate-badge">기획 완료</span>
+          </div>
+          <div class="slate-body">
+            <p class="slate-no">04 · 로맨스 · 계약결혼</p>
+            <h3 class="slate-title">TERMS &amp; VOWS</h3>
+            <p class="slate-en">계약과 맹세</p>
+            <p class="slate-status">기획 완료</p>
+            <p class="slate-log">30일 안에 결혼해야 51%를 지키는 후계자 에이드리언. 그가 ‘복사 담당’ 아이비 박을 계약 신부로 고른다 — 그는 모른다, 그녀가 그 가문의 헌장을 쓴 사람임을.</p>
+          </div>
+        </li>
+        <li class="slate-card">
+          <div class="slate-poster">
+            <img src="/assets/cinema/chain-of-title-cover.webp" width="720" height="1280" alt="《CHAIN OF TITLE》 포스터 — 경매사 복원실에서 그림을 살피는 감정사, 벽에는 붉은 점 하나" loading="lazy">
+            <span class="slate-badge">기획 완료</span>
+          </div>
+          <div class="slate-body">
+            <p class="slate-no">05 · 현대 복수 · 회귀</p>
+            <h3 class="slate-title">CHAIN OF TITLE</h3>
+            <p class="slate-en">소유의 연쇄</p>
+            <p class="slate-status">기획 완료</p>
+            <p class="slate-log">런던 경매사 감정사 노라 한. 스승에게 발견을 빼앗기고 위조범으로 몰려 죽었지만 3년 전 그 아침으로 회귀 — “이번엔, 내가 네 집을 경매한다.”</p>
+          </div>
+        </li>
+        <li class="slate-card">
+          <div class="slate-poster">
+            <img src="/assets/cinema/the-standing-cover.webp" width="720" height="1280" alt="《THE STANDING》 포스터 — 눈 내리는 수면연구소 병동, 붉은 램프가 켜진 인터폰 옆의 간병인" loading="lazy">
+            <span class="slate-badge">기획 완료</span>
+          </div>
+          <div class="slate-body">
+            <p class="slate-no">06 · 호러 · 생존 미스터리</p>
+            <h3 class="slate-title">THE STANDING</h3>
+            <p class="slate-en">서 있는 자</p>
+            <p class="slate-status">기획 완료</p>
+            <p class="slate-log">일곱 밤·5천 달러·여섯 침대·규칙 네 개. 눈에 갇힌 수면연구소에서 간병인 준은 인터폰이 자기 목소리로 자기 이름을 부르는 소리를 듣는다.</p>
+          </div>
+        </li>
+        <li class="slate-card">
+          <div class="slate-poster">
+            <img src="/assets/cinema/weirhold-cover.webp" width="720" height="1280" alt="《WEIRHOLD》 포스터 — 석회암 절벽 도시의 거대한 대수문 앞, 사슬과 다림줄을 든 구조기술자" loading="lazy">
+            <span class="slate-badge">기획 완료 · EP.1~3</span>
+          </div>
+          <div class="slate-body">
+            <p class="slate-no">07 · 이세계물</p>
+            <h3 class="slate-title">WEIRHOLD</h3>
+            <p class="slate-en">웨어홀드</p>
+            <p class="slate-status">기획 완료 · EP.1~3</p>
+            <p class="slate-log">석회암 절벽 도시 웨어홀드, 400년 된 대수문. 15년 차 구조기술자 차 테오가 다림줄 하나로 도시의 진실을 건드린다 — 주인공 마법 0회.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="slate-note">2~7번 작품은 가칭(working title)이며 상표·도메인 확정 전까지 제목이 바뀔 수 있습니다. 영상·음성·음악은 모두 AI로 생성했습니다.</p>
     </div>
   </section>
 

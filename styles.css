@@ -437,6 +437,16 @@ button{ font:inherit; }
 .cp-title{ font-family:var(--serif); font-weight:600; font-size:1rem; line-height:1.18; word-break:keep-all; }
 .cp-en{ font-family:var(--display); font-size:.62rem; letter-spacing:.1em; opacity:.82; }
 .cp-status{ margin-top:auto; font-size:.62rem; opacity:.85; }
+/* 커버 포스터 타일 — 포스터에 제목이 인쇄되어 있어 번호·장르·상태 배지만 겹친다 */
+.cinema-poster.has-cover{ position:relative; display:block; overflow:hidden; aspect-ratio:9/16; min-height:0; padding:0; }
+.cinema-poster .cp-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 24%; z-index:0; display:block; transition:transform .5s var(--ease); }
+.cinema-poster.has-cover:hover .cp-img{ transform:scale(1.04); }
+.cinema-poster.has-cover::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(4,12,10,.46) 0%, rgba(4,12,10,0) 18%, rgba(4,12,10,0) 68%, rgba(4,12,10,.62) 100%); }
+.cinema-poster.has-cover .cp-no,
+.cinema-poster.has-cover .cp-status{ position:absolute; left:6px; z-index:2; margin:0; padding:3px 7px; border-radius:999px; background:rgba(4,10,8,.68); border:1px solid rgba(255,255,255,.2); color:#FBF7EC; font-size:.56rem; line-height:1.35; letter-spacing:.06em; opacity:1; max-width:calc(100% - 12px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+.cinema-poster.has-cover .cp-no{ top:6px; font-family:var(--display); font-size:.54rem; letter-spacing:.08em; padding:2px 6px; }
+.cinema-poster.has-cover .cp-status{ bottom:6px; font-size:.52rem; padding:2px 6px; }
 .cinema-detail{ display:grid; grid-template-columns:120px minmax(0,1fr); gap:20px; margin-top:18px; padding-top:18px; border-top:1px solid var(--hair-light); align-items:start; width:100%; max-width:none; }
 .cinema-detail .cd-copy{ grid-column:2; min-width:0; }
 .cinema-detail:has(#cdCover[hidden]){ grid-template-columns:minmax(0,1fr); }
@@ -534,7 +544,11 @@ button{ font:inherit; }
   .room-panel{ padding:16px 14px; max-height:calc(100svh - 16px); }
   .rp-head{ gap:10px; }
   .cinema-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .cinema-grid:has(.cinema-poster.has-cover){ grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
   .cinema-poster{ min-height:128px; padding:10px 8px; }
+  .cinema-poster.has-cover{ min-height:0; padding:0; }
+  .cinema-poster.has-cover .cp-no{ font-size:.52rem; padding:2px 5px; left:5px; top:5px; }
+  .cinema-poster.has-cover .cp-status{ font-size:.5rem; padding:2px 5px; left:5px; bottom:5px; }
   .cp-title{ font-size:.9rem; }
   #cdCover{ max-width:150px; }
   .stage3d{ height:min(42vh, 300px); }

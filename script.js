@@ -270,16 +270,24 @@
     cinemaGenres.forEach(function (g, i) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'cinema-poster';
+      b.className = 'cinema-poster' + (g.cover ? ' has-cover' : '');
       b.setAttribute('data-idx', String(i));
       b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
       b.style.setProperty('--pa', g.colors[0]);
       b.style.setProperty('--pb', g.colors[1]);
       b.style.setProperty('--pk', g.colors[2]);
-      b.innerHTML = '<span class="cp-no">' + ('0' + (i + 1)) + ' · ' + g.genre + '</span>' +
-        '<span class="cp-title">' + g.title + '</span>' +
-        '<span class="cp-en">' + g.titleEn + '</span>' +
-        '<span class="cp-status">' + g.status + '</span>';
+      if (g.cover) {
+        /* 커버 포스터 타일 — 제목·푸터는 포스터에 인쇄되어 있어 HTML은 번호·장르 배지만 겹친다 */
+        b.setAttribute('aria-label', ('0' + (i + 1)) + ' · ' + g.genre + ' — ' + g.title + (g.titleEn ? ' (' + g.titleEn + ')' : '') + ' · ' + g.status);
+        b.innerHTML = '<img class="cp-img" data-src="' + g.cover + '" width="720" height="1280" alt="《' + g.title + '》 포스터 — ' + g.genre + '" loading="lazy" decoding="async">' +
+          '<span class="cp-no">' + ('0' + (i + 1)) + ' · ' + g.genre.split(' · ')[0] + '</span>' +
+          '<span class="cp-status">' + g.status.split(' · ')[0] + '</span>';
+      } else {
+        b.innerHTML = '<span class="cp-no">' + ('0' + (i + 1)) + ' · ' + g.genre + '</span>' +
+          '<span class="cp-title">' + g.title + '</span>' +
+          '<span class="cp-en">' + g.titleEn + '</span>' +
+          '<span class="cp-status">' + g.status + '</span>';
+      }
       b.addEventListener('click', function () { cinemaSelect(i); });
       grid.appendChild(b);
     });
@@ -292,7 +300,7 @@
     $$('#cinemaGrid .cinema-poster').forEach(function (b) { b.setAttribute('aria-pressed', Number(b.getAttribute('data-idx')) === i ? 'true' : 'false'); });
     var gEl = document.getElementById('cdGenre'); if (gEl) gEl.textContent = g.genre + ' · ' + g.status;
     var tEl = document.getElementById('cdTitle'); if (tEl) tEl.textContent = g.title;
-    var eEl = document.getElementById('cdEn'); if (eEl) eEl.textContent = g.titleEn;
+    var eEl = document.getElementById('cdEn'); if (eEl) { eEl.textContent = g.titleEn || ''; eEl.hidden = !g.titleEn; }
     var lEl = document.getElementById('cdLogline'); if (lEl) lEl.textContent = g.logline;
     var cov = document.getElementById('cdCover');
     if (cov) {
@@ -308,8 +316,11 @@
       }
     }
     var link = document.getElementById('cdLink');
-    if (link && state.cfg && state.cfg.showrooms && state.cfg.showrooms.items && state.cfg.showrooms.items.cinema) {
-      link.href = state.cfg.showrooms.items.cinema.screenerUrl || link.href;
+    if (link) {
+      if (state.cfg && state.cfg.showrooms && state.cfg.showrooms.items && state.cfg.showrooms.items.cinema) {
+        link.href = state.cfg.showrooms.items.cinema.screenerUrl || link.href;
+      }
+      link.textContent = g.status.indexOf('공개 중') === 0 ? '공식 스크리너에서 예고편 보기 ↗' : 'AI 시네마 라인업 보기 ↗';
     }
   }
 
