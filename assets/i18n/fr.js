@@ -18,13 +18,6 @@ window.B9_DICT.fr = {
   "hs.text": "Jeu Lucky Match &amp; bons de réduction immédiate, édition hiver",
   "hs.link": "Jouer",
 
-  /* Naver Pick · Matdongyeojido, avantages de fin d'année (2026-12-16) */
-  "pick.text": "Sélection Naver « Matdongyeojido » — avantages de fin d'année",
-  "pick.meta": "Visite effectuée jusqu'au 23/12 · avis 2 000 ₩ + Npay 10 %",
-  "pick.go": "Voir l'avantage",
-  "pick.noteTitle": "Sélection Naver · Matdongyeojido, spécial fêtes",
-  "pick.noteText": "Réservations effectuées jusqu'au 23/12 : 2 000 ₩ sur avis ; voir Naver pour les conditions Npay sur place.",
-  "pick.noteGo": "Voir le détail",
   "nav.story": "Histoire",
   "nav.friends": "Les amis",
   "nav.menu": "La carte",

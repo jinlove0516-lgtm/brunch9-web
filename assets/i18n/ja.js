@@ -20,14 +20,6 @@ window.B9_DICT.ja = {
   "hs.text": "冬限定ラッキーマッチゲーム＆即時割引くじ",
   "hs.link": "ゲームを遊ぶ",
 
-  /* Naver Pick · マットンヨジド年末特集（2026-12-16） */
-  "pick.text": "NAVER Pick「マットンヨジド」年末特典",
-  "pick.meta": "12/23までの利用完了でレビュー2,000P＋Npay 10%",
-  "pick.go": "特典を見る",
-  "pick.noteTitle": "NAVER Pick・「マットンヨジド」年末特集",
-  "pick.noteText": "12/23(水)までに利用完了した対象予約はレビュー作成で2,000P還元・店頭Npay特典はNAVERでご確認ください。",
-  "pick.noteGo": "詳細を見る",
-
   "nav.story": "ブランドストーリー",
   "nav.friends": "フレンズ",
   "nav.menu": "メニュー",

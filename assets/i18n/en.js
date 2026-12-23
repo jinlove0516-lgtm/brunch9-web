@@ -23,14 +23,6 @@ window.B9_DICT.en = {
   "hs.text": "Winter-only Lucky Match game &amp; instant discount tickets",
   "hs.link": "Play the game",
 
-  /* Naver Pick · Matdongyeojido holiday special (2026-12-16) */
-  "pick.text": "Naver Pick 'Matdongyeojido' holiday special",
-  "pick.meta": "Completed visits by 12/23 · ₩2,000 review + 10% Npay",
-  "pick.go": "See the perk",
-  "pick.noteTitle": "Naver Pick · Matdongyeojido holiday special",
-  "pick.noteText": "Eligible bookings completed by 12/23 earn ₩2,000 on review; check Naver for in-store Npay terms.",
-  "pick.noteGo": "See details",
-
   /* signature showcase */
   "sigbanner.aria": "Open the signature menu showcase",
   "sigbanner.title": "Five plates, one screen",

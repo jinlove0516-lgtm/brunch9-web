@@ -20,14 +20,6 @@ window.B9_DICT.zh = {
   "hs.text": "冬季限定幸运配对游戏 &amp; 即时折扣券",
   "hs.link": "去玩游戏",
 
-  /* Naver Pick · 美食地图年末特辑（2026-12-16） */
-  "pick.text": "NAVER Pick「美食地图」年末特辑福利",
-  "pick.meta": "12/23 前到店核销享评价 2,000P + Npay 10%",
-  "pick.go": "查看福利",
-  "pick.noteTitle": "NAVER Pick · 美食地图年末特辑",
-  "pick.noteText": "12/23(周三)前完成到店的指定预约评价可获 2,000P，到店 Npay 福利请以 NAVER 说明为准。",
-  "pick.noteGo": "查看详情",
-
   "nav.story": "品牌故事",
   "nav.friends": "朋友们",
   "nav.menu": "菜单",
