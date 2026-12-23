@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF9F0">
+<meta name="theme-color" content="#0F2A20">
+<style>html,body{background:#0f2a20;color:#f5efe6}</style>
 <title>브런치나인 사진 퍼즐맞추기 · 조각 맞추면 복권 | 브런치나인</title>
 <meta name="description" content="브런치나인 실제 메뉴와 캐릭터 사진을 조각조각 맞춰 보세요. 조각 두 개를 눌러 자리를 바꾸면 되고, 원본 보기와 힌트가 있어요. 완성하면 당일 매장에서 바로 쓰는 할인 복권이 열립니다.">
 <meta name="robots" content="index,follow">
@@ -30,7 +31,8 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap"></noscript>
 <style>
   :root{
     --cream:#FFF9F0;
@@ -75,6 +77,7 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
+  html{background:var(--cream);}
   body{
     min-height:100vh;
     background:

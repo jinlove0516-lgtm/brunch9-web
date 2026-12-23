@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF9F0">
+<meta name="theme-color" content="#0F2A20">
+<style>html,body{background:#0f2a20;color:#f5efe6}</style>
 <title>브런치나인 럭키 매치 게임 · 즉시 할인 복권 | 브런치나인</title>
 <meta name="description" content="같은 그림 카드 두 장을 찾으면 복권이 열립니다. 브런치나인 럭키 매치 게임 — 설치 없이 웹에서 바로, 당일 매장에서 즉시 사용하는 할인 복권.">
 <meta name="robots" content="index,follow">
@@ -30,7 +31,8 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap"></noscript>
 <style>
   :root{
     --cream:#FFF9F0;
@@ -71,6 +73,7 @@
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
+  html{background:var(--cream);}
   html{
     --dec-a:rgba(217,107,67,.16);
     --dec-b:rgba(201,160,80,.18);

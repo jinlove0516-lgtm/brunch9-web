@@ -191,19 +191,19 @@ button:focus-visible,[role="button"]:focus-visible,[tabindex]:focus-visible{
   will-change:transform;
 }
 .l{position:absolute;left:50%;top:50%;pointer-events:none;transform-style:preserve-3d}
-.l-ambient{width:94%;transform:translate(-50%,-50%) translateZ(-84px) scale(1.28);opacity:.62;mix-blend-mode:screen}
+.l-ambient{width:94%;transform:translate(-50%,-50%) scale(1.28);opacity:.62;mix-blend-mode:screen}
 .l-ambient img{width:100%;height:auto;filter:blur(16px) saturate(1.25);-webkit-mask-image:radial-gradient(closest-side, #000 28%, transparent 80%);mask-image:radial-gradient(closest-side, #000 28%, transparent 80%)}
-.l-shadow{width:74%;top:auto;bottom:10px;transform:translateX(-50%) translateZ(-56px);opacity:.92}
-.l-shadow img{width:100%;height:auto}
+.l-shadow{width:74%;top:auto;bottom:10px;transform:translateX(-50%);opacity:.92}
+.l-shadow img{width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%, #000 36%, transparent 90%);mask-image:radial-gradient(ellipse closest-side at 50% 50%, #000 36%, transparent 90%)}
 .l-dish{width:var(--fit,80%);transform:translate(-50%,-57%) translateZ(44px)}
 .l-dish img{width:100%;height:auto;filter:drop-shadow(0 16px 18px rgba(0,0,0,.32))}
 .l-gloss{
-  left:0;top:0;width:100%;height:100%;transform:translateZ(68px);border-radius:var(--r-card) var(--r-card) 0 0;
+  left:0;top:0;width:100%;height:100%;border-radius:var(--r-card) var(--r-card) 0 0;
   background:radial-gradient(46% 42% at var(--mx,50%) var(--my,32%), rgba(255,250,236,.34) 0%, rgba(255,250,236,.08) 38%, transparent 70%);
   mix-blend-mode:screen;opacity:var(--glare,0);pointer-events:none;
 }
 .l-beam{
-  left:0;top:0;width:100%;height:100%;transform:translateZ(58px);border-radius:var(--r-card) var(--r-card) 0 0;
+  left:0;top:0;width:100%;height:100%;border-radius:var(--r-card) var(--r-card) 0 0;
   background:linear-gradient(116deg, transparent 32%, rgba(255,250,236,.07) 45%, transparent 58%);
   mix-blend-mode:screen;pointer-events:none;
 }
@@ -351,32 +351,34 @@ button:focus-visible,[role="button"]:focus-visible,[tabindex]:focus-visible{
 }
 .viewer-stage.is-dragging{cursor:grabbing}
 .v-scene{
-  position:absolute;inset:0;transform-style:preserve-3d;
+  position:absolute;inset:0;transform-style:preserve-3d;z-index:1;
   transform:rotateX(var(--vrx,0deg)) rotateY(var(--vry,0deg));
   will-change:transform;
 }
+.v-backdrop{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .v-l{position:absolute;left:50%;top:50%;pointer-events:none;transform-style:preserve-3d}
-.v-ambient{width:104%;transform:translate(-50%,-50%) translateZ(-150px) scale(1.32);opacity:.7;mix-blend-mode:screen}
+.v-ambient{width:104%;transform:translate(-50%,-50%) scale(1.32);opacity:.7;mix-blend-mode:screen}
 .v-ambient img{width:100%;height:auto;filter:blur(26px) saturate(1.3);-webkit-mask-image:radial-gradient(closest-side, #000 22%, transparent 76%);mask-image:radial-gradient(closest-side, #000 22%, transparent 76%)}
 .v-ring{
   width:64%;aspect-ratio:1/.32;top:auto;bottom:15%;
-  transform:translate(-50%,50%) translateZ(-62px);border-radius:50%;
+  transform:translate(-50%,50%);border-radius:50%;
   border:1px solid rgba(231,206,154,.34);
   background:radial-gradient(closest-side, rgba(231,206,154,.18) 0%, rgba(231,206,154,.04) 58%, transparent 72%);
   box-shadow:0 0 40px rgba(231,206,154,.10), inset 0 0 26px rgba(231,206,154,.06);
 }
-.v-shadow{width:72%;top:auto;bottom:13%;transform:translateX(-50%) translateY(50%) translateZ(-54px);opacity:.95}
-.v-shadow img{width:100%;height:auto}
+.v-shadow{width:72%;top:auto;bottom:13%;transform:translateX(-50%) translateY(50%);opacity:.95}
+.v-shadow img{width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%, #000 36%, transparent 90%);mask-image:radial-gradient(ellipse closest-side at 50% 50%, #000 36%, transparent 90%)}
 .v-dish{width:var(--vfit,80%);transform:translate(-50%,-54%) translateZ(30px)}
 .v-dish img{width:100%;height:auto;filter:drop-shadow(0 28px 34px rgba(0,0,0,.46))}
-.v-fill{left:0;top:0;width:100%;height:100%;pointer-events:none}
+.v-fill{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.v-light{position:absolute;inset:0;pointer-events:none;z-index:2}
+.v-light .v-gloss, .v-light .v-beam{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .v-gloss{
-  transform:translateZ(70px);opacity:.9;
+  opacity:.9;
   background:radial-gradient(40% 36% at var(--vmx,42%) var(--vmy,28%), rgba(255,250,236,.20) 0%, transparent 70%);
   mix-blend-mode:screen;
 }
 .v-beam{
-  transform:translateZ(62px);
   background:linear-gradient(114deg, transparent 30%, rgba(255,250,236,.07) 44%, transparent 57%);
   mix-blend-mode:screen;
 }
@@ -585,9 +587,9 @@ body.modal-open{overflow:hidden}
       <div class="stage" data-stage="0" role="button" tabindex="0" aria-label="크렘 브릴레 프렌치 토스트 3D 보기 — 기울이거나 눌러서 확대">
         <div class="stage-bg" aria-hidden="true"></div>
         <div class="stage-floor" aria-hidden="true"></div>
+        <div class="l l-ambient" aria-hidden="true"><img src="assets/creme-brulee-french-toast-ambient.webp" width="96" height="73" alt=""></div>
+        <div class="l l-shadow" aria-hidden="true"><img src="assets/creme-brulee-french-toast-shadow.webp" width="360" height="275" alt=""></div>
         <div class="tilt">
-          <div class="l l-ambient"><img src="assets/creme-brulee-french-toast-ambient.webp" width="96" height="73" alt="" aria-hidden="true"></div>
-          <div class="l l-shadow"><img src="assets/creme-brulee-french-toast-shadow.webp" width="360" height="275" alt="" aria-hidden="true"></div>
           <div class="l l-dish">
             <img src="assets/creme-brulee-french-toast.webp"
                  srcset="assets/creme-brulee-french-toast-640.webp 640w, assets/creme-brulee-french-toast.webp 1000w"
@@ -595,8 +597,6 @@ body.modal-open{overflow:hidden}
                  width="1000" height="765" fetchpriority="high" decoding="async"
                  alt="크렘 브릴레 프렌치 토스트 — 토치한 크렘 브릴레 크림과 바나나 브륄레, 계절 과일을 곁들인 브런치나인 대표 프렌치 토스트">
           </div>
-          <div class="l l-gloss" aria-hidden="true"></div>
-          <div class="l l-beam" aria-hidden="true"></div>
           <span class="dust d1" aria-hidden="true"></span>
           <span class="dust d2" aria-hidden="true"></span>
           <span class="dust d3" aria-hidden="true"></span>
@@ -604,6 +604,8 @@ body.modal-open{overflow:hidden}
           <span class="stage-chip" aria-hidden="true"><b>01</b> BRUNCH PLATTER</span>
           <span class="stage-hint" data-i18n="stageHint">드래그해서 기울이기</span>
         </div>
+        <div class="l l-gloss" aria-hidden="true"></div>
+        <div class="l l-beam" aria-hidden="true"></div>
       </div>
       <div class="card-body">
         <div class="card-meta">
@@ -632,9 +634,9 @@ body.modal-open{overflow:hidden}
       <div class="stage" data-stage="1" role="button" tabindex="0" aria-label="베이컨 크림 뇨끼 3D 보기 — 기울이거나 눌러서 확대">
         <div class="stage-bg" aria-hidden="true"></div>
         <div class="stage-floor" aria-hidden="true"></div>
+        <div class="l l-ambient" aria-hidden="true"><img src="assets/bacon-cream-gnocchi-ambient.webp" width="96" height="89" alt=""></div>
+        <div class="l l-shadow" aria-hidden="true"><img src="assets/bacon-cream-gnocchi-shadow.webp" width="360" height="335" alt=""></div>
         <div class="tilt">
-          <div class="l l-ambient"><img src="assets/bacon-cream-gnocchi-ambient.webp" width="96" height="89" alt="" aria-hidden="true"></div>
-          <div class="l l-shadow"><img src="assets/bacon-cream-gnocchi-shadow.webp" width="360" height="335" alt="" aria-hidden="true"></div>
           <div class="l l-dish">
             <img src="assets/bacon-cream-gnocchi.webp"
                  srcset="assets/bacon-cream-gnocchi-640.webp 640w, assets/bacon-cream-gnocchi.webp 1000w"
@@ -642,8 +644,6 @@ body.modal-open{overflow:hidden}
                  width="1000" height="931" loading="lazy" decoding="async"
                  alt="베이컨 크림 뇨끼 — 베이컨과 크림 소스, 관자, 구운 새우 2마리를 곁들인 브런치나인 뇨끼">
           </div>
-          <div class="l l-gloss" aria-hidden="true"></div>
-          <div class="l l-beam" aria-hidden="true"></div>
           <span class="dust d1" aria-hidden="true"></span>
           <span class="dust d2" aria-hidden="true"></span>
           <span class="dust d3" aria-hidden="true"></span>
@@ -651,6 +651,8 @@ body.modal-open{overflow:hidden}
           <span class="stage-chip" aria-hidden="true"><b>02</b> GNOCCHI</span>
           <span class="stage-hint" data-i18n="stageHint">드래그해서 기울이기</span>
         </div>
+        <div class="l l-gloss" aria-hidden="true"></div>
+        <div class="l l-beam" aria-hidden="true"></div>
       </div>
       <div class="card-body">
         <div class="card-meta">
@@ -679,9 +681,9 @@ body.modal-open{overflow:hidden}
       <div class="stage" data-stage="2" role="button" tabindex="0" aria-label="스파이시 로제 크림 3D 보기 — 기울이거나 눌러서 확대">
         <div class="stage-bg" aria-hidden="true"></div>
         <div class="stage-floor" aria-hidden="true"></div>
+        <div class="l l-ambient" aria-hidden="true"><img src="assets/spicy-rose-linguine-ambient.webp" width="96" height="83" alt=""></div>
+        <div class="l l-shadow" aria-hidden="true"><img src="assets/spicy-rose-linguine-shadow.webp" width="360" height="310" alt=""></div>
         <div class="tilt">
-          <div class="l l-ambient"><img src="assets/spicy-rose-linguine-ambient.webp" width="96" height="83" alt="" aria-hidden="true"></div>
-          <div class="l l-shadow"><img src="assets/spicy-rose-linguine-shadow.webp" width="360" height="310" alt="" aria-hidden="true"></div>
           <div class="l l-dish">
             <img src="assets/spicy-rose-linguine.webp"
                  srcset="assets/spicy-rose-linguine-640.webp 640w, assets/spicy-rose-linguine.webp 1000w"
@@ -689,8 +691,6 @@ body.modal-open{overflow:hidden}
                  width="1000" height="860" loading="lazy" decoding="async"
                  alt="스파이시 로제 크림 — 토마토와 크림 로제 소스에 구운 새우 2마리를 올린 브런치나인 링귀니 파스타">
           </div>
-          <div class="l l-gloss" aria-hidden="true"></div>
-          <div class="l l-beam" aria-hidden="true"></div>
           <span class="dust d1" aria-hidden="true"></span>
           <span class="dust d2" aria-hidden="true"></span>
           <span class="dust d3" aria-hidden="true"></span>
@@ -698,6 +698,8 @@ body.modal-open{overflow:hidden}
           <span class="stage-chip" aria-hidden="true"><b>03</b> PASTA</span>
           <span class="stage-hint" data-i18n="stageHint">드래그해서 기울이기</span>
         </div>
+        <div class="l l-gloss" aria-hidden="true"></div>
+        <div class="l l-beam" aria-hidden="true"></div>
       </div>
       <div class="card-body">
         <div class="card-meta">
@@ -772,23 +774,27 @@ body.modal-open{overflow:hidden}
     </div>
     <div class="viewer">
       <div class="viewer-stage" id="vStage" tabindex="0" role="application" aria-label="3D 뷰어 — 드래그하거나 방향키로 접시를 회전" data-i18n-attr="aria-label:mViewerAria">
+        <div class="v-backdrop" aria-hidden="true">
+          <div class="v-l v-ambient"><img id="vAmbient" src="assets/creme-brulee-french-toast-ambient.webp" width="96" height="73" alt=""></div>
+          <div class="v-l v-ring"></div>
+          <div class="v-l v-shadow"><img id="vShadow" src="assets/creme-brulee-french-toast-shadow.webp" width="360" height="275" alt=""></div>
+        </div>
         <div class="v-scene" id="vScene">
-          <div class="v-l v-ambient"><img id="vAmbient" src="assets/creme-brulee-french-toast-ambient.webp" width="96" height="73" alt="" aria-hidden="true"></div>
-          <div class="v-l v-ring" aria-hidden="true"></div>
-          <div class="v-l v-shadow"><img id="vShadow" src="assets/creme-brulee-french-toast-shadow.webp" width="360" height="275" alt="" aria-hidden="true"></div>
           <div class="v-l v-dish">
             <img id="vDishImg" src="assets/creme-brulee-french-toast.webp"
                  srcset="assets/creme-brulee-french-toast-640.webp 640w, assets/creme-brulee-french-toast.webp 1000w"
                  sizes="(max-width: 880px) 80vw, 460px" width="1000" height="765" decoding="async"
                  alt="크렘 브릴레 프렌치 토스트">
           </div>
-          <div class="v-l v-fill v-gloss" aria-hidden="true"></div>
-          <div class="v-l v-fill v-beam" aria-hidden="true"></div>
           <span class="v-dust vd1" aria-hidden="true"></span>
           <span class="v-dust vd2" aria-hidden="true"></span>
           <span class="v-dust vd3" aria-hidden="true"></span>
           <span class="v-dust vd4" aria-hidden="true"></span>
           <span class="v-chip" aria-hidden="true"><b id="vChipNum">01</b> <span data-i18n="mViewerTag">3D VIEW</span></span>
+        </div>
+        <div class="v-light" aria-hidden="true">
+          <div class="v-fill v-gloss"></div>
+          <div class="v-fill v-beam"></div>
         </div>
       </div>
       <div class="viewer-bar">
@@ -922,12 +928,16 @@ body.modal-open{overflow:hidden}
         { ko: '레몬커드 크림', en: 'Lemon curd cream' },
         { ko: '말차버터', en: 'Matcha butter' },
         { ko: '얼그레이 크림', en: 'Earl Grey cream' },
-        { ko: '생크림', en: 'Whipped cream' }
+        { ko: '생크림', en: 'Whipped cream' },
+        { ko: '버터', en: 'Butter' },
+        { ko: '크림치즈', en: 'Cream cheese' },
+        { ko: '견과류', en: 'Tree nuts' }
       ],
       allergens: [
         { ko: '밀 (글루텐)', en: 'Wheat (gluten)' },
         { ko: '달걀', en: 'Egg' },
-        { ko: '우유', en: 'Milk' }
+        { ko: '우유', en: 'Milk' },
+        { ko: '견과류', en: 'Tree nuts' }
       ]
     },
     {
@@ -967,7 +977,6 @@ body.modal-open{overflow:hidden}
       ],
       allergens: [
         { ko: '밀 (글루텐)', en: 'Wheat (gluten)' },
-        { ko: '달걀', en: 'Egg' },
         { ko: '우유', en: 'Milk' },
         { ko: '새우 (갑각류)', en: 'Shrimp (crustacean)' },
         { ko: '관자 (조개류)', en: 'Scallop (mollusk)' },
@@ -1004,6 +1013,8 @@ body.modal-open{overflow:hidden}
       ingredients: [
         { ko: '링귀니', en: 'Linguine' },
         { ko: '토마토·크림 로제 소스', en: 'Tomato cream rosé sauce' },
+        { ko: '크림', en: 'Cream' },
+        { ko: '베이컨', en: 'Bacon' },
         { ko: '구운 새우 2마리', en: 'Two grilled shrimp' },
         { ko: '바게트 1조각', en: 'Baguette slice' },
         { ko: '피클', en: 'Pickle' }
@@ -1012,7 +1023,8 @@ body.modal-open{overflow:hidden}
         { ko: '밀 (글루텐)', en: 'Wheat (gluten)' },
         { ko: '우유', en: 'Milk' },
         { ko: '새우 (갑각류)', en: 'Shrimp (crustacean)' },
-        { ko: '토마토', en: 'Tomato' }
+        { ko: '토마토', en: 'Tomato' },
+        { ko: '돼지고기', en: 'Pork' }
       ]
     }
   ];
@@ -1341,8 +1353,8 @@ body.modal-open{overflow:hidden}
   function applyViewer(){
     vScene.style.setProperty('--vry', (V.ry + V.oy).toFixed(2) + 'deg');
     vScene.style.setProperty('--vrx', (V.rx + V.ox).toFixed(2) + 'deg');
-    vScene.style.setProperty('--vmx', V.mx.toFixed(1) + '%');
-    vScene.style.setProperty('--vmy', V.my.toFixed(1) + '%');
+    vStage.style.setProperty('--vmx', V.mx.toFixed(1) + '%');
+    vStage.style.setProperty('--vmy', V.my.toFixed(1) + '%');
   }
   function viewerTick(now){
     V.raf = 0;

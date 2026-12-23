@@ -100,7 +100,15 @@
   }
 
   /* ---------- 4. 쇼룸 카드 · 다이얼로그 ---------- */
-  var POSTER_BIG = { menu3d: '3D', points: 'POINTS', cinema: 'CINEMA 7', multilang: '5 LANG' };
+  var POSTER_BIG = { menu3d: '3D', points: 'POINTS', cinema: 'CINEMA 7', multilang: '5개국어' };
+  var POSTER_BIG_LANG = { ko: '5개국어', en: '5 Languages', ja: '5言語', zh: '5国语言', fr: '5 langues' };
+  function posterBig(id) {
+    if (id === 'multilang') {
+      var l = window.b9Lang || document.documentElement.getAttribute('data-lang') || 'ko';
+      return POSTER_BIG_LANG[l] || POSTER_BIG.multilang;
+    }
+    return POSTER_BIG[id];
+  }
   var POSTER_SUB = {
     menu3d: 'Crème Brûlée French Toast',
     points: 'Membership Points',
@@ -123,7 +131,7 @@
       var inner =
         '<span class="sc-poster sc-poster--' + id + '" aria-hidden="true">' +
           '<span class="sc-no">' + it.no + ' · ' + it.eyebrow + '</span>' +
-          '<span class="sc-big">' + POSTER_BIG[id] + '</span>' +
+          '<span class="sc-big">' + posterBig(id) + '</span>' +
           '<span class="sc-sub">' + POSTER_SUB[id] + '</span>' +
         '</span>' +
         '<span class="sc-meta">' +
@@ -191,7 +199,7 @@
           var inner =
             '<span class="sc-poster sc-poster--' + id + '" aria-hidden="true">' +
               '<span class="sc-no">' + it.no + ' · ' + it.eyebrow + '</span>' +
-              '<span class="sc-big">' + POSTER_BIG[id] + '</span>' +
+              '<span class="sc-big">' + posterBig(id) + '</span>' +
               '<span class="sc-sub">' + POSTER_SUB[id] + '</span>' +
             '</span>' +
             '<span class="sc-meta">' +
@@ -227,7 +235,22 @@
     track('showroom_open', { room: id });
 
     if (id === 'cinema') { loadRoomImages(dlg); if (typeof cinemaSelect === 'function') cinemaSelect(cinemaSelected); }
-    if (id === 'multilang') loadRoomImages(dlg);
+    if (id === 'multilang') { loadRoomImages(dlg); prefetchGameLinks(dlg); }
+  }
+
+  /* ROOM 04 — 방을 여는 순간 게임 링크를 미리 받아 새 탭 전환을 빠르게 (1회만) */
+  var gamePrefetchDone = false;
+  function prefetchGameLinks(root) {
+    if (gamePrefetchDone) return;
+    gamePrefetchDone = true;
+    $$('#mlGames a[href]', root).forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (!href) return;
+      var l = document.createElement('link');
+      l.rel = 'prefetch';
+      l.href = href;
+      document.head.appendChild(l);
+    });
   }
 
   /* 방을 열 때만 data-src → src (초기 전송 0) */
@@ -324,6 +347,10 @@
         var a = document.createElement('a');
         a.href = g.href; a.target = '_blank'; a.rel = 'noopener';
         a.setAttribute('data-cta', 'game-' + g.id);
+        a.addEventListener('click', function () {
+          a.classList.add('is-opening');
+          window.setTimeout(function () { a.classList.remove('is-opening'); }, 3000);
+        });
         var im = document.createElement('img');
         im.setAttribute('data-src', g.img); im.width = 40; im.height = 40; im.alt = g.title + ' 캐릭터';
         var sp = document.createElement('span');
@@ -993,7 +1020,7 @@
           menu3d: { enabled: true, no: '01', eyebrow: '3D Menu', title: '3D 메뉴판', oneLine: '대표 메뉴 3종을 기울이고 돌려 보는 3D 디지털 메뉴판 전체 페이지로 이동합니다.', url: '/menu-3d/' },
           points: { enabled: true, no: '02', eyebrow: 'Membership Points', title: '멤버십 적립', oneLine: '방문할수록 쌓이는 브런치나인 포인트 — 내 적립금을 바로 조회해 보세요.' },
           cinema: { enabled: true, no: '03', eyebrow: 'AI Cinema', title: 'AI 시네마', oneLine: '브런치나인이 만든 AI 단편 — 일곱 장르 상영관.' },
-          multilang: { enabled: true, no: '04', eyebrow: '5 Languages · QR · Games', title: '4개국어 QR · 미니게임', oneLine: 'KO·EN·JA·ZH·FR 즉시 전환과 매장 미니게임 한 벌.' }
+          multilang: { enabled: true, no: '04', eyebrow: '5 Languages · QR · Games', title: '5개국어 QR · 미니게임', oneLine: 'KO·EN·JA·ZH·FR 즉시 전환과 매장 미니게임 한 벌.' }
         }
       }
     };
