@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.5 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.6 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,6 +883,12 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>task별 비동기 deadline 분리·회로 열림 provider 즉시 차선 전환·재시도 상한·표 행 라벨·행 산술 검산(v3.7.6)</b> 
+          비동기 chat-job 예산을 작업별로 나눠 <b>copy 20초(abort 14초) · repair·final·item_repair 24초(abort 18초)</b>, 나머지는 종전 27초를 유지하고, 
+분할 작업(copy·repair·final·item_repair)은 뒤에 다른 provider 후보가 남아 있으면 <b>그 몫 6초를 떼어 두고 먼저 후보를 끊어 같은 요청 안에서 차선 provider 로 폴백</b>합니다. 
+한 모델의 <b>회로가 열려 있으면 그 provider 전체를 이번 요청에서 건너뛰고</b>, 클라는 회로가 열린 provider 로 다시 걸지 않으며 같은 provider 타임아웃 연속 재시도도 <b>15분 2회</b>로 제한합니다. 
+단일 표 보완은 <b>compact 컨텍스트가 기본</b>, 4단계 item_repair 는 <b>빠진 항목 1개·잔재 1묶음의 @@PATCH 섹션 패치로 분할</b>, 섹션 패치가 504로 실패하면 전체 final 재생성은 생략합니다. 
+표 감사는 <b>정의줄이 요구한 필수 행 라벨</b>(2) UI·잠금 구조 비교표의 업그레이드 유도·결제·환불·해지·CS 운영 부담)과 <b>행 안 산술 검산</b>(공급가−PG−원가=순마진·PG=판가×요율·BEP=고정비÷순마진)·중복 행을 잡아 표 내용 오류를 복구 루프로 보냅니다.<br>
           <b>비동기 Job 27초 deadline 클램프·waitChatJob 최종 GET 회수·이어쓰기 seam 겹침만 제거·표 감사 중복 매칭 금지(v3.7.5)</b> 
           비동기 chat-job 경로의 서버 deadline 을 <b>27초</b>로 조이고 하드 abort 를 <b>25초</b>로 낮춰 <b>30초 waitUntil 컷 전에 반드시 504로 마감</b>합니다(r17에서 running 으로 남은 job 3건 → 0건). 
 <b>waitChatJob</b> 은 탭 프리즈로 폴링 예산이 통째로 점프해도 <b>return 직전 최종 1회 GET</b> 으로 이미 완료된 결과를 회수하고, 
@@ -1543,7 +1549,136 @@
     /* v3.7.0 — 키워드 '열 배치' 검사(문서 전체 출현이 아니라 지정한 열 좌표 안에서 센다) */
     const placeIssues = _tableColPlaceIssues(bodyText, spec);
     for(const pi of placeIssues) issues.push(pi);
+    /* ══ v3.7.6 — ① 정의줄이 요구한 필수 행 라벨 ② 행 안 산술 검산 ③ 중복 행 ══ */
+    const rls = (spec && spec.rowLabels) || [];
+    if(rls.length >= 3){
+      const rowHay = _kwNorm(bodyText);
+      const missR = rls.filter(lb => rowHay.indexOf(_kwNorm(lb)) < 0);
+      if(missR.length >= 2 && (missR.length / rls.length) >= 0.34){
+        issues.push('필수 행 라벨 ' + missR.length + '/' + rls.length + '개 누락(' + missR.slice(0, 6).join(' · ') + ')');
+      }
+    }
+    try{ const ar = tableRowArithIssues(tb, spec, agenda); for(const a of ar) issues.push(a); }catch(e){}
+    try{ const dup = _tableDupRowCount(tb); if(dup >= 2) issues.push('중복 행 ' + dup + '개'); }catch(e){}
     return issues;
+  }
+  /* ══ v3.7.6 — 안건 표 정의줄에서 '필수 행 라벨'을 뽑는다 ══
+     예) "2) UI·잠금 구조 비교표: 일회성 4단 vs 구독 3단의 플랜 카드 수(4/3)·잠금 배지(… )·업그레이드 유도·결제·환불·해지·CS 운영 부담을 숫자·문구로 채운다."
+     → ['플랜 카드 수','잠금 배지','업그레이드 유도','결제','환불','해지','CS 운영 부담']
+     r18: 2) 표가 '잠금 배지' 행에서 끊겨 업그레이드 유도·결제·환불/해지·CS 운영 부담 4행이 빠졌는데도
+     최소 행 수 기준(2행)만으로 통과했다. 정의줄이 요구한 행 라벨이 표에 없으면 incomplete_table 로 잡는다. */
+  function _specRowLabels(text, num, title){
+    const lines = String(text || '').replace(/\r/g, '').split('\n');
+    const ns = String(num || '');
+    if(!/^\d{1,2}$/.test(ns)) return [];
+    const defRe = new RegExp('^\\s*' + ns + '\\s*[).]\\s*');
+    let def = '';
+    for(const ln of lines){ if(defRe.test(ln) && ln.indexOf(title) >= 0){ def = ln; break; } }
+    if(!def) for(const ln of lines){ if(defRe.test(ln)){ def = ln; break; } }
+    if(!def) return [];
+    const ci = def.search(/[:：]/);
+    if(ci < 0) return [];
+    let body = def.slice(ci + 1).replace(/\([^()]*\)/g, '').replace(/\([^()]*\)/g, '');
+    if(body.indexOf('·') < 0) return [];
+    const titleNorm = _reqNorm(title);
+    const out = [];
+    for(let cl of body.split('·')){
+      let s = String(cl || '').trim();
+      s = s.replace(/(을|를)\s*[^을를]*$/, '').trim();
+      s = s.replace(/^.*의\s+/, '').trim();
+      s = s.replace(/[.,;]+$/, '').trim();
+      if(s.length < 2 || s.length > 12) continue;
+      if(!/[가-힣]/.test(s)) continue;
+      if(/[=×\/|:：]/.test(s)) continue;
+      if(/(?:으로|로|한다|하라|채운|적어|옮긴|섞지|말 것|표에|기준|대상|내용|형식|예시|각각|숫자|문구|문장)$/.test(s)) continue;
+      if(/다\.?$/.test(s)) continue;
+      if(/^(숫자|문구|문장|각각|모두|그리고|또는|위|아래|기준|대상|내용|형식|예시|표|항목)$/.test(s)) continue;
+      const sk = _reqNorm(s);
+      if(!sk || sk.length < 2) continue;
+      if(titleNorm.indexOf(sk) >= 0) continue;
+      if(out.indexOf(s) < 0) out.push(s);
+    }
+    return out.length >= 3 ? out : [];
+  }
+  /* ══ v3.7.6 — 표 행 산술 검산(행 안에서 계산이 맞는가) ══
+     r18 5) 녹음 원가·보너스 표: 공급가 10,818 − PG 271 − 원가 4,944 = 5,603 ≠ 순마진 5,625 (PG 는 249 여야 함).
+     머리행에 공급가·PG·원가·순마진 이 있으면 행마다 검산하고, 판가·VAT·BEP 열이 있으면 함께 본다. */
+  function _tablePgRates(agenda){
+    const t = String(agenda || '');
+    const out = [];
+    let m;
+    const r1 = /PG\s*=[^×\n]{0,14}×\s*(\d+(?:\.\d+)?)\s*%/g;
+    while((m = r1.exec(t))){ const v = parseFloat(m[1]); if(v > 0 && v < 20 && out.indexOf(v) < 0) out.push(v); }
+    const r2 = /영세\s*(\d+(?:\.\d+)?)\s*%\s*\/\s*일반\s*(\d+(?:\.\d+)?)\s*%/g;
+    while((m = r2.exec(t))){ [m[1], m[2]].forEach(x => { const v = parseFloat(x); if(v > 0 && v < 20 && out.indexOf(v) < 0) out.push(v); }); }
+    return out;
+  }
+  function _tableFixedCost(agenda){
+    const m = String(agenda || '').match(/BEP[^\n]{0,24}?([0-9][0-9,]*)\s*÷\s*순마진/);
+    if(!m) return 0;
+    const v = parseFloat(String(m[1]).replace(/,/g, ''));
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+  function tableRowArithIssues(tb, spec, agenda){
+    const issues = [];
+    const text = String((tb && tb.text) || '');
+    const lines = text.replace(/\r/g, '').split('\n').filter(l => /^\s*\|/.test(l));
+    if(lines.length < 3) return issues;
+    const head = _tableRowCells(lines[0]);
+    const findCol = (re, ex) => { for(let i = 0; i < head.length; i++){ if(re.test(head[i]) && !(ex && ex.test(head[i]))) return i; } return -1; };
+    const iSup = findCol(/공급가/), iPg = findCol(/PG/i), iCost = findCol(/원가/), iMar = findCol(/순마진/);
+    if(iSup < 0 || iPg < 0 || iCost < 0 || iMar < 0) return issues;
+    const iPrice = findCol(/판가|소비자가/, /분당/), iVat = findCol(/VAT/i), iBep = findCol(/BEP/i);
+    const rates = _tablePgRates(agenda);
+    const fixed = _tableFixedCost(agenda);
+    const data = lines.slice(2).filter(l => !/합계|총계|소계/.test(l));
+    const bad = [];
+    let bepBad = 0;
+    for(let r = 0; r < data.length; r++){
+      const cs = _tableRowCells(data[r]);
+      const sup = arithNum(cs[iSup]), pg = arithNum(cs[iPg]), cost = arithNum(cs[iCost]), mar = arithNum(cs[iMar]);
+      if(sup == null || pg == null || cost == null || mar == null) continue;
+      if(Math.abs((sup - pg - cost) - mar) > 1.5){
+        bad.push((r + 1) + '행 공급가 ' + arithComma(sup) + '−PG ' + arithComma(pg) + '−원가 ' + arithComma(cost) + '=' + arithComma(sup - pg - cost) + ' ≠ 순마진 ' + arithComma(mar));
+        continue;
+      }
+      if(iVat >= 0 && iPrice >= 0){
+        const vat = arithNum(cs[iVat]), price = arithNum(cs[iPrice]);
+        if(vat != null && price != null && Math.abs((price - sup) - vat) > 1.5){
+          bad.push((r + 1) + '행 소비자가 ' + arithComma(price) + '−공급가 ' + arithComma(sup) + ' ≠ VAT ' + arithComma(vat));
+          continue;
+        }
+      }
+      if(rates.length && iPrice >= 0){
+        const price = arithNum(cs[iPrice]);
+        if(price != null && price > 0){
+          const okRate = rates.some(rt => Math.abs(Math.round(price * rt / 100) - pg) <= 1);
+          if(!okRate) bad.push((r + 1) + '행 PG ' + arithComma(pg) + ' — 기대 ' + rates.map(rt => arithComma(Math.round(price * rt / 100))).join('/') + ' (판가 ' + arithComma(price) + '×' + rates.join('/') + '%)');
+        }
+      }
+      if(iBep >= 0 && fixed && mar > 0){
+        const bep = arithNum(cs[iBep]);
+        if(bep != null && Math.abs(bep - (fixed / mar)) > 0.02){ bepBad++; if(bepBad <= 2) bad.push((r + 1) + '행 BEP ' + bep + ' — ' + arithComma(fixed) + '÷' + arithComma(mar) + ' = ' + (Math.round(fixed / mar * 100) / 100)); }
+      }
+    }
+    if(bad.length){
+      issues.push('산술 불일치 ' + (bad.length > 3 ? bad.length + '건(' + bad.slice(0, 2).join(' / ') + ')' : bad.slice(0, 3).join(' / ')));
+    }
+    return issues;
+  }
+  function _tableDupRowCount(tb){
+    const lines = String((tb && tb.text) || '').replace(/\r/g, '').split('\n').filter(l => /^\s*\|/.test(l));
+    if(lines.length < 5) return 0;
+    const cnt = {};
+    for(const l of lines.slice(2)){
+      if(/합계|총계|소계/.test(l)) continue;
+      const k = _kwNorm(l);
+      if(!k) continue;
+      cnt[k] = (cnt[k] || 0) + 1;
+    }
+    let dup = 0;
+    for(const k in cnt) if(cnt[k] > 1) dup += cnt[k] - 1;
+    return dup;
   }
   /* v3.6.9 — 안건이 정한 표 등장 순서(expectedOrder)와 문서 실제 순서 대조 */
   function tableOrderIssues(matches, expectedOrder){
@@ -1711,6 +1846,22 @@
     }
     const others = arr.filter(h => !isTblHit(h));
     if(others.length) out.push(others);
+    return out;
+  }
+  /* ══ v3.7.6 — 섹션 패치가 응답 시간 초과(504)로 실패하면 전체 final(12k자 재생성)도 같은 25초 예산에서 못 끝난다 ══
+     → 전체 final 호출을 건너뛰고 2단계 초안 + 누락 표 복구 경로로 간다. */
+  function shouldSkipFullFinal(finalPatch){
+    return /timeout/i.test(String((finalPatch && finalPatch.code) || ''));
+  }
+  /* ══ v3.7.6 — item_repair(문서 전체 12k자 재출력 → 25초 초과) 대신 항목 단위 분할 ══
+     빠진 항목 1개 = @@PATCH 히트 1개, 안건 밖 잔재 = 1묶음. */
+  function buildItemRepairBatches(items, covMiss, offHits){
+    const out = [];
+    (covMiss || []).forEach(n => {
+      const t = String((items || [])[n - 1] || '').slice(0, 120);
+      out.push(['빠진 항목: ' + n + ') ' + t + ' — 문서에 이 항목의 내용이 없다. 해당 번호 섹션을 @@PATCH 새 섹션 "## ' + n + ') 항목 제목" 으로 만들어 확정 내용으로 채워라']);
+    });
+    if((offHits || []).length) out.push(['안건 밖 잔재: ' + offHits.join(' · ') + ' — 그 섹션을 @@PATCH 로 다시 써서 안건 내용으로 바꿔라']);
     return out;
   }
   function tableHitStillOpen(h, bodyNow, agendaNow){
@@ -1903,12 +2054,15 @@
       const requiredKeywords = _parseSpecKeywords(win);
       /* v3.7.0 — 열 배치 규칙(columnChecks): "'현재 상태' 열은 12행 모두 '실증 PASS'로 적고" */
       const columnChecks = _parseSpecColumnChecks(win);
+      /* v3.7.6 — 정의줄이 요구한 필수 행 라벨(2) UI·잠금 구조 비교표 = 플랜 카드 수·잠금 배지·업그레이드 유도·결제·환불·해지·CS 운영 부담) */
+      const rowLabels = _specRowLabels(text, r.num, title);
       const items0 = best ? best.items : [];
-      if(rows0 != null || items0.length || minRows != null || requiredKeywords.length || columnChecks.length){
+      if(rows0 != null || items0.length || minRows != null || requiredKeywords.length || columnChecks.length || rowLabels.length){
         const spec = {num: r.num, title: title, rows: rows0, items: items0};
         if(minRows != null) spec.minRows = minRows;
         if(requiredKeywords.length) spec.requiredKeywords = requiredKeywords;
         if(columnChecks.length) spec.columnChecks = columnChecks;
+        if(rowLabels.length) spec.rowLabels = rowLabels;
         out.push(spec);
       }
     }
@@ -4492,19 +4646,58 @@
   function canRetry(code){
     return /timeout|network|bad_response|rate_limit|5\d\d|server|overload|unavailable|internal|empty|down|upstream/i.test(String(code || ''));
   }
+  /* ══ v3.7.6 — 회로 열림 provider 즉시 차선 전환 · 같은 provider 연속 재시도 상한 ══
+     r18: openai 회로가 열려 gpt-4.1-mini 가 skipped_open 인데도 클라가 5초 뒤 같은 openai 로 다시 걸어
+     gpt-4o-mini 25초 타임아웃을 7번 반복(409초). 회로가 열린 provider 는 즉시 포기하고 호출부의 차선 경로에 맡긴다.
+     같은 provider 타임아웃 연속 재시도는 15분 안에 2회까지만 한다. */
+  const _providerRetryState = {};
+  function providerRetryStreak(provider, task){
+    const st = _providerRetryState[String(provider) + '|' + String(task || '')];
+    if(!st) return 0;
+    if(Date.now() - (st.t || 0) > 15 * 60 * 1000) return 0;
+    return st.n || 0;
+  }
+  function bumpProviderRetryStreak(provider, task){
+    const k = String(provider) + '|' + String(task || '');
+    const now = Date.now();
+    const prev = _providerRetryState[k];
+    const st = (!prev || (now - (prev.t || 0) > 15 * 60 * 1000)) ? {n: 0, t: now} : prev;
+    st.n = (st.n || 0) + 1; st.t = now;
+    _providerRetryState[k] = st;
+    return st.n;
+  }
+  function resetProviderRetryStreak(provider, task){ delete _providerRetryState[String(provider) + '|' + String(task || '')]; }
+  function isProviderCircuitOpen(res, provider){
+    if(!res) return false;
+    if(res.primary_circuit_open === true) return true;
+    return Array.isArray(res.open_providers) && res.open_providers.indexOf(provider) >= 0;
+  }
 
   function sleepMs(ms){ return new Promise(r => setTimeout(r, ms)); }
   /* ─ chat(): v3.6.0 서버 체인이 attempts 를 돌려주면 이중 재시도·이중 폴백을 하지 않는다.
      모든 엔진이 실패한 경우에만 고객 화면에 안내를 남기고 5초 뒤 자동 재시도 1회. ─ */
   async function chat(provider, messages, maxTokens, json, images, timeoutMs, modelOverride, noRetry){
     const t = timeoutMs || 45000;
+    const _taskKey = (messages && !Array.isArray(messages) && messages.task) ? String(messages.task) : '';
     const first = await chatOnce(provider, messages, maxTokens, json, images, t, modelOverride);
-    if(first && first.ok) return first;
+    if(first && first.ok){ resetProviderRetryStreak(provider, _taskKey); return first; }
     if(first && (first.serverChain || typeof first.attempts === 'number')){
       if(canRetry(first.code) && !first.noAutoRetry && !noRetry){
+        /* v3.7.6 — ① 회로가 열린 provider 는 같은 provider 로 다시 걸지 않는다(즉시 차선 경로) */
+        if(isProviderCircuitOpen(first, provider)){
+          first.autoRetrySkipped = 'circuit_open';
+          return first;
+        }
+        /* v3.7.6 — ② 같은 provider 타임아웃 연속 재시도 상한(15분 2회) */
+        if(providerRetryStreak(provider, _taskKey) >= 2){
+          first.autoRetrySkipped = 'retry_cap';
+          return first;
+        }
+        bumpProviderRetryStreak(provider, _taskKey);
         await sleepMs(5000);
         const again = await chatOnce(provider, messages, maxTokens, json, images, t, modelOverride);
         if(again){ again.autoRetried = true; if(!again.firstCode) again.firstCode = first.code || ''; }
+        if(again && again.ok) resetProviderRetryStreak(provider, _taskKey);
         return again || first;
       }
       return first;
@@ -5918,9 +6111,11 @@ function sanitizeSourceSection(body, agenda){
   }
 
   async function chatCopy(spec){
-    let res = await chat('meta', spec, 700, false, null, 40000);
+    /* v3.7.6 — meta scout 1차 실패(504 타임아웃) 뒤 같은 모델로 5초+25초를 더 쓰지 않는다:
+       noRetry 로 바로 llama-3.3 모델로 내려간다(서버 체인은 이미 타 공급자까지 시도한 뒤다). */
+    let res = await chat('meta', spec, 700, false, null, 40000, undefined, true);
     if(!res || !res.ok) res = await chat('meta', spec, 650, false, null, 40000,
-      '@cf/meta/llama-3.3-70b-instruct-fp8-fast');
+      '@cf/meta/llama-3.3-70b-instruct-fp8-fast', true);
     /* 일본어·중국어 조각이 섞이는 간헐 글리치 — 한 번만 다시 뽑는다 */
     if(res && res.ok && /[\u3040-\u30ff\u4e00-\u9fff]/.test(String(res.reply || '')))
       res = await chat('meta', spec, 650, false, null, 40000);
@@ -6503,8 +6698,10 @@ function sanitizeSourceSection(body, agenda){
           saveMtgNow(mtg);
         }
       }
-      /* ② 섹션 패치 실패 시 전체 final (안전 예산 65초) — 단계 예산 안에서만 */
-      if(!body && !finalOverBudget()){
+      /* ② 섹션 패치 실패 시 전체 final (안전 예산 65초) — 단계 예산 안에서만
+            v3.7.6 — 섹션 패치가 504(timeout)로 실패했으면 전체 final(12k자 재생성)도 같은 25초 예산에서 못 끝난다 → 생략하고 초안 폴백으로 */
+      const finalSkipFull = shouldSkipFullFinal(finalPatch) && !body;
+      if(!body && !finalOverBudget() && !finalSkipFull){
         livePhase.textContent = '4단계 · 최종 조립(전체 재생성)';
         fRes = await chatWithFallback('openai', 'gemini', null,
           {task:'final', level: level, data:{research: research, draft: draft, copy: copy, fixes: fixes, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, reviewCount: review.issues.length, prevArt: prevArt, note: note}},
@@ -6520,6 +6717,9 @@ function sanitizeSourceSection(body, agenda){
           if(fRetry && fRetry.ok && fRetry.reply){ fRetry.truncationRetry = true; fRes = fRetry; }
         }
         if(bump(fRes)){ const fb = cleanDoc(fRes.reply); if(fb){ body = fb; finalMode = 'full'; } }
+      }
+      if(finalSkipFull){
+        mtg.lines.push({role:'artifact', round:'4단계 · 최종 조립(전체 재생성 생략)', text:'· 섹션 패치가 응답 시간 초과(504)로 실패 → 전체 final 재생성은 같은 예산에서 끝나지 않아 생략하고 2단계 초안 + 누락 표 복구로 진행', engine:'시스템'});
       }
       /* ③ 최종 조립 실패 → 2단계 초안 폴백 */
       let finalFailed = false;
@@ -6624,27 +6824,50 @@ function sanitizeSourceSection(body, agenda){
       /* ── 안건 1:1 검사 — 빠진 항목·판매 문서 잔재는 닷츠가 다시 채운다 ── */
       let offHits = offTopicScan(body, agenda, note);
       let covMiss = items.length >= 2 ? coverageMiss(items, body) : [];
+      let itemRepairCalls = 0, itemRepairApplied = 0;
       if(offHits.length || covMiss.length){
         livePhase.textContent = '4단계 · 안건 1:1 보강';
         const cRow = sayRow('artifact', '안건 1:1 보강', 'openai', '닷츠(GPT)');
-        let cRes = await chatOnce('openai', {task:'item_repair', level: level, data:{title: title, body: body, items: items, miss: covMiss, off: offHits}}, docMaxTokens(kind, 'item_repair', agenda), false, null, DOC_ITEM_REPAIR_MS);
-        cRes = await continueDocIfCut(cRes, DOC_ITEM_REPAIR_MS);
-        if(cRes && cRes.ok && cRes.reply){
-          const fixed = splitTitle(cleanDoc(cRes.reply), agenda);
-          if(fixed.body.length > body.length * 0.5){
-            bump(cRes);
-            body = fixed.body;
-            if(fixed.title) title = fixed.title;
-            const miss2 = items.length >= 2 ? coverageMiss(items, body) : [];
-            const off2 = offTopicScan(body, agenda, note);
-            setSay(cRow, '항목 보강: 빠진 항목 ' + covMiss.length + '개 → ' + miss2.length + '개 · 판매 잔재 ' + offHits.length + '개 → ' + off2.length + '개', (miss2.length || off2.length) ? 'err' : '');
-            covMiss = miss2; offHits = off2;
+        /* ══ v3.7.6 — 항목 단위 분할(item_repair 대신) ══
+           r18: item_repair(문서 전체 12k자 재출력)가 25초 예산에서 504.
+           빠진 항목 1개 · 안건 밖 잔재 1묶음을 @@PATCH 섹션 패치로 나눠 보낸다(한 호출 출력 = 1섹션). */
+        const ibatches = buildItemRepairBatches(items, covMiss, offHits);
+        let itemFail = '';
+        for(let bi = 0; bi < ibatches.length; bi++){
+          if(bi > 0 && itemFail) break;      /* 앞 배치 응답 실패(504 등) — 같은 provider 연속 재시도 금지 */
+          const batch = ibatches[bi];
+          itemRepairCalls++;
+          let cRes = await chatWithFallback('openai', 'gemini', null,
+            {task:'repair', data:{title: title, body: body, hits: batch, finalRepair: true}}, docMaxTokens(kind, 'repair', agenda), false, null, DOC_ITEM_REPAIR_MS);
+          cRes = await continueDocIfCut(cRes, DOC_ITEM_REPAIR_MS);
+          if(cRes && cRes.ok && cRes.reply){
+            const vp = parseSectionPatches(cRes.reply);
+            let applied = false;
+            if(vp.blocks.length){
+              const ap = applySectionPatches(body, vp.blocks, agenda);
+              if(ap.applied.length && ap.body && ap.body.length >= body.length * 0.6){
+                const dg = dedupSections(ap.body, agenda);
+                const rbf = repairBrokenTables(dg.text);
+                body = fixBrokenTableRows(rbf.text).text;
+                itemRepairApplied += ap.applied.length; applied = true;
+              }
+            }
+            if(!applied && !vp.hasMarker){
+              const fixed = splitTitle(cleanDoc(cRes.reply), agenda);
+              if(fixed.body.length > body.length * 0.5){
+                body = fixed.body; if(fixed.title) title = fixed.title;
+                itemRepairApplied++; applied = true;
+              }
+            }
+            if(applied) bump(cRes); else itemFail = 'unapplied';
           }else{
-            setSay(cRow, '보강본이 짧아 원본을 유지합니다 (빠진 항목 ' + covMiss.length + '개).', 'err');
+            itemFail = String((cRes && cRes.code) || 'error');
           }
-        }else{
-          setSay(cRow, '보강 응답 없음 — 원본 유지 (빠진 항목 ' + covMiss.length + '개 · 판매 잔재 ' + offHits.length + '개).', 'err');
         }
+        const miss2 = items.length >= 2 ? coverageMiss(items, body) : [];
+        const off2 = offTopicScan(body, agenda, note);
+        setSay(cRow, '항목 보강(항목 단위 ' + itemRepairCalls + '회 · 패치 ' + itemRepairApplied + '개): 빠진 항목 ' + covMiss.length + '개 → ' + miss2.length + '개 · 판매 잔재 ' + offHits.length + '개 → ' + off2.length + '개' + (itemFail ? ' · 미반영 ' + itemFail : ''), (miss2.length || off2.length || itemFail) ? 'err' : '');
+        covMiss = miss2; offHits = off2;
       }
 
       /* ── 검수 메모 게이트 — '구성 확인 필요' 같은 심사용 말이 본문에 남으면 한 번 다시 쓴다 ── */
@@ -7249,7 +7472,7 @@ function sanitizeSourceSection(body, agenda){
                      draftPartialRecovered: !!(dRes && dRes.draftPartialRecovered),
                      verifyRepairCalls: finalVerify.repairCalls || 0, verifyRepairBatches: finalVerify.repairBatches || 0,
                      jobRecovered: _jobPollStats.recovered, jobRecoveredChars: _jobPollStats.chars, jobPollCount: _jobPollStats.polls, jobPollErrors: _jobPollStats.errors,
-                     jobAsync: _jobPollStats.asyncJobs || 0, jobAsyncChars: _jobPollStats.asyncChars || 0, jobAsyncDefault: JOB_ASYNC_DEFAULT, jobFinalGets: _jobPollStats.finalGets || 0, docSeamTrimmed: (fRes && fRes.seamTrimmed) || 0, docSeamDropped: (fRes && fRes.seamDropped) || 0,
+                     jobAsync: _jobPollStats.asyncJobs || 0, jobAsyncChars: _jobPollStats.asyncChars || 0, jobAsyncDefault: JOB_ASYNC_DEFAULT, jobFinalGets: _jobPollStats.finalGets || 0, docSeamTrimmed: (fRes && fRes.seamTrimmed) || 0, docSeamDropped: (fRes && fRes.seamDropped) || 0, finalSkippedFull: finalSkipFull ? 1 : 0, itemRepairCalls: itemRepairCalls, itemRepairApplied: itemRepairApplied,
                      tableReaudits: finalVerify.tableReaudits || 0, tableResupplement: finalVerify.tableResupplement || 0, tableResupplementOk: !!finalVerify.tableResupplementOk,
                      tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null};
       if(_jobPollStats.recovered) mtg.lines.push({role:'artifact', round:'Job 회수', text:'· 끊긴 호출 ' + _jobPollStats.recovered + '건을 서버 완료 결과로 회수(' + _jobPollStats.chars + '자 · LLM 재호출 0회 · 폴링 ' + _jobPollStats.polls + '회)', engine:'시스템'});
