@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.9 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.0 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,6 +883,10 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>안건 필수 문구 기계 검사·출처 줄 추상어 오탐 제거·최종 검증 오탐 가드·폴링 스로틀 면역·보완 배치 병렬(v3.8.0)</b> 
+          v3.8.0 — r22(1,030.9초)는 job 합 546.2초 + 대기 496.7초였고, 그중 <b>478.3초가 백그라운드 탭 setTimeout 스로틀</b>(600ms 폴링이 1분에 1번으로 밀려 job 종료 뒤 60~110초를 놀았다)이었습니다. 이제 <b>waitChatJob·recoverChatJob 폴링 간격과 재시도 대기는 Web Worker 타이머(sleepTimerMs)</b> 로 재 스로틀 밖에서 깨웁니다. 
+<b>최종 검증 보완 배치를 동시 2개까지 병렬 실행</b>(runParallelLimited · VERIFY_REPAIR_CONCURRENCY)해 63.4초 직렬 배치를 가장 느린 배치 하나로 줄였고, 안건이 <b>"문서 본문에 … 문구를 넣어라/포함하라"로 못 박은 문구를 agendaRequiredPhrases·missingParts</b> 가 기계로 확인해 빠지면 보완 히트로 올립니다. 
+r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표시가 붙은 사실 인용 줄의 <b>다각화</b>는 구호가 아니라 사실 서술이라 qualityScan 오탐 면제 ② 최종 검증 치명 3건 중 2건(D 행 분당 판가·S모듈 PASS 수)은 verifyFinalPrompt 기준을 정밀화해 오탐 제거, 나머지 1건(출시 원칙 문단 누락)은 위 기계 검사로 먼저 잡습니다.<br>
           <b>rescue 실패 회로 기록 분리·C 소표 배치 보정·가격 섹션 정합성 체크(v3.7.9)</b> 
           v3.7.9 — r21 실측에서 3초 <b>rescue</b> timeout 4건이 gemini 모델 회로에 기록돼 회로가 열렸고(fail 3 → open → half_open probe 실패로 level 상승), 그 뒤 repair 5건이 gemini 시도조차 못 하고 25.3초에 504 로 끝났습니다. 이제 <b>rescue 실패는 회로 차단기 실패 카운트에 기록하지 않습니다</b>(attempts 행·mBump 증거만 남김 — 성공의 circuitRecordSuccess 는 유지). 
 별도 소표(예: C 월 무료 분수 차등 소표)가 <b>별도 @@PATCH 블록</b>으로 와도 부모 표 섹션 끝에 제자리로 붙이고(<b>_fixSubtablePlacement</b>), 표 재정렬 때 소표가 '## 참고 출처' 뒤로 밀리지 않게 배치를 보정합니다. 
@@ -2871,6 +2875,30 @@
   /* ══ v3.6.5 — 4단계 '섹션별 최종 조립' 헬퍼 ══
      거대 문서를 통째로 다시 쓰지 않고, 검수·교차검증 지적을 @@PATCH 섹션 교체 블록으로 받아 초안 위에 제자리 반영한다.
      실패(no_hits·무응답·no_patch·미반영·표 악화)하면 ok:false 를 돌려주고, 호출부가 전체 final → 초안 폴백으로 내려간다. */
+  /* ══ v3.8.0 — 최종 검증 보완 배치 병렬 실행(작은 동시성 상한) ══
+     r22: verify 보완 배치(단일 표 패치 여러 개 + 치명 묶음)가 직렬이라 13.3+18.6+20.5+11.0=63.4초를 썼다.
+     서로 다른 섹션을 고치는 @@PATCH 배치는 동시에 보내 벽시계를 '가장 느린 배치 하나'로 줄인다.
+     결과는 입력 순서 그대로 돌려주고(적용은 호출부가 순서대로), 실패(throw)는 null 로 남긴다. */
+  async function runParallelLimited(items, limit, fn){
+    const arr = Array.isArray(items) ? items : [];
+    const out = new Array(arr.length).fill(null);
+    if(!arr.length) return out;
+    const lim = Math.max(1, Math.min(Number(limit) || 1, arr.length));
+    let next = 0;
+    const worker = async () => {
+      while(true){
+        const i = next++;
+        if(i >= arr.length) return;
+        try{ out[i] = await fn(arr[i], i); }
+        catch(e){ out[i] = null; }
+      }
+    };
+    const ws = [];
+    for(let k = 0; k < lim; k++) ws.push(worker());
+    await Promise.all(ws);
+    return out;
+  }
+
   async function finalSurgicalAssemble(opts){
     const agenda = (opts && opts.agenda) || '';
     const kind = (opts && opts.kind) || 'price';
@@ -4590,6 +4618,7 @@
   const JOB_POLL_MAX_MS = 60000;     /* v3.7.4 — 비동기 Job 기본 경로: 서버 deadline 38초 + 여유 */
   const JOB_POLL_INTERVAL_MS = 600;  /* v3.7.4 — 기본 경로 짧은 간격 폴링 */
   const JOB_ASYNC_DEFAULT = true;    /* v3.7.4 — POST /api/chat-job(202) → GET /api/chat-job?id= 폴링 기본 경로 */
+  const VERIFY_REPAIR_CONCURRENCY = 2;  /* v3.8.0 — 최종 검증 보완 배치 동시 실행 상한(보완 배치 병렬 손실 줄이기) */
   const _jobPollStats = {recovered: 0, chars: 0, polls: 0, errors: 0, asyncJobs: 0, asyncChars: 0, finalGets: 0};
   let _reqSeq = 0;
   function newReqId(){
@@ -4634,7 +4663,7 @@
         return {kind: 'error', res: Object.assign({}, resp, {ok: false, jobRecovered: true, jobId: reqId, jobError: true, serverChain: true, attempts: (resp.attempts == null ? 1 : resp.attempts)})};
       }
       if(j && (j.status === 'not_found' || j.status === 'http_401' || j.status === 'http_429' || j.status === 'http_400')) return null;
-      await sleepMs(Math.min(2500, Math.max(300, Number((j && j.poll_after_ms) || JOB_POLL_INTERVAL_MS))));
+      await sleepTimerMs(Math.min(2500, Math.max(300, Number((j && j.poll_after_ms) || JOB_POLL_INTERVAL_MS))));
     }
     return null;
   }
@@ -4677,10 +4706,10 @@
       const r = settle(j);
       if(r){
         /* POST 응답이 끊긴 직후 조회하면 서버 chat_jobs 등록 직전일 수 있다 — 2.5초까지는 재조회 */
-        if(r.notFound && (Date.now() - t0) < 2500){ await sleepMs(JOB_POLL_INTERVAL_MS); continue; }
+        if(r.notFound && (Date.now() - t0) < 2500){ await sleepTimerMs(JOB_POLL_INTERVAL_MS); continue; }
         return r;
       }
-      await sleepMs(Math.min(JOB_POLL_INTERVAL_MS, Math.max(300, Number((j && j.poll_after_ms) || JOB_POLL_INTERVAL_MS))));
+      await sleepTimerMs(Math.min(JOB_POLL_INTERVAL_MS, Math.max(300, Number((j && j.poll_after_ms) || JOB_POLL_INTERVAL_MS))));
     }
     /* ══ v3.7.5 — 루프 예산 만료 직후, return 전에 최종 1회 GET 확인 ══
        r17 1차: 탭 프리즈(~73초)로 while(Date.now()-t0 < limit) 가 통째로 점프해 이미 done 인 job 을
@@ -4932,6 +4961,44 @@
   }
 
   function sleepMs(ms){ return new Promise(r => setTimeout(r, ms)); }
+  /* ══ v3.8.0 — 스로틀 면역 타이머(Web Worker) ══
+     r22: job 합 546.2초 + 대기 496.7초 = 1,030.9초. 대기의 대부분(478.3초)은 600ms 폴링 setTimeout 이
+     백그라운드 탭에서 1분에 1번으로 스로틀돼, job 이 이미 에러/완료로 끝났는데도 다음 폴링이 60~110초 늦게 와서 생겼다
+     (타임아웃 뒤 전환·응답 뒤 전환 손실). v3.7.0 중단 워치독이 같은 이유로 Web Worker 타이머를 쓰는 것처럼,
+     폴링 간격과 재시도 대기도 Worker 타이머로 재 스로틀 밖에서 깨운다. Worker 가 없으면 setTimeout 폴백. */
+  let _jarvisSleepWorkerUrl = null, _jarvisSleepWorker = null, _jarvisSleepSeq = 0;
+  const _jarvisSleepWaiters = {};
+  function _jarvisSleepWorkerSrc(){
+    return 'self.onmessage=function(e){var d=e.data||{};if(d&&d.type==="sleep"){setTimeout(function(){self.postMessage({type:"wake",id:d.id});},Math.max(0,Number(d.ms)||0));}};';
+  }
+  function _jarvisGetSleepWorker(){
+    if(_jarvisSleepWorker) return _jarvisSleepWorker;
+    try{
+      if(typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return null;
+      if(!_jarvisSleepWorkerUrl) _jarvisSleepWorkerUrl = URL.createObjectURL(new Blob([_jarvisSleepWorkerSrc()], {type: 'text/javascript'}));
+      const w = new Worker(_jarvisSleepWorkerUrl);
+      w.onmessage = (e) => {
+        const d = e && e.data;
+        if(!d || d.type !== 'wake') return;
+        const f = _jarvisSleepWaiters[d.id];
+        if(f){ delete _jarvisSleepWaiters[d.id]; try{ f(); }catch(err){} }
+      };
+      w.onerror = () => {};
+      _jarvisSleepWorker = w;
+      return w;
+    }catch(e){ _jarvisSleepWorker = null; return null; }
+  }
+  function sleepTimerMs(ms){
+    const d = Math.max(0, Number(ms) || 0);
+    return new Promise((resolve) => {
+      const w = _jarvisGetSleepWorker();
+      if(!w){ setTimeout(resolve, d); return; }
+      const id = 'sl' + (++_jarvisSleepSeq);
+      _jarvisSleepWaiters[id] = resolve;
+      try{ w.postMessage({type: 'sleep', id: id, ms: d}); }
+      catch(e){ delete _jarvisSleepWaiters[id]; setTimeout(resolve, d); }
+    });
+  }
   /* ─ chat(): v3.6.0 서버 체인이 attempts 를 돌려주면 이중 재시도·이중 폴백을 하지 않는다.
      모든 엔진이 실패한 경우에만 고객 화면에 안내를 남기고 5초 뒤 자동 재시도 1회. ─ */
   async function chat(provider, messages, maxTokens, json, images, timeoutMs, modelOverride, noRetry){
@@ -4952,7 +5019,7 @@
           return first;
         }
         bumpProviderRetryStreak(provider, _taskKey);
-        await sleepMs(5000);
+        await sleepTimerMs(5000);
         const again = await chatOnce(provider, messages, maxTokens, json, images, t, modelOverride);
         if(again){ again.autoRetried = true; if(!again.firstCode) again.firstCode = first.code || ''; }
         if(again && again.ok) resetProviderRetryStreak(provider, _taskKey);
@@ -5284,10 +5351,47 @@
   const RUN_LABEL = '6인 체제 결과물 뽑기 — 4단계 파이프라인';
   const emptyAcc = () => ({openai:{in:0,out:0}, gemini:{in:0,out:0}, meta:{in:0,out:0}, ms:{in:0,out:0}, claude:{in:0,out:0}});
 
+  /* ══ v3.8.0 — 안건이 "문서 본문에 … 문구를 넣어라/포함하라" 로 지정한 필수 문구 목록 ══
+     r22: 초안 잘림으로 [출시 원칙] 문단("전 기능 완성 후 정식 출시"·"미완성 판매 금지")이 빠졌는데
+     어떤 기계 검사도 잡지 못해 최종 클로드 재검증 치명에서야 드러났고, 그때는 보완 호출 2회가 모두 504 로 끝나
+     미해결로 남았다. 안건이 따옴표로 못 박고 본문에 넣으라고 지시한 문구만 골라 기계로 확인한다.
+     (예: 「문서 본문에 "12/12 항목 · 133/133 PASS (로컬 프로토타입)", "53/53 PASS"를 그대로 포함하라」·
+       「"대표 UI 시안 선택" 문구를 본문에 넣어라」·「"전 기능 완성 후 정식 출시"·"미완성 판매 금지" 문구를 본문에 넣어라」) */
+  function agendaRequiredPhrases(agenda){
+    const out = [];
+    const raw = String(agenda || '');
+    if(!raw) return out;
+    for(const line of raw.split(/\n/)){
+      if(!/본문에|본문\s*문단에/.test(line)) continue;
+      if(!/(?:포함하라|넣어라|그대로\s*포함|써라|적어라|서술하라)/.test(line)) continue;
+      const qs = line.match(/"[^"]{2,60}"/g) || [];
+      for(const q of qs){
+        const p = q.slice(1, -1).replace(/\s+/g, ' ').trim();
+        if(p.length >= 2 && p.length <= 60 && out.indexOf(p) < 0) out.push(p);
+      }
+    }
+    return out.slice(0, 12);
+  }
+  /* ══ v3.8.0 — 출처·확정 데이터가 붙은 사실 인용 줄의 추상어는 오탐으로 잡지 않는다 ══
+     r22: "카드사 부수업무 다각화 중, … (확정 안건 데이터)" — 리서치 사실("카드사는 부수업무를 다각도로 제공")을
+     옮긴 근거 줄이다. 구호 '다각화'로 잡혀 보완 필요 1건이 됐지만 실제로는 사실 서술이라 오탐.
+     같은 줄에 출처 URL·(확정 안건 데이터)·(실측)·(출처 …) 표시가 있으면 그 줄의 사용은 건너뛴다.
+     (출처 표시가 없는 구호 '다각화'·'고도화' 등은 종전대로 잡는다.) */
   function qualityScan(text){
     const t = String(text || '');
+    const SOURCED_FACT_RE = /https?:\/\/|\((?:확정\s*안건\s*데이터|실측|출처[^)]*)/;
+    const lines = t.split('\n');
     const hits = [];
-    for(const w of BANNED_WORDS){ if(t.indexOf(w) >= 0) hits.push(w); }
+    for(const w of BANNED_WORDS){
+      if(t.indexOf(w) < 0) continue;
+      let real = false;
+      for(const ln of lines){
+        if(ln.indexOf(w) < 0) continue;
+        if(SOURCED_FACT_RE.test(ln)) continue;
+        real = true; break;
+      }
+      if(real) hits.push(w);
+    }
     return hits;
   }
 
@@ -5375,6 +5479,16 @@
     /* v3.6.4 — 안건이 정한 표 행 수·항목 초과/부족·임의 항목 지어내기 경고 */
     const spAud = (agenda && typeof tableSpecAudit === 'function') ? tableSpecAudit(t, agenda) : {issues: []};
     for(const s of (spAud.issues || [])) miss.push('표 항목: ' + s);
+    /* ══ v3.8.0 — 안건이 "문서 본문에 … 문구를 넣어라/포함하라" 로 못 박은 문구를 기계로 확인 ══
+       r22: 초안 잘림으로 [출시 원칙] 문단("전 기능 완성 후 정식 출시"·"미완성 판매 금지")이 빠졌는데
+       어떤 기계 검사도 잡지 못해 최종 클로드 재검증 치명에서야 드러났다. 안건이 따옴표로 못 박은 문구는 여기서 먼저 잡는다. */
+    if(agenda && typeof agendaRequiredPhrases === 'function'){
+      try{
+        for(const p of agendaRequiredPhrases(agenda)){
+          if(t.indexOf(p) < 0) miss.push('안건 문구 누락: "' + p + '"');
+        }
+      }catch(e){}
+    }
     /* v3.5.1 — 대본·검수 안건은 다음 편 예고·기술 검수 게이트 3종이 실제 문장으로 있어야 한다 */
     if(agenda && kind === 'script'){
       const extra = [];
@@ -7304,8 +7418,11 @@ function sanitizeSourceSection(body, agenda){
           /* ══ v3.6.1 — 최종본 보완 재작성: 예산 60초 → 110초(서버 호출 상한 108.5초) · 최대 2회 · 반영 후 클로드 2차 재검증 ══ */
           const FINAL_REPAIR_MS = 38000;   /* v3.7.1 50000→38000 */
           /* v3.7.1 — 누락 표(finalVerifyTableAudit.missing)를 최우선 패치 대상으로 강제 포함(missingTableHits) */
+          /* v3.8.0 — 안건이 본문에 넣으라 못 박은 문구가 빠졌으면 보완 패치 대상으로 올린다 */
+          const phraseHits = () => { try{ return agendaRequiredPhrases(agenda).filter(p => body.indexOf(p) < 0).map(p => '빠진 항목: 안건 문구 "' + p + '" — 그 문구가 들어갈 섹션 @@PATCH 본문에 따옴표 안 글자 그대로 넣는다'); }catch(e){ return []; } };
           const buildVHits = (fvNow) => missingTableHits(body, agenda, fvNow)
             .concat(tableIssueHits(body, agenda))
+            .concat(phraseHits())
             .concat((fvNow.critical || []).map((c, i) => 'V' + (i + 1) + '. [클로드 최종검증·치명] ' + c.problem + (c.fix ? ' → ' + c.fix : '')))
             .concat((fvNow.specIssues || []).map(s => '표 항목 오류: ' + s)).join('\n');
           let vhits = buildVHits(finalVerify);
@@ -7319,6 +7436,11 @@ function sanitizeSourceSection(body, agenda){
             if(repRound > 1) setSay(vRow, '최종본 검증: 치명 ' + (finalVerify.critical || []).length + '건이 남아 한 번 더 고칩니다 (' + repRound + '/2)', 'err');
             const tRep = performance.now();
             let roundApplied = 0, lastApplied = null;
+            /* ══ v3.8.0 — 최종 검증 보완 배치 병렬 실행(동시 2) ══
+               r22: verify 보완 배치 4개(3)·5)·6)·치명)가 직렬이라 13.3+18.6+20.5+11.0=63.4초 + 타임아웃 배치 28.6×2+5초.
+               서로 다른 섹션을 고치는 @@PATCH 배치는 동시에 보내 벽시계를 가장 느린 배치 하나로 줄인다
+               (적용·재감사·재보완은 아래 적용 루프에서 배치 순서대로 그대로 한다). */
+            const batchTasks = [];
             for(let bi = 0; bi < batches.length; bi++){
               const batch = batches[bi];
               if(batch.length === 1 && /^(빠진 필수 표|표 내용 미달):/.test(batch[0]) && !tableHitStillOpen(batch[0], body, agenda)) continue;
@@ -7328,10 +7450,21 @@ function sanitizeSourceSection(body, agenda){
               const vqData = isSingleTable
                 ? {title: title, body: body, hits: batch, finalRepair: true, compactRepair: true}
                 : {title: title, body: body, hits: batch, research: research, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, finalRepair: true};
-              let vq = await chatWithFallback('openai', 'gemini', null,
-                {task:'repair', data: vqData},
-                batchTok, false, null, FINAL_REPAIR_MS);
-              vq = await continueDocIfCut(vq, FINAL_REPAIR_MS);
+              batchTasks.push({batch: batch, isSingleTable: isSingleTable, batchTok: batchTok, vqData: vqData});
+            }
+            const batchResults = await runParallelLimited(batchTasks, VERIFY_REPAIR_CONCURRENCY, async (t) => {
+              let rq = await chatWithFallback('openai', 'gemini', null,
+                {task:'repair', data: t.vqData},
+                t.batchTok, false, null, FINAL_REPAIR_MS);
+              rq = await continueDocIfCut(rq, FINAL_REPAIR_MS);
+              return rq;
+            });
+            for(let bi = 0; bi < batchTasks.length; bi++){
+              const batch = batchTasks[bi].batch;
+              if(batch.length === 1 && /^(빠진 필수 표|표 내용 미달):/.test(batch[0]) && !tableHitStillOpen(batch[0], body, agenda)) continue;
+              const isSingleTable = batchTasks[bi].isSingleTable;
+              const batchTok = batchTasks[bi].batchTok;
+              let vq = batchResults[bi];
               finalVerify.repairCalls = (finalVerify.repairCalls || 0) + 1;
               if(vq && vq.ok && vq.reply){
                 bump(vq);
