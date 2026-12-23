@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.1 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.2 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,6 +883,8 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>qRes 미종결 @@PATCH 배선·r24 오탐 2건 제거·참고 출처 지정 문구·출시 원칙 기계 감사(v3.8.2)</b> 
+          v3.8.2 — r24(357.5초 · 6/6 실표 · 잔재 0 · 보완 1건)에서 남은 1%를 셋으로 잡았습니다. ① <b>품질 수정(qRes)</b> 응답이 `@@PATCH 6개·@@END 5개`로 잘려 `3) PG 순마진·BEP 표` 블록이 미종결이었는데 이 경로에는 계측·재호출이 없어 카운터가 0으로 지나갔습니다 → <b>qRes 경로에 parseSectionPatches.unclosed 계측 + retryUnclosedPatch 배선</b>, <b>finalSurgicalAssemble 의 unclosedPatches/retried/retryApplied 를 finalPatch→mtg.quality 로 승격</b>. ② 최종 검증의 실물 오탐 2건 — 문서 끝 '## 바로 실행' 3줄은 노바 의장 마감에서 자동 부착되는데 '누락·끊김' 치명으로 잡혔고, 정상인 `#### C) 월 무료 분수 차등 소표` 제목을 '잘림'이라 했습니다 → verifyFinalPrompt ⑤-i 오탐 금지 + <b>verifyCriticalFalsePositives</b> 가 실물 문서로 반증되는 치명을 거릅니다(finalVerifyFpDropped). ③ 실제 누락 2건 — '## 참고 출처'가 안건 지정 `확인된 출처 없음` 대신 `관련 출처 확인 불가`였고, 출시 원칙 문단의 역할 분담(유입→전환→지속 수익)·가격·기능 경계 겹침·공백 판정이 빠졌습니다 → <b>sourcePhraseIssue · launchPrincipleAudit</b> 기계 감사 + ensureSourceSection 이 지정 문구를 정확히 씁니다.<br>
           <b>truncated @@PATCH 보호·@@PATCH 잔재 위생·C 소표 제목 복구(v3.8.1)</b> 
           v3.8.1 — r23 시도 4는 309.2초로 완주했지만 repair 응답이 finish_reason=length로 잘리며 <b>@@PATCH 3개 중 2개만 @@END로 닫혀</b>(3번째 블록 `## 근거 / ### 3) PG 순마진·BEP 표 …` 미종결), 클라가 그 블록을 버린 채 다음 단계로 넘어가 <b>3) PG 순마진·BEP 표가 최종 문서에서 사라졌습니다</b>. 이제 <b>parseSectionPatches 가 열림/닫힘 개수를 세고 미종결 블록을 unclosed 로 돌려주며</b>, 미종결 블록은 절대 적용하지 않고 ① 닫힌 블록만 반영한 뒤 ② 미종결 블록이 가리킨 표 번호 중 아직 비어 있는 표를 <b>한 표 compact 로 딱 1회 재호출(retryUnclosedPatch)</b>해 채웁니다. 
           문서 저장·렌더 전 <b>stripPatchMarkers</b> 로 본문에 남은 @@PATCH / @@END 줄을 자동 제거하고, <b>C 소표 제목</b>이 `) 월 무료 분수 차등 소표` 처럼 앞 라벨이 잘려 들어오면 <b>fixSubtableHeadings</b> 가 안건 소표 스펙(라벨 C)으로 `#### C) …` 를 복구하고 감사에 남깁니다.<br>
@@ -3016,7 +3018,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     const fact = (opts && opts.fact) || {ok:false};
     const merged = String((opts && opts.merged) || '');
     const hits = Array.isArray(opts && opts.hits) ? opts.hits.slice(0, 14) : [];
-    const out = {body: '', applied: 0, unmatched: 0, replyChars: 0, ok: false, code: '', ms: 0, hits: hits.length, res: null};
+    const out = {body: '', applied: 0, unmatched: 0, replyChars: 0, ok: false, code: '', ms: 0, hits: hits.length, res: null, unclosedPatches: 0, retried: 0, retryApplied: 0};
     if(!hits.length || !merged){ out.code = 'no_hits'; return out; }
     const tS = performance.now();
     let res = await chatOnce('openai', {task:'repair', data:{title: (splitTitle(merged, agenda).title || String(agenda || '').slice(0, 40)), body: merged, hits: hits, research: research, fact: fact.ok ? {ok:true, text: fact.text, sources: fact.sources} : {ok:false}, finalRepair: true, finalPatch: true}}, docMaxTokens(kind, 'repair', agenda), false, null, DOC_FINAL_PATCH_MS);
@@ -3528,6 +3530,96 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       });
     });
     return out.slice(0, 12);
+  }
+  /* ══ v3.8.2 — '## 참고 출처' 지정 문구 정확 일치 감사 (r24 실제 누락) ══
+     r24: 안건이 "없으면 '확인된 출처 없음'" 이라 지정했는데 최종 문서는 '관련 출처 확인 불가' 로 적혔다.
+     안건이 '확인된 출처 없음'을 지정했으면, 참고 출처 섹션에 URL이 없을 때 본문은 정확히 그 문구여야 한다. */
+  function agendaSourceNoUrlPhrase(agenda){
+    return /확인된\s*출처\s*없음/.test(String(agenda || '')) ? '확인된 출처 없음' : '';
+  }
+  function sourcePhraseIssue(text, agenda){
+    const phrase = agendaSourceNoUrlPhrase(agenda);
+    if(!phrase) return null;
+    const lines = String(text || '').replace(/\r/g, '').split('\n');
+    let hi = -1;
+    for(let i = 0; i < lines.length; i++){ if(/^##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(lines[i])){ hi = i; break; } }
+    if(hi < 0) return null;     /* 섹션이 아예 없으면 기존 '참고 출처' missingParts 가 잡는다 */
+    let end = lines.length;
+    for(let j = hi + 1; j < lines.length; j++){ if(/^##\s+/.test(lines[j])){ end = j; break; } }
+    const bodyText = lines.slice(hi + 1, end).map(x => x.trim()).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+    if(/https?:\/\//.test(bodyText)) return null;   /* 실제 URL 이 있으면 "없으면" 조건이 아니다 */
+    if(bodyText === phrase) return null;            /* 정확 일치 */
+    return {phrase: phrase, actual: bodyText.slice(0, 60)};
+  }
+  /* ══ v3.8.2 — 출시 원칙 문단 기계 감사: 역할 분담(유입→전환→지속 수익) · 가격·기능 경계 겹침·공백 판정 ══
+     r24: '출시 원칙' 불릿은 있었지만 역할 분담·경계 판정 서술이 통째로 빠졌다(rolePara false).
+     안건이 요구할 때만 검사하고, 같은 문단(빈 줄로 나뉜 블록) 안에 낱말이 다 있는지 본다. */
+  function launchPrincipleAudit(text, agenda){
+    const a = String(agenda || '');
+    const t = String(text || '');
+    const out = [];
+    if(!a) return out;
+    const paras = t.replace(/\r/g, '').split(/\n{2,}/);
+    if(/역할\s*분담/.test(a) && /유입/.test(a) && /전환/.test(a)){
+      const ok = paras.some(p => /역할\s*분담/.test(p) && /유입/.test(p) && /전환/.test(p) && /지속/.test(p));
+      if(!ok) out.push('출시 원칙 누락: 역할 분담(유입→전환→지속 수익) 서술');
+    }
+    if(/경계/.test(a) && /겹침/.test(a) && /공백/.test(a)){
+      const ok = paras.some(p => /경계/.test(p) && /겹침/.test(p) && /공백/.test(p));
+      if(!ok) out.push('출시 원칙 누락: 가격·기능 경계 겹침·공백 판정');
+    }
+    return out;
+  }
+  /* ══ v3.8.2 — 최종 검증(클로드) 치명 중 실물 문서로 반증되는 r24 오탐 2건을 거른다 ══
+     ① "문서가 6)표·참고 출처에서 끊김 · '## 바로 실행' 3줄 섹션 누락" — '## 바로 실행' 3줄은 최종 의장(노바)
+        마감에서 액션 3개로 문서 끝에 자동 부착된다(r24 최종 문서 L163~166 실재). 부착 뒤 문서에
+        '## 바로 실행' 3줄 + '## 참고 출처' 가 있으면 오탐으로 버린다.
+     ② "3열 소표 C가 '#### C)' 제목으로 분리됐으나 … 제목이 잘림('보안 ' 끝)" — 실물은
+        '#### C) 월 무료 분수 차등 소표' 정상 + 깨진 소표 제목 0건. 오탐으로 버린다. */
+  function verifyCriticalFalsePositives(body, agenda, critical){
+    const t = String(body || '').replace(/\r/g, '');
+    const lines = t.split('\n');
+    const kept = [], dropped = [];
+    let baroN = 0, hasBaro = false;
+    for(let i = 0; i < lines.length; i++){
+      if(/^##\s+바로\s*실행\s*$/.test(lines[i].trim())){
+        hasBaro = true;
+        let n = 0;
+        for(let j = i + 1; j < lines.length; j++){
+          if(/^##\s+/.test(lines[j])) break;
+          if(/^\s*(?:\d+[.)]|[-*·])\s+\S/.test(lines[j])) n++;
+        }
+        baroN = Math.max(baroN, n);
+      }
+    }
+    const baroOk = hasBaro && baroN >= 3;
+    const hasSourceSec = /^##\s*(?:\d+[.)]\s*)?참고\s*출처/m.test(t);
+    let cHeadingProper = false, cBroken = 0;
+    try{
+      const bh = (typeof _brokenSubtableHeadings === 'function') ? _brokenSubtableHeadings(t, agenda) : [];
+      cBroken = (bh || []).length;
+      const subs = (typeof _subSpecsFromAgenda === 'function') ? _subSpecsFromAgenda(agenda) : [];
+      if(subs.length){
+        for(const sub of subs){
+          const lab = String((sub && sub.label) || '');
+          if(!lab) continue;
+          const re = new RegExp('^#{3,4}\\s*' + lab.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\)\\s*\\S.*소표\\s*$', 'm');
+          if(re.test(t)) cHeadingProper = true;
+        }
+      }
+      if(!subs.length) cHeadingProper = /^#{3,4}\s*[A-Z]\)\s*\S.*소표\s*$/m.test(t);
+    }catch(e){}
+    for(const c of (critical || [])){
+      const p = String((c && c.problem) || '') + ' ' + String((c && c.fix) || '');
+      let rule = '';
+      /* ① '바로 실행' 누락·끊김 — 실물에 '## 바로 실행' 3줄 + '## 참고 출처' 가 있으면 오탐 */
+      if(/바로\s*실행/.test(p) && /(누락|빠졌|없|끊김|잘림)/.test(p) && baroOk && hasSourceSec) rule = '바로 실행 3줄 자동 부착 확인';
+      /* ② C 소표 제목 잘림 — 실물에 정상 '#### C) …소표' 헤딩 + 깨진 소표 헤딩 0 이면 오탐 */
+      if(!rule && /(?:(?:소표|C\)).{0,30}제목|제목.{0,20}소표)/.test(p) && /(잘림|잘렸|끊김|깨짐|깨졌)/.test(p) && cHeadingProper && !cBroken) rule = 'C 소표 제목 정상 확인';
+      if(rule) dropped.push({problem: String((c && c.problem) || ''), rule: rule});
+      else kept.push(c);
+    }
+    return {kept: kept, dropped: dropped};
   }
 
   /* 안건 범위 밖 사업의 낱말 — 문서·카피·검수·완성품에서 기계적으로 지운다.
@@ -5631,6 +5723,20 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
        r23: 최종 문서 5행에 '@@PATCH' 잔재, 93행 소표 제목이 ') 월 무료 분수 차등 소표' 로 깨졌다. */
     try{ if(/^\s{0,3}@@(?:PATCH|END)\b/m.test(t)) miss.push('문서에 @@PATCH/@@END 표식 잔재'); }catch(e){}
     try{ if(agenda && typeof _brokenSubtableHeadings === 'function'){ const bh = _brokenSubtableHeadings(t, agenda); if(bh.length) miss.push('소표 제목 깨짐: ' + String(bh[0].title).slice(0, 40)); } }catch(e){}
+    /* ══ v3.8.2 — '## 참고 출처' 지정 문구 정확 일치 · 출시 원칙 역할 분담/경계 판정 기계 감사 ══
+       r24: ① 참고 출처가 안건 지정 '확인된 출처 없음' 대신 '관련 출처 확인 불가' ② 출시 원칙 문단에
+       역할 분담(유입→전환→지속 수익)·경계 겹침·공백 판정 누락 — 둘 다 실제 누락이라 기계로 잡는다. */
+    try{
+      if(agenda && typeof sourcePhraseIssue === 'function'){
+        const spi = sourcePhraseIssue(t, agenda);
+        if(spi) miss.push('참고 출처 지정 문구 불일치: "' + spi.phrase + '" 대신 "' + (spi.actual || '빈 본문') + '"');
+      }
+    }catch(e){}
+    try{
+      if(agenda && typeof launchPrincipleAudit === 'function'){
+        for(const lp of launchPrincipleAudit(t, agenda)) if(miss.indexOf(lp) < 0) miss.push(lp);
+      }
+    }catch(e){}
     /* v3.5.1 — 대본·검수 안건은 다음 편 예고·기술 검수 게이트 3종이 실제 문장으로 있어야 한다 */
     if(agenda && kind === 'script'){
       const extra = [];
@@ -6255,7 +6361,8 @@ function sanitizeSourceSection(body, agenda){
   if(kept.length){
     secLines = [lines[hi]].concat(kept.map(function(e, k){ return (k + 1) + '. ' + e.title + ' — ' + e.url; }));
   } else {
-    secLines = [lines[hi], '관련 출처 확인 불가 (안건과 무관한 출처 ' + dropped + '건 제외)'];
+    const designatedDrop = (typeof agendaSourceNoUrlPhrase === 'function') ? agendaSourceNoUrlPhrase(agenda) : '';
+    secLines = [lines[hi], designatedDrop || ('관련 출처 확인 불가 (안건과 무관한 출처 ' + dropped + '건 제외)')];
   }
   var out = lines.slice(0, hi).concat(secLines, lines.slice(end));
   return { text: out.join('\n').replace(/\n{3,}/g, '\n\n'), dropped: dropped, kept: kept.length, changed: true };
@@ -6636,7 +6743,8 @@ function sanitizeSourceSection(body, agenda){
   function ensureSourceSection(body, research, fact, agenda){
     if(/##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(body)) return body;
     const srcs = researchSources(research, fact, agenda);
-    const sec = srcs.length ? sourceSectionText(srcs) : ('## 참고 출처\n' + (agenda ? '관련 출처 확인 불가' : '확인된 출처 없음'));
+    const designatedSrc = (typeof agendaSourceNoUrlPhrase === 'function') ? agendaSourceNoUrlPhrase(agenda) : '';
+    const sec = srcs.length ? sourceSectionText(srcs) : ('## 참고 출처\n' + (designatedSrc || (agenda ? '관련 출처 확인 불가' : '확인된 출처 없음')));
     if(/##\s*바로\s*실행/.test(body)) return body.replace(/(\n##\s*바로\s*실행)/, '\n\n' + sec + '\n$1');
     return body + '\n\n' + sec;
   }
@@ -7312,10 +7420,10 @@ function sanitizeSourceSection(body, agenda){
         livePhase.textContent = '4단계 · 최종 조립(섹션별 패치)';
         const sa = await finalSurgicalAssemble({merged: merged, agenda: agenda, kind: kind, research: research, fact: fact, hits: finalFixHits});
         if(sa.res) bump(sa.res);
-        finalPatch = {applied: sa.applied, unmatched: sa.unmatched, ms: sa.ms, replyChars: sa.replyChars, ok: sa.ok, code: sa.code || ''};
+        finalPatch = {applied: sa.applied, unmatched: sa.unmatched, ms: sa.ms, replyChars: sa.replyChars, ok: sa.ok, code: sa.code || '', unclosedPatches: sa.unclosedPatches || 0, retried: sa.retried || 0, retryApplied: sa.retryApplied || 0};
         if(sa.ok && sa.body){
           body = sa.body; finalMode = 'surgical';
-          mtg.lines.push({role:'artifact', round:'4단계 · 최종 조립(섹션별 패치)', text: '· 검수·교차검증 지적 ' + finalFixHits.length + '건 → 섹션 교체 패치 ' + sa.applied + '개를 초안에 제자리 반영(미일치 ' + sa.unmatched + ' · 응답 ' + sa.replyChars + '자)', engine:'닷츠'});
+          mtg.lines.push({role:'artifact', round:'4단계 · 최종 조립(섹션별 패치)', text: '· 검수·교차검증 지적 ' + finalFixHits.length + '건 → 섹션 교체 패치 ' + sa.applied + '개를 초안에 제자리 반영(미일치 ' + sa.unmatched + ' · 응답 ' + sa.replyChars + '자)' + (sa.unclosedPatches ? (' · 미종결 @@PATCH ' + sa.unclosedPatches + '개 폐기 → 재호출 ' + (sa.retried || 0) + '회 · 복구 ' + (sa.retryApplied || 0) + '개') : ''), engine:'닷츠'});
           saveMtgNow(mtg);
         }
       }
@@ -7387,6 +7495,8 @@ function sanitizeSourceSection(body, agenda){
       hoChip(fRow, '닷츠 → 노바 · 문서 ' + body.replace(/\s/g, '').length.toLocaleString() + '자' + (copy && copyApplies(kind) ? ' · 카피 ' + (copyLines(copy).length) + '줄' : ''));
 
       /* ── 품질 잠금 — 추상어가 남아 있으면 그 문장만 실제 문구로 교체 ── */
+      /* v3.8.2 — 품질 수정(qRes) 경로의 미종결 @@PATCH 계측 카운터(mtg.quality 로 기록) */
+      let qResUnclosed = 0, qResRetried = 0, qResRetryApplied = 0;
       let bannedHits = qualityScan(body);
       let dups = dupScan(body);
       let drift = priceDrift(body);
@@ -7403,6 +7513,9 @@ function sanitizeSourceSection(body, agenda){
         qRes = await continueDocIfCut(qRes, DOC_REPAIR_MS);
         if(qRes && qRes.ok && qRes.reply){
           bump(qRes);
+          /* v3.8.2 — r24: qRes 응답이 @@PATCH 6개·@@END 5개(미종결 1: 3) 표)로 잘렸는데 이 경로엔 계측·재호출 배선이 없었다.
+             닫힌 블록만 cleanDoc 으로 반영한 뒤, 미종결 블록이 가리킨 빈 표를 한 표 compact 로 1회 재호출해 채운다. */
+          const vqr = parseSectionPatches(qRes.reply);
           const fixed = splitTitle(cleanDoc(qRes.reply), agenda);
           if(fixed.body.length > body.length * 0.55){
             body = fixed.body;
@@ -7410,6 +7523,19 @@ function sanitizeSourceSection(body, agenda){
             setSay(qRow, '품질 수정: 추상어 ' + bannedHits.length + '종 · 중복 ' + dups.length + '건 교체 → 남은 추상어 ' + qualityScan(body).length + '종 · 중복 ' + dupScan(body).length + '건', '');
           }else{
             setSay(qRow, '품질 수정본이 짧아 원본을 유지합니다 (추상어 ' + bannedHits.length + '종 · 중복 ' + dups.length + '건).', 'err');
+          }
+          if(vqr.unclosed.length || qRes.truncated === true || qRes.finish_reason === 'length'){
+            qResUnclosed += vqr.unclosed.length;
+            try{
+              const ur = await retryUnclosedPatch({reply: qRes.reply, body: body, title: title, agenda: agenda, batchHits: repHits, timeoutMs: DOC_REPAIR_MS, onUse: bump});
+              if(ur && ur.tried){
+                qResRetried += ur.tried; qResRetryApplied += (ur.applied || 0);
+                if(ur.applied && ur.body && ur.body.length >= body.length * 0.6){
+                  body = ur.body;
+                  setSay(qRow, '품질 수정 응답 미종결 @@PATCH ' + vqr.unclosed.length + '개 폐기 → 빈 표 한 표씩 재호출 ' + ur.applied + '개 복구(' + (ur.titles || []).join(' / ') + ')', '');
+                }
+              }
+            }catch(e){}
           }
         }else{
           setSay(qRow, '품질 수정 응답 없음 — 원본을 유지합니다 (추상어 ' + bannedHits.length + '종 · 중복 ' + dups.length + '건).', 'err');
@@ -8086,6 +8212,24 @@ function sanitizeSourceSection(body, agenda){
           (i + 1) + '. ' + a.what + (a.who ? ' — ' + a.who : '') + (a.due ? ' (~' + a.due + ')' : '')).join('\n');
       }
 
+      /* ══ v3.8.2 — 최종 검증 실물 오탐 필터 ══
+         r24 verify #3: "문서가 6)표·참고 출처에서 끊김 · '## 바로 실행' 3줄 섹션 누락" / "#### C) 소표 제목이 잘림"
+         → 바로 위에서 '## 바로 실행' 3줄이 자동 부착됐고, C 소표 제목·3행은 정상이다(실물 반증). */
+      let verifyFpDropped = 0, verifyFpItems = [];
+      try{
+        if((finalVerify.critical || []).length && typeof verifyCriticalFalsePositives === 'function'){
+          const fpf = verifyCriticalFalsePositives(body, agenda, finalVerify.critical);
+          if(fpf.dropped.length){
+            verifyFpDropped = fpf.dropped.length;
+            verifyFpItems = fpf.dropped.map(x => ({problem: String(x.problem || '').slice(0, 120), rule: x.rule}));
+            finalVerify.critical = fpf.kept;
+            finalVerify.fpDropped = (finalVerify.fpDropped || 0) + verifyFpDropped;
+            finalVerify.fpItems = (finalVerify.fpItems || []).concat(verifyFpItems).slice(0, 4);
+            mtg.lines.push({role:'artifact', round:'4단계 · 최종 검증 오탐 필터', text: '· 실물 대조로 최종 검증 치명 ' + verifyFpDropped + '건 제외(' + fpf.dropped.map(x => x.rule).join(' · ') + ')', engine:'시스템'});
+          }
+        }
+      }catch(e){}
+
       /* ── v3.6.7 문서 정확성 게이트: 10배 산술 검산 · 무관 출처 필터(마지막 안전망) ── */
       let arithGate = {fixes: [], flags: [], checked: 0};
       let srcGate = {dropped: srcFilterDropped, kept: 0, changed: false};
@@ -8168,7 +8312,7 @@ function sanitizeSourceSection(body, agenda){
                      jobRecovered: _jobPollStats.recovered, jobRecoveredChars: _jobPollStats.chars, jobPollCount: _jobPollStats.polls, jobPollErrors: _jobPollStats.errors,
                      jobAsync: _jobPollStats.asyncJobs || 0, jobAsyncChars: _jobPollStats.asyncChars || 0, jobAsyncDefault: JOB_ASYNC_DEFAULT, jobFinalGets: _jobPollStats.finalGets || 0, docSeamTrimmed: (fRes && fRes.seamTrimmed) || 0, docSeamDropped: (fRes && fRes.seamDropped) || 0, finalSkippedFull: finalSkipFull ? 1 : 0, itemRepairCalls: itemRepairCalls, itemRepairApplied: itemRepairApplied,
                      tableReaudits: finalVerify.tableReaudits || 0, tableResupplement: finalVerify.tableResupplement || 0, tableResupplementOk: !!finalVerify.tableResupplementOk,
-                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null, patchMarkerLines: docHygiene.patchLines, subHeadingFixed: docHygiene.subFixed, unclosedPatches: finalVerify.unclosedPatches || 0, unclosedRetried: finalVerify.unclosedRetried || 0, unclosedRetryApplied: finalVerify.unclosedRetryApplied || 0};
+                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null, patchMarkerLines: docHygiene.patchLines, subHeadingFixed: docHygiene.subFixed, unclosedPatches: finalVerify.unclosedPatches || 0, unclosedRetried: finalVerify.unclosedRetried || 0, unclosedRetryApplied: finalVerify.unclosedRetryApplied || 0, finalPatchUnclosedPatches: (finalPatch ? (finalPatch.unclosedPatches || 0) : 0), finalPatchUnclosedRetried: (finalPatch ? (finalPatch.retried || 0) : 0), finalPatchUnclosedRetryApplied: (finalPatch ? (finalPatch.retryApplied || 0) : 0), qResUnclosedPatches: qResUnclosed, qResUnclosedRetried: qResRetried, qResUnclosedRetryApplied: qResRetryApplied, finalVerifyFpDropped: finalVerify.fpDropped || 0, finalVerifyFpItems: finalVerify.fpItems || []};
       if(_jobPollStats.recovered) mtg.lines.push({role:'artifact', round:'Job 회수', text:'· 끊긴 호출 ' + _jobPollStats.recovered + '건을 서버 완료 결과로 회수(' + _jobPollStats.chars + '자 · LLM 재호출 0회 · 폴링 ' + _jobPollStats.polls + '회)', engine:'시스템'});
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
