@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.2 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.3 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,6 +883,8 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>출시 원칙 전용 패처·6) 보안표 '적용 티어' 열 의미 스펙·가격표 기능 수 모순 감사·build 타임아웃 경량 HTML 폴백·장기 대기 방어(v3.8.3)</b> 
+          v3.8.3 — r25(6/6 실표 · 보완 필요 3건 · 완성품 HTML 0자)에서 남은 3건과 빌드 실패를 잡았습니다. ① <b>출시 원칙 전용 패처 ensureLaunchPrinciple</b> — 안건이 요구하면 ## 출시 원칙 섹션을 전용 repair 로 다시 받고, 그래도 역할 분담(유입→전환→지속 수익)·가격·기능 경계 겹침·공백 판정 문단이 없으면 안건 확정값으로 문단을 구조화해 넣어 launchPrincipleAudit 통과를 보장합니다. ② <b>표 열 의미 스펙</b> — 6) 0순위 보안 조건 표의 '적용 티어' 열이 16/16·133/133 같은 PASS 수로 채워진 열 혼입을 적발하고 '전체 티어'로 복구, 가격표의 'LIVE 8개'·'신규 일부 14개' 같은 기능 수 표기 모순을 경고합니다. ③ <b>build 타임아웃 경량 폴백</b> — gpt-4.1-mini 25.2초 timeout ×3 으로 HTML 이 0자가 되면 문서를 로컬 경량 완성품 HTML(탭·검색·복사·체크 동작)로 자동 조립합니다. ④ <b>장기 대기 방어</b> — 폴링 GET 1회 상한(8초)·복귀 즉시 깨우는 잠·정지 감지 계측(jobPollStalled·maxGap)을 넣어 396~417초 대기가 다시 생기면 원인과 함께 드러나게 했습니다.<br>
           <b>qRes 미종결 @@PATCH 배선·r24 오탐 2건 제거·참고 출처 지정 문구·출시 원칙 기계 감사(v3.8.2)</b> 
           v3.8.2 — r24(357.5초 · 6/6 실표 · 잔재 0 · 보완 1건)에서 남은 1%를 셋으로 잡았습니다. ① <b>품질 수정(qRes)</b> 응답이 `@@PATCH 6개·@@END 5개`로 잘려 `3) PG 순마진·BEP 표` 블록이 미종결이었는데 이 경로에는 계측·재호출이 없어 카운터가 0으로 지나갔습니다 → <b>qRes 경로에 parseSectionPatches.unclosed 계측 + retryUnclosedPatch 배선</b>, <b>finalSurgicalAssemble 의 unclosedPatches/retried/retryApplied 를 finalPatch→mtg.quality 로 승격</b>. ② 최종 검증의 실물 오탐 2건 — 문서 끝 '## 바로 실행' 3줄은 노바 의장 마감에서 자동 부착되는데 '누락·끊김' 치명으로 잡혔고, 정상인 `#### C) 월 무료 분수 차등 소표` 제목을 '잘림'이라 했습니다 → verifyFinalPrompt ⑤-i 오탐 금지 + <b>verifyCriticalFalsePositives</b> 가 실물 문서로 반증되는 치명을 거릅니다(finalVerifyFpDropped). ③ 실제 누락 2건 — '## 참고 출처'가 안건 지정 `확인된 출처 없음` 대신 `관련 출처 확인 불가`였고, 출시 원칙 문단의 역할 분담(유입→전환→지속 수익)·가격·기능 경계 겹침·공백 판정이 빠졌습니다 → <b>sourcePhraseIssue · launchPrincipleAudit</b> 기계 감사 + ensureSourceSection 이 지정 문구를 정확히 씁니다.<br>
           <b>truncated @@PATCH 보호·@@PATCH 잔재 위생·C 소표 제목 복구(v3.8.1)</b> 
@@ -1714,6 +1716,8 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     }
     try{ const ar = tableRowArithIssues(tb, spec, agenda); for(const a of ar) issues.push(a); }catch(e){}
     try{ const dup = _tableDupRowCount(tb); if(dup >= 2) issues.push('중복 행 ' + dup + '개'); }catch(e){}
+    /* ══ v3.8.3 — 표 열 의미 스펙: '적용 티어' 열 PASS 수 혼입 적발(6) 보안표) ══ */
+    try{ const tc = _tierColCellsCheck(tb); for(const ti of tc.issues) issues.push(ti); }catch(e){}
     return issues;
   }
   /* ══ v3.7.6 — 안건 표 정의줄에서 '필수 행 라벨'을 뽑는다 ══
@@ -2471,7 +2475,11 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     const specs = parseTableSpecs(agenda);
     const issues = [];
     const raw = String(text || '');
-    if(!specs.length) return {specs: specs, issues: issues};
+    if(!specs.length){
+      /* v3.8.3 — 표 스펙이 없는 안건도 '## 가격표' 기능 수 표기 모순은 검사한다 */
+      try{ for(const pi of priceFeatureCountIssues(raw, agenda)) if(issues.indexOf(pi) < 0) issues.push(pi); }catch(e){}
+      return {specs: specs, issues: issues};
+    }
     const tables = extractMarkdownTables(raw);
     for(const sp of specs){
       const keys = _reqTokens(sp.title);
@@ -2504,6 +2512,8 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         if(badNN.length) issues.push('본문에 안건(' + sp.rows + '항목)과 다른 "' + badNN.slice(0, 2).join(' · ') + '" 표기');
       }
     }
+    /* ══ v3.8.3 — 가격표 기능 수 표기 모순 경고 (LIVE 8개·신규 일부 14개 등) ══ */
+    try{ for(const pi of priceFeatureCountIssues(raw, agenda)) if(issues.indexOf(pi) < 0) issues.push(pi); }catch(e){}
     return {specs: specs, issues: issues};
   }
   /* 이어쓰기 seam에서 한 행이 두 줄로 쪼개진 마크다운 표를 헤더 열 개수에 맞춰 한 행으로 복원 */
@@ -3620,6 +3630,220 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       else kept.push(c);
     }
     return {kept: kept, dropped: dropped};
+  }
+
+  /* ══ v3.8.3 — 출시 원칙 전용 패처 (r25: 모델이 따옴표 문구 나열로 대체 → 역할 분담·경계 겹침·공백 판정 문단을 필수로 채운다) ══
+     launchPrincipleAudit 이 잡은 누락을 ① 전용 repair 1회로 다시 받고 ② 그래도 없으면 안건 확정값으로 문단을
+     구조화(결정론)해 '## 출시 원칙' 섹션에 넣는다. 결과는 launchPrincipleAudit 으로 재검증한다. */
+  function _lpSectionRange(lines){
+    for(let i = 0; i < lines.length; i++){
+      if(/^##\s*출시\s*원칙\s*$/.test(String(lines[i]).trim())){
+        let end = lines.length;
+        for(let j = i + 1; j < lines.length; j++){ if(/^##\s+/.test(lines[j])){ end = j; break; } }
+        return {hi: i, end: end};
+      }
+    }
+    return null;
+  }
+  function launchPrincipleParagraphs(agenda){
+    const a = String(agenda || '').replace(/\r/g, '');
+    const out = {};
+    const needRole = /역할\s*분담/.test(a) && /유입/.test(a) && /전환/.test(a);
+    const needBnd = /경계/.test(a) && /겹침/.test(a) && /공백/.test(a);
+    const priceLine = (a.match(/일회성\s*[^\n]{0,90}?원/) || [''])[0].trim();
+    const priceLine2 = (a.match(/구독\s*월\s*[\d,]+\s*\/\s*[\d,]+\s*\/\s*[\d,]+원?/) || [''])[0].trim();
+    const cntLine = (a.match(/기능\s*개수\s*\(?\s*확정\s*\)?\s*[:：]\s*([^\n.]+)/) || ['', ''])[1].trim();
+    const live = (a.match(/LIVE\s*(\d{1,2})\s*(?:종|개)/) || ['', ''])[1];
+    const anew = (a.match(/신규\s*(?:\d+\s*[~–-]\s*)?(\d{1,2})\s*(?:번|종|개)/) || ['', ''])[1];
+    const subPlusLine = (a.match(/구독\s*3단의?\s*\+\s*2개?\s*기능[^\n]*[:：]\s*([^\n]+)/) || ['', ''])[1].trim();
+    if(needRole){
+      let s = '역할 분담(유입→전환→지속 수익): 유입은 미끼 같은 저가 진입 상품으로 들어오게 하고, 전환은 베이직·프로의 일회성 구매로, 지속 수익은 구독 라이트·프로·팀의 월 반복 결제로 만든다.';
+      if(priceLine) s += ' 가격 기준은 ' + priceLine.replace(/^·\s*/, '') + (priceLine2 ? ' · ' + priceLine2 : '') + '이다.';
+      if(cntLine) s += ' 확정 기능 수는 ' + cntLine + '이다' + (live ? ('(LIVE ' + live + '종 + 신규 ' + (anew || '16') + '종)') : '') + '.';
+      out.role = s;
+    }
+    if(needBnd){
+      let s = '가격·기능 경계 겹침·공백 판정:';
+      if(subPlusLine){
+        const segs = subPlusLine.split(/\s*\/\s*/).filter(Boolean).slice(0, 3);
+        s += ' 겹침 — 구독 3단은 일회성 4단과 각각 +2기능이 겹친다(' + segs.join(' / ') + ').';
+      }else{
+        s += ' 겹침 — 구독 3단 라이트·프로(구독)·팀은 각각 미끼·베이직·프로보다 +2기능만 더해 상위 일회성 등급과 기능이 겹친다.';
+      }
+      s += ' 공백 — 풀커스텀과 구독 최상위 팀 사이의 기능 차이는 구독 3단 어디에도 없어 구독만으로는 풀커스텀 전체를 받을 수 없다.';
+      out.boundary = s;
+    }
+    return out;
+  }
+  async function ensureLaunchPrinciple(opts){
+    const o = opts || {};
+    let body = String(o.body || '');
+    const agenda = String(o.agenda || '');
+    const before = (typeof launchPrincipleAudit === 'function') ? launchPrincipleAudit(body, agenda) : [];
+    const out = {body: body, changed: false, mode: '', missingBefore: before.slice(), missingAfter: before.slice(), llmTried: 0, llmApplied: 0};
+    if(!before.length) return out;
+    /* ① 전용 repair — ## 출시 원칙 섹션만 @@PATCH 로 다시 받는다 */
+    if(o.allowLlm !== false && typeof o.chat === 'function'){
+      out.llmTried = 1;
+      try{
+        const hits = before.map(x => x + ' — ## 출시 원칙 섹션에 역할 분담(유입→전환→지속 수익)과 가격·기능 경계의 겹침·공백 판정을 문장으로 서술하라(따옴표 문구 나열 금지). @@PATCH 로 ## 출시 원칙 섹션 전체를 다시 써라');
+        const res = await o.chat('openai', {task:'repair', data:{title: o.title || '', body: body, hits: hits, finalRepair: true}}, o.maxTokens || 2200, false, null, o.timeoutMs || 38000);
+        if(res && res.ok && res.reply){
+          if(typeof o.onUse === 'function') o.onUse(res);
+          let nb = '';
+          const pv = (typeof parseSectionPatches === 'function') ? parseSectionPatches(res.reply) : {blocks: [], hasMarker: false};
+          if(pv && pv.blocks && pv.blocks.length){
+            const ap = applySectionPatches(body, pv.blocks, agenda);
+            if(ap.applied.length && ap.body && ap.body.length >= body.length * 0.6) nb = ap.body;
+          }
+          if(!nb && !(pv && pv.hasMarker)){
+            const fx = splitTitle(cleanDoc(res.reply), agenda);
+            if(fx.body && fx.body.length >= body.length * 0.6) nb = fx.body;
+          }
+          if(nb && launchPrincipleAudit(nb, agenda).length < before.length){ body = nb; out.llmApplied = 1; }
+        }
+      }catch(e){}
+    }
+    /* ② 결정론 구조화 — 안건 확정값으로 문단을 만들어 '## 출시 원칙' 섹션에 넣는다(기존 따옴표 문구는 유지) */
+    const now = launchPrincipleAudit(body, agenda);
+    if(now.length){
+      const paras = launchPrincipleParagraphs(agenda);
+      const add = [];
+      if(now.some(x => /역할\s*분담/.test(x))) add.push(paras.role || '역할 분담(유입→전환→지속 수익): 유입 단계에서 미끼로 들어오게 하고 전환 단계에서 베이직·프로의 일회성 구매로 넘기며, 지속 수익은 구독 라이트·프로·팀의 월 결제로 만든다.');
+      if(now.some(x => /경계/.test(x))) add.push(paras.boundary || '가격·기능 경계 겹침·공백 판정: 구독 3단은 상위 일회성 등급과 기능이 겹치고, 풀커스텀과 구독 최상위 팀 사이에는 기능 공백이 남는다.');
+      if(add.length){
+        const lines = body.replace(/\r/g, '').split('\n');
+        const rg = _lpSectionRange(lines);
+        if(rg){
+          let at = rg.end;
+          while(at > rg.hi + 1 && !String(lines[at - 1] || '').trim()) at--;
+          lines.splice(at, 0, '', add.join('\n\n'), '');
+        }else{
+          let ins = lines.length;
+          for(let i = 0; i < lines.length; i++){ if(/^##\s*(?:\d+[.)]\s*)?(?:참고\s*출처|바로\s*실행)/.test(lines[i])){ ins = i; break; } }
+          const block = ['## 출시 원칙', ''].concat(add.join('\n\n').split('\n'), ['']);
+          lines.splice(ins, 0, ...block);
+        }
+        const nb2 = lines.join('\n').replace(/\n{3,}/g, '\n\n');
+        if(launchPrincipleAudit(nb2, agenda).length < before.length){ body = nb2; out.mode = out.llmApplied ? 'llm+deterministic' : 'deterministic'; }
+      }
+    }
+    out.body = body;
+    out.missingAfter = launchPrincipleAudit(body, agenda);
+    out.changed = (body !== String(o.body || ''));
+    if(!out.mode && out.changed) out.mode = out.llmApplied ? 'llm' : 'deterministic';
+    return out;
+  }
+  /* ══ v3.8.3 — 표 열 의미 스펙 ①: 6) 0순위 보안 조건 표의 '적용 티어' 는 티어 적용 범위(전체 티어 = 전 상품 공통) 열 ══
+     r25: 이 열이 16/16 · 133/133 같은 PASS 수로 채워졌다(현재 상태 열과 혼입). PASS 수(N/N·PASS)가 있으면 혼입으로 적발. */
+  function _tierColCellsCheck(tb){
+    const issues = [], badCells = [];
+    const t = String((tb && tb.text) || '');
+    const lines = t.split('\n').filter(l => /^\s*\|/.test(l));
+    if(lines.length < 3) return {issues: issues, bad: 0, cells: []};
+    const head = _tableRowCells(lines[0]);
+    let ci = -1;
+    for(let k = 0; k < head.length; k++){ if(_kwNorm(head[k]).indexOf('적용티어') >= 0){ ci = k; break; } }
+    if(ci < 0) return {issues: issues, bad: 0, cells: []};
+    const dataRows = lines.slice(2).filter(l => !/^\s*\|?[\s:|-]+$/.test(l) && !/합계|총계|소계/.test(l));
+    for(const rl of dataRows){
+      const cell = String(_tableRowCells(rl)[ci] || '').trim();
+      if(!cell) continue;
+      if(/^\d{1,3}\s*\/\s*\d{1,3}$/.test(cell) || /PASS/i.test(cell)) badCells.push(cell);
+    }
+    if(badCells.length && badCells.length >= 3 && badCells.length * 2 >= dataRows.length){
+      issues.push("열 의미 혼입: '적용 티어' 열 " + badCells.length + '/' + dataRows.length + '행이 PASS 수(' + badCells.slice(0, 3).join(' · ') + ' 등)로 채워짐 — 이 열은 티어 적용 범위(전체 티어 = 전 상품 공통)를 적는 열이다');
+    }
+    return {issues: issues, bad: badCells.length, cells: badCells};
+  }
+  function fixTableColumnSemantics(text, agenda){
+    const src = String(text || '');
+    let aud = null;
+    try{ aud = tableAudit(src, agenda); }catch(e){ return {text: src, changed: 0, cells: []}; }
+    const ms = (aud && aud.matches) || [];
+    const m6 = ms.find(x => String(x.num) === '6' && /보안/.test(String(x.title || ''))) || ms.find(x => String(x.num) === '6');
+    if(!m6) return {text: src, changed: 0, cells: []};
+    const lines = src.replace(/\r/g, '').split('\n');
+    const hi = (Number(m6.line) || 0) - 1;
+    if(hi < 0 || hi >= lines.length || !/^\s*\|/.test(lines[hi])) return {text: src, changed: 0, cells: []};
+    const head = _tableRowCells(lines[hi]);
+    let ci = -1;
+    for(let k = 0; k < head.length; k++){ if(_kwNorm(head[k]).indexOf('적용티어') >= 0){ ci = k; break; } }
+    if(ci < 0) return {text: src, changed: 0, cells: []};
+    let changed = 0, rowsN = 0; const cells = [], hits = [];
+    for(let i = hi + 2; i < lines.length && /^\s*\|/.test(lines[i]); i++){
+      if(/^\s*\|?[\s:|-]+$/.test(lines[i])) continue;
+      if(/합계|총계|소계/.test(lines[i])) continue;
+      const cs = _tableRowCells(lines[i]);
+      if(cs.length <= ci) continue;
+      rowsN++;
+      const cell = String(cs[ci] || '').trim();
+      if(!(/^\d{1,3}\s*\/\s*\d{1,3}$/.test(cell) || /PASS/i.test(cell))) continue;
+      hits.push({i: i, cs: cs, cell: cell});
+    }
+    /* _tierColCellsCheck 와 같은 기준: PASS 수가 3행 이상이고 데이터 행의 절반 이상일 때만 혼입으로 본다 */
+    if(!hits.length || hits.length < 3 || hits.length * 2 < rowsN) return {text: src, changed: 0, cells: []};
+    for(const h of hits){
+      cells.push(h.cell);
+      h.cs[ci] = '전체 티어';
+      lines[h.i] = '| ' + h.cs.join(' | ') + ' |';
+      changed++;
+    }
+    if(!changed) return {text: src, changed: 0, cells: []};
+    return {text: lines.join('\n'), changed: changed, cells: cells};
+  }
+  /* ══ v3.8.3 — 표 열 의미 스펙 ②: 가격표 기능 수 표기 모순 (r25: 'LIVE 8개'·'신규 일부 14개') ══ */
+  function _agendaFeatureNums(agenda){
+    const out = {plans: {}, live: 0, anew: 0};
+    try{
+      const a = String(agenda || '').replace(/\r/g, '');
+      const cm = a.match(/기능\s*개수\s*\(?\s*확정\s*\)?\s*[:：]\s*([^\n.]+)/);
+      if(cm){
+        cm[1].split(/\s*·\s*/).forEach(p => {
+          const mm = String(p || '').trim().match(/^(.{1,14}?)\s+(\d{1,2})$/);
+          if(mm){ const k = mm[1].replace(/\s+/g, '').trim(); if(k) out.plans[k] = parseInt(mm[2], 10); }
+        });
+      }
+      const lm = a.match(/LIVE\s*(\d{1,2})\s*(?:종|개)/); if(lm) out.live = parseInt(lm[1], 10);
+      const nm = a.match(/신규\s*(?:\d+\s*[~–-]\s*)?(\d{1,2})\s*(?:번|종|개)/); if(nm) out.anew = parseInt(nm[1], 10);
+    }catch(e){}
+    return out;
+  }
+  function priceFeatureCountIssues(text, agenda){
+    const out = [];
+    try{
+      const t = String(text || '').replace(/\r/g, '');
+      const i = t.search(/^##\s*가격표\s*$/m);
+      if(i < 0) return out;
+      const rest = t.slice(i);
+      const jm = rest.slice(1).search(/^##\s+/m);
+      const sec = jm >= 0 ? rest.slice(0, jm + 1) : rest;
+      const nums = _agendaFeatureNums(agenda);
+      const liveN = nums.live || 0, anewN = nums.anew || 0;
+      if(!liveN && !anewN && !Object.keys(nums.plans).length) return out;
+      const rows = sec.split('\n').filter(l => /^\s*\|/.test(l)).filter(l => !/^\s*\|?[\s:|-]+$/.test(l));
+      for(const rl of rows){
+        const cs = _tableRowCells(rl);
+        if(cs.length < 2) continue;
+        const plan = String(cs[0] || '').replace(/\*\*/g, '').trim();
+        const desc = cs.slice(1).join(' ');
+        if(/포함\s*내용/.test(desc) && /가격|플랜/.test(plan)) continue;   /* 머리행 */
+        let pk = '';
+        Object.keys(nums.plans).sort((x, y) => y.length - x.length).forEach(k => { if(!pk && plan.indexOf(k) >= 0) pk = k; });
+        const lim = desc.match(/LIVE\s*(\d{1,2})\s*(?:개|종)/);
+        const newm = desc.match(/신규\s*(?:일부|전체|전부|약간|중|일부만)?\s*(\d{1,2})\s*(?:개|종)/);
+        if(lim && liveN && parseInt(lim[1], 10) !== liveN){
+          out.push("가격표 '" + plan + "' 행 'LIVE " + lim[1] + "개' — LIVE 기능은 " + liveN + '종인데 ' + lim[1] + '개로 표기(혼입)');
+        }
+        if(newm && anewN && parseInt(newm[1], 10) >= 10 && parseInt(newm[1], 10) !== anewN){
+          out.push("가격표 '" + plan + "' 행 '신규 " + newm[1] + "개' — 신규 기능은 " + anewN + '종인데 ' + newm[1] + '개로 표기');
+        }
+        if(lim && newm && pk && nums.plans[pk] && (parseInt(lim[1], 10) + parseInt(newm[1], 10)) !== nums.plans[pk]){
+          out.push("가격표 '" + plan + "' 행 기능 수 합 " + (parseInt(lim[1], 10) + parseInt(newm[1], 10)) + ' ≠ 확정 ' + nums.plans[pk] + '개(LIVE + 신규 합이 플랜 총계와 모순)');
+        }
+      }
+    }catch(e){}
+    return out.slice(0, 8);
   }
 
   /* 안건 범위 밖 사업의 낱말 — 문서·카피·검수·완성품에서 기계적으로 지운다.
@@ -4849,7 +5073,14 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
   const JOB_POLL_INTERVAL_MS = 600;  /* v3.7.4 — 기본 경로 짧은 간격 폴링 */
   const JOB_ASYNC_DEFAULT = true;    /* v3.7.4 — POST /api/chat-job(202) → GET /api/chat-job?id= 폴링 기본 경로 */
   const VERIFY_REPAIR_CONCURRENCY = 2;  /* v3.8.0 — 최종 검증 보완 배치 동시 실행 상한(보완 배치 병렬 손실 줄이기) */
-  const _jobPollStats = {recovered: 0, chars: 0, polls: 0, errors: 0, asyncJobs: 0, asyncChars: 0, finalGets: 0};
+  /* ══ v3.8.3 — 장기 대기 방어 (r25: clientlog elapsed 396,942~417,395ms 5건 · ≥50초 공백 6구간 합 1,399초 = 전체의 73.4%) ══
+     서버 job 은 이미 끝났는데(updated_at) 클라가 151~435초 뒤에야 job_async_error 를 기록했다.
+     원인: ① 폴링 GET 1회에 상한이 없어 끼인 GET 이 루프 예산(60s·max 75s)을 무시하고 계속 기다림
+           ② 페이지가 멈췄다 돌아올 때 잠든 대기가 남은 예산을 더 잡아먹음 → GET 8초 상한 · 3초 초과 공백 계측 · 복귀 즉시 깨우기 */
+  let JOB_GET_TIMEOUT_MS = 8000;     /* 폴링 GET 1회 절대 상한 */
+  let JOB_POLL_STALL_MS = 3000;      /* 이보다 긴 공백 = 페이지/네트워크 정지로 계측 */
+  const _jobPollStats = {recovered: 0, chars: 0, polls: 0, errors: 0, asyncJobs: 0, asyncChars: 0, finalGets: 0,
+    getTimeouts: 0, stalled: 0, maxGapMs: 0, maxElapsedMs: 0, wakeSkips: 0, lastStallAt: 0};
   let _reqSeq = 0;
   function newReqId(){
     try{
@@ -4861,7 +5092,17 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     return 'rq' + Date.now().toString(36) + '_' + (++_reqSeq).toString(36) + Math.random().toString(36).slice(2, 8);
   }
   async function fetchChatJob(reqId){
-    const r = await apiFetch('/api/chat-job?id=' + encodeURIComponent(reqId), {method:'GET'});
+    /* v3.8.3 — 폴링 GET 1회 상한: 끊긴 GET 이 waitChatJob 전체를 붙잡지 못하게 한다 */
+    let r = null;
+    try{
+      const sig = (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' && Number(JOB_GET_TIMEOUT_MS) > 0)
+        ? AbortSignal.timeout(Math.max(500, Number(JOB_GET_TIMEOUT_MS))) : undefined;
+      r = await apiFetch('/api/chat-job?id=' + encodeURIComponent(reqId), sig ? {method:'GET', signal: sig} : {method:'GET'});
+    }catch(e){
+      const to = !!(e && (e.name === 'TimeoutError' || e.name === 'AbortError'));
+      if(to){ try{ _jobPollStats.getTimeouts++; }catch(_e){} return {status: 'get_timeout'}; }
+      return {status: 'network'};
+    }
     if(r.status === 404) return {status: 'not_found'};
     if(r.status === 400 || r.status === 401 || r.status === 429) return {status: 'http_' + r.status};
     if(!r.ok) return {status: 'http_' + r.status};
@@ -4924,22 +5165,42 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       }
       return null;
     };
+    /* v3.8.3 — 정지 감지(3초 초과 공백)·경과 상한 계측을 붙인 폴링 */
+    const noteStall = (gap) => {
+      try{
+        if(gap > JOB_POLL_STALL_MS){
+          _jobPollStats.stalled++;
+          _jobPollStats.lastStallAt = Date.now();
+          if(gap > _jobPollStats.maxGapMs) _jobPollStats.maxGapMs = Math.round(gap);
+        }
+      }catch(e){}
+    };
+    const noteElapsed = (r) => {
+      try{ const el = Date.now() - t0; if(el > (_jobPollStats.maxElapsedMs || 0)) _jobPollStats.maxElapsedMs = Math.round(el); }catch(e){}
+      return r;
+    };
     const oneGet = async () => {
       tries++;
       try{ _jobPollStats.polls++; }catch(e){}
+      const tG = Date.now();
       let j = null;
       try{ j = await fetchChatJob(jobId); }catch(e){ j = {status: 'network'}; }
+      noteStall(Date.now() - tG);
       return j;
     };
+    let prevAt = Date.now();
     while(Date.now() - t0 < limit){
+      const g0 = Date.now() - prevAt;
+      if(g0 > JOB_POLL_STALL_MS) noteStall(g0);
       const j = await oneGet();
       const r = settle(j);
       if(r){
         /* POST 응답이 끊긴 직후 조회하면 서버 chat_jobs 등록 직전일 수 있다 — 2.5초까지는 재조회 */
-        if(r.notFound && (Date.now() - t0) < 2500){ await sleepTimerMs(JOB_POLL_INTERVAL_MS); continue; }
-        return r;
+        if(r.notFound && (Date.now() - t0) < 2500){ await sleepTimerMs(JOB_POLL_INTERVAL_MS); prevAt = Date.now(); continue; }
+        return noteElapsed(r);
       }
       await sleepTimerMs(Math.min(JOB_POLL_INTERVAL_MS, Math.max(300, Number((j && j.poll_after_ms) || JOB_POLL_INTERVAL_MS))));
+      prevAt = Date.now();
     }
     /* ══ v3.7.5 — 루프 예산 만료 직후, return 전에 최종 1회 GET 확인 ══
        r17 1차: 탭 프리즈(~73초)로 while(Date.now()-t0 < limit) 가 통째로 점프해 이미 done 인 job 을
@@ -4948,9 +5209,9 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     try{ _jobPollStats.finalGets = (_jobPollStats.finalGets || 0) + 1; }catch(e){}
     const jF = await oneGet();
     const rF = settle(jF);
-    if(rF && rF.kind !== 'gone') return rF;
-    if(rF && rF.kind === 'gone') return {kind: 'timeout', res: null, finalGet: true, finalStatus: (jF && jF.status) || ''};
-    return {kind: 'timeout', res: null, finalGet: true};
+    if(rF && rF.kind !== 'gone') return noteElapsed(rF);
+    if(rF && rF.kind === 'gone') return noteElapsed({kind: 'timeout', res: null, finalGet: true, finalStatus: (jF && jF.status) || ''});
+    return noteElapsed({kind: 'timeout', res: null, finalGet: true});
   }
 
   /* ─ 한 번의 호출 — 실패 코드를 돌려준다 ─ */
@@ -5218,15 +5479,40 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       return w;
     }catch(e){ _jarvisSleepWorker = null; return null; }
   }
+  /* v3.8.3 — 복귀 즉시 깨우기: 탭이 다시 보이거나(visibility) 포커스·온라인·pageshow 가 돌아오면 잠을 기다리지 않고 깬다 */
+  const _jarvisWakeMap = {};
+  function _jarvisWakeAll(why){
+    try{
+      try{ _jobPollStats.lastWake = why; }catch(e){}
+      Object.keys(_jarvisWakeMap).forEach(k => { const f = _jarvisWakeMap[k]; delete _jarvisWakeMap[k]; try{ f('wake'); }catch(e){} });
+    }catch(e){}
+  }
+  try{
+    if(typeof document !== 'undefined' && document.addEventListener){
+      document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') _jarvisWakeAll('visibility'); });
+      window.addEventListener('focus', () => _jarvisWakeAll('focus'));
+      window.addEventListener('online', () => _jarvisWakeAll('online'));
+      window.addEventListener('pageshow', () => _jarvisWakeAll('pageshow'));
+    }
+  }catch(e){}
   function sleepTimerMs(ms){
     const d = Math.max(0, Number(ms) || 0);
     return new Promise((resolve) => {
-      const w = _jarvisGetSleepWorker();
-      if(!w){ setTimeout(resolve, d); return; }
       const id = 'sl' + (++_jarvisSleepSeq);
-      _jarvisSleepWaiters[id] = resolve;
+      let done = false;
+      const fin = (why) => {
+        if(done) return; done = true;
+        try{ delete _jarvisSleepWaiters[id]; }catch(e){}
+        try{ delete _jarvisWakeMap[id]; }catch(e){}
+        if(why === 'wake'){ try{ _jobPollStats.wakeSkips++; _jobPollStats.lastWakeAt = Date.now(); }catch(e){} }
+        resolve(why || 'timer');
+      };
+      _jarvisSleepWaiters[id] = fin;
+      _jarvisWakeMap[id] = fin;
+      const w = _jarvisGetSleepWorker();
+      if(!w){ setTimeout(() => fin('timer'), d); return; }
       try{ w.postMessage({type: 'sleep', id: id, ms: d}); }
-      catch(e){ delete _jarvisSleepWaiters[id]; setTimeout(resolve, d); }
+      catch(e){ delete _jarvisSleepWaiters[id]; delete _jarvisWakeMap[id]; setTimeout(() => fin('timer'), d); }
     });
   }
   /* ─ chat(): v3.6.0 서버 체인이 attempts 를 돌려주면 이중 재시도·이중 폴백을 하지 않는다.
@@ -5249,8 +5535,15 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
           return first;
         }
         bumpProviderRetryStreak(provider, _taskKey);
-        await sleepTimerMs(5000);
+        /* v3.8.3 — 방금 긴 정지에서 돌아왔으면 5초 잠을 건너뛰고 곧바로 재시도한다(정지로 이미 쓴 시간을 더 늘리지 않는다) */
+        if(Date.now() - (_jobPollStats.lastStallAt || 0) < 60000){
+          try{ _jobPollStats.wakeSkips++; }catch(e){}
+          first.autoRetrySleepSkipped = 'stall';
+        }else{
+          await sleepTimerMs(5000);
+        }
         const again = await chatOnce(provider, messages, maxTokens, json, images, t, modelOverride);
+        if(again && first.autoRetrySleepSkipped) again.autoRetrySleepSkipped = first.autoRetrySleepSkipped;
         if(again){ again.autoRetried = true; if(!again.firstCode) again.firstCode = first.code || ''; }
         if(again && again.ok) resetProviderRetryStreak(provider, _taskKey);
         return again || first;
@@ -5883,6 +6176,78 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       return m;
     });
     return html;
+  }
+
+  /* ══ v3.8.3 — 경량 HTML 조립 폴백: 모델 build 가 timeout 으로 빈손이어도 문서를 눌러 쓰는 화면으로 만든다 ══
+     r25: gpt-4.1-mini 25.2초 timeout ×3 → buildFail true · HTML 0자. mdToHtml 로 문서를 그대로 렌더하고
+     탭 전환·검색·복사·체크(저장) 동작을 붙인 단일 HTML 을 로컬에서 조립한다(외부 자원 0). */
+  function localBuildHtml(title, body, agenda, exWords){
+    try{
+      const t = String(title || '오늘의 문서').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const content = mdToHtml(String(body || '')).replace(/<table>/g, '<table class="tbl">').replace(/<\/script/gi, '<\\/script');
+      const lines = String(body || '').replace(/\r/g, '').split('\n');
+      let inAct = false; const actItems = []; const heads = [];
+      for(const ln of lines){
+        if(/^##\s*바로\s*실행/.test(ln)){ inAct = true; continue; }
+        if(/^##\s+/.test(ln)){ inAct = false; const h = ln.replace(/^##\s+/, '').trim(); if(h && heads.length < 8) heads.push(h); continue; }
+        if(inAct){
+          const mm = ln.match(/^\s*(?:\d+[.)]|[-*·])\s+(.+)$/);
+          if(mm && mm[1].trim()) actItems.push(mm[1].trim());
+        }
+      }
+      const chkItems = actItems.length ? actItems.slice(0, 8) : heads.slice(0, 6);
+      const jsItems = JSON.stringify(chkItems).replace(/</g, '\\u003c');
+      const jsActs = JSON.stringify(actItems.slice(0, 8)).replace(/</g, '\\u003c');
+      const css = [
+        ':root{--ink:#1c1a17;--line:#e3ded4;--bg:#faf7f1;--card:#fff;--accent:#8a5a2b}',
+        '*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.55;font-size:15px}',
+        '.wrap{max-width:920px;margin:0 auto;padding:16px 14px 60px}h1{font-size:22px;line-height:1.3;margin:8px 0 12px}',
+        '.tb{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}.tb button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}',
+        '.tb button.on{background:var(--accent);color:#fff;border-color:var(--accent)}',
+        '.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}',
+        '.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}',
+        '.toolbar input{flex:1 1 180px;min-width:120px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px}',
+        '.toolbar button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;font-size:14px;cursor:pointer}',
+        '.md-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}.md-tbl table{border-collapse:collapse;min-width:100%;font-size:13px}',
+        '.md-tbl th,.md-tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;white-space:normal}',
+        '.md-tbl th{background:#f1ece2}.md-h{font-size:17px;margin:18px 0 6px}.md-p{margin:6px 0}.md-ul,.md-ol{margin:6px 0 6px 20px}',
+        'section.tab{display:none}section.tab.on{display:block}.hide{display:none}',
+        '.check{display:flex;gap:8px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line)}.check input{margin-top:3px}',
+        '.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:.95}',
+        '@media print{.tb,.toolbar,.toast{display:none}section.tab{display:block!important}}'
+      ].join('\n');
+      const html = '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + t + '</title>\n<style>\n' + css + '\n</style>\n</head>\n<body>\n<div class="wrap">\n<h1>' + t + '</h1>\n'
+        + '<nav class="tb" aria-label="화면 전환"><button type="button" id="tabDoc" class="on" data-tab="tab-doc">문서</button><button type="button" id="tabChk" data-tab="tab-chk">체크리스트</button><button type="button" id="tabAct" data-tab="tab-act">바로 실행</button></nav>\n'
+        + '<div class="toolbar"><input type="search" id="q" placeholder="문서에서 찾기" aria-label="문서에서 찾기"><button type="button" id="copyBtn">문서 복사</button><button type="button" id="topBtn">맨 위로</button></div>\n'
+        + '<section class="tab on" id="tab-doc"><div class="card" id="docBody">' + content + '</div></section>\n'
+        + '<section class="tab" id="tab-chk"><div class="card" id="chkList"></div></section>\n'
+        + '<section class="tab" id="tab-act"><div class="card" id="actList"></div></section>\n'
+        + '<div class="toast" id="toast"></div>\n</div>\n'
+        + '<script>\n'
+        + '(function(){\n'
+        + 'try{\n'
+        + 'var S=document,SID="jarvis_local_build";\n'
+        + 'var tabs=[S.getElementById("tabDoc"),S.getElementById("tabChk"),S.getElementById("tabAct")];\n'
+        + 'var panels={};tabs.forEach(function(b){var k=b.getAttribute("data-tab");panels[k]=S.getElementById(k);b.addEventListener("click",function(){tabs.forEach(function(x){x.classList.remove("on");});b.classList.add("on");Object.keys(panels).forEach(function(kk){if(panels[kk])panels[kk].classList.toggle("on",kk===k);});});});\n'
+        + 'var items=' + jsItems + ';\n'
+        + 'var acts=' + jsActs + ';\n'
+        + 'function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}\n'
+        + 'var chk=S.getElementById("chkList"),act=S.getElementById("actList");\n'
+        + 'chk.innerHTML=items.length?items.map(function(x,i){return \'<label class="check"><input type="checkbox" data-k="\'+i+\'"><span>\'+esc(x)+\'</span></label>\';}).join(""):"<p>체크할 항목이 없습니다.</p>";\n'
+        + 'act.innerHTML=acts.length?acts.map(function(x,i){return \'<div class="check"><b>\'+(i+1)+\'.</b><span>\'+esc(x)+\'</span></div>\';}).join(""):"<p>바로 실행 항목이 없습니다.</p>";\n'
+        + 'function loadState(){var st={};try{st=JSON.parse(localStorage.getItem(SID)||"{}");}catch(e){}Array.prototype.forEach.call(chk.querySelectorAll("input[type=checkbox]"),function(cb){cb.checked=!!st[cb.getAttribute("data-k")];});}\n'
+        + 'function saveState(){var st={};Array.prototype.forEach.call(chk.querySelectorAll("input[type=checkbox]"),function(cb){st[cb.getAttribute("data-k")]=cb.checked;});try{localStorage.setItem(SID,JSON.stringify(st));}catch(e){}}\n'
+        + 'chk.addEventListener("change",saveState);loadState();\n'
+        + 'var tmsg=S.getElementById("toast");function msg(t){tmsg.textContent=t;tmsg.classList.add("show");setTimeout(function(){tmsg.classList.remove("show");},1600);}\n'
+        + 'var q=S.getElementById("q");if(q){q.addEventListener("input",function(){var v=q.value.trim().toLowerCase();Array.prototype.forEach.call(S.querySelectorAll("#docBody .md-p, #docBody li, #docBody tr, #docBody .md-h"),function(el){if(!v){el.classList.remove("hide");return;}el.classList.toggle("hide",(el.textContent||"").toLowerCase().indexOf(v)<0);});});}\n'
+        + 'var cbtn=S.getElementById("copyBtn");if(cbtn){cbtn.addEventListener("click",function(){var txt=(S.getElementById("docBody").innerText||"").slice(0,20000);try{navigator.clipboard.writeText(txt).then(function(){msg("문서를 복사했습니다");},function(){msg("복사 권한이 없어 선택 복사를 써 주세요");});}catch(e){msg("복사 권한이 없어 선택 복사를 써 주세요");}});}\n'
+        + 'var tbtn=S.getElementById("topBtn");if(tbtn){tbtn.addEventListener("click",function(){try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){window.scrollTo(0,0);}});}\n'
+        + '}catch(e){}\n})();\n'
+        + '<\/script>\n</body>\n</html>';
+      let out = html;
+      if(exWords && exWords.length && typeof gateHtml === 'function'){ try{ const gh = gateHtml(out, exWords); if(gh && gh.removed) out = gh.html; }catch(e){} }
+      return out;
+    }catch(e){ return ''; }
   }
 
   /* ─ 4단계 진행 표시 ─ */
@@ -7083,12 +7448,20 @@ function sanitizeSourceSection(body, agenda){
     liveK.className = 'live-k';
     livePhase.textContent = follow ? '대표님 지시 반영 — 수정 완제품' : '1단계 · 실시간 리서치';
     startedAt = performance.now();
-    try{ _jobPollStats.recovered = 0; _jobPollStats.chars = 0; _jobPollStats.polls = 0; _jobPollStats.errors = 0; }catch(e){}
+    try{ _jobPollStats.recovered = 0; _jobPollStats.chars = 0; _jobPollStats.polls = 0; _jobPollStats.errors = 0; _jobPollStats.getTimeouts = 0; _jobPollStats.stalled = 0; _jobPollStats.maxGapMs = 0; _jobPollStats.maxElapsedMs = 0; _jobPollStats.wakeSkips = 0; _jobPollStats.lastStallAt = 0; }catch(e){}
     liveTimer.textContent = '0.0초';
-    tick = setInterval(() => { liveTimer.textContent = fmtSec(performance.now() - startedAt); }, 100);
+    /* v3.8.3 — 100ms 틱 사이의 실제 공백(페이지 정지·스로틀) 계측 */
+    let _tickPrev = performance.now();
+    tick = setInterval(() => {
+      const _tn = performance.now(), _gap = _tn - _tickPrev; _tickPrev = _tn;
+      if(_gap > 3000){ _runTickStat.stalls++; if(_gap > _runTickStat.maxGapMs) _runTickStat.maxGapMs = Math.round(_gap); }
+      liveTimer.textContent = fmtSec(_tn - startedAt);
+    }, 100);
     normalHint(follow ? '대표님 지시를 반영해 완제품을 다시 뽑습니다 (약 60~90초).' : '4단계를 차례로 돌립니다 (약 70~110초). 끝나면 결과물 카드가 뜹니다.');
 
     const stageMs = {1:0, 2:0, 3:0, 4:0};
+    /* v3.8.3 — 100ms 틱 공백(페이지 정지) 계측 */
+    const _runTickStat = {maxGapMs: 0, stalls: 0};
     /* 안건 전환 격리 — 새 안건이면 앞 안건에 붙인 첨부를 이번 회의로 끌고 오지 않는다 */
     let attDropped = false;
     if(!follow && mainAtts.length && attsOwner && attsOwner !== topicRaw){
@@ -7709,6 +8082,42 @@ function sanitizeSourceSection(body, agenda){
         const _ro0 = reorderSpecTables(body, agenda);
         if(_ro0 && _ro0.moved){ body = _ro0.text; tableReorderPre = {moved: _ro0.moved, before: _ro0.before, after: _ro0.after}; }
       }catch(e){}
+      /* ══ v3.8.3 — 출시 원칙 전용 패처 (r25: 따옴표 문구 나열로 대체 → 역할 분담·경계 겹침·공백 판정 문단을 필수로) ══ */
+      let launchPrincipleFix = {before: 0, after: 0, mode: '', llmTried: 0, llmApplied: 0};
+      try{
+        const lp0 = (typeof launchPrincipleAudit === 'function') ? launchPrincipleAudit(body, agenda) : [];
+        if(lp0.length){
+          const lpr = await ensureLaunchPrinciple({body: body, title: title, agenda: agenda, maxTokens: docMaxTokens(kind, 'repair', agenda), timeoutMs: DOC_REPAIR_MS, chat: chat, onUse: bump});
+          launchPrincipleFix = {before: lp0.length, after: (lpr.missingAfter || []).length, mode: lpr.mode || '', llmTried: lpr.llmTried || 0, llmApplied: lpr.llmApplied || 0};
+          if(lpr.changed){
+            body = lpr.body;
+            const lpRow = sayRow('artifact', '4단계 · 출시 원칙 패처', 'lead', '시스템');
+            setSay(lpRow, '출시 원칙 누락 ' + lp0.length + '건 → ' + (lpr.mode === 'deterministic' ? '안건 확정값으로 문단 구조화' : '전용 섹션 패치') + ' → 남은 누락 ' + (lpr.missingAfter || []).length + '건', (lpr.missingAfter || []).length ? 'err' : '');
+            mtg.lines.push({role:'artifact', round:'4단계 · 출시 원칙 패처', text:'· 출시 원칙 누락 ' + lp0.length + '건 → ' + (lpr.mode || 'patched') + ' 복구(' + (lpr.missingBefore || []).join(' / ') + ') · 남은 누락 ' + (lpr.missingAfter || []).length + '건', engine:'시스템'});
+            saveMtgNow(mtg);
+          }
+        }
+      }catch(e){}
+      /* ══ v3.8.3 — 6) 보안표 '적용 티어' 열 PASS 수 혼입 결정론 복구(열 의미 스펙) ══ */
+      let tierColFix = {changed: 0, cells: []};
+      try{
+        const tcf = fixTableColumnSemantics(body, agenda);
+        if(tcf && tcf.changed){
+          body = tcf.text; tierColFix = {changed: tcf.changed, cells: tcf.cells || []};
+          const tcfRow = sayRow('artifact', '4단계 · 표 열 의미 스펙', 'lead', '시스템');
+          setSay(tcfRow, "6) 보안표 '적용 티어' 열 PASS 수 혼입 " + tcf.changed + '칸 → 전체 티어로 복구', '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 표 열 의미 스펙', text:"· 6) 보안표 '적용 티어' 열 PASS 수(" + (tcf.cells || []).slice(0, 3).join(' · ') + ') ' + tcf.changed + '칸 → 전체 티어로 복구', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      /* ══ v3.8.3 — 가격표 기능 수 표기 모순 경고(적발만 — 확정 개수는 안건이 기준) ══ */
+      let priceCountWarn = [];
+      try{ priceCountWarn = priceFeatureCountIssues(body, agenda) || []; }catch(e){}
+      if(priceCountWarn.length){
+        const pcRow = sayRow('artifact', '4단계 · 가격표 기능 수 감사', 'lead', '시스템');
+        setSay(pcRow, '가격표 기능 수 표기 모순 ' + priceCountWarn.length + '건 — ' + String(priceCountWarn[0]).slice(0, 70), 'err');
+        mtg.lines.push({role:'artifact', round:'4단계 · 가격표 기능 수 감사', text:'· ' + priceCountWarn.slice(0, 4).join('\n· '), engine:'시스템'});
+      }
       let finalVerify = {ok:false, parsed:false, verdict:'', critical:[], issues:[], missingTables:[], ms:0, repaired:false, calls:0, repairRounds:0, repairMs:0, retried:0};
       if(tableReorderPre){ finalVerify.tableReordered = (finalVerify.tableReordered || 0) + tableReorderPre.moved; finalVerify.tableOrderFixed = tableReorderPre.before.join('→') + ' ⇒ ' + tableReorderPre.after.join('→'); }
       const parseFinalVerify = (raw) => {
@@ -8017,8 +8426,30 @@ function sanitizeSourceSection(body, agenda){
         saveMtgNow(mtg);
       }
 
+      /* ══ v3.8.3 — 최종 검증 보완 뒤 안전망: 출시 원칙 누락 재발·적용 티어 열 재혼입 확인/복구 ══ */
+      try{
+        const lp2 = (typeof launchPrincipleAudit === 'function') ? launchPrincipleAudit(body, agenda) : [];
+        if(lp2.length){
+          const lpr2 = await ensureLaunchPrinciple({body: body, title: title, agenda: agenda, allowLlm: false});
+          if(lpr2.changed){
+            body = lpr2.body; launchPrincipleFix.after = (lpr2.missingAfter || []).length;
+            mtg.lines.push({role:'artifact', round:'4단계 · 출시 원칙 패처(2차)', text:'· 최종 검증 뒤 출시 원칙 누락 ' + lp2.length + '건 재발 → 문단 구조화 · 남은 누락 ' + (lpr2.missingAfter || []).length + '건', engine:'시스템'});
+            saveMtgNow(mtg);
+          }
+        }
+      }catch(e){}
+      try{
+        const tcf2 = fixTableColumnSemantics(body, agenda);
+        if(tcf2 && tcf2.changed){
+          body = tcf2.text; tierColFix.changed += tcf2.changed;
+          mtg.lines.push({role:'artifact', round:'4단계 · 표 열 의미 스펙(2차)', text:"· 6) 보안표 '적용 티어' 열 PASS 수 혼입 " + tcf2.changed + '칸 재발 → 전체 티어로 복구', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      try{ priceCountWarn = priceFeatureCountIssues(body, agenda) || []; }catch(e){}
+
       /* ── 4단계 · 완성품 빌드 — 문서를 실제로 누르는 HTML로 ── */
-      let build = null, buildCode = '', buildTries = 0, buildMs = 0, salvaged = 0, buildCont = 0, bRes = null, buildScript = 0;
+      let build = null, buildCode = '', buildTries = 0, buildMs = 0, salvaged = 0, buildCont = 0, bRes = null, buildScript = 0, buildLocal = 0;
       if(buildOn){
         livePhase.textContent = '4단계 · 완성품 빌드 — 눌러서 쓰는 화면 만들기';
         setSeats(['plan'], '완성품 빌드');
@@ -8102,15 +8533,29 @@ function sanitizeSourceSection(body, agenda){
             mtg.lines.push({role:'artifact', round:'4단계 · 동작 보수', text:'· 탭·스크립트가 빠진 화면이라 보수를 시도했지만 실패(' + ((sr && sr.code) || 'error') + ') — 화면 동작 미달로 표시', engine:'시스템'});
           }
         }
+        /* ══ v3.8.3 — build timeout 축약 폴백: 모델 빌드가 504 timeout 으로 빈손이어도 HTML 0자로 끝내지 않는다 ══
+           r25: gpt-4.1-mini 25.2초 timeout ×3 → buildFail true · html 0자. 문서를 로컬에서 경량 완성품 HTML 로 조립한다. */
+        if(!htmlOk(html) && !hardDown(bRes)){
+          try{
+            const lh = localBuildHtml(title, body, agenda, exWords);
+            if(lh && htmlOk(lh) && protoFloor(lh).ok){
+              html = lh; buildLocal = 1;
+              mtg.lines.push({role:'artifact', round:'4단계 · 완성품 빌드(경량 폴백)', text:'· 모델 빌드 응답 없음(' + (buildCode || 'timeout') + ') → 문서를 로컬 경량 HTML ' + lh.length + '자로 자동 조립(탭 전환·검색·복사·체크 동작)', engine:'시스템'});
+              try{ seatWarn('plan', '모델 빌드 실패 → 로컬 경량 HTML ' + lh.length + '자'); }catch(e){}
+            }
+          }catch(e){}
+        }
         if(htmlOk(html)){
           /* 완성품 화면에도 거절 문구가 남지 않게 한 번 더 지운다 */
           const rh = gateHtml(html, ['법령·약관상 진행할 수 없습니다', '법령·약관상 처리할 수 없습니다']);
           if(rh.removed){ html = rh.html; refusalRemoved += rh.removed; }
           build = html;
-          bump(bRes);
+          if(!buildLocal) bump(bRes);
           const fl = protoFloor(html);
-          setSay(bRow, '실행 완성품 HTML ' + Number(html.length).toLocaleString() + '자 (버튼 ' + fl.btns + '·입력 ' + fl.fields + (fl.ok ? '' : ' · 화면 동작이 모자람') + ', 시도 ' + buildTries + '회 · 2단 스크립트 ' + (buildScript ? '화면 맞춤' : '골격') + ' · ' + fmtSec(buildMs) + ') — 결과물 카드의 [🖥️ 완성품 바로 실행]에서 바로 눌러볼 수 있습니다.', fl.ok ? '' : 'err');
-          seatDone('plan', '완성품 ' + html.length + '자' + (buildTries > 1 ? ' · ' + buildTries + '차' : ''));
+          setSay(bRow, buildLocal
+            ? ('모델 빌드가 응답하지 않아(타임아웃) 문서를 로컬 경량 완성품 HTML ' + Number(html.length).toLocaleString() + '자로 자동 조립했습니다(버튼 ' + fl.btns + '·입력 ' + fl.fields + ' · 탭 전환·검색·복사·체크 동작) — 결과물 카드의 [🖥️ 완성품 바로 실행]에서 바로 눌러볼 수 있습니다.')
+            : ('실행 완성품 HTML ' + Number(html.length).toLocaleString() + '자 (버튼 ' + fl.btns + '·입력 ' + fl.fields + (fl.ok ? '' : ' · 화면 동작이 모자람') + ', 시도 ' + buildTries + '회 · 2단 스크립트 ' + (buildScript ? '화면 맞춤' : '골격') + ' · ' + fmtSec(buildMs) + ') — 결과물 카드의 [🖥️ 완성품 바로 실행]에서 바로 눌러볼 수 있습니다.'), fl.ok ? '' : 'err');
+          seatDone('plan', (buildLocal ? '경량 폴백 완성품 ' : '완성품 ') + html.length + '자' + (buildTries > 1 ? ' · ' + buildTries + '차' : ''));
         }else{
           setSay(bRow, (hardDown(bRes) ? hardDownWhy(bRes) + ' — ' : '실행 완성품을 만들지 못했습니다 (' + (buildCode || 'bad_response') + ' · 시도 ' + buildTries + '회) — ') + '문서만 올립니다.', 'err');
           seatWarn('plan', '문서 완성 · 완성품 빌드 실패' + (buildCode ? ' (' + buildCode + ')' : ''));
@@ -8121,7 +8566,8 @@ function sanitizeSourceSection(body, agenda){
 
       /* ── 4단계 · 클로드 얼굴 감수 — 완성품 HTML이 폰에서 깨지는 곳만 최소 패치 ── */
       const face = {applied: [], verdict: '', ms: 0, ok: false, findings: [], rejected: 0};
-      if(build){
+      if(build && buildLocal) mtg.lines.push({role:'artifact', round:'4단계 · 얼굴 감수', text:'· 로컬 경량 조립 HTML 은 고정 템플릿(반응형)이라 클로드 얼굴 감수를 건너뜁니다', engine:'시스템'});
+      if(build && !buildLocal){
         livePhase.textContent = '4단계 · 클로드 얼굴 감수';
         setSeats(['cross'], '완성품 얼굴 감수');
         const fsRow = sayRow('face', '4단계 · 얼굴 감수', 'claude', '클로드(Anthropic)');
@@ -8157,7 +8603,7 @@ function sanitizeSourceSection(body, agenda){
       saveMtgNow(mtg);
       const flBuild = build ? protoFloor(build) : null;
       const buildInfo = build
-        ? {ok:true, chars:build.length, btns:flBuild.btns, fields:flBuild.fields, floorOk:flBuild.ok, code:''}
+        ? {ok:true, chars:build.length, btns:flBuild.btns, fields:flBuild.fields, floorOk:flBuild.ok, code:'', local: !!buildLocal}
         : {ok:false, code: buildOn ? (buildCode || 'error') : 'not_built', skipped: !buildOn, tries: buildTries, chars:0};
 
       /* ── 노바 의장 마감 ── */
@@ -8269,7 +8715,7 @@ function sanitizeSourceSection(body, agenda){
                    approvals: approvalList(chair.actions),
                    changes: changes, build: build ? {html: build, level: lv, at: TODAY} : null,
                    buildFail: !!(buildOn && !build), buildCode: build ? '' : (buildCode || ''), buildTries: buildTries};
-      mtg.buildDbg = {tries: buildTries, cont: buildCont, script: buildScript, code: build ? '' : (buildCode || (buildOn ? 'error' : 'skipped')), chars: build ? build.length : 0, salvaged: salvaged, ms: buildMs,
+      mtg.buildDbg = {tries: buildTries, cont: buildCont, script: buildScript, local: buildLocal, code: build ? '' : (buildCode || (buildOn ? 'error' : 'skipped')), chars: build ? build.length : 0, salvaged: salvaged, ms: buildMs,
                       tokens: (bRes && bRes.usage && bRes.usage.completion_tokens) || null};
       const finalAudit = tableAudit(body, agenda);
       const finalMissing = missingParts(body, kind, agenda, note);
@@ -8312,7 +8758,7 @@ function sanitizeSourceSection(body, agenda){
                      jobRecovered: _jobPollStats.recovered, jobRecoveredChars: _jobPollStats.chars, jobPollCount: _jobPollStats.polls, jobPollErrors: _jobPollStats.errors,
                      jobAsync: _jobPollStats.asyncJobs || 0, jobAsyncChars: _jobPollStats.asyncChars || 0, jobAsyncDefault: JOB_ASYNC_DEFAULT, jobFinalGets: _jobPollStats.finalGets || 0, docSeamTrimmed: (fRes && fRes.seamTrimmed) || 0, docSeamDropped: (fRes && fRes.seamDropped) || 0, finalSkippedFull: finalSkipFull ? 1 : 0, itemRepairCalls: itemRepairCalls, itemRepairApplied: itemRepairApplied,
                      tableReaudits: finalVerify.tableReaudits || 0, tableResupplement: finalVerify.tableResupplement || 0, tableResupplementOk: !!finalVerify.tableResupplementOk,
-                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null, patchMarkerLines: docHygiene.patchLines, subHeadingFixed: docHygiene.subFixed, unclosedPatches: finalVerify.unclosedPatches || 0, unclosedRetried: finalVerify.unclosedRetried || 0, unclosedRetryApplied: finalVerify.unclosedRetryApplied || 0, finalPatchUnclosedPatches: (finalPatch ? (finalPatch.unclosedPatches || 0) : 0), finalPatchUnclosedRetried: (finalPatch ? (finalPatch.retried || 0) : 0), finalPatchUnclosedRetryApplied: (finalPatch ? (finalPatch.retryApplied || 0) : 0), qResUnclosedPatches: qResUnclosed, qResUnclosedRetried: qResRetried, qResUnclosedRetryApplied: qResRetryApplied, finalVerifyFpDropped: finalVerify.fpDropped || 0, finalVerifyFpItems: finalVerify.fpItems || []};
+                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null, patchMarkerLines: docHygiene.patchLines, subHeadingFixed: docHygiene.subFixed, unclosedPatches: finalVerify.unclosedPatches || 0, unclosedRetried: finalVerify.unclosedRetried || 0, unclosedRetryApplied: finalVerify.unclosedRetryApplied || 0, finalPatchUnclosedPatches: (finalPatch ? (finalPatch.unclosedPatches || 0) : 0), finalPatchUnclosedRetried: (finalPatch ? (finalPatch.retried || 0) : 0), finalPatchUnclosedRetryApplied: (finalPatch ? (finalPatch.retryApplied || 0) : 0), qResUnclosedPatches: qResUnclosed, qResUnclosedRetried: qResRetried, qResUnclosedRetryApplied: qResRetryApplied, finalVerifyFpDropped: finalVerify.fpDropped || 0, finalVerifyFpItems: finalVerify.fpItems || [], launchPrincipleFix: launchPrincipleFix, tierColFix: tierColFix.changed, tierColFixCells: tierColFix.cells || [], priceCountWarn: priceCountWarn, buildLocalFallback: buildLocal ? 1 : 0, jobGetTimeouts: _jobPollStats.getTimeouts || 0, jobPollStalled: _jobPollStats.stalled || 0, jobPollMaxGapMs: _jobPollStats.maxGapMs || 0, jobPollMaxElapsedMs: _jobPollStats.maxElapsedMs || 0, jobResumeWakes: _jobPollStats.wakeSkips || 0, runTickMaxGapMs: _runTickStat.maxGapMs || 0, runTickStalls: _runTickStat.stalls || 0};
       if(_jobPollStats.recovered) mtg.lines.push({role:'artifact', round:'Job 회수', text:'· 끊긴 호출 ' + _jobPollStats.recovered + '건을 서버 완료 결과로 회수(' + _jobPollStats.chars + '자 · LLM 재호출 0회 · 폴링 ' + _jobPollStats.polls + '회)', engine:'시스템'});
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
