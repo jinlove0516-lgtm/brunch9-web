@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.8 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.7.9 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,6 +883,10 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>rescue 실패 회로 기록 분리·C 소표 배치 보정·가격 섹션 정합성 체크(v3.7.9)</b> 
+          v3.7.9 — r21 실측에서 3초 <b>rescue</b> timeout 4건이 gemini 모델 회로에 기록돼 회로가 열렸고(fail 3 → open → half_open probe 실패로 level 상승), 그 뒤 repair 5건이 gemini 시도조차 못 하고 25.3초에 504 로 끝났습니다. 이제 <b>rescue 실패는 회로 차단기 실패 카운트에 기록하지 않습니다</b>(attempts 행·mBump 증거만 남김 — 성공의 circuitRecordSuccess 는 유지). 
+별도 소표(예: C 월 무료 분수 차등 소표)가 <b>별도 @@PATCH 블록</b>으로 와도 부모 표 섹션 끝에 제자리로 붙이고(<b>_fixSubtablePlacement</b>), 표 재정렬 때 소표가 '## 참고 출처' 뒤로 밀리지 않게 배치를 보정합니다. 
+가격 문서 기본 섹션 키워드(가격표·근거·마진)는 <b>안건이 정한 필수 표가 전부 실표로 있을 때</b> 표로 존재하는 것으로 보고 누락 경고를 내지 않습니다(정합성 체크).<br>
           <b>repair timeout 직후 타 provider 단기 폴백(rescue)·섹션 번호 경계·표 감사 3건(C 소표 병합·본문 문구·빠진 행)·토큰 집계 단일 지점(v3.7.8)</b> 
           v3.7.8 — r20 실측에서 repair 504 4건(25.2~25.3초 × 4 = 100.9초 = 전체의 19.5%)이 gpt-4.1-mini 25초 하드 abort 직후 같은 provider 의 gpt-4o-mini 가 skipped_after_error 로 건너뛰고, 남은 1.7초로는 gemini 후보가 remaining&lt;4500 게이트에 걸려 504 로 끝났습니다. 이제 <b>repair 가 timeout 으로 체인을 끝내면 30초 waitUntil 컷 안(28.8초 벽시계)에서 타 provider 후보 1개를 최대 3초 짧게 즉시 시도</b>합니다(회로는 모델 단위로만 확인 — provider 전체 스킵 없음). 
 <b>@@PATCH 섹션 끝 경계에 다음 번호 섹션(### 2) … 레벨이 달라도)을 추가</b>해, r20 문서처럼 1) 표만 '## 1)' 인 문서에서 표 1) 패치가 2)~6) 표를 삼켜 60% 가드에 막히던 결함(22/29행 고착)을 고쳤습니다. 
@@ -2018,7 +2022,7 @@
      필수 표 섹션을 안건의 표 순서(1→2→3→4→5→6)대로 제자리에 다시 꽂는다.
      번호·제목으로 식별되는 표 섹션 블록만 재배치하고 표 밖 본문·다른 섹션은 건드리지 않는다. */
   function _rstNorm(s){ return String(s || '').toLowerCase().replace(/[^0-9a-z가-힣]+/g, ''); }
-  function reorderSpecTables(body, agenda){
+  function _reorderSpecTablesCore(body, agenda){
     const text = String(body || '');
     let reqs = [], eo = [];
     try{ reqs = parseRequiredTables(agenda) || []; }catch(e){}
@@ -2061,6 +2065,79 @@
     }
     out = out.concat(lines.slice(pos));
     return {text: out.join('\n'), moved: moved, before: before, after: after};
+  }
+  /* ══ v3.7.9 — 별도 소표 배치 보정(_fixSubtablePlacement) ══
+     최종 조립·섹션 패치·표 재정렬 뒤에도 필수 표의 별도 소표(예: C 월 무료 분수 차등 소표)가
+     '## 참고 출처' 뒤에 남아 있으면 부모 표 섹션 끝으로 되돌린다.
+     r21: 모델이 C 소표를 별도 @@PATCH 블록으로 보냈고 섹션 제목이 어느 것도 안 맞아
+     '## 참고 출처' 와 '## 바로 실행' 사이에 밀려 있었다. */
+  function _fixSubtablePlacement(body, agenda){
+    let text = String(body || '').replace(/\r/g, '');
+    let moved = 0;
+    try{
+      if(!agenda || typeof parseTableSpecs !== 'function' || typeof _findSubtable !== 'function' || typeof tableAudit !== 'function') return {text: text, moved: 0};
+      const specs = (parseTableSpecs(agenda) || []).filter(sp => sp && sp.subtable);
+      if(!specs.length) return {text: text, moved: 0};
+      const isHead = l => /^#{1,4}\s+\S/.test(l);
+      const lvlOf = l => ((l.match(/^#+/) || ['#'])[0]).length;
+      const numbered = l => /^#{1,4}\s*\d{1,2}\s*[).．.]\s*\S/.test(l);
+      for(const sp of specs){
+        let lines = text.split('\n');
+        let srcLine = -1;
+        for(let i = 0; i < lines.length; i++){
+          if(/^#{1,4}\s*참고\s*출처\s*$/.test(lines[i].trim())){ srcLine = i; break; }
+        }
+        if(srcLine < 0) continue;
+        let bStart = -1, bEnd = -1;
+        for(let i = srcLine + 1; i < lines.length; i++){
+          if(!isHead(lines[i])) continue;
+          const L = lvlOf(lines[i]);
+          let j = i + 1;
+          while(j < lines.length){
+            const hm = lines[j].match(/^(#{1,6})\s+/);
+            if(hm && hm[1].length <= L) break;
+            j++;
+          }
+          if(_findSubtable(lines.slice(i, j).join('\n'), sp.subtable)){ bStart = i; bEnd = j; break; }
+          i = j - 1;
+        }
+        if(bStart < 0) continue;
+        const blk = lines.slice(bStart, bEnd);
+        while(blk.length && !String(blk[blk.length - 1] || '').trim()) blk.pop();
+        const rest = lines.slice(0, bStart).concat(lines.slice(bEnd));
+        while(bStart > 0 && bStart < rest.length && !String(rest[bStart - 1] || '').trim() && !String(rest[bStart] || '').trim()) rest.splice(bStart, 1);
+        const aud = tableAudit(rest.join('\n'), agenda);
+        const mt = (aud.matches || []).find(x => String(x.num) === String(sp.num));
+        if(!mt) continue;
+        const tIdx = Number(mt.line) - 1;
+        let h = -1;
+        for(let k = Math.min(tIdx, rest.length - 1); k >= 0; k--){ if(isHead(rest[k])){ h = k; break; } }
+        if(h < 0) continue;
+        const hL = lvlOf(rest[h]);
+        let ins = h + 1;
+        while(ins < rest.length){
+          const hm = rest[ins].match(/^(#{1,6})\s+/);
+          if(hm && (hm[1].length <= hL || numbered(rest[ins]))) break;
+          ins++;
+        }
+        while(ins > h + 1 && !String(rest[ins - 1] || '').trim()) ins--;
+        const preBlank = (ins > 0 && String(rest[ins - 1] || '').trim()) ? [''] : [];
+        const postBlank = (ins < rest.length && String(rest[ins] || '').trim()) ? [''] : [];
+        const out = rest.slice(0, ins).concat(preBlank, blk, postBlank, rest.slice(ins));
+        const nextText = out.join('\n');
+        if(nextText !== text){ text = nextText; moved++; }
+      }
+    }catch(e){}
+    return {text: text, moved: moved};
+  }
+  /* v3.7.9 — reorderSpecTables 래퍼: 표 순서 재정렬 뒤 별도 소표 배치 보정까지 한 번에 */
+  function reorderSpecTables(body, agenda){
+    const r = _reorderSpecTablesCore(body, agenda);
+    try{
+      const f = _fixSubtablePlacement(r.text, agenda);
+      if(f && f.moved && f.text && f.text !== r.text) return {text: f.text, moved: (r.moved || 0) + f.moved, before: r.before || [], after: r.after || [], subMoved: f.moved};
+    }catch(e){}
+    return r;
   }
   /* ══ v3.7.4 — 표 단위 기계 재검증(auditTableSpecs) ══
      표 하나(번호)의 존재·열 수·데이터 행 수·필수 키워드·열 배치·플레이스홀더·행 깨짐을 다시 검사한다.
@@ -2711,8 +2788,30 @@
            13회전: 문서 끝에 덧붙이면 표 순서(1→2→3→4→5→6) 위반. 기대 순서에서 이 표 '다음에 나오는 이미 있는 표' 섹션 앞에,
            없으면 '이전 표' 섹션 끝에 삽입한다. 표와 무관한 새 섹션은 기존처럼 '## 바로 실행' 앞. */
         let ins = -1;
+        /* ══ v3.7.9 — 별도 소표 @@PATCH(예: '#### C) 월 무료 분수 차등 소표') 는 부모 필수 표 섹션 끝에 붙인다 ══
+           r21: 모델이 5) 표 패치와 C 소표를 각각 다른 @@PATCH 블록으로 보내자, C 소표 블록이 어느 섹션 제목에도
+           안 맞아 '## 바로 실행' 앞(= '## 참고 출처' 뒤)에 밀려났다. 안건 스펙의 subtable 열과 표 머리행이 맞으면
+           그 표(예: 5)) 섹션 끝에 꽂는다. */
         try{
-          if(agenda && typeof parseTableExpectedOrder === 'function' && typeof tableAudit === 'function'){
+          if(agenda && typeof parseTableSpecs === 'function' && typeof tableAudit === 'function' && typeof _findSubtable === 'function'){
+            const _subSpecs = (parseTableSpecs(agenda) || []).filter(sp => sp && sp.subtable);
+            if(_subSpecs.length){
+              const _subHit = _subSpecs.find(sp => _findSubtable(content, sp.subtable));
+              if(_subHit){
+                const _audS = tableAudit(lines.join('\n'), agenda);
+                const _mtS = (_audS.matches || []).find(x => String(x.num) === String(_subHit.num));
+                if(_mtS){
+                  const _tl = Number(_mtS.line) - 1;
+                  for(let k = Math.min(_tl, lines.length - 1); k >= 0; k--){
+                    if(isH(lines[k])){ ins = sectionEnd(k); break; }
+                  }
+                }
+              }
+            }
+          }
+        }catch(e){}
+        try{
+          if(ins < 0 && agenda && typeof parseTableExpectedOrder === 'function' && typeof tableAudit === 'function'){
             const eo = parseTableExpectedOrder(agenda) || [];
             if(eo.length >= 2){
               const bk = _secKey(bTitle);
@@ -5250,7 +5349,23 @@
       : kind === 'script'
       ? ['컷', '자막', '클리프행어', '번인본', '클린본', 'SRT', '바로 실행']
       : ['목표', '타깃', '오늘 할 일', '일정표', '예산', 'KPI', '리스크', '바로 실행'];
-    const miss = need.filter(k => t.indexOf(k) < 0).slice(0, kind === 'script' ? 7 : 4);
+    let miss = need.filter(k => t.indexOf(k) < 0).slice(0, kind === 'script' ? 7 : 4);
+    /* ══ v3.7.9 — 가격 문서 기본 섹션 키워드(가격표·근거·마진) 정합성 체크 ══
+       안건이 [필수 표] 여러 개(예: 표 1~6)로 문서 골격을 정해 두었고 그 표가 전부 실표로 있으면,
+       문서는 표로 골격이 완성된 것이므로 '## 가격표'·'## 근거'·'## 마진·BEP' 헤딩이 없다는 누락 경고를 내지 않는다.
+       r21: 표 6/6 실표 존재(ok)인데도 missing ["가격표","근거"] 로 품질 게이트가 보완 필요를 띄웠다. */
+    if(kind === 'price' && miss.length && agenda){
+      try{
+        const audK = tableAudit(t, agenda);
+        const reqN = (audK && audK.required) ? audK.required.length : 0;
+        const presN = (audK && audK.present) ? audK.present.length : 0;
+        const misN = (audK && audK.missing) ? audK.missing.length : 0;
+        if(reqN >= 2 && misN === 0 && presN >= reqN){
+          const _priceKw = ['가격표', '근거', '마진'];
+          miss = miss.filter(k => _priceKw.indexOf(k) < 0);
+        }
+      }catch(e){}
+    }
     /* v3.6.0 — [필수 표] 번호·제목이 실제 마크다운 표로 있는지, 표 행이 깨졌는지 기계 대조 */
     const audit = (agenda ? tableAudit(t, agenda) : {missing: [], brokenRows: 0, required: []});
     for(const r of (audit.missing || [])) miss.push('필수 표 누락: ' + (r.num ? r.num + ') ' : '') + r.title);
