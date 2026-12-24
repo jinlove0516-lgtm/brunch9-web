@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.5 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.6 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,6 +883,8 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
+          <b>보안 게이트 열 S모듈 매핑·29기능표 행 순서 정렬·가격표 중복 가산 표기 교정(v3.8.6)</b> 
+          v3.8.6 — r28(6/6 실표 · 436.0초 · 보완 필요 3건)에서 남은 내용·매핑 3건을 결정론으로 잡았습니다. ① <b>6) 보안표 '필수 게이트' 열 S모듈 매핑 fixSecurityGateColumn</b> — '16/16'·'133/133' 같은 PASS 수로 채워진 필수 게이트 열을 그 행 '현재 상태' 열(없으면 안건 12행↔S모듈 대응)의 S모듈 식별자(S01, S10, S12 …)로 교체하고, S모듈이 빠진 행은 incomplete_table 로 올립니다. ② <b>1) 29기능 배분표 행 순서 정규 정렬 sortFeatureMatrixRows</b> — 14·15·16번이 1~13번 앞에 오는 등 뒤섞인 행을 안건 확정 매트릭스 순서(①~⑬ → 신규 1~16)로 정렬하고, 순서 위반은 incomplete_table 로 올립니다. ③ <b>가격표 '기능 N개 + …' 중복 가산 표기 교정 fixPriceAdditiveNotation</b> — '프로 (월) 기능 16개 + 자연어 입력 + 회고·주간 리포트'처럼 총계 뒤에 '+' 로 기능을 더 붙여 이중 가산으로 읽히는 셀을 확정 기능 수 canon '기능 16개 (LIVE 13종 + 신규 3종 예정) — 포함: …' 으로 바꾸고, 구독 월/연 행은 같은 이름 일회성 플랜이 아니라 '(구독)' 플랜 확정값으로 매핑합니다.<br>
           <b>참고 출처 섹션 보장·표 제목 번호 접두 정규화·가격표 최소 1표·출시 원칙 확정 일정 보장(v3.8.5)</b> 
           v3.8.5 — r27(6/6 실표 · 370.7초 · 보완 필요 2건)에서 남은 2건을 결정론 형식 가드로 잡았습니다. ① <b>참고 출처 섹션 보장 ensureReferencesSection</b> — 1단계 리서치가 거절 한 줄로 끝나 research 가 비어도, 안건이 참고 출처를 요구하면 문서 끝 '## 바로 실행' 앞에 '## 참고 출처' 섹션을 결정론으로 부착합니다(확인된 출처가 있으면 목록, 없으면 안건 지정 문구 '확인된 출처 없음' 정확히). ② <b>표 제목 번호 접두 정규화 normalizeTableHeadings + tableHeadingFormatIssues</b> — '## UI·잠금 구조 비교표'처럼 번호 '2)' 가 빠진 필수 표 제목을 '## 2) UI·잠금 구조 비교표'로 정규화하고, 남은 형식 불일치는 missingParts 사전 감사·최종 검증 보완 히트에 올립니다. ③ <b>가격표 최소 1표 보장 ensurePriceTable</b> — '## 가격표' 섹션이 산문·목록뿐이면 안건 확정 가격·연 환산·할인율·플랜별 확정 기능 수 표를 결정론으로 넣습니다(기능 수 감사·보정이 실제로 돌게). ④ <b>출시 원칙 확정 일정 보장 fixLaunchPrincipleSchedule</b> — 안건 [출시 원칙] 블록의 '51일+버퍼 10일=61일 → 2027-02-21 전후(가정)' 일정이 빠지면 ## 출시 원칙 섹션에 문장으로 보강합니다.<br>
           <b>5) 녹음 표 결정론 표준화·출시 원칙 필수 문구 보강·가격표 기능 수 결정론 보정·필수 섹션 제목 감사·얼굴 미정의 id 널 가드 판별(v3.8.4)</b> 
@@ -1722,6 +1724,9 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     try{ const dup = _tableDupRowCount(tb); if(dup >= 2) issues.push('중복 행 ' + dup + '개'); }catch(e){}
     /* ══ v3.8.3 — 표 열 의미 스펙: '적용 티어' 열 PASS 수 혼입 적발(6) 보안표) ══ */
     try{ const tc = _tierColCellsCheck(tb); for(const ti of tc.issues) issues.push(ti); }catch(e){}
+    /* ══ v3.8.6 — 6) 보안표 '필수 게이트' 열 S모듈 식별자 검사 · 1) 29기능 배분표 행 순서 검사 ══ */
+    try{ const sg2 = _secGateCheckText(bodyText, agenda); for(const si2 of sg2.issues) issues.push(si2); }catch(e){}
+    try{ const fo2 = featureMatrixOrderIssues(bodyText, agenda); for(const fi2 of fo2) issues.push(fi2); }catch(e){}
     return issues;
   }
   /* ══ v3.7.6 — 안건 표 정의줄에서 '필수 행 라벨'을 뽑는다 ══
@@ -3846,8 +3851,8 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         const plan = String(cs[0] || '').replace(/\*\*/g, '').trim();
         const desc = cs.slice(1).join(' ');
         if(/포함\s*내용/.test(desc) && /가격|플랜/.test(plan)) continue;   /* 머리행 */
-        let pk = '';
-        Object.keys(nums.plans).sort((x, y) => y.length - x.length).forEach(k => { if(!pk && plan.indexOf(k) >= 0) pk = k; });
+        let pk = (typeof _priceRowPlanKey === 'function') ? _priceRowPlanKey(plan, nums) : '';
+        if(!pk) Object.keys(nums.plans).sort((x, y) => y.length - x.length).forEach(k => { if(!pk && plan.indexOf(k) >= 0) pk = k; });
         const lim = desc.match(/LIVE\s*(\d{1,2})\s*(?:개|종)/);
         const newm = desc.match(/신규\s*(?:일부|전체|전부|약간|중|일부만)?\s*(\d{1,2})\s*(?:개|종)/);
         /* v3.8.4 — 플랜별 확정값(29기능 매트릭스 ✅ 개수) 기준: 미끼 = LIVE 7 + 신규 1 = 8, 라이트 = LIVE 9 + 신규 1 = 10 등.
@@ -3865,6 +3870,17 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         }
         if(lim && newm && pk && nums.plans[pk] && !subsetForm && (parseInt(lim[1], 10) + nv) !== nums.plans[pk]){
           out.push("가격표 '" + plan + "' 행 기능 수 합 " + (parseInt(lim[1], 10) + nv) + ' ≠ 확정 ' + nums.plans[pk] + '개(LIVE + 신규 합이 플랜 총계와 모순)');
+        }
+        /* v3.8.6 — 중복 가산 표기: '기능 16개 + 자연어 입력 + 회고·주간 리포트' 처럼 총계 뒤에 '+' 로 기능을 더 붙이면
+           이미 N개에 포함된 기능을 이중 가산하는 것으로 읽힌다(r28 프로(월)). → 포함 문구로 교정·경고 */
+        const addm = desc.match(/기능\s*(\d{1,2})\s*개\s*\+\s*\S/);
+        if(addm){
+          let ac = '';
+          try{
+            const ak = (typeof _priceRowPlanKey === 'function') ? _priceRowPlanKey(plan, nums) : '';
+            ac = (ak && typeof _pricePlanCanon === 'function') ? _pricePlanCanon(ak, agenda) : '';
+          }catch(e){}
+          out.push("가격표 '" + plan + "' 행 '기능 " + addm[1] + "개 + …' 중복 가산 표기 — 기능 " + addm[1] + "개에 이미 포함된 기능을 '+' 로 더 붙였다. '" + (ac || ('기능 ' + addm[1] + '개')) + " (…) — 포함: …' 로 적는다");
         }
       }
     }catch(e){}
@@ -4130,8 +4146,8 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         if(cs.length < 2) continue;
         const plan = String(cs[0] || '').replace(/\*\*/g, '').trim();
         if(/포함\s*내용/.test(cs.join(' ')) && /가격|플랜/.test(plan)) continue;
-        let pk = '';
-        Object.keys(nums.plans).sort((x, y) => y.length - x.length).forEach(k => { if(!pk && plan.indexOf(k) >= 0) pk = k; });
+        let pk = (typeof _priceRowPlanKey === 'function') ? _priceRowPlanKey(plan, nums) : '';
+        if(!pk) Object.keys(nums.plans).sort((x, y) => y.length - x.length).forEach(k => { if(!pk && plan.indexOf(k) >= 0) pk = k; });
         if(!pk) continue;
         if(!issues.some(s => s.indexOf("'" + plan + "'") >= 0)) continue;
         const total = nums.plans[pk], live = pmx.live[pk], anew = pmx.anew[pk];
@@ -4415,6 +4431,323 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     }catch(e){ return out; }
   }
 
+
+  /* ══ v3.8.6 — 6) 보안표 '필수 게이트' 열 S모듈 매핑 감사 + 결정론 교정 ══
+     r28: '적용 티어' 열은 v3.8.3 패처로 고쳐졌지만 '필수 게이트' 열에 S모듈(S01~S12) 대신 PASS 수(16/16·133/133 …)가
+     들어가 최종 검증 치명이 남았다. → 현재 상태 열(또는 안건 12행↔S모듈 대응)에서 S모듈 코드를 읽어 게이트 열을 채운다. */
+  function _secGateCodes(txt){
+    const t = String(txt || '');
+    const out = [];
+    const re = /S\d{2}/g; let m;
+    while((m = re.exec(t))){ if(out.indexOf(m[0]) < 0) out.push(m[0]); }
+    return out;
+  }
+  function _secGateAgendaMap(agenda){
+    const a = String(agenda || '').replace(/\r/g, '');
+    const i = a.search(/\[\s*6\s*\)/);
+    if(i < 0) return [];
+    let seg = a.slice(i);
+    const j = seg.slice(1).search(/\n\[/);
+    if(j >= 0) seg = seg.slice(0, j + 1);
+    const out = [];
+    for(const ln of seg.split('\n')){
+      const m = ln.match(/^\s*([①-⑫])\s+(.+?)\s*(?:→|->|=>)\s*(.+)$/);
+      if(!m) continue;
+      const codes = _secGateCodes(m[3]);
+      if(codes.length) out.push({mark: m[1], item: m[2].trim(), codes: codes});
+    }
+    return out;
+  }
+  function _secGateColIndex(head){
+    for(let k = 0; k < head.length; k++){ if(_kwNorm(head[k]).indexOf('필수게이트') >= 0) return k; }
+    for(let k = 0; k < head.length; k++){ if(_kwNorm(head[k]).indexOf('게이트') >= 0) return k; }
+    return -1;
+  }
+  function _secStatusColIndex(head){
+    for(let k = 0; k < head.length; k++){ if(_kwNorm(head[k]).indexOf('현재상태') >= 0) return k; }
+    return -1;
+  }
+  function _secTierColIndex(head){
+    for(let k = 0; k < head.length; k++){ if(_kwNorm(head[k]).indexOf('적용티어') >= 0) return k; }
+    return -1;
+  }
+  /* PASS 수(N/N)나 PASS 문구가 게이트 열에 들어간 경우에만 '혼입'으로 본다 —
+     r21 처럼 '라이브 이식 후 출시 전 재검증' 설명 문구가 든 구버전 표는 오탐하지 않는다. */
+  function _secGatePassLike(c){
+    const x = String(c || '').trim();
+    return /^\d{1,3}\s*\/\s*\d{1,3}$/.test(x) || /PASS/i.test(x);
+  }
+  function _secGateRowCodes(statusCell, itemCell, idx, amap){
+    let codes = _secGateCodes(statusCell);
+    if(!codes.length && amap && amap.length){
+      const cell = String(itemCell || '');
+      const hit = amap.find(x => cell.indexOf(x.mark) >= 0)
+        || amap.find(x => { const kw = String(x.item).replace(/\s+/g, '').slice(0, 5); return kw.length >= 2 && cell.replace(/\s+/g, '').indexOf(kw) >= 0; })
+        || amap[idx] || null;
+      if(hit) codes = hit.codes.slice();
+    }
+    return codes;
+  }
+  function _secGateCheckText(tableText, agenda){
+    const out = {issues: [], rows: 0, bad: 0, missing: []};
+    const lines = String(tableText || '').replace(/\r/g, '').split('\n').filter(l => /^\s*\|/.test(l));
+    if(lines.length < 3) return out;
+    const head = _tableRowCells(lines[0]);
+    const gi = _secGateColIndex(head);
+    if(gi < 0) return out;
+    const si = _secStatusColIndex(head);
+    const ti = _secTierColIndex(head);
+    const amap = _secGateAgendaMap(agenda);
+    const data = lines.slice(2).filter(l => !/^\s*\|?[\s:|-]+$/.test(l) && !/합계|총계|소계/.test(l));
+    if(ti >= 0){
+      let ts = 0;
+      for(const rl of data){ const cs = _tableRowCells(rl); if(cs.length > ti && /S\d{2}/.test(String(cs[ti] || ''))) ts++; }
+      /* r18·r20 처럼 '적용 티어' 열이 S모듈 코드로 채워진 구버전 열 혼동 표는 이 검사 대상이 아니다 */
+      if(data.length && ts * 2 >= data.length) return out;
+    }
+    let idx = 0;
+    for(const rl of data){
+      const cs = _tableRowCells(rl);
+      if(cs.length <= gi){ idx++; continue; }
+      out.rows++;
+      const gate = String(cs[gi] || '').trim();
+      const item = String(cs[0] || '').trim();
+      const status = si >= 0 ? String(cs[si] || '') : '';
+      if(!/S\d{2}/.test(gate) && _secGatePassLike(gate)){
+        out.bad++;
+        out.missing.push({idx: idx, item: item.slice(0, 40), gate: gate, codes: _secGateRowCodes(status, item, idx, amap)});
+      }
+      idx++;
+    }
+    if(out.bad && out.bad * 2 >= out.rows){
+      out.issues.push("6) 보안표 '필수 게이트' 열 " + out.bad + '/' + out.rows + "행이 PASS 수로 채워짐(S01~S12 S모듈 식별자 누락) — PASS 수 대신 해당 행의 S모듈(예: S01, S10)을 적어야 한다");
+    }
+    return out;
+  }
+  function securityGateColIssues(text, agenda){
+    try{
+      const aud = tableAudit(text, agenda);
+      const ms = (aud && aud.matches) || [];
+      const m6 = ms.find(x => String(x.num) === '6' && /보안/.test(String(x.title || ''))) || ms.find(x => String(x.num) === '6');
+      if(!m6) return [];
+      const lines = String(text || '').replace(/\r/g, '').split('\n');
+      const hi = (Number(m6.line) || 0) - 1;
+      if(hi < 0 || hi >= lines.length || !/^\s*\|/.test(lines[hi])) return [];
+      let te = hi; while(te < lines.length && /^\s*\|/.test(lines[te])) te++;
+      return _secGateCheckText(lines.slice(hi, te).join('\n'), agenda).issues;
+    }catch(e){ return []; }
+  }
+  function fixSecurityGateColumn(text, agenda){
+    const src = String(text || '');
+    const out = {text: src, changed: 0, cells: [], rows: []};
+    try{
+      const aud = tableAudit(src, agenda);
+      const ms = (aud && aud.matches) || [];
+      const m6 = ms.find(x => String(x.num) === '6' && /보안/.test(String(x.title || ''))) || ms.find(x => String(x.num) === '6');
+      if(!m6) return out;
+      const lines = src.replace(/\r/g, '').split('\n');
+      const hi = (Number(m6.line) || 0) - 1;
+      if(hi < 0 || hi >= lines.length || !/^\s*\|/.test(lines[hi])) return out;
+      const head = _tableRowCells(lines[hi]);
+      const gi = _secGateColIndex(head);
+      if(gi < 0) return out;
+      const si = _secStatusColIndex(head);
+      const ti = _secTierColIndex(head);
+      if(ti >= 0){
+        let ts = 0, tot = 0;
+        for(let i = hi + 2; i < lines.length && /^\s*\|/.test(lines[i]); i++){
+          if(/^\s*\|?[\s:|-]+$/.test(lines[i]) || /합계|총계|소계/.test(lines[i])) continue;
+          const cs0 = _tableRowCells(lines[i]); tot++;
+          if(cs0.length > ti && /S\d{2}/.test(String(cs0[ti] || ''))) ts++;
+        }
+        /* r18·r20 처럼 '적용 티어' 열이 S모듈 코드로 채워진 구버전 열 혼동 표는 건드리지 않는다 */
+        if(tot && ts * 2 >= tot) return out;
+      }
+      const amap = _secGateAgendaMap(agenda);
+      let changed = 0, idx = 0; const cells = [], rowsCh = [];
+      for(let i = hi + 2; i < lines.length && /^\s*\|/.test(lines[i]); i++){
+        if(/^\s*\|?[\s:|-]+$/.test(lines[i])) continue;
+        if(/합계|총계|소계/.test(lines[i])) continue;
+        const cs = _tableRowCells(lines[i]);
+        if(cs.length <= gi){ idx++; continue; }
+        const gate = String(cs[gi] || '').trim();
+        const item = String(cs[0] || '').trim();
+        const status = si >= 0 ? String(cs[si] || '') : '';
+        const codes = _secGateRowCodes(status, item, idx, amap);
+        idx++;
+        if(/S\d{2}/.test(gate) || !_secGatePassLike(gate) || !codes.length) continue;
+        const rp = codes.join(', ');
+        cs[gi] = rp;
+        lines[i] = '| ' + cs.join(' | ') + ' |';
+        changed++; cells.push(rp); rowsCh.push(item.slice(0, 24));
+      }
+      if(changed){ out.text = lines.join('\n'); out.changed = changed; out.cells = cells; out.rows = rowsCh; }
+      return out;
+    }catch(e){ return out; }
+  }
+
+  /* ══ v3.8.6 — 1) 29기능 배분표 행 순서 정규 정렬 감사 + 결정론 교정 ══
+     r28: 14·15·16번 행이 1~13번 앞에 오는 등 행 순서가 뒤섞였다. 안건 확정 매트릭스(①~⑬ → 신규 1~16) 순서로 정렬한다. */
+  let _matOrderCache = {ag: null, order: null};
+  function _matRowKey(label){
+    return _kwNorm(String(label || '').replace(/\(예정\)/g, '').replace(/\s+/g, ''));
+  }
+  function _matAgendaOrder(agenda){
+    const a = String(agenda || '');
+    if(_matOrderCache.ag === a && _matOrderCache.order) return _matOrderCache.order;
+    let labels = [];
+    try{ labels = _agendaMatrixRowLabels(a, '1') || []; }catch(e){ labels = []; }
+    const order = labels.map(x => ({label: x, key: _matRowKey(x)}));
+    _matOrderCache = {ag: a, order: order};
+    return order;
+  }
+  function _matRowOrderIndex(label, order){
+    const k = _matRowKey(label);
+    if(!k) return -1;
+    for(let i = 0; i < order.length; i++){ if(order[i].key === k) return i; }
+    for(let i = 0; i < order.length; i++){
+      const ok = order[i].key;
+      if(ok.length >= 4 && k.length >= 4 && (ok.indexOf(k.slice(0, 8)) === 0 || k.indexOf(ok.slice(0, 8)) === 0)) return i;
+    }
+    return -1;
+  }
+  function _matFindTableRange(lines, agenda){
+    let hi = -1;
+    for(let i = 0; i < lines.length; i++){
+      if(/^#{1,4}\s*(?:1\s*[).．.]\s*)?29\s*기능\s*배분표\s*$/.test(lines[i].trim())){ hi = i; break; }
+    }
+    if(hi < 0){
+      const rqs = (typeof parseRequiredTables === 'function') ? parseRequiredTables(agenda) : [];
+      const rq = (rqs || []).find(r => String(r.num) === '1');
+      if(rq){
+        const t = _reqNorm(rq.title);
+        for(let i = 0; i < lines.length; i++){
+          const hm = lines[i].trim().match(/^#{1,4}\s+(.+)$/);
+          if(hm && _reqNorm(hm[1].replace(/^\d{1,2}\s*[).．.]\s*/, '')) === t){ hi = i; break; }
+        }
+      }
+    }
+    if(hi < 0) return null;
+    let ts = hi + 1;
+    while(ts < lines.length && !/^\s*\|/.test(lines[ts])) ts++;
+    if(ts >= lines.length || ts + 3 >= lines.length) return null;
+    if(!/^\s*\|?[\s:|-]+$/.test(lines[ts + 1])) return null;
+    let te = ts; while(te < lines.length && /^\s*\|/.test(lines[te])) te++;
+    if(te - ts < 4) return null;
+    return {head: hi, ts: ts, sep: ts + 1, te: te, dataStart: ts + 2};
+  }
+  function featureMatrixOrderIssues(tableText, agenda){
+    const out = [];
+    try{
+      const order = _matAgendaOrder(agenda);
+      if(order.length < 10) return out;
+      const lines = String(tableText || '').replace(/\r/g, '').split('\n').filter(l => /^\s*\|/.test(l));
+      if(lines.length < 5) return out;
+      const data = lines.slice(2).filter(l => !/합계|총계|소계/.test(l));
+      const idxs = data.map(l => _matRowOrderIndex(_tableRowCells(l)[0], order));
+      if(idxs.filter(x => x >= 0).length < 5) return out;
+      let bad = 0, firstBad = '', last = -1;
+      for(let i = 0; i < idxs.length; i++){
+        if(idxs[i] < 0) continue;
+        if(idxs[i] < last){ bad++; if(!firstBad) firstBad = String(_tableRowCells(data[i])[0] || '').trim().slice(0, 40); }
+        else last = idxs[i];
+      }
+      if(bad) out.push("1) 29기능 배분표 행 순서 뒤바뀜 " + bad + "행(예: '" + firstBad + "' — 안건 확정 매트릭스 순서 ①~⑬ → 신규 1~16 과 다름)");
+    }catch(e){}
+    return out;
+  }
+  function featureMatrixOrderTextIssues(text, agenda){
+    try{
+      const lines = String(text || '').replace(/\r/g, '').split('\n');
+      const rg = _matFindTableRange(lines, agenda);
+      if(!rg) return [];
+      return featureMatrixOrderIssues(lines.slice(rg.ts, rg.te).join('\n'), agenda);
+    }catch(e){ return []; }
+  }
+  function sortFeatureMatrixRows(text, agenda){
+    const src = String(text || '');
+    const out = {text: src, changed: 0, moved: 0};
+    try{
+      const order = _matAgendaOrder(agenda);
+      if(order.length < 10) return out;
+      const lines = src.replace(/\r/g, '').split('\n');
+      const rg = _matFindTableRange(lines, agenda);
+      if(!rg) return out;
+      const dataLines = lines.slice(rg.dataStart, rg.te);
+      const totalLines = [], bodyRows = [];
+      for(const dl of dataLines){ if(/합계|총계|소계/.test(dl)) totalLines.push(dl); else bodyRows.push(dl); }
+      const withIdx = bodyRows.map((l, i) => ({l: l, i: i, k: _matRowOrderIndex(_tableRowCells(l)[0], order)}));
+      if(withIdx.filter(x => x.k >= 0).length < 5) return out;
+      const sorted = withIdx.slice().sort((a, b) => {
+        const ka = a.k < 0 ? 9999 : a.k, kb = b.k < 0 ? 9999 : b.k;
+        return ka - kb || a.i - b.i;
+      });
+      let moved = 0;
+      for(let i = 0; i < sorted.length; i++){ if(sorted[i].i !== i) moved++; }
+      if(!moved) return out;
+      const next = lines.slice(0, rg.dataStart).concat(sorted.map(x => x.l), totalLines, lines.slice(rg.te));
+      out.text = next.join('\n'); out.changed = 1; out.moved = moved;
+      return out;
+    }catch(e){ return out; }
+  }
+
+  /* ══ v3.8.6 — 가격표 '기능 N개 + …' 중복 가산 표기 감사·교정 ══
+     r28: '프로 (월)' 셀 '기능 16개 + 자연어 입력 + 회고·주간 리포트' — N개에 이미 포함된 기능을 '+' 로 더 붙여 이중 가산으로 읽힌다.
+     → 확정 기능 수 canon '기능 16개 (LIVE 13종 + 신규 3종 예정) — 포함: 자연어 입력·회고·주간 리포트' 로 바꾼다.
+     구독 월/연 행은 같은 이름의 일회성 플랜이 아니라 '(구독)' 플랜 확정값으로 매핑한다. */
+  function _priceRowPlanKey(planCell, nums){
+    const raw = String(planCell || '').replace(/\*\*/g, '').trim();
+    const flat = raw.replace(/\s+/g, '');
+    const plans = (nums && nums.plans) || {};
+    const keys = Object.keys(plans).sort((a, b) => b.length - a.length);
+    const kflat = keys.map(k => ({k: k, f: k.replace(/\s+/g, '')}));
+    const isSub = /\(\s*(?:월|연)\s*\)/.test(raw);
+    if(isSub){
+      const base = flat.replace(/\(\s*(?:월|연)\s*\)/g, '');
+      for(const x of kflat){ if(x.f === base + '(구독)') return x.k; }
+      for(const x of kflat){ if(x.f === base) return x.k; }
+    }
+    for(const x of kflat){ if(x.f === flat) return x.k; }
+    for(const x of kflat){ if(flat.indexOf(x.f) >= 0) return x.k; }
+    return '';
+  }
+  function fixPriceAdditiveNotation(text, agenda){
+    const src = String(text || '');
+    const out = {text: src, changed: 0, rows: []};
+    try{
+      const nums = (typeof _agendaFeatureNums === 'function') ? _agendaFeatureNums(agenda) : {plans: {}};
+      if(!nums || !nums.plans || !Object.keys(nums.plans).length) return out;
+      const lines = src.replace(/\r/g, '').split('\n');
+      let hi = -1;
+      for(let i = 0; i < lines.length; i++){ if(/^##\s*가격표\s*$/.test(lines[i].trim())){ hi = i; break; } }
+      if(hi < 0) return out;
+      let end = lines.length;
+      for(let j = hi + 1; j < lines.length; j++){ if(/^##\s+/.test(lines[j])){ end = j; break; } }
+      let changed = 0; const rowsCh = [];
+      for(let i = hi + 1; i < end; i++){
+        const ln = lines[i];
+        if(!/^\s*\|/.test(ln) || /^\s*\|?[\s:|-]+$/.test(ln)) continue;
+        const cs = _tableRowCells(ln);
+        if(cs.length < 2) continue;
+        const plan = String(cs[0] || '').replace(/\*\*/g, '').trim();
+        if(/포함\s*내용/.test(cs.join(' ')) && /가격|플랜/.test(plan)) continue;
+        let ci = -1, mm = null;
+        for(let k = 1; k < cs.length; k++){
+          const m = String(cs[k] || '').trim().match(/기능\s*(\d{1,2})\s*개\s*\+\s*(.+)$/);
+          if(m){ ci = k; mm = m; break; }
+        }
+        if(ci < 0 || !mm) continue;
+        const items = mm[2].split(/\s*\+\s*/).map(x => x.trim()).filter(Boolean).join('·');
+        const pk = _priceRowPlanKey(plan, nums);
+        const canon = (pk && typeof _pricePlanCanon === 'function') ? _pricePlanCanon(pk, agenda) : '';
+        cs[ci] = (canon ? canon : ('기능 ' + mm[1] + '개')) + ' — 포함: ' + items;
+        lines[i] = '| ' + cs.join(' | ') + ' |';
+        changed++; rowsCh.push(plan);
+      }
+      if(changed){ out.text = lines.join('\n'); out.changed = changed; out.rows = rowsCh; }
+      return out;
+    }catch(e){ return out; }
+  }
   /* ══ v3.8.4 — 얼굴 기계 점검: 마크업에 없는 id 참조의 '널 가드' 판별 ══
      r26 완성품: getElementById('calcBtn'·'num1'·'calcOut') 이 마크업에 없는데 모델 템플릿 잔여 참조가 남았다.
      다만 `if(cb)`·`(n&&n.value)`·`if(out)` 로 가드되어 실제 null 오류는 없다 → 가드된 참조는 결함으로 세지 않고,
@@ -6531,8 +6864,14 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     const out = [];
     const pct = t.match(/\d+\s*%\s*(단축|절감|감소|상승|증가|향상|개선|절약)/g) || [];
     for(const m of pct) out.push(m.replace(/\s+/g, ''));
-    const free = t.match(/무료\s*(체험|상담|진단|컨설팅|제공|지원)/g) || [];
-    for(const m of free) if(out.indexOf(m) < 0) out.push(m.replace(/\s+/g, ' '));
+    /* v3.8.6 — 수량 한도가 붙은 '월 60분 무료 제공' 같은 확정 사실 표기는 오탐으로 잡지 않는다(r28 looseClaims 잔여 1건) */
+    const fre = /무료\s*(체험|상담|진단|컨설팅|제공|지원)/g; let fm;
+    while((fm = fre.exec(t))){
+      const pre = fm.index > 0 ? t.slice(Math.max(0, fm.index - 16), fm.index) : '';
+      if(/\d+\s*(?:분|시간|회|건|개|명|일|주|개월)\s*(?:까지\s*)?$/.test(pre)) continue;
+      const s = fm[0].replace(/\s+/g, ' ');
+      if(out.indexOf(s) < 0) out.push(s);
+    }
     return out.slice(0, 4);
   }
 
@@ -8782,6 +9121,30 @@ function sanitizeSourceSection(body, agenda){
           saveMtgNow(mtg);
         }
       }catch(e){}
+      /* ══ v3.8.6 — 내용 매핑·정렬 가드①: 6) 보안표 '필수 게이트' 열에 S모듈(S01~S12) 강제 ══ */
+      let secGateFix = {changed: 0, cells: [], rows: []};
+      try{
+        const sgf = fixSecurityGateColumn(body, agenda);
+        if(sgf && sgf.changed){
+          body = sgf.text; secGateFix = {changed: sgf.changed, cells: sgf.cells || [], rows: sgf.rows || []};
+          const sgRow = sayRow('artifact', '4단계 · 보안표 필수 게이트 매핑', 'lead', '시스템');
+          setSay(sgRow, "6) 보안표 '필수 게이트' 열 PASS 수 " + sgf.changed + '칸 → S모듈(' + (sgf.cells || []).slice(0, 3).join(' · ') + ') 매핑', '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 보안표 필수 게이트 매핑', text:"· 6) 보안표 '필수 게이트' 열 PASS 수 " + sgf.changed + '칸 → 현재 상태의 S모듈(' + (sgf.cells || []).slice(0, 4).join(' · ') + ') 로 교체', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      /* ══ v3.8.6 — 내용 매핑·정렬 가드②: 1) 29기능 배분표 행 순서 정규 정렬(①~⑬ → 신규 1~16) ══ */
+      let matrixOrderFix = {changed: 0, moved: 0};
+      try{
+        const mof = sortFeatureMatrixRows(body, agenda);
+        if(mof && mof.changed){
+          body = mof.text; matrixOrderFix = {changed: mof.changed, moved: mof.moved || 0};
+          const moRow = sayRow('artifact', '4단계 · 29기능표 행 순서 정렬', 'lead', '시스템');
+          setSay(moRow, '1) 29기능 배분표 행 순서 뒤섞임 ' + mof.moved + '행 → 안건 확정 매트릭스 순서(①~⑬ → 신규 1~16)로 정렬', '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 29기능표 행 순서 정렬', text:'· 1) 29기능 배분표 ' + mof.moved + '행 이동 → ①~⑬ LIVE 13 → 신규 1~16 순서로 정규 정렬', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
       /* ══ v3.8.3 — 가격표 기능 수 표기 모순 경고(플랜별 확정값 기준) + v3.8.4 결정론 보정 ══ */
       let priceCountWarn = [];
       try{ priceCountWarn = priceFeatureCountIssues(body, agenda) || []; }catch(e){}
@@ -8802,6 +9165,19 @@ function sanitizeSourceSection(body, agenda){
         }catch(e){}
         try{ priceCountWarn = priceFeatureCountIssues(body, agenda) || []; }catch(e){}
       }
+      /* ══ v3.8.6 — 가격표 '기능 N개 + …' 중복 가산 표기 결정론 교정 ══ */
+      let priceAddFix = {changed: 0, rows: []};
+      try{
+        const paf = fixPriceAdditiveNotation(body, agenda);
+        if(paf && paf.changed){
+          body = paf.text; priceAddFix = {changed: paf.changed, rows: paf.rows || []};
+          const paRow = sayRow('artifact', '4단계 · 가격표 중복 가산 교정', 'lead', '시스템');
+          setSay(paRow, "가격표 기능 수 중복 가산 표기 " + paf.changed + '행(' + (paf.rows || []).join(' · ') + ") → '포함' 문구로 교정", '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 가격표 중복 가산 교정', text:"· 가격표 기능 수 중복 가산 표기 " + paf.changed + '행(' + (paf.rows || []).join(' · ') + ") → '기능 N개 (…) — 포함: …' 로 교정", engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      try{ priceCountWarn = priceFeatureCountIssues(body, agenda) || []; }catch(e){}
       let finalVerify = {ok:false, parsed:false, verdict:'', critical:[], issues:[], missingTables:[], ms:0, repaired:false, calls:0, repairRounds:0, repairMs:0, retried:0};
       if(tableReorderPre){ finalVerify.tableReordered = (finalVerify.tableReordered || 0) + tableReorderPre.moved; finalVerify.tableOrderFixed = tableReorderPre.before.join('→') + ' ⇒ ' + tableReorderPre.after.join('→'); }
       const parseFinalVerify = (raw) => {
@@ -8869,12 +9245,19 @@ function sanitizeSourceSection(body, agenda){
           /* v3.8.5 — 표 제목 번호 접두·참고 출처 섹션 형식 가드도 최종 보완 히트로 올린다 */
           const headingHits = () => { try{ return tableHeadingFormatIssues(body, agenda).map(s => '형식 오류: ' + s + ' — 표 제목을 안건 번호·제목 그대로 맞춰라'); }catch(e){ return []; } };
           const refsHits = () => { try{ return (agendaRequiresReferences(agenda) && !hasReferencesSection(body)) ? ['빠진 항목: ## 참고 출처 — 문서 끝(## 바로 실행 앞)에 안건 지정 문구로 섹션을 만든다'] : []; }catch(e){ return []; } };
+          /* v3.8.6 — 보안 게이트 열·29기능표 행 순서·가격표 중복 가산도 최종 보완 히트로 올린다 */
+          const secGateHits = () => { try{ return securityGateColIssues(body, agenda).map(s => '형식 오류: ' + s + ' — 필수 게이트 열에 S모듈(S01~S12)을 적어라'); }catch(e){ return []; } };
+          const matrixOrderHits = () => { try{ return featureMatrixOrderTextIssues(body, agenda).map(s => '형식 오류: ' + s + ' — 행을 ①~⑬ → 신규 1~16 순서로 정렬하라'); }catch(e){ return []; } };
+          const priceAddHits = () => { try{ return (priceFeatureCountIssues(body, agenda) || []).filter(s => /중복 가산/.test(s)).map(s => '가격표 오류: ' + s); }catch(e){ return []; } };
           const buildVHits = (fvNow) => missingTableHits(body, agenda, fvNow)
             .concat(tableIssueHits(body, agenda))
             .concat(phraseHits())
             .concat(sectionHits())
             .concat(headingHits())
             .concat(refsHits())
+            .concat(secGateHits())
+            .concat(matrixOrderHits())
+            .concat(priceAddHits())
             .concat((fvNow.critical || []).map((c, i) => 'V' + (i + 1) + '. [클로드 최종검증·치명] ' + c.problem + (c.fix ? ' → ' + c.fix : '')))
             .concat((fvNow.specIssues || []).map(s => '표 항목 오류: ' + s)).join('\n');
           let vhits = buildVHits(finalVerify);
@@ -9159,6 +9542,33 @@ function sanitizeSourceSection(body, agenda){
         }catch(e){}
         try{ priceCountWarn = priceFeatureCountIssues(body, agenda) || []; }catch(e){}
       }
+
+      /* ══ v3.8.6 — 최종 검증 뒤 내용 매핑·정렬·가산 가드 2차 ══ */
+      try{
+        const sgf2 = fixSecurityGateColumn(body, agenda);
+        if(sgf2 && sgf2.changed){
+          body = sgf2.text; secGateFix.changed += sgf2.changed; secGateFix.cells = (secGateFix.cells || []).concat(sgf2.cells || []);
+          mtg.lines.push({role:'artifact', round:'4단계 · 보안표 필수 게이트 매핑(2차)', text:"· 최종 검증 뒤 6) 보안표 '필수 게이트' 열 PASS 수 " + sgf2.changed + '칸 재발 → S모듈로 재매핑', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      try{
+        const mof2 = sortFeatureMatrixRows(body, agenda);
+        if(mof2 && mof2.changed){
+          body = mof2.text; matrixOrderFix.changed += mof2.changed; matrixOrderFix.moved += (mof2.moved || 0);
+          mtg.lines.push({role:'artifact', round:'4단계 · 29기능표 행 순서 정렬(2차)', text:'· 최종 검증 뒤 1) 29기능 배분표 ' + mof2.moved + '행 재뒤섞임 → 정규 정렬 재적용', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      try{
+        const paf2 = fixPriceAdditiveNotation(body, agenda);
+        if(paf2 && paf2.changed){
+          body = paf2.text; priceAddFix.changed += paf2.changed; priceAddFix.rows = (priceAddFix.rows || []).concat(paf2.rows || []);
+          mtg.lines.push({role:'artifact', round:'4단계 · 가격표 중복 가산 교정(2차)', text:"· 최종 검증 뒤 가격표 중복 가산 표기 " + paf2.changed + '행 재발 → 포함 문구로 재교정', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      try{ priceCountWarn = priceFeatureCountIssues(body, agenda) || []; }catch(e){}
 
       /* ══ v3.8.5 — 최종 검증 뒤 형식 가드 2차: 표 제목 번호 · 참고 출처 · 가격표 표 · 출시 일정 재발 복구 ══ */
       try{
@@ -9512,7 +9922,7 @@ function sanitizeSourceSection(body, agenda){
                      jobRecovered: _jobPollStats.recovered, jobRecoveredChars: _jobPollStats.chars, jobPollCount: _jobPollStats.polls, jobPollErrors: _jobPollStats.errors,
                      jobAsync: _jobPollStats.asyncJobs || 0, jobAsyncChars: _jobPollStats.asyncChars || 0, jobAsyncDefault: JOB_ASYNC_DEFAULT, jobFinalGets: _jobPollStats.finalGets || 0, docSeamTrimmed: (fRes && fRes.seamTrimmed) || 0, docSeamDropped: (fRes && fRes.seamDropped) || 0, finalSkippedFull: finalSkipFull ? 1 : 0, itemRepairCalls: itemRepairCalls, itemRepairApplied: itemRepairApplied,
                      tableReaudits: finalVerify.tableReaudits || 0, tableResupplement: finalVerify.tableResupplement || 0, tableResupplementOk: !!finalVerify.tableResupplementOk,
-                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null, patchMarkerLines: docHygiene.patchLines, subHeadingFixed: docHygiene.subFixed, unclosedPatches: finalVerify.unclosedPatches || 0, unclosedRetried: finalVerify.unclosedRetried || 0, unclosedRetryApplied: finalVerify.unclosedRetryApplied || 0, finalPatchUnclosedPatches: (finalPatch ? (finalPatch.unclosedPatches || 0) : 0), finalPatchUnclosedRetried: (finalPatch ? (finalPatch.retried || 0) : 0), finalPatchUnclosedRetryApplied: (finalPatch ? (finalPatch.retryApplied || 0) : 0), qResUnclosedPatches: qResUnclosed, qResUnclosedRetried: qResRetried, qResUnclosedRetryApplied: qResRetryApplied, finalVerifyFpDropped: finalVerify.fpDropped || 0, finalVerifyFpItems: finalVerify.fpItems || [], launchPrincipleFix: launchPrincipleFix, tierColFix: tierColFix.changed, tierColFixCells: tierColFix.cells || [], priceCountWarn: priceCountWarn, recTableFix: recTableFix.changed, recTableRows: recTableFix.rows || 0, recTableFixReason: recTableFix.reason || '', priceCountFix: priceCountFix.changed, priceCountFixRows: priceCountFix.rows || [], faceGuardedRefs: (face.guardedRefs ? face.guardedRefs.length : 0), tableHeadingFix: tableHeadingFix.changed, tableHeadingFixItems: (tableHeadingFix.fixes || []).slice(0, 4), refsFix: refsFix.changed, refsFixSources: refsFix.sources || 0, priceTableFix: priceTableFix.changed, priceTableFixRows: priceTableFix.rows || 0, scheduleFix: scheduleFix.changed, scheduleFixDate: scheduleFix.date || '', buildLocalFallback: buildLocal ? 1 : 0, jobGetTimeouts: _jobPollStats.getTimeouts || 0, jobPollStalled: _jobPollStats.stalled || 0, jobPollMaxGapMs: _jobPollStats.maxGapMs || 0, jobPollMaxElapsedMs: _jobPollStats.maxElapsedMs || 0, jobResumeWakes: _jobPollStats.wakeSkips || 0, runTickMaxGapMs: _runTickStat.maxGapMs || 0, runTickStalls: _runTickStat.stalls || 0};
+                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null, patchMarkerLines: docHygiene.patchLines, subHeadingFixed: docHygiene.subFixed, unclosedPatches: finalVerify.unclosedPatches || 0, unclosedRetried: finalVerify.unclosedRetried || 0, unclosedRetryApplied: finalVerify.unclosedRetryApplied || 0, finalPatchUnclosedPatches: (finalPatch ? (finalPatch.unclosedPatches || 0) : 0), finalPatchUnclosedRetried: (finalPatch ? (finalPatch.retried || 0) : 0), finalPatchUnclosedRetryApplied: (finalPatch ? (finalPatch.retryApplied || 0) : 0), qResUnclosedPatches: qResUnclosed, qResUnclosedRetried: qResRetried, qResUnclosedRetryApplied: qResRetryApplied, finalVerifyFpDropped: finalVerify.fpDropped || 0, finalVerifyFpItems: finalVerify.fpItems || [], launchPrincipleFix: launchPrincipleFix, tierColFix: tierColFix.changed, tierColFixCells: tierColFix.cells || [], priceCountWarn: priceCountWarn, recTableFix: recTableFix.changed, recTableRows: recTableFix.rows || 0, recTableFixReason: recTableFix.reason || '', priceCountFix: priceCountFix.changed, priceCountFixRows: priceCountFix.rows || [], faceGuardedRefs: (face.guardedRefs ? face.guardedRefs.length : 0), tableHeadingFix: tableHeadingFix.changed, tableHeadingFixItems: (tableHeadingFix.fixes || []).slice(0, 4), refsFix: refsFix.changed, refsFixSources: refsFix.sources || 0, priceTableFix: priceTableFix.changed, priceTableFixRows: priceTableFix.rows || 0, scheduleFix: scheduleFix.changed, scheduleFixDate: scheduleFix.date || '', secGateFix: secGateFix.changed, secGateFixCells: (secGateFix.cells || []).slice(0, 6), matrixOrderFix: matrixOrderFix.changed, matrixOrderFixMoved: matrixOrderFix.moved || 0, priceAddFix: priceAddFix.changed, priceAddFixRows: (priceAddFix.rows || []).slice(0, 4), buildLocalFallback: buildLocal ? 1 : 0, jobGetTimeouts: _jobPollStats.getTimeouts || 0, jobPollStalled: _jobPollStats.stalled || 0, jobPollMaxGapMs: _jobPollStats.maxGapMs || 0, jobPollMaxElapsedMs: _jobPollStats.maxElapsedMs || 0, jobResumeWakes: _jobPollStats.wakeSkips || 0, runTickMaxGapMs: _runTickStat.maxGapMs || 0, runTickStalls: _runTickStat.stalls || 0};
       if(_jobPollStats.recovered) mtg.lines.push({role:'artifact', round:'Job 회수', text:'· 끊긴 호출 ' + _jobPollStats.recovered + '건을 서버 완료 결과로 회수(' + _jobPollStats.chars + '자 · LLM 재호출 0회 · 폴링 ' + _jobPollStats.polls + '회)', engine:'시스템'});
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
