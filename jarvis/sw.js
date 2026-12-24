@@ -6,8 +6,8 @@
    · 같은 출처의 아이콘·매니페스트: 캐시 먼저(있으면 바로), 없으면 받아서 저장
    · Worker API(다른 출처)와 그 밖의 요청: 손대지 않고 브라우저에 그대로 맡긴다
 */
-const CACHE = 'jarvis-20261224g';
-const SW_VERSION = '3.8.10';   /* 자비스 v3.8.10 셸 */
+const CACHE = 'jarvis-20261224h';
+const SW_VERSION = '3.8.11';   /* 자비스 v3.8.11 셸 */
 const SHELL = ['./', './index.html', './manifest.json', './manifest-xmas.json', './icon-192.png', './icon-512.png', './icon-180.png',
   './icon-xmas-192.png', './icon-xmas-512.png', './icon-xmas-maskable-512.png', './apple-touch-icon-xmas.png'];
 
