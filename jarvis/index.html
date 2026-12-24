@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.11 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.12 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,7 +883,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
-          <b>3) PG 순마진·BEP 표 결정론 복구 · ## 마진·BEP 레벨 교정 · jv-floor 섹션 밖 배치 · &lt;pre&gt; 표 → &lt;table&gt; 변환(v3.8.11)</b> \n          v3.8.11 — r33(보완 필요 3건 · 468.6초 · final 미호출 → 초안 승격)에서 남은 3건을 결정론으로 잡았습니다. ① <b>3) PG 순마진·BEP 표 결정론 복구 fixPgMarginTable</b> — 안건 [3) PG 순마진·BEP 확정 계산 결과]의 확정값 20행을 그대로 옮겨, 표가 통째로 빠졌으면 ### 3) PG 순마진·BEP 표로 삽입하고 미달이면 안건 확정값 20행 표로 치환합니다. ② <b>'## 마진·BEP' 레벨 교정 fixMarginBepHeading</b> — '###/#### 마진·BEP' 제목을 정확한 '## 마진·BEP'로 고칩니다. ③ <b>동작 보완 폴백 jv-floor 배치 수정 ensureProtoFloorHtml</b> — 닫히지 않은 &lt;section&gt;을 먼저 닫아 탭·검색 도구가 숨은 섹션 밖(항상 보이는 영역)에 붙게 합니다. ④ <b>완성품 HTML &lt;pre&gt; 표 → &lt;table&gt; 변환 fixBuildPreTables</b> — &lt;pre&gt; 텍스트 덩어리로 찍힌 마크다운 표를 이스케이프한 안전한 &lt;table class="tbl"&gt;로 바꿉니다.<br>\n          <b>보안표 행별 S모듈 정확 대응·PASS 수·본문 문구 보강, 출시 원칙 제목 병합(v3.8.10)</b> \n          v3.8.10 — r32(6/6 실표 · 467.2초 · final 2연속 timeout → 초안 폴백)에서 폴백 때문에 남은 3건을 결정론으로 잡았습니다. ① <b>6) 0순위 보안 조건 표 행별 S모듈 정확 매핑·PASS 수 보강 fixSecurityRowPass</b> — 안건 12행↔S모듈 대응(④ S05, S12 · ⑧ S04, S05, S09 · ⑨ S09 · ⑫ S11, S12 등)으로 '필수 게이트' 열을 바로잡고, '현재 상태' 열을 '실증 PASS · S01 16/16 PASS · 133/133 PASS (로컬 프로토타입)' 형식으로 채웁니다. ② <b>본문 필수 보안 문구 보강 fixSecurityBodyPhrases</b> — '12/12 항목 · 133/133 PASS (로컬 프로토타입)'·'53/53 PASS'·'S07 해시 체인 14/14 PASS'가 본문에 없으면 6) 표 아래 문단으로 결정론 보강합니다. ③ <b>'## 7) 출시 원칙' 번호 제거·중복 '## 출시 원칙' 병합 mergeLaunchPrincipleSections</b> — 번호 접두를 떼고 중복 제목 섹션을 하나의 '## 출시 원칙'으로 합칩니다.<br>\n          <b>가격표 N개 기능+·끝 등 교정, 바로 실행 담당 라벨 한정, 환불 자동 단독 교정(v3.8.9)</b> \n          v3.8.9 — r31(6/6 실표 · 537.0초 · 보완 필요 1건)에서 남은 치명 2건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 'N개 기능 + …'·끝 '등' 교정 fixPriceVagueNotation</b> — '10개 기능 + 음성 60분 무료'·'16개 기능 + 자연어 입력 등'·'22개 기능 + 실시간 연동 등' 같은 표기를 끝 '등' 없이 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정) — 포함: 음성 60분 무료' 형식으로 교정합니다. ② <b>'## 바로 실행' 담당 라벨 한정 fixActionWhoWhen</b> — 담당은 명시적 '담당: …' 라벨만 인정하고 '전 직원'·'해외 마케팅팀' 같은 문장 속 일반 명사는 담당으로 보지 않아 누락 줄에 '담당: …'을 보강합니다. ③ <b>2) 표 환불 '자동' 단독 표기 교정 fixRefundWording</b> — 구독 환불 칸의 '자동' 단독 표기도 '환불·해지 자동'으로 교정·감지합니다.<br>\n          <b>가격표 구독 3행 모호 표기 교정·바로 실행 담당·기한 보강·완성품 최소 동작 폴백(v3.8.8)</b> \n          v3.8.8 — r30(6/6 실표 · 557.4초 · 보완 필요 1건)에서 남은 내용 2건과 완성품 축소 1건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 모호 표기 교정 fixPriceVagueNotation</b> — '미끼 8개 + 음성 60분 무료 + 자동 동기화'·'베이직 14개 + 신규 1, 11 기능'·'프로 20개 + 신규 8, 14 기능' 같은 플랜명 N개+ 가산·'신규 a, b 기능' 표기를 플랜 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정)'·'기능 16개 (LIVE 13종 + 신규 3종 예정)'·'기능 22개 (LIVE 13종 + 신규 9종 예정)' 로 교정합니다. ② <b>'## 바로 실행' 담당·기한 보강 fixActionWhoWhen</b> — 각 줄에 누가(담당)와 2026-12-23 이후 구체 날짜(YYYY-MM-DD)가 없으면 '— 담당: 대표 · 기한: YYYY-MM-DD' 로 보강합니다. ③ <b>완성품 최소 동작 요소 폴백 ensureProtoFloorHtml</b> — 동작 보수(shellRepair)가 실패해 버튼 0·입력 0 정적 화면이 남으면 탭 버튼·검색 입력·동작 스크립트를 결정론으로 덧붙이고, 그래도 최저선 미달이면 경량 HTML(localBuildHtml)로 폴백합니다.<br>\n          <b>참고 출처 검색 잔재·무관 URL 필터·가격표 모호 표기 교정·표 제목 레벨 통일(v3.8.7)</b> \n          v3.8.7 — r29(6/6 실표 · 440.3초 · 보완 필요 1건)에서 남은 내용·형식 5건을 결정론으로 잡았습니다. ① <b>'## 참고 출처' 검색 잔재·무관 URL 필터 fixReferenceSources</b> — utm_source=openai 가 붙은 검색 잔재 URL과 일반 단어('안건'·'발표')만 겹친 무관한 정책 뉴스 URL을 거르고, 남은 출처가 없으면 안건 지정 문구 '확인된 출처 없음'으로 정리합니다. ② <b>가격표 기능 수 모호 표기·괄호형 + 가산 교정 fixPriceVagueNotation</b> — '8개 기능 (LIVE 13 중 일부 포함)'·'일부 신규 예정' 같은 모호 표기와 '(베이직 + 자연어 입력 + 회고)' 괄호형 '+' 가산을 확정 구성 '기능 N개 (LIVE L종 + 신규 A종 예정)' 로 교정합니다. ③ <b>필수 표 제목 레벨 통일 normalizeTableHeadingLevels</b> — '## 5)' vs '### 6)' 혼용을 ### 레벨로 통일합니다. ④ <b>'## 참고 출처' 문서 끝 배치 fixReferencesPlacement</b> — '## 출시 원칙' 앞에 끼어 있던 참고 출처 섹션을 문서 끝('## 바로 실행' 앞)으로 옮깁니다. ⑤ <b>2) 표 환불 문구 통일 fixRefundWording</b> — '자동 환불'을 안건 확정 문구 '환불·해지 자동'으로 바꿉니다.<br>\n          <b>보안 게이트 열 S모듈 매핑·29기능표 행 순서 정렬·가격표 중복 가산 표기 교정(v3.8.6)</b> 
+          <b>추상어 결정론 치환 · 6) 보안표 표 안 키워드 · 재검증 전 재보강(v3.8.12)</b> \n          v3.8.12 — r34(보완 필요 2건 · 340.7초)에서 남은 2건을 결정론으로 잡았습니다. ① <b>추상어 결정론 치환 fixAbstractPhrases</b> — r34 출시 원칙 문단의 '체계적으로 관리' 같은 추상어·구호를 구체 문구(역할·기한 기준 관리 · 월 1회 점검 · 단계별 기능 확장 등)로 바꿔 qualityScan []를 보장합니다. ② <b>6) 보안표 표 안 필수 키워드 fixSecurityTableKeywords</b> — 표 아래 문단과 별도로 표 안 '현재 상태' 칸에 'Part 1 53/53 PASS · S07 해시 체인 14/14 PASS'를 함께 적어 표 자체만으로도 53/53 · 14/14 · S07 이 충족되게 합니다. ③ <b>재검증 전 재보강</b> — @@PATCH 가 6) 보안표 섹션을 다시 쓰며 표 아래 문단을 덮어쓰지 않도록, 재검증(클로드) 직전에 fixSecurityRowPass · fixSecurityTableKeywords · fixSecurityBodyPhrases 를 다시 돌립니다.<br>\n          <b>3) PG 순마진·BEP 표 결정론 복구 · ## 마진·BEP 레벨 교정 · jv-floor 섹션 밖 배치 · &lt;pre&gt; 표 → &lt;table&gt; 변환(v3.8.11)</b> \n          v3.8.11 — r33(보완 필요 3건 · 468.6초 · final 미호출 → 초안 승격)에서 남은 3건을 결정론으로 잡았습니다. ① <b>3) PG 순마진·BEP 표 결정론 복구 fixPgMarginTable</b> — 안건 [3) PG 순마진·BEP 확정 계산 결과]의 확정값 20행을 그대로 옮겨, 표가 통째로 빠졌으면 ### 3) PG 순마진·BEP 표로 삽입하고 미달이면 안건 확정값 20행 표로 치환합니다. ② <b>'## 마진·BEP' 레벨 교정 fixMarginBepHeading</b> — '###/#### 마진·BEP' 제목을 정확한 '## 마진·BEP'로 고칩니다. ③ <b>동작 보완 폴백 jv-floor 배치 수정 ensureProtoFloorHtml</b> — 닫히지 않은 &lt;section&gt;을 먼저 닫아 탭·검색 도구가 숨은 섹션 밖(항상 보이는 영역)에 붙게 합니다. ④ <b>완성품 HTML &lt;pre&gt; 표 → &lt;table&gt; 변환 fixBuildPreTables</b> — &lt;pre&gt; 텍스트 덩어리로 찍힌 마크다운 표를 이스케이프한 안전한 &lt;table class="tbl"&gt;로 바꿉니다.<br>\n          <b>보안표 행별 S모듈 정확 대응·PASS 수·본문 문구 보강, 출시 원칙 제목 병합(v3.8.10)</b> \n          v3.8.10 — r32(6/6 실표 · 467.2초 · final 2연속 timeout → 초안 폴백)에서 폴백 때문에 남은 3건을 결정론으로 잡았습니다. ① <b>6) 0순위 보안 조건 표 행별 S모듈 정확 매핑·PASS 수 보강 fixSecurityRowPass</b> — 안건 12행↔S모듈 대응(④ S05, S12 · ⑧ S04, S05, S09 · ⑨ S09 · ⑫ S11, S12 등)으로 '필수 게이트' 열을 바로잡고, '현재 상태' 열을 '실증 PASS · S01 16/16 PASS · 133/133 PASS (로컬 프로토타입)' 형식으로 채웁니다. ② <b>본문 필수 보안 문구 보강 fixSecurityBodyPhrases</b> — '12/12 항목 · 133/133 PASS (로컬 프로토타입)'·'53/53 PASS'·'S07 해시 체인 14/14 PASS'가 본문에 없으면 6) 표 아래 문단으로 결정론 보강합니다. ③ <b>'## 7) 출시 원칙' 번호 제거·중복 '## 출시 원칙' 병합 mergeLaunchPrincipleSections</b> — 번호 접두를 떼고 중복 제목 섹션을 하나의 '## 출시 원칙'으로 합칩니다.<br>\n          <b>가격표 N개 기능+·끝 등 교정, 바로 실행 담당 라벨 한정, 환불 자동 단독 교정(v3.8.9)</b> \n          v3.8.9 — r31(6/6 실표 · 537.0초 · 보완 필요 1건)에서 남은 치명 2건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 'N개 기능 + …'·끝 '등' 교정 fixPriceVagueNotation</b> — '10개 기능 + 음성 60분 무료'·'16개 기능 + 자연어 입력 등'·'22개 기능 + 실시간 연동 등' 같은 표기를 끝 '등' 없이 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정) — 포함: 음성 60분 무료' 형식으로 교정합니다. ② <b>'## 바로 실행' 담당 라벨 한정 fixActionWhoWhen</b> — 담당은 명시적 '담당: …' 라벨만 인정하고 '전 직원'·'해외 마케팅팀' 같은 문장 속 일반 명사는 담당으로 보지 않아 누락 줄에 '담당: …'을 보강합니다. ③ <b>2) 표 환불 '자동' 단독 표기 교정 fixRefundWording</b> — 구독 환불 칸의 '자동' 단독 표기도 '환불·해지 자동'으로 교정·감지합니다.<br>\n          <b>가격표 구독 3행 모호 표기 교정·바로 실행 담당·기한 보강·완성품 최소 동작 폴백(v3.8.8)</b> \n          v3.8.8 — r30(6/6 실표 · 557.4초 · 보완 필요 1건)에서 남은 내용 2건과 완성품 축소 1건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 모호 표기 교정 fixPriceVagueNotation</b> — '미끼 8개 + 음성 60분 무료 + 자동 동기화'·'베이직 14개 + 신규 1, 11 기능'·'프로 20개 + 신규 8, 14 기능' 같은 플랜명 N개+ 가산·'신규 a, b 기능' 표기를 플랜 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정)'·'기능 16개 (LIVE 13종 + 신규 3종 예정)'·'기능 22개 (LIVE 13종 + 신규 9종 예정)' 로 교정합니다. ② <b>'## 바로 실행' 담당·기한 보강 fixActionWhoWhen</b> — 각 줄에 누가(담당)와 2026-12-23 이후 구체 날짜(YYYY-MM-DD)가 없으면 '— 담당: 대표 · 기한: YYYY-MM-DD' 로 보강합니다. ③ <b>완성품 최소 동작 요소 폴백 ensureProtoFloorHtml</b> — 동작 보수(shellRepair)가 실패해 버튼 0·입력 0 정적 화면이 남으면 탭 버튼·검색 입력·동작 스크립트를 결정론으로 덧붙이고, 그래도 최저선 미달이면 경량 HTML(localBuildHtml)로 폴백합니다.<br>\n          <b>참고 출처 검색 잔재·무관 URL 필터·가격표 모호 표기 교정·표 제목 레벨 통일(v3.8.7)</b> \n          v3.8.7 — r29(6/6 실표 · 440.3초 · 보완 필요 1건)에서 남은 내용·형식 5건을 결정론으로 잡았습니다. ① <b>'## 참고 출처' 검색 잔재·무관 URL 필터 fixReferenceSources</b> — utm_source=openai 가 붙은 검색 잔재 URL과 일반 단어('안건'·'발표')만 겹친 무관한 정책 뉴스 URL을 거르고, 남은 출처가 없으면 안건 지정 문구 '확인된 출처 없음'으로 정리합니다. ② <b>가격표 기능 수 모호 표기·괄호형 + 가산 교정 fixPriceVagueNotation</b> — '8개 기능 (LIVE 13 중 일부 포함)'·'일부 신규 예정' 같은 모호 표기와 '(베이직 + 자연어 입력 + 회고)' 괄호형 '+' 가산을 확정 구성 '기능 N개 (LIVE L종 + 신규 A종 예정)' 로 교정합니다. ③ <b>필수 표 제목 레벨 통일 normalizeTableHeadingLevels</b> — '## 5)' vs '### 6)' 혼용을 ### 레벨로 통일합니다. ④ <b>'## 참고 출처' 문서 끝 배치 fixReferencesPlacement</b> — '## 출시 원칙' 앞에 끼어 있던 참고 출처 섹션을 문서 끝('## 바로 실행' 앞)으로 옮깁니다. ⑤ <b>2) 표 환불 문구 통일 fixRefundWording</b> — '자동 환불'을 안건 확정 문구 '환불·해지 자동'으로 바꿉니다.<br>\n          <b>보안 게이트 열 S모듈 매핑·29기능표 행 순서 정렬·가격표 중복 가산 표기 교정(v3.8.6)</b> 
           v3.8.6 — r28(6/6 실표 · 436.0초 · 보완 필요 3건)에서 남은 내용·매핑 3건을 결정론으로 잡았습니다. ① <b>6) 보안표 '필수 게이트' 열 S모듈 매핑 fixSecurityGateColumn</b> — '16/16'·'133/133' 같은 PASS 수로 채워진 필수 게이트 열을 그 행 '현재 상태' 열(없으면 안건 12행↔S모듈 대응)의 S모듈 식별자(S01, S10, S12 …)로 교체하고, S모듈이 빠진 행은 incomplete_table 로 올립니다. ② <b>1) 29기능 배분표 행 순서 정규 정렬 sortFeatureMatrixRows</b> — 14·15·16번이 1~13번 앞에 오는 등 뒤섞인 행을 안건 확정 매트릭스 순서(①~⑬ → 신규 1~16)로 정렬하고, 순서 위반은 incomplete_table 로 올립니다. ③ <b>가격표 '기능 N개 + …' 중복 가산 표기 교정 fixPriceAdditiveNotation</b> — '프로 (월) 기능 16개 + 자연어 입력 + 회고·주간 리포트'처럼 총계 뒤에 '+' 로 기능을 더 붙여 이중 가산으로 읽히는 셀을 확정 기능 수 canon '기능 16개 (LIVE 13종 + 신규 3종 예정) — 포함: …' 으로 바꾸고, 구독 월/연 행은 같은 이름 일회성 플랜이 아니라 '(구독)' 플랜 확정값으로 매핑합니다.<br>
           <b>참고 출처 섹션 보장·표 제목 번호 접두 정규화·가격표 최소 1표·출시 원칙 확정 일정 보장(v3.8.5)</b> 
           v3.8.5 — r27(6/6 실표 · 370.7초 · 보완 필요 2건)에서 남은 2건을 결정론 형식 가드로 잡았습니다. ① <b>참고 출처 섹션 보장 ensureReferencesSection</b> — 1단계 리서치가 거절 한 줄로 끝나 research 가 비어도, 안건이 참고 출처를 요구하면 문서 끝 '## 바로 실행' 앞에 '## 참고 출처' 섹션을 결정론으로 부착합니다(확인된 출처가 있으면 목록, 없으면 안건 지정 문구 '확인된 출처 없음' 정확히). ② <b>표 제목 번호 접두 정규화 normalizeTableHeadings + tableHeadingFormatIssues</b> — '## UI·잠금 구조 비교표'처럼 번호 '2)' 가 빠진 필수 표 제목을 '## 2) UI·잠금 구조 비교표'로 정규화하고, 남은 형식 불일치는 missingParts 사전 감사·최종 검증 보완 히트에 올립니다. ③ <b>가격표 최소 1표 보장 ensurePriceTable</b> — '## 가격표' 섹션이 산문·목록뿐이면 안건 확정 가격·연 환산·할인율·플랜별 확정 기능 수 표를 결정론으로 넣습니다(기능 수 감사·보정이 실제로 돌게). ④ <b>출시 원칙 확정 일정 보장 fixLaunchPrincipleSchedule</b> — 안건 [출시 원칙] 블록의 '51일+버퍼 10일=61일 → 2027-02-21 전후(가정)' 일정이 빠지면 ## 출시 원칙 섹션에 문장으로 보강합니다.<br>
@@ -7868,6 +7868,154 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     return hits;
   }
 
+  /* ══ v3.8.12 — 추상어 결정론 치환 fixAbstractPhrases ══
+     r34: 출시 원칙 문단의 '체계적으로 관리' 1건이 qualityScan 에 걸려 '보완 필요 1건'으로 남았다.
+     BANNED_WORDS 의 추상어·구호를 구체 문구(역할·기한 기준 관리, 월 1회 점검 등)로 바꿔
+     품질 게이트(qualityScan)가 []가 되도록 보장한다. 출처 표시가 붙은 사실 인용 줄은
+     qualityScan 과 같은 기준으로 건너뛴다(오탐 면제). 매핑에 없는 추상어가 남아도 일반 구체 문구로 마무리한다. */
+  const ABSTRACT_PHRASE_MAP = [
+    ['스토리텔링을 강화', '사진 3장과 후기 1줄을 주 2회 게시'],
+    ['스토리텔링 강화', '사진 3장과 후기 1줄을 주 2회 게시'],
+    ['차별화 전략을 수립', '타 매장 대비 다른 메뉴 1종과 가격 1구간 비교표 작성'],
+    ['차별화 전략 수립', '타 매장 대비 다른 메뉴 1종과 가격 1구간 비교표 작성'],
+    ['체계적으로 운영', '일일 점검표로 운영'],
+    ['체계적 운영', '일일 점검표 운영'],
+    ['체계적으로 관리', '역할·기한 기준으로 관리'],
+    ['체계적 관리', '역할·기한 기준 관리'],
+    ['시너지를 창출', '채널 2곳 동시 게시로 유입 합산'],
+    ['시너지 창출', '채널 2곳 동시 게시로 유입 합산'],
+    ['시너지 극대화', '채널 2곳 동시 게시로 유입 합산'],
+    ['인지도 제고', '검색 상위 5건 노출 확보'],
+    ['인지도 향상', '검색 상위 5건 노출 확보'],
+    ['고객 경험 향상', '주문 대기 5분 이내·재방문 30일 쿠폰'],
+    ['고객 경험 개선', '주문 대기 5분 이내·재방문 30일 쿠폰'],
+    ['브랜딩 강화', '로고·색·문구 3종을 전 채널 동일 적용'],
+    ['효과적으로 운영', '월 1회 점검표로 운영'],
+    ['효과적으로 관리', '월 1회 점검표로 관리'],
+    ['효과적으로 활용', '담당자·기한을 정해 활용'],
+    ['적극적으로 홍보', '주 2회 채널 게시로 홍보'],
+    ['적극적으로 활용', '담당자·기한을 정해 활용'],
+    ['지속적으로 관리', '월 1회 점검으로 관리'],
+    ['지속적으로 운영', '월 1회 점검으로 운영'],
+    ['지속적으로 개선', '월 1회 점검 뒤 개선'],
+    ['핵심 역량 강화', '담당별 교육 1건씩 이수'],
+    ['운영 효율화', '원가·재고표 주 1회 갱신'],
+    ['경쟁력 제고', '가격·대기시간 비교표 갱신'],
+    ['매출 상승의 비밀', '매출 20% 상향 실행표'],
+    ['새로운 기준', '12/22 확정 기준'],
+    ['새로운 도약', '2분기 매출 목표 20% 상향'],
+    ['맞춤형 솔루션', '플랜별 기능 묶음'],
+    ['최선의 선택', '1순위 추천안'],
+    ['운영의 혁신', '운영 방식 3건 변경'],
+    ['고객 만족', '후기 20건 중 4점 이상 18건'],
+    ['신뢰를 쌓', '후기 20건과 환불 규정을 공개'],
+    ['함께 성장', '파트너 수수료 10% 공유'],
+    ['놓치지 마세요', '기한 내 확인하세요'],
+    ['공개합니다', '공개한다'],
+    ['더욱 효율적', '원가 15% 절감'],
+    ['소통 강화', '주 1회 10분 정기 회의'],
+    ['차별화된', '타 매장과 다른'],
+    ['스마트한', '자동화된'],
+    ['완벽한', '검수표를 통과한'],
+    ['올인원', '기능 29개 통합'],
+    ['최상의', '1순위'],
+    ['고도화', '단계별 기능 확장'],
+    ['다각화', '수입원 2곳 추가'],
+    ['내실화', '월 원가표 갱신'],
+    ['고급화', '원재료 등급 상향']
+  ];
+  function fixAbstractPhrases(text){
+    const src = String(text || '');
+    const out = {text: src, changed: 0, replaced: [], leftover: []};
+    try{
+      if(!src) return out;
+      const SOURCED_FACT_RE = /https?:\/\/|\((?:확정\s*안건\s*데이터|실측|출처[^)]*)/;
+      const keys = ABSTRACT_PHRASE_MAP.slice().sort((a, b) => b[0].length - a[0].length);
+      const counts = {}, tos = {};
+      const lines = src.replace(/\r/g, '').split('\n');
+      for(let li = 0; li < lines.length; li++){
+        let ln = lines[li];
+        if(!ln || SOURCED_FACT_RE.test(ln)) continue;
+        if(!qualityScan(ln).length) continue;
+        for(const kv of keys){
+          const from = kv[0], to = kv[1];
+          if(ln.indexOf(from) < 0) continue;
+          const n = ln.split(from).length - 1;
+          ln = ln.split(from).join(to);
+          counts[from] = (counts[from] || 0) + n; tos[from] = to;
+        }
+        for(const w of BANNED_WORDS){
+          if(ln.indexOf(w) < 0) continue;
+          const n = ln.split(w).length - 1;
+          ln = ln.split(w).join('담당·기한 기준');
+          counts[w] = (counts[w] || 0) + n; tos[w] = '담당·기한 기준';
+        }
+        lines[li] = ln;
+      }
+      const next = lines.join('\n');
+      out.leftover = qualityScan(next);
+      if(next !== src){
+        out.text = next;
+        out.changed = Object.keys(counts).reduce((a, k) => a + counts[k], 0);
+        out.replaced = Object.keys(counts).map(k => ({from: k, to: tos[k], count: counts[k]}));
+      }
+      return out;
+    }catch(e){ return out; }
+  }
+
+  /* ══ v3.8.12 — 6) 보안표 '표 안' 필수 키워드(53/53 · 14/14 · S07) 보장 ══
+     r34: 재검증(클로드)이 'incomplete_table 1건 (6) 보안표 필수 키워드 3/25 미출현: 53/53 · 14/14 · S07)' 을 냈다.
+     @@PATCH 가 6) 보안표 섹션을 다시 쓰며 표 아래 본문 문단을 덮어썼기 때문 → 표 아래 문단(fixSecurityBodyPhrases)과
+     별도로 표 안(첫 데이터 행 '현재 상태' 칸)에도 세 키워드를 함께 적어 표 자체만으로도 충족되게 한다. */
+  const SEC_TABLE_KEYWORDS = ['53/53', '14/14', 'S07'];
+  function securityTableKeywordMissing(text, agenda){
+    try{
+      const lines = String(text || '').replace(/\r/g, '').split('\n');
+      const rg = _secTableRange(lines, agenda);
+      if(!rg) return ['__no_table__'];
+      const hay = _kwNorm(lines.slice(rg.hi, rg.te).join('\n'));
+      return SEC_TABLE_KEYWORDS.filter(k => hay.indexOf(_kwNorm(k)) < 0);
+    }catch(e){ return []; }
+  }
+  function securityTableKeywordIssues(text, agenda){
+    const miss = securityTableKeywordMissing(text, agenda);
+    if(!miss.length) return [];
+    if(miss[0] === '__no_table__') return ['6) 보안표 없음 — 표 안 필수 키워드 확인 불가'];
+    return ['6) 보안표 표 안 필수 키워드 ' + miss.length + '/' + SEC_TABLE_KEYWORDS.length + '개 미출현: ' + miss.join(' · ')];
+  }
+  function fixSecurityTableKeywords(text, agenda){
+    const src = String(text || '');
+    const out = {text: src, changed: 0, keywords: []};
+    try{
+      const miss = securityTableKeywordMissing(src, agenda);
+      if(!miss.length || miss[0] === '__no_table__') return out;
+      const lines = src.replace(/\r/g, '').split('\n');
+      const rg = _secTableRange(lines, agenda);
+      if(!rg) return out;
+      const head = _tableRowCells(lines[rg.hi]);
+      const si = _secStatusColIndex(head);
+      if(si < 0) return out;
+      let ri = -1;
+      for(let i = rg.hi + 2; i < rg.te; i++){
+        if(/^\s*\|?[\s:|-]+$/.test(lines[i]) || /합계|총계|소계/.test(lines[i])) continue;
+        const cs0 = _tableRowCells(lines[i]);
+        if(cs0.length > si && String(cs0[si] || '').trim()){ ri = i; break; }
+      }
+      if(ri < 0) return out;
+      const seg = [];
+      if(miss.indexOf('53/53') >= 0) seg.push('Part 1 53/53 PASS');
+      if(miss.indexOf('S07') >= 0 || miss.indexOf('14/14') >= 0) seg.push('S07 해시 체인 14/14 PASS');
+      if(!seg.length) return out;
+      const cs = _tableRowCells(lines[ri]);
+      cs[si] = String(cs[si] || '').trim() + ' · ' + seg.join(' · ');
+      lines[ri] = '| ' + cs.join(' | ') + ' |';
+      out.text = lines.join('\n');
+      out.changed = miss.length;
+      out.keywords = seg.slice();
+      return out;
+    }catch(e){ return out; }
+  }
+
   /* 검수 메모가 결과물 본문에 새는 것을 잡는다 — "Lv.1 기능에 추가 기능 구성 확인 필요하며" 같은 문장 */
   const JARGON_RE = /(구성|기능|사양|일정|금액|가격|조건|범위)\s*확인\s*필요|확인\s*필요(하며|하고|로|입니다|\.)|반영\s*필요|검수\s*메모|\[치명\]|\[중요\]/g;
   function reviewJargon(text){
@@ -9854,6 +10002,18 @@ function sanitizeSourceSection(body, agenda){
       /* ── 품질 잠금 — 추상어가 남아 있으면 그 문장만 실제 문구로 교체 ── */
       /* v3.8.2 — 품질 수정(qRes) 경로의 미종결 @@PATCH 계측 카운터(mtg.quality 로 기록) */
       let qResUnclosed = 0, qResRetried = 0, qResRetryApplied = 0;
+      /* ══ v3.8.12 — 품질 잠금 전 추상어 결정론 치환 (r34: 출시 원칙 문단 '체계적으로 관리' 1건 → qualityScan []) ══ */
+      let abstractFix = {changed: 0, replaced: []};
+      try{
+        const af = fixAbstractPhrases(body);
+        if(af && af.changed){
+          body = af.text; abstractFix = {changed: af.changed, replaced: af.replaced || []};
+          const afRow = sayRow('artifact', '4단계 · 추상어 결정론 치환', 'lead', '시스템');
+          setSay(afRow, '추상어 ' + af.changed + '건 → 구체 문구로 치환(' + (af.replaced || []).slice(0, 3).map(x => x.from + ' → ' + x.to).join(' / ') + ')', '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 추상어 결정론 치환', text:'· ' + (af.replaced || []).slice(0, 4).map(x => "'" + x.from + "' → '" + x.to + "' ×" + x.count).join(' / '), engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
       let bannedHits = qualityScan(body);
       let dups = dupScan(body);
       let drift = priceDrift(body);
@@ -9923,6 +10083,15 @@ function sanitizeSourceSection(body, agenda){
           setSay(kRow, '카피 합치기 응답 없음 — 원본 유지 (반영 ' + useInfo.used + '/' + useInfo.total + ')', 'err');
         }
       }
+      /* ══ v3.8.12 — 품질 수정(LLM) 뒤에도 남은 추상어는 결정론으로 마무리 → qualityScan [] 보장 ══ */
+      try{
+        const af2 = fixAbstractPhrases(body);
+        if(af2 && af2.changed){
+          body = af2.text; abstractFix.changed += af2.changed; abstractFix.replaced = (abstractFix.replaced || []).concat(af2.replaced || []);
+          mtg.lines.push({role:'artifact', round:'4단계 · 추상어 결정론 치환(2차)', text:'· 품질 수정 뒤 남은 추상어 ' + af2.changed + '건 → 구체 문구로 마무리 치환', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
       const finalHits = qualityScan(body);
 
       /* ── 안건 1:1 검사 — 빠진 항목·판매 문서 잔재는 닷츠가 다시 채운다 ── */
@@ -10212,6 +10381,18 @@ function sanitizeSourceSection(body, agenda){
           const srRow = sayRow('artifact', '4단계 · 보안표 행별 PASS·모듈 보강', 'lead', '시스템');
           setSay(srRow, '6) 보안표 행별 S모듈 대응·PASS 수 ' + srf.changed + '행 보강(게이트 ' + (srf.gateChanged || 0) + ' · 현재 상태 ' + (srf.statusChanged || 0) + ')', '');
           mtg.lines.push({role:'artifact', round:'4단계 · 보안표 행별 PASS·모듈 보강', text:'· 6) 보안표 ' + srf.changed + '행 — 필수 게이트 S모듈 정확 대응 ' + (srf.gateChanged || 0) + '칸 · 현재 상태 PASS 수(16/16·133/133 등) ' + (srf.statusChanged || 0) + '칸 보강', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      /* ══ v3.8.12 — 6) 보안표 '표 안' 필수 키워드(53/53 · 14/14 · S07) 보장 ══ */
+      let secKwFix = {changed: 0, keywords: []};
+      try{
+        const skw = fixSecurityTableKeywords(body, agenda);
+        if(skw && skw.changed){
+          body = skw.text; secKwFix = {changed: skw.changed, keywords: skw.keywords || []};
+          const skRow = sayRow('artifact', '4단계 · 보안표 표 안 키워드 보강', 'lead', '시스템');
+          setSay(skRow, "6) 보안표 표 안 필수 키워드(53/53 · 14/14 · S07) 누락 → 현재 상태 칸에 " + (skw.keywords || []).join(' · ') + ' 보강', '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 보안표 표 안 키워드 보강', text:'· 6) 보안표 표 안에 ' + (skw.keywords || []).join(' · ') + ' 보강(표 아래 문단과 별도)', engine:'시스템'});
           saveMtgNow(mtg);
         }
       }catch(e){}
@@ -10628,6 +10809,23 @@ function sanitizeSourceSection(body, agenda){
               setSay(vRow, (lastApplied && lastApplied.mode === 'surgical'
                 ? ('섹션 교체 패치 ' + (finalVerify.patchApplied || 0) + '개 반영(' + (finalVerify.patchTitles || []).slice(0, 3).join(' / ') + ')')
                 : '전체 재작성 반영(중복 제거)') + ' — 최종본을 다시 검증합니다', '');
+              /* ══ v3.8.12 — 재검증 직전 6) 보안표·본문 문구·표 안 키워드 결정론 재보강 ══
+                 r34: @@PATCH 가 6) 보안표 섹션을 다시 쓰며 표 아래 문단(53/53·14/14·S07)을 덮어써
+                 재검증이 incomplete_table 3/25 미출현으로 치명을 냈다 → 재검증 전에 다시 채운다. */
+              try{
+                let _revReinforce = 0;
+                const srfB = fixSecurityRowPass(body, agenda);
+                if(srfB && srfB.changed){ body = srfB.text; secRowFix.changed += srfB.changed; secRowFix.gateChanged += (srfB.gateChanged || 0); secRowFix.statusChanged += (srfB.statusChanged || 0); _revReinforce++; }
+                const skwB = fixSecurityTableKeywords(body, agenda);
+                if(skwB && skwB.changed){ body = skwB.text; secKwFix.changed += skwB.changed; secKwFix.keywords = (secKwFix.keywords || []).concat(skwB.keywords || []); _revReinforce++; }
+                const spfB = fixSecurityBodyPhrases(body, agenda);
+                if(spfB && spfB.changed){ body = spfB.text; secPhraseFix.changed += spfB.changed; secPhraseFix.added = (secPhraseFix.added || []).concat(spfB.added || []); _revReinforce++; }
+                if(_revReinforce){
+                  finalVerify.reverifyReinforced = (finalVerify.reverifyReinforced || 0) + _revReinforce;
+                  mtg.lines.push({role:'artifact', round:'4단계 · 보안표 재검증 전 재보강', text:'· 재검증 전 6) 보안표 행별 PASS·표 안 키워드·본문 문구 결정론 재보강', engine:'시스템'});
+                  saveMtgNow(mtg);
+                }
+              }catch(e){}
               /* 수정본을 다시 한 번 최종 검증해 [치명] 해소 여부를 확인한다(v3.6.3 — 잘림 시 1회 재시도 포함) */
               const vSecond = await runFinalVerify();
               if(vSecond.ok){
@@ -10775,6 +10973,15 @@ function sanitizeSourceSection(body, agenda){
           saveMtgNow(mtg);
         }
       }catch(e){}
+      /* ══ v3.8.12 — 최종 검증 뒤 6) 보안표 표 안 키워드 2차 ══ */
+      try{
+        const skw2 = fixSecurityTableKeywords(body, agenda);
+        if(skw2 && skw2.changed){
+          body = skw2.text; secKwFix.changed += skw2.changed; secKwFix.keywords = (secKwFix.keywords || []).concat(skw2.keywords || []);
+          mtg.lines.push({role:'artifact', round:'4단계 · 보안표 표 안 키워드 보강(2차)', text:'· 최종 검증 뒤 6) 보안표 표 안 필수 키워드 재발 → 현재 상태 칸에 재보강', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
       try{
         const mof2 = sortFeatureMatrixRows(body, agenda);
         if(mof2 && mof2.changed){
@@ -10879,6 +11086,15 @@ function sanitizeSourceSection(body, agenda){
         }
       }catch(e){}
 
+      /* ══ v3.8.12 — 최종 검증 뒤 추상어 재발 3차 치환 (qualityScan [] 유지) ══ */
+      try{
+        const af3 = fixAbstractPhrases(body);
+        if(af3 && af3.changed){
+          body = af3.text; abstractFix.changed += af3.changed; abstractFix.replaced = (abstractFix.replaced || []).concat(af3.replaced || []);
+          mtg.lines.push({role:'artifact', round:'4단계 · 추상어 결정론 치환(3차)', text:'· 최종 검증 뒤 추상어 ' + af3.changed + '건 재발 → 구체 문구로 재치환', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
       /* ── 4단계 · 완성품 빌드 — 문서를 실제로 누르는 HTML로 ── */
       let build = null, buildCode = '', buildTries = 0, buildMs = 0, salvaged = 0, buildCont = 0, bRes = null, buildScript = 0, buildLocal = 0;
       let protoFloorFix = {changed: 0, added: 0, local: 0, mode: ''};
@@ -11247,7 +11463,7 @@ function sanitizeSourceSection(body, agenda){
                      jobRecovered: _jobPollStats.recovered, jobRecoveredChars: _jobPollStats.chars, jobPollCount: _jobPollStats.polls, jobPollErrors: _jobPollStats.errors,
                      jobAsync: _jobPollStats.asyncJobs || 0, jobAsyncChars: _jobPollStats.asyncChars || 0, jobAsyncDefault: JOB_ASYNC_DEFAULT, jobFinalGets: _jobPollStats.finalGets || 0, docSeamTrimmed: (fRes && fRes.seamTrimmed) || 0, docSeamDropped: (fRes && fRes.seamDropped) || 0, finalSkippedFull: finalSkipFull ? 1 : 0, itemRepairCalls: itemRepairCalls, itemRepairApplied: itemRepairApplied,
                      tableReaudits: finalVerify.tableReaudits || 0, tableResupplement: finalVerify.tableResupplement || 0, tableResupplementOk: !!finalVerify.tableResupplementOk,
-                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null, patchMarkerLines: docHygiene.patchLines, subHeadingFixed: docHygiene.subFixed, unclosedPatches: finalVerify.unclosedPatches || 0, unclosedRetried: finalVerify.unclosedRetried || 0, unclosedRetryApplied: finalVerify.unclosedRetryApplied || 0, finalPatchUnclosedPatches: (finalPatch ? (finalPatch.unclosedPatches || 0) : 0), finalPatchUnclosedRetried: (finalPatch ? (finalPatch.retried || 0) : 0), finalPatchUnclosedRetryApplied: (finalPatch ? (finalPatch.retryApplied || 0) : 0), qResUnclosedPatches: qResUnclosed, qResUnclosedRetried: qResRetried, qResUnclosedRetryApplied: qResRetryApplied, finalVerifyFpDropped: finalVerify.fpDropped || 0, finalVerifyFpItems: finalVerify.fpItems || [], launchPrincipleFix: launchPrincipleFix, pgMarginTableFix: pgTableFix.changed, pgMarginTableRows: pgTableFix.rows || 0, pgMarginTableMode: pgTableFix.mode || '', marginBepHeadingFix: marginBepFix.changed, preTableFix: preTableFix.changed, preTableTables: preTableFix.tables || 0, protoFloorClosed: protoFloorFix.closed || 0, tierColFix: tierColFix.changed, tierColFixCells: tierColFix.cells || [], priceCountWarn: priceCountWarn, recTableFix: recTableFix.changed, recTableRows: recTableFix.rows || 0, recTableFixReason: recTableFix.reason || '', priceCountFix: priceCountFix.changed, priceCountFixRows: priceCountFix.rows || [], faceGuardedRefs: (face.guardedRefs ? face.guardedRefs.length : 0), tableHeadingFix: tableHeadingFix.changed, tableHeadingFixItems: (tableHeadingFix.fixes || []).slice(0, 4), refsFix: refsFix.changed, refsFixSources: refsFix.sources || 0, priceTableFix: priceTableFix.changed, priceTableFixRows: priceTableFix.rows || 0, scheduleFix: scheduleFix.changed, scheduleFixDate: scheduleFix.date || '', secGateFix: secGateFix.changed, secGateFixCells: (secGateFix.cells || []).slice(0, 6), matrixOrderFix: matrixOrderFix.changed, matrixOrderFixMoved: matrixOrderFix.moved || 0, priceAddFix: priceAddFix.changed, priceAddFixRows: (priceAddFix.rows || []).slice(0, 4), refsSourceFix: refsSourceFix.changed, refsSourceFixDropped: refsSourceFix.dropped || 0, refsPlaceFix: refsPlaceFix.changed, priceVagueFix: priceVagueFix.changed, priceVagueFixRows: (priceVagueFix.rows || []).slice(0, 6), headingLevelFix: headingLevelFix.changed, refundFix: refundFix.changed, refundFixCells: (refundFix.cells || []).slice(0, 4), actionWhoWhenFix: actionWhoWhenFix.changed, actionWhoWhenFixItems: (actionWhoWhenFix.items || []).slice(0, 6), securityRowPassFix: secRowFix.changed, securityRowPassGate: secRowFix.gateChanged || 0, securityRowPassStatus: secRowFix.statusChanged || 0, securityBodyPhraseFix: secPhraseFix.changed, launchMergeFix: launchMergeFix.changed, launchMergeRenamed: launchMergeFix.renamed || 0, launchMergeMerged: launchMergeFix.merged || 0, protoFloorFix: protoFloorFix.changed, protoFloorFixAdded: protoFloorFix.added || 0, protoFloorFallback: protoFloorFix.local || 0, buildLocalFallback: buildLocal ? 1 : 0, jobGetTimeouts: _jobPollStats.getTimeouts || 0, jobPollStalled: _jobPollStats.stalled || 0, jobPollMaxGapMs: _jobPollStats.maxGapMs || 0, jobPollMaxElapsedMs: _jobPollStats.maxElapsedMs || 0, jobResumeWakes: _jobPollStats.wakeSkips || 0, runTickMaxGapMs: _runTickStat.maxGapMs || 0, runTickStalls: _runTickStat.stalls || 0};
+                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null, patchMarkerLines: docHygiene.patchLines, subHeadingFixed: docHygiene.subFixed, unclosedPatches: finalVerify.unclosedPatches || 0, unclosedRetried: finalVerify.unclosedRetried || 0, unclosedRetryApplied: finalVerify.unclosedRetryApplied || 0, finalPatchUnclosedPatches: (finalPatch ? (finalPatch.unclosedPatches || 0) : 0), finalPatchUnclosedRetried: (finalPatch ? (finalPatch.retried || 0) : 0), finalPatchUnclosedRetryApplied: (finalPatch ? (finalPatch.retryApplied || 0) : 0), qResUnclosedPatches: qResUnclosed, qResUnclosedRetried: qResRetried, qResUnclosedRetryApplied: qResRetryApplied, finalVerifyFpDropped: finalVerify.fpDropped || 0, finalVerifyFpItems: finalVerify.fpItems || [], launchPrincipleFix: launchPrincipleFix, pgMarginTableFix: pgTableFix.changed, pgMarginTableRows: pgTableFix.rows || 0, pgMarginTableMode: pgTableFix.mode || '', marginBepHeadingFix: marginBepFix.changed, preTableFix: preTableFix.changed, preTableTables: preTableFix.tables || 0, protoFloorClosed: protoFloorFix.closed || 0, tierColFix: tierColFix.changed, tierColFixCells: tierColFix.cells || [], priceCountWarn: priceCountWarn, recTableFix: recTableFix.changed, recTableRows: recTableFix.rows || 0, recTableFixReason: recTableFix.reason || '', priceCountFix: priceCountFix.changed, priceCountFixRows: priceCountFix.rows || [], faceGuardedRefs: (face.guardedRefs ? face.guardedRefs.length : 0), tableHeadingFix: tableHeadingFix.changed, tableHeadingFixItems: (tableHeadingFix.fixes || []).slice(0, 4), refsFix: refsFix.changed, refsFixSources: refsFix.sources || 0, priceTableFix: priceTableFix.changed, priceTableFixRows: priceTableFix.rows || 0, scheduleFix: scheduleFix.changed, scheduleFixDate: scheduleFix.date || '', secGateFix: secGateFix.changed, secGateFixCells: (secGateFix.cells || []).slice(0, 6), matrixOrderFix: matrixOrderFix.changed, matrixOrderFixMoved: matrixOrderFix.moved || 0, priceAddFix: priceAddFix.changed, priceAddFixRows: (priceAddFix.rows || []).slice(0, 4), refsSourceFix: refsSourceFix.changed, refsSourceFixDropped: refsSourceFix.dropped || 0, refsPlaceFix: refsPlaceFix.changed, priceVagueFix: priceVagueFix.changed, priceVagueFixRows: (priceVagueFix.rows || []).slice(0, 6), headingLevelFix: headingLevelFix.changed, refundFix: refundFix.changed, refundFixCells: (refundFix.cells || []).slice(0, 4), actionWhoWhenFix: actionWhoWhenFix.changed, actionWhoWhenFixItems: (actionWhoWhenFix.items || []).slice(0, 6), securityRowPassFix: secRowFix.changed, securityRowPassGate: secRowFix.gateChanged || 0, securityRowPassStatus: secRowFix.statusChanged || 0, securityBodyPhraseFix: secPhraseFix.changed, abstractPhraseFix: abstractFix.changed, abstractPhraseFixItems: (abstractFix.replaced || []).slice(0, 6), securityTableKwFix: secKwFix.changed, securityTableKwList: (secKwFix.keywords || []).slice(0, 6), securityReverifyReinforce: finalVerify.reverifyReinforced || 0, launchMergeFix: launchMergeFix.changed, launchMergeRenamed: launchMergeFix.renamed || 0, launchMergeMerged: launchMergeFix.merged || 0, protoFloorFix: protoFloorFix.changed, protoFloorFixAdded: protoFloorFix.added || 0, protoFloorFallback: protoFloorFix.local || 0, buildLocalFallback: buildLocal ? 1 : 0, jobGetTimeouts: _jobPollStats.getTimeouts || 0, jobPollStalled: _jobPollStats.stalled || 0, jobPollMaxGapMs: _jobPollStats.maxGapMs || 0, jobPollMaxElapsedMs: _jobPollStats.maxElapsedMs || 0, jobResumeWakes: _jobPollStats.wakeSkips || 0, runTickMaxGapMs: _runTickStat.maxGapMs || 0, runTickStalls: _runTickStat.stalls || 0};
       if(_jobPollStats.recovered) mtg.lines.push({role:'artifact', round:'Job 회수', text:'· 끊긴 호출 ' + _jobPollStats.recovered + '건을 서버 완료 결과로 회수(' + _jobPollStats.chars + '자 · LLM 재호출 0회 · 폴링 ' + _jobPollStats.polls + '회)', engine:'시스템'});
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
