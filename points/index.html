@@ -185,9 +185,17 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
 .qcount.on{background:rgba(216,178,106,.18)}
 .qlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .qempty{font-size:12px;color:#6f8479}
-.qchip{display:flex;align-items:center;gap:10px;border-radius:13px;padding:10px 12px;cursor:pointer;font-family:inherit;
+/* 대기 요청 1건 = [선택] 버튼 + 바로 오른쪽 [취소 ×] 보조 버튼(그 1건만 즉시 제거) */
+.qitem{display:flex;align-items:stretch;border-radius:13px;overflow:hidden;
   border:1px solid rgba(216,178,106,.5);background:linear-gradient(180deg,rgba(216,178,106,.20),rgba(216,178,106,.08));
   color:var(--cream);animation:qin .35s ease}
+.qchip{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;font-family:inherit;
+  border:none;background:transparent;color:inherit}
+.qx{display:flex;align-items:center;justify-content:center;gap:2px;flex:0 0 auto;border:none;
+  border-left:1px solid rgba(216,178,106,.28);background:rgba(212,115,106,.15);color:#ffc9c2;
+  font-family:inherit;font-size:12px;font-weight:700;padding:0 11px;cursor:pointer;white-space:nowrap;letter-spacing:-.01em}
+.qx:active{background:rgba(212,115,106,.30)}
+.qx:disabled{opacity:.5;cursor:default}
 @keyframes qin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .qchip b{font-size:16px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
 .qchip s{text-decoration:none;font-size:11px;color:var(--gold-dim)}
@@ -408,7 +416,9 @@ body.is-popup .qclear{font-size:10px}
 body.is-popup .qlist{margin-top:5px;gap:5px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:1px;
   -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 12px),transparent 100%);
   mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 12px),transparent 100%)}
-body.is-popup .qchip{padding:5px 8px;border-radius:10px;gap:6px;flex:0 0 auto}
+body.is-popup .qitem{border-radius:10px;flex:0 0 auto}
+body.is-popup .qchip{padding:5px 8px;gap:6px}
+body.is-popup .qx{padding:0 8px;font-size:10px}
 body.is-popup .qchip b{font-size:13px}
 body.is-popup .qchip s{font-size:10px}
 body.is-popup .qchip em{font-size:10px;padding:3px 7px;border-radius:6px}
@@ -551,6 +561,18 @@ body.is-pad .privacy-link{color:#235d6b}
 .privacy-box{text-align:left;font-size:13px;line-height:1.75;color:var(--cream)}
 .privacy-box div{margin:0 0 8px}
 .privacy-box b{color:var(--gold)}
+/* 광고성 문자 수신 동의(선택) — 미체크 기본값 · 적립 동의와 분리 */
+.consent-check{display:flex;align-items:flex-start;gap:9px;margin:12px 0 0;padding:10px 12px;border:1px solid rgba(216,178,106,.28);border-radius:12px;cursor:pointer;text-align:left;font-size:12.5px;line-height:1.5;color:var(--cream)}
+.consent-check input{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:#cfa75f}
+.consent-check b{color:var(--gold);font-weight:700}
+.consent-note{font-size:11px;line-height:1.55;color:#7f938a;margin-top:6px;text-align:left}
+.consent-state{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:#5c6f74;margin-top:8px;text-align:left}
+.pad-consent{margin-top:10px}
+.pad-consent .consent-check{margin-top:0;border-color:rgba(255,255,255,.10)}
+body.is-pad .consent-check{color:#17323c;border-color:#cfe1e1;background:#f2f8f7}
+body.is-pad .consent-check b{color:#235d6b}
+body.is-pad .consent-note{color:#5c6f74}
+body.is-pad .consent-check input{accent-color:#235d6b}
 .padside-link{position:absolute;right:14px;bottom:10px;font-size:11px;color:#4f6459;text-decoration:none;z-index:2}
 
 @media (orientation:portrait){
@@ -984,6 +1006,11 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     <div style="height:8px"></div>
     <button id="cReq" class="btn ghost">적립 요청하기</button>
     <p class="sub" style="margin-top:8px;font-size:13px;opacity:.72">번호를 입력한 뒤 <b>내 적립금 조회하기</b>로 적립금을 확인하세요.<br>적립 요청은 결제 직후 매장 카운터에 적립을 부탁할 때만 눌러 주세요.</p>
+    <label class="consent-check" for="cConsent" style="margin-top:12px">
+      <input type="checkbox" id="cConsent" autocomplete="off">
+      <span><b>(선택)</b> 매장 소식·할인 혜택 같은 <b>광고성 문자</b>를 받겠습니다</span>
+    </label>
+    <p class="consent-note">체크하지 않아도 적립·조회에는 아무런 불이익이 없습니다. 동의는 언제든 아래 [광고 문자 수신 안 함] 또는 매장 카운터에서 철회할 수 있습니다.</p>
 
     <div id="cReqState" class="reqstate wait hidden"></div>
     <div id="cResult" class="section hidden"></div>
@@ -1028,6 +1055,13 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       <button data-k="clr" class="fn">CLEAR</button><button data-k="0">0</button><button data-k="del" class="fn">⌫</button>
     </div>
     <button id="padGo" class="btn pad-go">적립</button>
+    <div class="pad-consent">
+      <label class="consent-check" for="padConsent">
+        <input type="checkbox" id="padConsent" autocomplete="off">
+        <span><b>(선택)</b> 매장 소식·할인 혜택 같은 <b>광고성 문자</b>를 받겠습니다</span>
+      </label>
+      <p class="consent-note">체크하지 않아도 적립·조회에는 아무런 불이익이 없습니다. 동의는 언제든 매장 카운터에서 철회할 수 있습니다.</p>
+    </div>
     <p class="pad-foot-note">번호를 누르면 개인정보 수집·이용에 동의합니다 · <button type="button" class="privacy-link" data-privacy="1">내용 보기</button></p>
     <p class="padfoot" id="padHint">뒤 8자리를 눌러 주세요</p>
   </section>
@@ -1281,7 +1315,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
             </div>
             <p class="note" style="margin:6px 0 0">태블릿 화면과 손님 화면 안내 문구에 그대로 반영됩니다.</p>
           </div>
-          <div class="field"><label class="lbl">지점명 (선택)</label><input id="setBranch" type="text" placeholder="마곡" maxlength="12"></div>          <p class="note" style="margin:-4px 0 12px">비우면 태블릿 화면에 <b>POINT</b>만 표시됩니다. 입력하면 <b>마곡 · POINT</b>처럼 표시됩니다. (기본 브런치나인은 비움)</p>
+          <div class="field"><label class="lbl">지점명 (선택)</label><input id="setBranch" type="text" placeholder="예: 강남" maxlength="12"></div>          <p class="note" style="margin:-4px 0 12px">비우면 태블릿 화면에 <b>POINT</b>만 표시됩니다. 입력하면 <b>강남점 · POINT</b>처럼 표시됩니다. (기본 브런치나인은 비움)</p>
           <div class="field"><label class="lbl">손님 화면에 보이는 안내 문구</label><textarea id="setNotice" rows="2" maxlength="200"></textarea></div>
           <button class="btn" id="setSave">저장</button>
         </div>
@@ -1787,7 +1821,14 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       '</div>' +
       '<div class="section"><h2>이용 내역</h2>' +
       (hist ? '<ul class="ledger">' + hist + '</ul>' : '<div class="empty">아직 내역이 없습니다.</div>') +
-      '</div>';
+      '</div>' +
+      '<div class="section"><h2>광고성 문자 수신</h2>' +
+      '<div class="card note">' +
+        (j.smsConsent
+          ? '<div class="consent-state"><span>광고성 문자 수신에 <b>동의</b>하셨습니다. 받지 않으셔도 적립·조회에는 불이익이 없습니다.</span>' +
+            '<button type="button" class="privacy-link" data-withdraw="' + esc(phone) + '" style="white-space:nowrap">광고 문자 수신 안 함</button></div>'
+          : '광고성 문자 수신에 동의하지 않으셨습니다. 받지 않아도 적립·조회에는 아무런 불이익이 없습니다.') +
+      '</div></div>';
   }
 
   function custGo(){
@@ -1811,7 +1852,8 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     var phone = digits($('#cPhone').value);
     if(phone.length < 10){ toast('휴대폰 번호를 정확히 입력해 주세요.', true); return; }
     var b = $('#cReq'); b.disabled = true; b.textContent = '보내는 중…';
-    api('/api/request', {body:{phone:phone, source:'web'}}).then(function(j){
+    var consentEl = $('#cConsent');
+    api('/api/request', {body:{phone:phone, source:'web', smsConsent: !!(consentEl && consentEl.checked)}}).then(function(j){
       if(!j.ok){ fail(j); return; }
       LS('b9last', phone); custPhone = phone;
       showReqState('<div class="t"><i>✓</i> 적립 요청을 보냈습니다</div>' +
@@ -1820,6 +1862,16 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       startCustPoll();
     }).catch(function(){ toast('연결이 원활하지 않습니다.', true); })
       .then(function(){ b.disabled=false; b.textContent='적립 요청하기'; });
+  }
+  /* 광고성 문자 수신 동의 철회 — 손님이 조회 화면에서 직접 끈다 */
+  function withdrawConsent(phone){
+    var p = digits(phone || '');
+    if(p.length < 10){ toast('휴대폰 번호를 정확히 입력해 주세요.', true); return; }
+    api('/api/consent/withdraw', {body:{phone:p}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      toast('광고성 문자 수신 동의를 철회했습니다.');
+      custGo();
+    }).catch(function(){ toast('연결이 원활하지 않습니다. 잠시 뒤 다시 시도해 주세요.', true); });
   }
   function startCustPoll(){
     if(custPoll) clearInterval(custPoll);
@@ -1899,7 +1951,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
 
   /* ---------- admin: queue ---------- */
-  var qTimer = null, qFail = 0;
+  var qTimer = null, qFail = 0, queueGone = {};   // 방금 취소한 대기 요청 id
   function startQueue(){
     stopQueue();
     pollQueue();
@@ -1915,6 +1967,8 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
   function renderQueue(items){
     var box = $('#qlist'), cnt = $('#qcount'), bar = $('#qbar');
+    // 방금 취소한 요청은 서버 응답 순서가 엇갈려도 다시 그리지 않는다
+    items = (items || []).filter(function(it){ return !queueGone[it.id]; });
     cnt.textContent = items.length ? items.length + '명 대기' : '0';
     cnt.className = 'qcount' + (items.length ? ' on' : '');
     bar.className = 'qbar' + (items.length ? ' hot' : '');
@@ -1926,8 +1980,11 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     box.innerHTML = items.map(function(it){
       var fresh = !queueSeen[it.id];
       queueSeen[it.id] = 1;
-      return '<button class="qchip' + (fresh?' qfresh':'') + '" data-q="' + esc(it.id) + '" data-phone="' + esc(it.phone) + '">' +
-        '<b>' + esc(it.phoneFmt) + '</b><s>' + agoText(it.ago) + '</s><em>선택</em></button>';
+      return '<div class="qitem' + (fresh?' qfresh':'') + '">' +
+        '<button type="button" class="qchip" data-q="' + esc(it.id) + '" data-phone="' + esc(it.phone) + '">' +
+          '<b>' + esc(it.phoneFmt) + '</b><s>' + agoText(it.ago) + '</s><em>선택</em></button>' +
+        '<button type="button" class="qx" data-qx="' + esc(it.id) + '" data-phone="' + esc(it.phone) + '" title="이 요청만 취소" aria-label="' + esc(it.phoneFmt) + ' 적립 요청 취소">취소 ×</button>' +
+      '</div>';
     }).join('');
   }
   function claimRequest(id, phone){
@@ -1941,6 +1998,21 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       if(!j.ok){ toast(j.error || '요청을 가져오지 못했습니다.', true); }
       pollQueue();
     }).catch(function(){ pollQueue(); });
+  }
+  /* 대기 요청 1건만 취소 — 직원·사장님 모두 사용 가능(적립·사용과 같은 COUNTER 권한) */
+  function cancelRequest(id, phone, btn){
+    if(btn && btn.disabled) return;   // 연속 탭으로 다른 요청까지 지우지 않게
+    if(btn) btn.disabled = true;
+    api('/api/admin/queue/remove', {admin:true, body:{id:id}}).then(function(j){
+      if(!j.ok){ if(btn) btn.disabled = false; fail(j); return; }
+      queueGone[id] = 1;
+      if(pendingReq && pendingReq.id === id) pendingReq = null;
+      toast((phone ? fmtPhone(phone) + ' ' : '') + '적립 요청 1건을 취소했습니다.');
+      pollQueue();
+    }).catch(function(){
+      if(btn) btn.disabled = false;
+      toast('연결이 원활하지 않습니다.', true);
+    });
   }
 
   /* ---------- admin: keypad ---------- */
@@ -2148,6 +2220,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       sheetPhone = phone;
       rememberTxns(j.history);
       var opted = !!Number(j.sms_opt_out || 0);
+      var consented = !!Number(j.sms_consent || 0);
       var rows = (j.history||[]).map(function(t){
         var k = t.type === 'redeem' ? '사용' : (t.type === 'void' ? '취소' : (t.type === 'migrate' ? '이관' : '적립'));
         return '<li><div class="t"><div class="k">' + k + (t.voided?' (취소됨)':'') + '</div><div class="d">' + when(t.created_at) + (t.amount?' · '+num(t.amount)+'원':'') + '</div></div>' +
@@ -2166,6 +2239,15 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
               : '손님이 “문자 보내지 마세요”라고 하면 바로 차단해 둡니다.') + '</div>' +
           '</div>' +
           '<button class="btn sm ' + (opted ? 'ghost' : 'dark') + '" data-smsopt="' + esc(j.phone) + '" data-opt="' + (opted ? '0' : '1') + '" style="flex:0 0 auto">' + (opted ? '차단 해제' : '문자 수신거부') + '</button>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;text-align:left">' +
+          '<div style="flex:1;min-width:0">' +
+            '<b style="font-size:13px">광고성 문자 수신 ' + (consented ? '동의함' : '미동의') + '</b>' +
+            '<div class="note" style="margin-top:3px">' + (consented
+              ? '동의 ' + when(j.sms_consent_at) + ' · 출처 ' + esc(j.sms_consent_source || '—')
+              : '손님이 카운터에서 직접 동의한 경우에만 [동의 기록]을 눌러 주세요. 적립 동의와 별개입니다.') + '</div>' +
+          '</div>' +
+          '<button class="btn sm ' + (consented ? 'ghost' : 'dark') + '" data-smsconsent="' + esc(j.phone) + '" data-consent="' + (consented ? '0' : '1') + '" style="flex:0 0 auto">' + (consented ? '동의 철회' : '동의 기록') + '</button>' +
         '</div>' +
         '<ul class="ledger" style="text-align:left">' + (rows || '<li style="justify-content:center">내역 없음</li>') + '</ul>' +
         '<div style="display:flex;gap:8px;margin-top:14px">' +
@@ -2199,6 +2281,22 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
         fail(j); return;
       }
       toast(on ? fmtPhone(phone) + ' 님을 문자 수신거부로 차단했습니다.' : fmtPhone(phone) + ' 님의 수신거부를 해제했습니다.');
+      memberSheet(phone);
+      if(currentTab === 'cust') loadMembers($('#search') ? $('#search').value : '');
+    }).catch(function(){ toast('바꾸지 못했습니다.', true); });
+  }
+
+  /* 고객 상세 — 광고성 문자 수신 동의 기록·철회 (사장님 PIN) */
+  function toggleSmsConsent(phone, on){
+    var btn = $('#sheet [data-smsconsent]');
+    if(btn){ btn.disabled = true; btn.textContent = on ? '기록 중…' : '철회 중…'; }
+    api('/api/admin/sms-consent', {admin:true, ownerPin:ownerKey(), body:{phone:phone, consent:on, source: on ? 'counter' : 'counter_withdraw'}}).then(function(j){
+      if(!j.ok){
+        if(btn){ btn.disabled = false; }
+        if(j.code === 'owner_setup'){ askOwnerSetup('광고 문자 수신 동의는 사장님 비밀번호가 필요합니다.', function(){ toggleSmsConsent(phone, on); }); return; }
+        fail(j); return;
+      }
+      toast(on ? fmtPhone(phone) + ' 님의 광고성 문자 수신 동의를 기록했습니다.' : fmtPhone(phone) + ' 님의 광고성 문자 수신 동의를 철회했습니다.');
       memberSheet(phone);
       if(currentTab === 'cust') loadMembers($('#search') ? $('#search').value : '');
     }).catch(function(){ toast('바꾸지 못했습니다.', true); });
@@ -2927,9 +3025,11 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
         '<div><b>수집·이용 목적</b> 포인트 적립·사용·잔액 조회, 카운터 결제 확인(적립 요청), 동의한 경우 매장 소식·혜택 문자 발송</div>' +
         '<div><b>보유 기간</b> 최종 거래일부터 2년. 기간이 지나거나 삭제를 요청하면 지체 없이 파기합니다.</div>' +
         '<div><b>파기 방법</b> 전자적 파일을 복원할 수 없는 방법으로 삭제합니다. 저장된 번호는 암호화해 보관합니다.</div>' +
-        '<div><b>동의를 거부할 권리</b> 동의를 거부할 수 있으며, 이 경우 포인트 적립·조회는 이용할 수 없습니다. 문자 수신은 매장에서 언제든 거부(수신거부)할 수 있습니다.</div>' +
+        '<div><b>동의를 거부할 권리</b> 동의를 거부할 수 있으며, 이 경우 포인트 적립·조회는 이용할 수 없습니다. 광고성 문자는 적립 동의와 별도로 체크한 경우에만 보내고, 받지 않아도 적립에 불이익이 없으며 언제든 거부·철회할 수 있습니다.</div>' +
+        '<div><b>광고성 문자 수신</b> 손님이 화면에서 직접 체크한 경우에만 동의로 기록합니다(동의 시각·출처 보관). 동의는 조회 화면의 [광고 문자 수신 안 함] 또는 매장 카운터에서 언제든 철회할 수 있습니다.</div>' +
         '<div><b>처리 위탁·국외 이전</b> 데이터 저장·처리를 위해 Cloudflare(미국 등 해외 서버)를 이용합니다.</div>' +
         '<div><b>문의처</b> 브런치나인 매장 카운터</div>' +
+        '<div style="margin-top:6px"><a href="/privacy/" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">개인정보처리방침 전문</a> · <a href="/terms/" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">이용약관</a></div>' +
       '</div>' +
       '<button class="btn" data-close="1" style="margin-top:10px">확인</button>'
     );
@@ -2973,6 +3073,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
   function resetPad(keepOk){
     padDigits = ''; padBusy = false; paintPad();
+    var pc = $('#padConsent'); if(pc) pc.checked = false;   // 다음 손님은 항상 미체크 기본값
     if(!keepOk) closePadOk();
   }
   /* 손님 확인용: 가운데를 가리고 끝 4자리만 */
@@ -2989,7 +3090,8 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     var phone = '010' + padDigits;
     padBusy = true;
     $('#padGo').disabled = true;
-    api('/api/request', {body:{phone:phone, source:'pad'}}).then(function(j){
+    var consentEl = $('#padConsent');
+    api('/api/request', {body:{phone:phone, source:'pad', smsConsent: !!(consentEl && consentEl.checked)}}).then(function(j){
       if(!j.ok){
         padBusy = false; paintPad();
         toast((j.error || '요청을 보내지 못했습니다.'), true);
@@ -3139,9 +3241,10 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
           if(j.code === 'owner_setup'){ askOwnerSetup('문자발송은 사장님 비밀번호가 필요합니다.', function(){ smsBoot(); }); return; }
           fail(j); return;
         }
-        sms.eligible = j.eligible; sms.excluded = j.excluded;
+        sms.eligible = j.eligible; sms.excluded = j.excluded; sms.noConsent = j.noConsent || 0;
         $('#smsEligible').textContent = num(j.eligible);
-        $('#smsExcluded').innerHTML = '수신거부 <b style="color:#e8a49c">' + num(j.excluded) + '명</b> 자동 제외' +
+        $('#smsExcluded').innerHTML = '수신거부·수신 미동의 <b style="color:#e8a49c">' + num(j.excluded) + '명</b> 자동 제외' +
+          (j.noConsent ? ' <span style="color:#9fb6ab">(미동의 ' + num(j.noConsent) + '명 포함)</span>' : '') +
           (j.invalid ? ' · 번호 오류 ' + num(j.invalid) + '명' : '') +
           ' · 전체 ' + num(j.total) + '명 중 · ' + smsEsc(j.targetLabel || '');
         var who = (j.sample || []).map(function(s){
@@ -3249,7 +3352,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     openSheet(
       '<div class="t1">문자 발송 확인</div>' +
       '<div class="t2" style="margin:6px 0 10px">' + smsEsc(label) + ' · 발송 가능 <b>' + num(sms.eligible) + '명</b>' +
-        (sms.excluded ? ' <span style="color:#9fb6ab">(수신거부 ' + num(sms.excluded) + '명 제외)</span>' : '') + '</div>' +
+        (sms.excluded ? ' <span style="color:#9fb6ab">(수신거부·미동의 ' + num(sms.excluded) + '명 제외)</span>' : '') + '</div>' +
       '<div class="sms-sample" style="text-align:left;max-height:150px;overflow:auto;white-space:pre-wrap;color:#e9e2d3">' + smsEsc(m.text) + '</div>' +
       '<p class="note" style="text-align:left;margin:8px 0 0">' + m.type + ' · ' + num(m.bytes) + '바이트' +
         (sms.ready ? '' : ' · <b style="color:#e8a49c">공급사 설정 전이라 실제로는 발송되지 않습니다</b>') + '</p>' +
@@ -3525,6 +3628,10 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     if(eye){ togglePw(eye); return; }
     var pv = t && t.closest ? t.closest('[data-privacy]') : null;
     if(pv){ privacySheet(); return; }
+    var wd = t && t.closest ? t.closest('[data-withdraw]') : null;
+    if(wd){ withdrawConsent(wd.getAttribute('data-withdraw')); return; }
+    var sc = t && t.closest ? t.closest('[data-smsconsent]') : null;
+    if(sc){ toggleSmsConsent(sc.getAttribute('data-smsconsent'), sc.getAttribute('data-consent') === '1'); return; }
     if(t.dataset && t.dataset.ownersave){ saveOwnerPinSetting(); return; }
     if(t.dataset && t.dataset.ownerok){ submitOwnerPin(); return; }
     if(t.dataset && t.dataset.ownersetup){ submitOwnerSetup(); return; }
@@ -3608,6 +3715,8 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   });
 
   $('#qlist').addEventListener('click', function(e){
+    var x = e.target.closest('.qx');
+    if(x){ cancelRequest(Number(x.dataset.qx), x.dataset.phone, x); return; }
     var c = e.target.closest('.qchip'); if(!c) return;
     claimRequest(Number(c.dataset.q), c.dataset.phone);
   });
