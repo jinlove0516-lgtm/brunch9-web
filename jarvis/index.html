@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.6 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.7 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,7 +883,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
-          <b>보안 게이트 열 S모듈 매핑·29기능표 행 순서 정렬·가격표 중복 가산 표기 교정(v3.8.6)</b> 
+          <b>참고 출처 검색 잔재·무관 URL 필터·가격표 모호 표기 교정·표 제목 레벨 통일(v3.8.7)</b> \n          v3.8.7 — r29(6/6 실표 · 440.3초 · 보완 필요 1건)에서 남은 내용·형식 5건을 결정론으로 잡았습니다. ① <b>'## 참고 출처' 검색 잔재·무관 URL 필터 fixReferenceSources</b> — utm_source=openai 가 붙은 검색 잔재 URL과 일반 단어('안건'·'발표')만 겹친 무관한 정책 뉴스 URL을 거르고, 남은 출처가 없으면 안건 지정 문구 '확인된 출처 없음'으로 정리합니다. ② <b>가격표 기능 수 모호 표기·괄호형 + 가산 교정 fixPriceVagueNotation</b> — '8개 기능 (LIVE 13 중 일부 포함)'·'일부 신규 예정' 같은 모호 표기와 '(베이직 + 자연어 입력 + 회고)' 괄호형 '+' 가산을 확정 구성 '기능 N개 (LIVE L종 + 신규 A종 예정)' 로 교정합니다. ③ <b>필수 표 제목 레벨 통일 normalizeTableHeadingLevels</b> — '## 5)' vs '### 6)' 혼용을 ### 레벨로 통일합니다. ④ <b>'## 참고 출처' 문서 끝 배치 fixReferencesPlacement</b> — '## 출시 원칙' 앞에 끼어 있던 참고 출처 섹션을 문서 끝('## 바로 실행' 앞)으로 옮깁니다. ⑤ <b>2) 표 환불 문구 통일 fixRefundWording</b> — '자동 환불'을 안건 확정 문구 '환불·해지 자동'으로 바꿉니다.<br>\n          <b>보안 게이트 열 S모듈 매핑·29기능표 행 순서 정렬·가격표 중복 가산 표기 교정(v3.8.6)</b> 
           v3.8.6 — r28(6/6 실표 · 436.0초 · 보완 필요 3건)에서 남은 내용·매핑 3건을 결정론으로 잡았습니다. ① <b>6) 보안표 '필수 게이트' 열 S모듈 매핑 fixSecurityGateColumn</b> — '16/16'·'133/133' 같은 PASS 수로 채워진 필수 게이트 열을 그 행 '현재 상태' 열(없으면 안건 12행↔S모듈 대응)의 S모듈 식별자(S01, S10, S12 …)로 교체하고, S모듈이 빠진 행은 incomplete_table 로 올립니다. ② <b>1) 29기능 배분표 행 순서 정규 정렬 sortFeatureMatrixRows</b> — 14·15·16번이 1~13번 앞에 오는 등 뒤섞인 행을 안건 확정 매트릭스 순서(①~⑬ → 신규 1~16)로 정렬하고, 순서 위반은 incomplete_table 로 올립니다. ③ <b>가격표 '기능 N개 + …' 중복 가산 표기 교정 fixPriceAdditiveNotation</b> — '프로 (월) 기능 16개 + 자연어 입력 + 회고·주간 리포트'처럼 총계 뒤에 '+' 로 기능을 더 붙여 이중 가산으로 읽히는 셀을 확정 기능 수 canon '기능 16개 (LIVE 13종 + 신규 3종 예정) — 포함: …' 으로 바꾸고, 구독 월/연 행은 같은 이름 일회성 플랜이 아니라 '(구독)' 플랜 확정값으로 매핑합니다.<br>
           <b>참고 출처 섹션 보장·표 제목 번호 접두 정규화·가격표 최소 1표·출시 원칙 확정 일정 보장(v3.8.5)</b> 
           v3.8.5 — r27(6/6 실표 · 370.7초 · 보완 필요 2건)에서 남은 2건을 결정론 형식 가드로 잡았습니다. ① <b>참고 출처 섹션 보장 ensureReferencesSection</b> — 1단계 리서치가 거절 한 줄로 끝나 research 가 비어도, 안건이 참고 출처를 요구하면 문서 끝 '## 바로 실행' 앞에 '## 참고 출처' 섹션을 결정론으로 부착합니다(확인된 출처가 있으면 목록, 없으면 안건 지정 문구 '확인된 출처 없음' 정확히). ② <b>표 제목 번호 접두 정규화 normalizeTableHeadings + tableHeadingFormatIssues</b> — '## UI·잠금 구조 비교표'처럼 번호 '2)' 가 빠진 필수 표 제목을 '## 2) UI·잠금 구조 비교표'로 정규화하고, 남은 형식 불일치는 missingParts 사전 감사·최종 검증 보완 히트에 올립니다. ③ <b>가격표 최소 1표 보장 ensurePriceTable</b> — '## 가격표' 섹션이 산문·목록뿐이면 안건 확정 가격·연 환산·할인율·플랜별 확정 기능 수 표를 결정론으로 넣습니다(기능 수 감사·보정이 실제로 돌게). ④ <b>출시 원칙 확정 일정 보장 fixLaunchPrincipleSchedule</b> — 안건 [출시 원칙] 블록의 '51일+버퍼 10일=61일 → 2027-02-21 전후(가정)' 일정이 빠지면 ## 출시 원칙 섹션에 문장으로 보강합니다.<br>
@@ -4748,6 +4748,347 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       return out;
     }catch(e){ return out; }
   }
+
+  /* ══ v3.8.7 — ① '## 참고 출처' 검색 잔재·무관 URL 필터 ══
+     r29: 리서치가 검색 결과에서 가져온 무관한 정책 브리핑 URL(utm_source=openai)이 '참고 출처'에 남았다.
+     '안건' 같은 일반 단어 하나만 겹쳐도 관련 출처로 통과하던 sourceRelevance 를 보강하고,
+     남은 출처가 없으면 안건 지정 문구('확인된 출처 없음')로 정리한다. */
+  var SRC_WEAK = ['안건','발표','주요','정책','브리핑','보도','뉴스','기사','정부','자료','공지','안내','소개','현황','동향','이슈','트렌드','시장','산업','경제','사회','문화','기술','서비스','상품','제품','가격','기능','표','검증','원칙','금지','중복','전체','확정','결과','계산','실증','출시','회전','라인업','구성','비교','정리','목록','요약','계획','전략','문서','내용','제안','검토','분석'];
+  function _srcWeakToken(tok){ return SRC_WEAK.indexOf(String(tok || '')) >= 0; }
+  function _refsSearchResidue(url){
+    let u = String(url || '');
+    if(!u) return false;
+    try { u = decodeURIComponent(u); } catch(e){}
+    if(/utm_source\s*=\s*(?:openai|chatgpt|chat\.openai\.com|perplexity|claude|claude\.ai|gemini|copilot|bing_chat|phind|you\.com)/i.test(u)) return true;
+    if(/[?&](?:utm_source|utm_medium)=openai(?:\b|&|$)/i.test(u)) return true;
+    return false;
+  }
+  function _refsSectionRange(lines){
+    let hi = -1;
+    for(let i = 0; i < lines.length; i++){
+      if(/^##\s*(?:\d+[.)]\s*)?참고\s*출처\s*$/.test(String(lines[i]).trim())){ hi = i; break; }
+    }
+    if(hi < 0) return null;
+    let end = lines.length;
+    for(let j = hi + 1; j < lines.length; j++){ if(/^##\s+/.test(lines[j])){ end = j; break; } }
+    return {hi: hi, end: end};
+  }
+  function _refsEntries(lines){
+    const out = [];
+    for(let i = 0; i < lines.length; i++){
+      const t = String(lines[i] || '').trim();
+      if(!t) continue;
+      const um = t.match(/https?:\/\/[^\s)\]}'"]+/);
+      if(!um) continue;
+      const url = um[0].replace(/[.,;:]+$/, '');
+      const title = t.replace(um[0], '').replace(/^(?:\d+[.)]|[-*·])\s*/, '').replace(/[\s—–\-|:]+$/, '').replace(/^[\s—–\-|:]+/, '').trim();
+      out.push({title: title || url, url: url});
+    }
+    return out;
+  }
+  function refsSourceIssues(text, agenda){
+    const out = [];
+    try{
+      const lines = String(text || '').replace(/\r/g, '').split('\n');
+      const rg = _refsSectionRange(lines);
+      if(!rg) return out;
+      const entries = _refsEntries(lines.slice(rg.hi + 1, rg.end));
+      if(!entries.length) return out;
+      const residue = [], unrelated = [];
+      for(const e of entries){
+        const rr = (typeof sourceRelevance === 'function') ? sourceRelevance(e.title, e.url, agenda) : {ok: true};
+        if(rr && rr.ok) continue;
+        if(rr && rr.reason === 'search_residue') residue.push(e); else unrelated.push(e);
+      }
+      if(residue.length) out.push('참고 출처 검색 잔재 URL ' + residue.length + '건(' + residue.slice(0, 2).map(e => e.url.slice(0, 60)).join(' · ') + ') — utm_source=openai 등 검색에 붙어 온 URL은 출처가 아니므로 거른다');
+      if(unrelated.length) out.push('참고 출처 안건 무관 URL ' + unrelated.length + '건(' + unrelated.slice(0, 2).map(e => (e.title || e.url).slice(0, 30)).join(' · ') + ') — 안건과 무관한 출처는 거르고 남은 출처가 없으면 "확인된 출처 없음"으로 정리한다');
+      return out;
+    }catch(e){ return out; }
+  }
+  function fixReferenceSources(text, agenda){
+    const src = String(text || '');
+    const out = {text: src, changed: 0, dropped: 0, kept: 0, phrase: 0};
+    try{
+      let t = src, dropped = 0, kept = 0, ch = 0, phr = 0;
+      const lines0 = t.replace(/\r/g, '').split('\n');
+      const rg0 = _refsSectionRange(lines0);
+      if(!rg0) return out;
+      const entries = _refsEntries(lines0.slice(rg0.hi + 1, rg0.end));
+      if(entries.length){
+        const sf = (typeof sanitizeSourceSection === 'function') ? sanitizeSourceSection(t, agenda) : null;
+        if(sf && sf.changed){ t = sf.text; dropped = sf.dropped || 0; kept = sf.kept || 0; ch = 1; }
+      }
+      const lines = t.replace(/\r/g, '').split('\n');
+      const rg = _refsSectionRange(lines);
+      if(rg){
+        const bodyLines = lines.slice(rg.hi + 1, rg.end);
+        const hasUrl = bodyLines.some(x => /https?:\/\//.test(x));
+        if(!hasUrl){
+          const des = (typeof agendaSourceNoUrlPhrase === 'function') ? agendaSourceNoUrlPhrase(agenda) : '';
+          const want = des || '확인된 출처 없음';
+          const bodyTxt = bodyLines.map(x => x.trim()).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+          if(bodyTxt !== want){
+            const nx = lines.slice(0, rg.hi + 1).concat([want], lines.slice(rg.end));
+            t = nx.join('\n').replace(/\n{3,}/g, '\n\n');
+            ch = 1; phr = 1;
+          }
+        }
+      }
+      if(ch){ out.text = t; out.changed = 1; out.dropped = dropped; out.kept = kept; out.phrase = phr; }
+      return out;
+    }catch(e){ return out; }
+  }
+
+  /* ══ v3.8.7 — ② '## 참고 출처' 문서 끝 배치 ══
+     r29: 참고 출처가 출시 원칙 앞에 끼어 있었다. 문서 끝('## 출시 원칙' 뒤 · '## 바로 실행' 앞)으로 옮긴다. */
+  function _refsNeedsMove(lines){
+    const rg = _refsSectionRange(lines);
+    if(!rg) return null;
+    let nx = rg.end;
+    while(nx < lines.length && !String(lines[nx]).trim()) nx++;
+    let baroIdx = -1;
+    for(let i = 0; i < lines.length; i++){
+      if(i >= rg.hi && i < rg.end) continue;
+      if(/^##\s*(?:\d+[.)]\s*)?바로\s*실행\s*$/.test(String(lines[i]).trim())){ baroIdx = i; break; }
+    }
+    if(baroIdx >= 0 && baroIdx < rg.hi) return {rg: rg, mode: 'before_baro'};
+    if(baroIdx >= 0 && nx < lines.length && nx === baroIdx) return null;
+    if(baroIdx < 0 && nx >= lines.length) return null;
+    return {rg: rg, mode: baroIdx >= 0 ? 'before_baro' : 'doc_end'};
+  }
+  function referencesPlacementIssues(text, agenda){
+    const out = [];
+    try{
+      const lines = String(text || '').replace(/\r/g, '').split('\n');
+      const mv = _refsNeedsMove(lines);
+      if(!mv) return out;
+      out.push("## 참고 출처 위치 어긋남: 문서 끝('## 출시 원칙' 뒤 · '## 바로 실행' 앞)이 아니라 다른 섹션 앞/뒤에 있음 — 문서 끝으로 옮긴다");
+    }catch(e){}
+    return out;
+  }
+  function fixReferencesPlacement(text, agenda){
+    const src = String(text || '');
+    const out = {text: src, changed: 0, moved: 0};
+    try{
+      const lines = src.replace(/\r/g, '').split('\n');
+      const mv = _refsNeedsMove(lines);
+      if(!mv) return out;
+      const rg = mv.rg;
+      const block = lines.slice(rg.hi, rg.end);
+      while(block.length && !String(block[block.length - 1]).trim()) block.pop();
+      const rest = lines.slice(0, rg.hi).concat(lines.slice(rg.end));
+      let cut = rg.hi;
+      while(cut < rest.length && !String(rest[cut] || '').trim()) rest.splice(cut, 1);
+      let ins = -1;
+      for(let i = 0; i < rest.length; i++){ if(/^##\s*(?:\d+[.)]\s*)?바로\s*실행\s*$/.test(String(rest[i]).trim())){ ins = i; break; } }
+      let nt;
+      if(ins >= 0){
+        const pre = rest.slice(0, ins);
+        while(pre.length && !String(pre[pre.length - 1] || '').trim()) pre.pop();
+        const post = rest.slice(ins);
+        nt = (pre.length ? pre.join('\n') + '\n\n' : '') + block.join('\n') + '\n\n' + post.join('\n');
+      }else{
+        nt = rest.join('\n').replace(/\s+$/, '') + '\n\n' + block.join('\n') + '\n';
+      }
+      nt = nt.replace(/\n{3,}/g, '\n\n');
+      if(nt !== src){ out.text = nt; out.changed = 1; out.moved = 1; }
+      return out;
+    }catch(e){ return out; }
+  }
+
+  /* ══ v3.8.7 — ③ 가격표 기능 수 모호 표기 + 괄호형 '+' 가산 감사·교정 ══
+     r29: '8개 기능 (LIVE 13 중 일부 포함)' · '14개 기능 (LIVE 13 + 일부 신규 예정)' ·
+     '16개 기능 (베이직 + 자연어 입력 + 회고)' — 모호 표기와 괄호형 '+' 가산을 확정 구성 문구로 바꾼다. */
+  function _priceVagueCellMatch(cell){
+    const s = String(cell || '').trim();
+    const m = s.match(/^(\d{1,2})\s*개\s*기능\s*(?:전체)?\s*\(([^)]*)\)/);
+    if(!m) return null;
+    const inner = String(m[2] || '');
+    const vague = /일부/.test(inner);
+    const basePlus = /(?:^|\s)(?:미끼|라이트|베이직|프로|팀|풀커스텀)\s*(?:\(구독\))?\s*\+/.test(inner);
+    if(!vague && !basePlus) return null;
+    return {num: m[1], inner: inner, vague: vague, basePlus: basePlus};
+  }
+  function priceVagueNotationIssues(text, agenda){
+    const out = [];
+    try{
+      const t = String(text || '').replace(/\r/g, '');
+      const i = t.search(/^##\s*가격표\s*$/m);
+      if(i < 0) return out;
+      const rest = t.slice(i);
+      const jm = rest.slice(1).search(/^##\s+/m);
+      const sec = jm >= 0 ? rest.slice(0, jm + 1) : rest;
+      const nums = _agendaFeatureNums(agenda);
+      if(!nums || !nums.plans || !Object.keys(nums.plans).length) return out;
+      const rows = sec.split('\n').filter(l => /^\s*\|/.test(l)).filter(l => !/^\s*\|?[\s:|-]+$/.test(l));
+      for(const rl of rows){
+        const cs = _tableRowCells(rl);
+        if(cs.length < 2) continue;
+        const plan = String(cs[0] || '').replace(/\*\*/g, '').trim();
+        if(/포함\s*내용/.test(cs.join(' ')) && /가격|플랜/.test(plan)) continue;
+        let mm = null;
+        for(let k = 1; k < cs.length; k++){ mm = _priceVagueCellMatch(cs[k]); if(mm) break; }
+        if(!mm) continue;
+        const pk = _priceRowPlanKey(plan, nums);
+        const canon = (pk && typeof _pricePlanCanon === 'function') ? _pricePlanCanon(pk, agenda) : '';
+        out.push("가격표 '" + plan + "' 행 '" + mm.num + "개 기능 (" + mm.inner + ")' " + (mm.basePlus ? "괄호형 '+' 가산" : '모호한 기능 구성') + " — 확정값 '" + (canon || ('기능 ' + mm.num + '개 (LIVE L종 + 신규 A종 예정)')) + "' 로 적는다");
+      }
+    }catch(e){}
+    return out.slice(0, 8);
+  }
+  function fixPriceVagueNotation(text, agenda){
+    const src = String(text || '');
+    const out = {text: src, changed: 0, rows: []};
+    try{
+      const issues = priceVagueNotationIssues(src, agenda);
+      if(!issues.length) return out;
+      const nums = _agendaFeatureNums(agenda);
+      const lines = src.replace(/\r/g, '').split('\n');
+      let hi = -1;
+      for(let i = 0; i < lines.length; i++){ if(/^##\s*가격표\s*$/.test(lines[i].trim())){ hi = i; break; } }
+      if(hi < 0) return out;
+      let end = lines.length;
+      for(let j = hi + 1; j < lines.length; j++){ if(/^##\s+/.test(lines[j])){ end = j; break; } }
+      let changed = 0; const rowsCh = [];
+      for(let i = hi + 1; i < end; i++){
+        const ln = lines[i];
+        if(!/^\s*\|/.test(ln) || /^\s*\|?[\s:|-]+$/.test(ln)) continue;
+        const cs = _tableRowCells(ln);
+        if(cs.length < 2) continue;
+        const plan = String(cs[0] || '').replace(/\*\*/g, '').trim();
+        if(/포함\s*내용/.test(cs.join(' ')) && /가격|플랜/.test(plan)) continue;
+        let ci = -1, mm = null;
+        for(let k = 1; k < cs.length; k++){ const m2 = _priceVagueCellMatch(cs[k]); if(m2){ ci = k; mm = m2; break; } }
+        if(ci < 0 || !mm) continue;
+        const pk = _priceRowPlanKey(plan, nums);
+        const canon = (pk && typeof _pricePlanCanon === 'function') ? _pricePlanCanon(pk, agenda) : '';
+        let nv = canon || ('기능 ' + mm.num + '개');
+        if(mm.basePlus){
+          const parts = mm.inner.split(/\s*\+\s*/).map(x => String(x || '').trim()).filter(Boolean);
+          const extras = parts.slice(1).filter(Boolean);
+          if(extras.length) nv += ' — 포함: ' + extras.join('·');
+        }
+        cs[ci] = nv;
+        lines[i] = '| ' + cs.join(' | ') + ' |';
+        changed++; rowsCh.push(plan);
+      }
+      if(changed){ out.text = lines.join('\n'); out.changed = changed; out.rows = rowsCh; }
+      return out;
+    }catch(e){ return out; }
+  }
+
+  /* ══ v3.8.7 — ④ 필수 표 제목 레벨 통일(###) 감사·정규화 ══
+     r29: '## 5) 녹음 원가·보너스 표' 와 '### 6) 0순위 보안 조건 표' 가 섞여 표 제목 레벨이 불일치했다. */
+  function tableHeadingLevelIssues(text, agenda){
+    const out = [];
+    try{
+      const reqs = _reqHeadingMatch(agenda);
+      if(!reqs.length) return out;
+      const lines = String(text || '').replace(/\r/g, '').split('\n');
+      for(const rq of reqs){
+        for(let i = 0; i < lines.length; i++){
+          const hm = lines[i].trim().match(/^(#{1,6})\s+(.+?)\s*$/);
+          if(!hm) continue;
+          if(!_headingMatchesReq(hm[2], rq)) continue;
+          if(hm[1] !== '###') out.push("표 제목 레벨 불일치: '" + lines[i].trim() + "' → '### " + hm[2] + "' (안건 예시 '### 5) 녹음 원가·보너스 표' 처럼 ### 레벨로 통일)");
+          break;
+        }
+      }
+    }catch(e){}
+    return out;
+  }
+  function normalizeTableHeadingLevels(text, agenda){
+    const src = String(text || '');
+    const out = {text: src, changed: 0, fixes: []};
+    try{
+      const reqs = _reqHeadingMatch(agenda);
+      if(!reqs.length) return out;
+      const lines = src.replace(/\r/g, '').split('\n');
+      let changed = 0; const fixes = [];
+      for(let i = 0; i < lines.length; i++){
+        const hm = lines[i].trim().match(/^(#{1,6})\s+(.+?)\s*$/);
+        if(!hm) continue;
+        for(const rq of reqs){
+          if(!_headingMatchesReq(hm[2], rq)) continue;
+          if(hm[1] !== '###'){
+            const canon = '### ' + hm[2];
+            fixes.push({line: i + 1, from: lines[i].trim(), to: canon});
+            lines[i] = canon; changed++;
+          }
+          break;
+        }
+      }
+      if(changed){ out.text = lines.join('\n'); out.changed = changed; out.fixes = fixes; }
+      return out;
+    }catch(e){ return out; }
+  }
+
+  /* ══ v3.8.7 — ⑤ 2) UI·잠금 구조 비교표 환불 문구 통일 ══
+     r29: 구독 환불 칸이 '자동 환불' — 안건 확정 문구는 '환불·해지(해지 시 다음 결제일까지 이용) 자동' → '환불·해지 자동'. */
+  function _refundTableInfo(text, agenda){
+    try{
+      const aud = tableAudit(text, agenda);
+      const ms = (aud && aud.matches) || [];
+      const m2 = ms.find(x => String(x.num) === '2') || ms.find(x => /UI|잠금/.test(String(x.title || '')));
+      if(!m2) return null;
+      const lines = String(text || '').replace(/\r/g, '').split('\n');
+      const hi = (Number(m2.line) || 0) - 1;
+      if(hi < 0 || hi >= lines.length || !/^\s*\|/.test(lines[hi])) return null;
+      let te = hi; while(te < lines.length && /^\s*\|/.test(lines[te])) te++;
+      return {hi: hi, te: te, lines: lines};
+    }catch(e){ return null; }
+  }
+  function _refundSubCol(head){
+    for(let k = 1; k < head.length; k++){ if(/구독/.test(head[k]) && !/일회성/.test(head[k])) return k; }
+    return -1;
+  }
+  function refundWordingIssues(text, agenda){
+    const out = [];
+    try{
+      const info = _refundTableInfo(text, agenda);
+      if(!info) return out;
+      const head = _tableRowCells(info.lines[info.hi]);
+      const subCol = _refundSubCol(head);
+      if(subCol < 0) return out;
+      for(let i = info.hi + 2; i < info.te; i++){
+        if(/^\s*\|?[\s:|-]+$/.test(info.lines[i])) continue;
+        const cs = _tableRowCells(info.lines[i]);
+        if(!cs.length || !/환불/.test(String(cs[0] || ''))) continue;
+        const cell = String(cs[subCol] || '').trim();
+        if(!cell) continue;
+        if(/자동\s*환불/.test(cell) && cell.indexOf('환불·해지 자동') < 0){
+          out.push("2) UI·잠금 구조 비교표 '환불' 행 구독 칸 '" + cell + "' — 안건 확정 문구 '환불·해지 자동' 으로 통일한다('자동 환불' 금지)");
+        }
+      }
+    }catch(e){}
+    return out;
+  }
+  function fixRefundWording(text, agenda){
+    const src = String(text || '');
+    const out = {text: src, changed: 0, cells: []};
+    try{
+      const info = _refundTableInfo(src, agenda);
+      if(!info) return out;
+      const head = _tableRowCells(info.lines[info.hi]);
+      const subCol = _refundSubCol(head);
+      if(subCol < 0) return out;
+      let changed = 0; const cells = [];
+      for(let i = info.hi + 2; i < info.te; i++){
+        if(/^\s*\|?[\s:|-]+$/.test(info.lines[i])) continue;
+        const cs = _tableRowCells(info.lines[i]);
+        if(!cs.length || !/환불/.test(String(cs[0] || ''))) continue;
+        const cell = String(cs[subCol] || '').trim();
+        if(!cell || cell.indexOf('환불·해지 자동') >= 0) continue;
+        if(!/자동\s*환불/.test(cell)) continue;
+        cs[subCol] = '환불·해지 자동';
+        info.lines[i] = '| ' + cs.join(' | ') + ' |';
+        changed++; cells.push('환불: ' + cell + ' → 환불·해지 자동');
+      }
+      if(changed){ out.text = info.lines.join('\n'); out.changed = changed; out.cells = cells; }
+      return out;
+    }catch(e){ return out; }
+  }
+
   /* ══ v3.8.4 — 얼굴 기계 점검: 마크업에 없는 id 참조의 '널 가드' 판별 ══
      r26 완성품: getElementById('calcBtn'·'num1'·'calcOut') 이 마크업에 없는데 모델 템플릿 잔여 참조가 남았다.
      다만 `if(cb)`·`(n&&n.value)`·`if(out)` 로 가드되어 실제 null 오류는 없다 → 가드된 참조는 결함으로 세지 않고,
@@ -6980,6 +7321,17 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         for(const th of tableHeadingFormatIssues(t, agenda)) if(miss.indexOf(th) < 0) miss.push(th);
       }
     }catch(e){}
+    /* ══ v3.8.7 — 참고 출처 검색 잔재·무관 URL · 가격표 모호 표기 감사를 사전 감사에 연결(r22~r28 오탐 0) ══ */
+    try{
+      if(agenda && typeof refsSourceIssues === 'function'){
+        for(const rs of refsSourceIssues(t, agenda)) if(miss.indexOf(rs) < 0) miss.push(rs);
+      }
+    }catch(e){}
+    try{
+      if(agenda && typeof priceVagueNotationIssues === 'function'){
+        for(const pv of priceVagueNotationIssues(t, agenda)) if(miss.indexOf(pv) < 0) miss.push(pv);
+      }
+    }catch(e){}
     /* v3.5.1 — 대본·검수 안건은 다음 편 예고·기술 검수 게이트 3종이 실제 문장으로 있어야 한다 */
     if(agenda && kind === 'script'){
       const extra = [];
@@ -7629,16 +7981,19 @@ function sourceKeywords(title){
 }
 
 function sourceRelevance(title, url, agenda){
+  /* v3.8.7 — 검색 잔재 URL(utm_source=openai 등)은 무조건 제외 · '안건'·'발표' 같은 일반 단어 하나만 겹친 출처는 무관으로 본다 */
+  if(typeof _refsSearchResidue === 'function' && _refsSearchResidue(url)) return { ok: false, hits: [], ratio: 0, sKeys: 0, reason: 'search_residue' };
   var aKeys = agendaKeywords(agenda);
   var host = '';
   try { host = new URL(String(url || '')).hostname.replace(/^www\./, ''); } catch(e){}
   var srcText = (String(title || '') + ' ' + decodeURIComponent(String(url || '')) + ' ' + host).toLowerCase();
   if(!aKeys.length) return { ok: true, hits: [], ratio: 1, reason: 'no_keywords' };
   var hits = aKeys.filter(function(k){ return srcText.indexOf(k) >= 0; });
+  var strong = hits.filter(function(k){ return !(typeof _srcWeakToken === 'function' && _srcWeakToken(k)); });
   var sKeys = sourceKeywords(title);
   var ratio = sKeys.length ? (hits.length / sKeys.length) : (hits.length ? 1 : 0);
-  var ok = hits.length >= 1 && (hits.length >= 2 || ratio >= 0.25);
-  return { ok: ok, hits: hits, ratio: Math.round(ratio * 100) / 100, sKeys: sKeys.length };
+  var ok = strong.length >= 1 && (hits.length >= 2 || ratio >= 0.25);
+  return { ok: ok, hits: hits, strong: strong.length, ratio: Math.round(ratio * 100) / 100, sKeys: sKeys.length };
 }
 
 function sanitizeSourceSection(body, agenda){
@@ -9178,6 +9533,66 @@ function sanitizeSourceSection(body, agenda){
         }
       }catch(e){}
       try{ priceCountWarn = priceFeatureCountIssues(body, agenda) || []; }catch(e){}
+      /* ══ v3.8.7 — 참고 출처 검색 잔재·무관 URL 제거 → 남은 출처 0이면 안건 지정 문구로 정리 ══ */
+      let refsSourceFix = {changed: 0, dropped: 0, kept: 0, phrase: 0};
+      try{
+        const rsf = fixReferenceSources(body, agenda);
+        if(rsf && rsf.changed){
+          body = rsf.text; refsSourceFix = {changed: rsf.changed, dropped: rsf.dropped || 0, kept: rsf.kept || 0, phrase: rsf.phrase || 0};
+          const rsRow = sayRow('artifact', '4단계 · 참고 출처 URL 정리', 'lead', '시스템');
+          setSay(rsRow, '참고 출처 무관·검색 잔재 URL ' + (rsf.dropped || 0) + '건 제외' + (rsf.kept ? (' · 관련 출처 ' + rsf.kept + '건 유지') : ' → 확인된 출처 없음'), '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 참고 출처 URL 정리', text:'· 참고 출처 검색 잔재·무관 URL ' + (rsf.dropped || 0) + '건 제외' + (rsf.kept ? (' · 관련 출처 ' + rsf.kept + '건 유지') : ' → 남은 출처 0 → 안건 지정 문구(확인된 출처 없음)로 정리'), engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      /* ══ v3.8.7 — ## 참고 출처 섹션을 문서 끝(출시 원칙 뒤 · ## 바로 실행 앞)으로 ══ */
+      let refsPlaceFix = {changed: 0};
+      try{
+        const rpf = fixReferencesPlacement(body, agenda);
+        if(rpf && rpf.changed){
+          body = rpf.text; refsPlaceFix = {changed: rpf.changed};
+          const rpRow = sayRow('artifact', '4단계 · 참고 출처 위치 정규화', 'lead', '시스템');
+          setSay(rpRow, '## 참고 출처 섹션이 문서 중간에 있어 문서 끝(## 바로 실행 앞)으로 이동', '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 참고 출처 위치 정규화', text:'· ## 참고 출처 섹션 위치를 문서 끝(출시 원칙 뒤 · ## 바로 실행 앞)으로 이동', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      /* ══ v3.8.7 — 가격표 기능 수 모호 표기('일부 포함'·'일부 신규 예정') + 괄호형 '+' 가산 교정 ══ */
+      let priceVagueFix = {changed: 0, rows: []};
+      try{
+        const pvf = fixPriceVagueNotation(body, agenda);
+        if(pvf && pvf.changed){
+          body = pvf.text; priceVagueFix = {changed: pvf.changed, rows: pvf.rows || []};
+          const pvRow = sayRow('artifact', '4단계 · 가격표 기능 구성 교정', 'lead', '시스템');
+          setSay(pvRow, '가격표 기능 수 모호·괄호형 + 가산 ' + pvf.changed + '행(' + (pvf.rows || []).join(' · ') + ') → 확정 구성(LIVE L종 + 신규 A종 예정)으로 교정', '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 가격표 기능 구성 교정', text:'· 가격표 기능 수 모호·괄호형 + 가산 ' + pvf.changed + '행(' + (pvf.rows || []).join(' · ') + ') → 확정 구성 문구로 교정', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      /* ══ v3.8.7 — 필수 표 제목 레벨 혼용(## 5) vs ### 6)) → ### 통일 ══ */
+      let headingLevelFix = {changed: 0, fixes: []};
+      try{
+        const hl = normalizeTableHeadingLevels(body, agenda);
+        if(hl && hl.changed){
+          body = hl.text; headingLevelFix = {changed: hl.changed, fixes: hl.fixes || []};
+          const hlRow = sayRow('artifact', '4단계 · 표 제목 레벨 통일', 'lead', '시스템');
+          setSay(hlRow, '필수 표 제목 레벨 혼용 ' + hl.changed + '건 → ### 레벨로 통일', '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 표 제목 레벨 통일', text:'· ' + (hl.fixes || []).slice(0, 4).map(x => "'" + x.from + "' → '" + x.to + "'").join(' / '), engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      /* ══ v3.8.7 — 2) 표 환불 문구 통일('자동 환불' → '환불·해지 자동') ══ */
+      let refundFix = {changed: 0, cells: []};
+      try{
+        const rfw = fixRefundWording(body, agenda);
+        if(rfw && rfw.changed){
+          body = rfw.text; refundFix = {changed: rfw.changed, cells: rfw.cells || []};
+          const rfRow = sayRow('artifact', '4단계 · 환불 문구 통일', 'lead', '시스템');
+          setSay(rfRow, "2) UI·잠금 구조 비교표 '자동 환불' " + rfw.changed + '칸 → 환불·해지 자동으로 통일', '');
+          mtg.lines.push({role:'artifact', round:'4단계 · 환불 문구 통일', text:"· 2) 표 환불 행 구독 칸 '자동 환불' → '환불·해지 자동'(" + (rfw.cells || []).join(' · ') + ')', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
       let finalVerify = {ok:false, parsed:false, verdict:'', critical:[], issues:[], missingTables:[], ms:0, repaired:false, calls:0, repairRounds:0, repairMs:0, retried:0};
       if(tableReorderPre){ finalVerify.tableReordered = (finalVerify.tableReordered || 0) + tableReorderPre.moved; finalVerify.tableOrderFixed = tableReorderPre.before.join('→') + ' ⇒ ' + tableReorderPre.after.join('→'); }
       const parseFinalVerify = (raw) => {
@@ -9249,6 +9664,12 @@ function sanitizeSourceSection(body, agenda){
           const secGateHits = () => { try{ return securityGateColIssues(body, agenda).map(s => '형식 오류: ' + s + ' — 필수 게이트 열에 S모듈(S01~S12)을 적어라'); }catch(e){ return []; } };
           const matrixOrderHits = () => { try{ return featureMatrixOrderTextIssues(body, agenda).map(s => '형식 오류: ' + s + ' — 행을 ①~⑬ → 신규 1~16 순서로 정렬하라'); }catch(e){ return []; } };
           const priceAddHits = () => { try{ return (priceFeatureCountIssues(body, agenda) || []).filter(s => /중복 가산/.test(s)).map(s => '가격표 오류: ' + s); }catch(e){ return []; } };
+          /* v3.8.7 — 참고 출처 URL·위치 · 가격표 모호 표기 · 표 제목 레벨 · 환불 문구도 최종 보완 히트로 올린다 */
+          const priceVagueHits = () => { try{ return (priceVagueNotationIssues(body, agenda) || []).map(s => '가격표 오류: ' + s); }catch(e){ return []; } };
+          const headingLevelHits = () => { try{ return (tableHeadingLevelIssues(body, agenda) || []).map(s => '형식 오류: ' + s); }catch(e){ return []; } };
+          const refsSourceHits = () => { try{ return (refsSourceIssues(body, agenda) || []).map(s => '참고 출처 오류: ' + s); }catch(e){ return []; } };
+          const refsPlaceHits = () => { try{ return (referencesPlacementIssues(body, agenda) || []).map(s => '형식 오류: ' + s); }catch(e){ return []; } };
+          const refundHits = () => { try{ return (refundWordingIssues(body, agenda) || []).map(s => '형식 오류: ' + s); }catch(e){ return []; } };
           const buildVHits = (fvNow) => missingTableHits(body, agenda, fvNow)
             .concat(tableIssueHits(body, agenda))
             .concat(phraseHits())
@@ -9258,6 +9679,11 @@ function sanitizeSourceSection(body, agenda){
             .concat(secGateHits())
             .concat(matrixOrderHits())
             .concat(priceAddHits())
+            .concat(priceVagueHits())
+            .concat(headingLevelHits())
+            .concat(refsSourceHits())
+            .concat(refsPlaceHits())
+            .concat(refundHits())
             .concat((fvNow.critical || []).map((c, i) => 'V' + (i + 1) + '. [클로드 최종검증·치명] ' + c.problem + (c.fix ? ' → ' + c.fix : '')))
             .concat((fvNow.specIssues || []).map(s => '표 항목 오류: ' + s)).join('\n');
           let vhits = buildVHits(finalVerify);
@@ -9569,6 +9995,48 @@ function sanitizeSourceSection(body, agenda){
         }
       }catch(e){}
       try{ priceCountWarn = priceFeatureCountIssues(body, agenda) || []; }catch(e){}
+
+      /* ══ v3.8.7 — 최종 검증 뒤 참고 출처 URL·위치·가격표 모호 표기·표 제목 레벨·환불 문구 가드 2차 ══ */
+      try{
+        const rsf2 = fixReferenceSources(body, agenda);
+        if(rsf2 && rsf2.changed){
+          body = rsf2.text; refsSourceFix.changed += rsf2.changed; refsSourceFix.dropped += (rsf2.dropped || 0); refsSourceFix.phrase += (rsf2.phrase || 0);
+          mtg.lines.push({role:'artifact', round:'4단계 · 참고 출처 URL 정리(2차)', text:'· 최종 검증 뒤 참고 출처 검색 잔재·무관 URL ' + (rsf2.dropped || 0) + '건 재발 → 제외', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      try{
+        const rpf2 = fixReferencesPlacement(body, agenda);
+        if(rpf2 && rpf2.changed){
+          body = rpf2.text; refsPlaceFix.changed += rpf2.changed;
+          mtg.lines.push({role:'artifact', round:'4단계 · 참고 출처 위치 정규화(2차)', text:'· 최종 검증 뒤 ## 참고 출처 위치 재발 → 문서 끝으로 재이동', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      try{
+        const pvf2 = fixPriceVagueNotation(body, agenda);
+        if(pvf2 && pvf2.changed){
+          body = pvf2.text; priceVagueFix.changed += pvf2.changed; priceVagueFix.rows = (priceVagueFix.rows || []).concat(pvf2.rows || []);
+          mtg.lines.push({role:'artifact', round:'4단계 · 가격표 기능 구성 교정(2차)', text:'· 최종 검증 뒤 가격표 기능 수 모호·괄호형 + 가산 ' + pvf2.changed + '행 재발 → 확정 구성으로 재교정', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      try{
+        const hl2 = normalizeTableHeadingLevels(body, agenda);
+        if(hl2 && hl2.changed){
+          body = hl2.text; headingLevelFix.changed += hl2.changed;
+          mtg.lines.push({role:'artifact', round:'4단계 · 표 제목 레벨 통일(2차)', text:'· 최종 검증 뒤 필수 표 제목 레벨 혼용 ' + hl2.changed + '건 재발 → ### 레벨로 재통일', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
+      try{
+        const rfw2 = fixRefundWording(body, agenda);
+        if(rfw2 && rfw2.changed){
+          body = rfw2.text; refundFix.changed += rfw2.changed; refundFix.cells = (refundFix.cells || []).concat(rfw2.cells || []);
+          mtg.lines.push({role:'artifact', round:'4단계 · 환불 문구 통일(2차)', text:'· 최종 검증 뒤 2) 표 환불 문구 재발 → 환불·해지 자동으로 재통일', engine:'시스템'});
+          saveMtgNow(mtg);
+        }
+      }catch(e){}
 
       /* ══ v3.8.5 — 최종 검증 뒤 형식 가드 2차: 표 제목 번호 · 참고 출처 · 가격표 표 · 출시 일정 재발 복구 ══ */
       try{
@@ -9922,7 +10390,7 @@ function sanitizeSourceSection(body, agenda){
                      jobRecovered: _jobPollStats.recovered, jobRecoveredChars: _jobPollStats.chars, jobPollCount: _jobPollStats.polls, jobPollErrors: _jobPollStats.errors,
                      jobAsync: _jobPollStats.asyncJobs || 0, jobAsyncChars: _jobPollStats.asyncChars || 0, jobAsyncDefault: JOB_ASYNC_DEFAULT, jobFinalGets: _jobPollStats.finalGets || 0, docSeamTrimmed: (fRes && fRes.seamTrimmed) || 0, docSeamDropped: (fRes && fRes.seamDropped) || 0, finalSkippedFull: finalSkipFull ? 1 : 0, itemRepairCalls: itemRepairCalls, itemRepairApplied: itemRepairApplied,
                      tableReaudits: finalVerify.tableReaudits || 0, tableResupplement: finalVerify.tableResupplement || 0, tableResupplementOk: !!finalVerify.tableResupplementOk,
-                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null, patchMarkerLines: docHygiene.patchLines, subHeadingFixed: docHygiene.subFixed, unclosedPatches: finalVerify.unclosedPatches || 0, unclosedRetried: finalVerify.unclosedRetried || 0, unclosedRetryApplied: finalVerify.unclosedRetryApplied || 0, finalPatchUnclosedPatches: (finalPatch ? (finalPatch.unclosedPatches || 0) : 0), finalPatchUnclosedRetried: (finalPatch ? (finalPatch.retried || 0) : 0), finalPatchUnclosedRetryApplied: (finalPatch ? (finalPatch.retryApplied || 0) : 0), qResUnclosedPatches: qResUnclosed, qResUnclosedRetried: qResRetried, qResUnclosedRetryApplied: qResRetryApplied, finalVerifyFpDropped: finalVerify.fpDropped || 0, finalVerifyFpItems: finalVerify.fpItems || [], launchPrincipleFix: launchPrincipleFix, tierColFix: tierColFix.changed, tierColFixCells: tierColFix.cells || [], priceCountWarn: priceCountWarn, recTableFix: recTableFix.changed, recTableRows: recTableFix.rows || 0, recTableFixReason: recTableFix.reason || '', priceCountFix: priceCountFix.changed, priceCountFixRows: priceCountFix.rows || [], faceGuardedRefs: (face.guardedRefs ? face.guardedRefs.length : 0), tableHeadingFix: tableHeadingFix.changed, tableHeadingFixItems: (tableHeadingFix.fixes || []).slice(0, 4), refsFix: refsFix.changed, refsFixSources: refsFix.sources || 0, priceTableFix: priceTableFix.changed, priceTableFixRows: priceTableFix.rows || 0, scheduleFix: scheduleFix.changed, scheduleFixDate: scheduleFix.date || '', secGateFix: secGateFix.changed, secGateFixCells: (secGateFix.cells || []).slice(0, 6), matrixOrderFix: matrixOrderFix.changed, matrixOrderFixMoved: matrixOrderFix.moved || 0, priceAddFix: priceAddFix.changed, priceAddFixRows: (priceAddFix.rows || []).slice(0, 4), buildLocalFallback: buildLocal ? 1 : 0, jobGetTimeouts: _jobPollStats.getTimeouts || 0, jobPollStalled: _jobPollStats.stalled || 0, jobPollMaxGapMs: _jobPollStats.maxGapMs || 0, jobPollMaxElapsedMs: _jobPollStats.maxElapsedMs || 0, jobResumeWakes: _jobPollStats.wakeSkips || 0, runTickMaxGapMs: _runTickStat.maxGapMs || 0, runTickStalls: _runTickStat.stalls || 0};
+                     tableReordered: finalVerify.tableReordered || 0, tableOrderFixed: finalVerify.tableOrderFixed || '', tableAuditSpecs: finalVerify.tableAuditSpecs || null, patchMarkerLines: docHygiene.patchLines, subHeadingFixed: docHygiene.subFixed, unclosedPatches: finalVerify.unclosedPatches || 0, unclosedRetried: finalVerify.unclosedRetried || 0, unclosedRetryApplied: finalVerify.unclosedRetryApplied || 0, finalPatchUnclosedPatches: (finalPatch ? (finalPatch.unclosedPatches || 0) : 0), finalPatchUnclosedRetried: (finalPatch ? (finalPatch.retried || 0) : 0), finalPatchUnclosedRetryApplied: (finalPatch ? (finalPatch.retryApplied || 0) : 0), qResUnclosedPatches: qResUnclosed, qResUnclosedRetried: qResRetried, qResUnclosedRetryApplied: qResRetryApplied, finalVerifyFpDropped: finalVerify.fpDropped || 0, finalVerifyFpItems: finalVerify.fpItems || [], launchPrincipleFix: launchPrincipleFix, tierColFix: tierColFix.changed, tierColFixCells: tierColFix.cells || [], priceCountWarn: priceCountWarn, recTableFix: recTableFix.changed, recTableRows: recTableFix.rows || 0, recTableFixReason: recTableFix.reason || '', priceCountFix: priceCountFix.changed, priceCountFixRows: priceCountFix.rows || [], faceGuardedRefs: (face.guardedRefs ? face.guardedRefs.length : 0), tableHeadingFix: tableHeadingFix.changed, tableHeadingFixItems: (tableHeadingFix.fixes || []).slice(0, 4), refsFix: refsFix.changed, refsFixSources: refsFix.sources || 0, priceTableFix: priceTableFix.changed, priceTableFixRows: priceTableFix.rows || 0, scheduleFix: scheduleFix.changed, scheduleFixDate: scheduleFix.date || '', secGateFix: secGateFix.changed, secGateFixCells: (secGateFix.cells || []).slice(0, 6), matrixOrderFix: matrixOrderFix.changed, matrixOrderFixMoved: matrixOrderFix.moved || 0, priceAddFix: priceAddFix.changed, priceAddFixRows: (priceAddFix.rows || []).slice(0, 4), refsSourceFix: refsSourceFix.changed, refsSourceFixDropped: refsSourceFix.dropped || 0, refsPlaceFix: refsPlaceFix.changed, priceVagueFix: priceVagueFix.changed, priceVagueFixRows: (priceVagueFix.rows || []).slice(0, 6), headingLevelFix: headingLevelFix.changed, refundFix: refundFix.changed, refundFixCells: (refundFix.cells || []).slice(0, 4), buildLocalFallback: buildLocal ? 1 : 0, jobGetTimeouts: _jobPollStats.getTimeouts || 0, jobPollStalled: _jobPollStats.stalled || 0, jobPollMaxGapMs: _jobPollStats.maxGapMs || 0, jobPollMaxElapsedMs: _jobPollStats.maxElapsedMs || 0, jobResumeWakes: _jobPollStats.wakeSkips || 0, runTickMaxGapMs: _runTickStat.maxGapMs || 0, runTickStalls: _runTickStat.stalls || 0};
       if(_jobPollStats.recovered) mtg.lines.push({role:'artifact', round:'Job 회수', text:'· 끊긴 호출 ' + _jobPollStats.recovered + '건을 서버 완료 결과로 회수(' + _jobPollStats.chars + '자 · LLM 재호출 0회 · 폴링 ' + _jobPollStats.polls + '회)', engine:'시스템'});
       mtg.participation = participation();
       mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
