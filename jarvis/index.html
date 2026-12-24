@@ -807,7 +807,7 @@
         <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
         <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.8 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.9 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
       </div>
 
       <div class="live" id="live" hidden>
@@ -883,7 +883,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
-          <b>가격표 구독 3행 모호 표기 교정·바로 실행 담당·기한 보강·완성품 최소 동작 폴백(v3.8.8)</b> \n          v3.8.8 — r30(6/6 실표 · 557.4초 · 보완 필요 1건)에서 남은 내용 2건과 완성품 축소 1건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 모호 표기 교정 fixPriceVagueNotation</b> — '미끼 8개 + 음성 60분 무료 + 자동 동기화'·'베이직 14개 + 신규 1, 11 기능'·'프로 20개 + 신규 8, 14 기능' 같은 플랜명 N개+ 가산·'신규 a, b 기능' 표기를 플랜 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정)'·'기능 16개 (LIVE 13종 + 신규 3종 예정)'·'기능 22개 (LIVE 13종 + 신규 9종 예정)' 로 교정합니다. ② <b>'## 바로 실행' 담당·기한 보강 fixActionWhoWhen</b> — 각 줄에 누가(담당)와 2026-12-23 이후 구체 날짜(YYYY-MM-DD)가 없으면 '— 담당: 대표 · 기한: YYYY-MM-DD' 로 보강합니다. ③ <b>완성품 최소 동작 요소 폴백 ensureProtoFloorHtml</b> — 동작 보수(shellRepair)가 실패해 버튼 0·입력 0 정적 화면이 남으면 탭 버튼·검색 입력·동작 스크립트를 결정론으로 덧붙이고, 그래도 최저선 미달이면 경량 HTML(localBuildHtml)로 폴백합니다.<br>\n          <b>참고 출처 검색 잔재·무관 URL 필터·가격표 모호 표기 교정·표 제목 레벨 통일(v3.8.7)</b> \n          v3.8.7 — r29(6/6 실표 · 440.3초 · 보완 필요 1건)에서 남은 내용·형식 5건을 결정론으로 잡았습니다. ① <b>'## 참고 출처' 검색 잔재·무관 URL 필터 fixReferenceSources</b> — utm_source=openai 가 붙은 검색 잔재 URL과 일반 단어('안건'·'발표')만 겹친 무관한 정책 뉴스 URL을 거르고, 남은 출처가 없으면 안건 지정 문구 '확인된 출처 없음'으로 정리합니다. ② <b>가격표 기능 수 모호 표기·괄호형 + 가산 교정 fixPriceVagueNotation</b> — '8개 기능 (LIVE 13 중 일부 포함)'·'일부 신규 예정' 같은 모호 표기와 '(베이직 + 자연어 입력 + 회고)' 괄호형 '+' 가산을 확정 구성 '기능 N개 (LIVE L종 + 신규 A종 예정)' 로 교정합니다. ③ <b>필수 표 제목 레벨 통일 normalizeTableHeadingLevels</b> — '## 5)' vs '### 6)' 혼용을 ### 레벨로 통일합니다. ④ <b>'## 참고 출처' 문서 끝 배치 fixReferencesPlacement</b> — '## 출시 원칙' 앞에 끼어 있던 참고 출처 섹션을 문서 끝('## 바로 실행' 앞)으로 옮깁니다. ⑤ <b>2) 표 환불 문구 통일 fixRefundWording</b> — '자동 환불'을 안건 확정 문구 '환불·해지 자동'으로 바꿉니다.<br>\n          <b>보안 게이트 열 S모듈 매핑·29기능표 행 순서 정렬·가격표 중복 가산 표기 교정(v3.8.6)</b> 
+          <b>가격표 N개 기능+·끝 등 교정, 바로 실행 담당 라벨 한정, 환불 자동 단독 교정(v3.8.9)</b> \n          v3.8.9 — r31(6/6 실표 · 537.0초 · 보완 필요 1건)에서 남은 치명 2건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 'N개 기능 + …'·끝 '등' 교정 fixPriceVagueNotation</b> — '10개 기능 + 음성 60분 무료'·'16개 기능 + 자연어 입력 등'·'22개 기능 + 실시간 연동 등' 같은 표기를 끝 '등' 없이 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정) — 포함: 음성 60분 무료' 형식으로 교정합니다. ② <b>'## 바로 실행' 담당 라벨 한정 fixActionWhoWhen</b> — 담당은 명시적 '담당: …' 라벨만 인정하고 '전 직원'·'해외 마케팅팀' 같은 문장 속 일반 명사는 담당으로 보지 않아 누락 줄에 '담당: …'을 보강합니다. ③ <b>2) 표 환불 '자동' 단독 표기 교정 fixRefundWording</b> — 구독 환불 칸의 '자동' 단독 표기도 '환불·해지 자동'으로 교정·감지합니다.<br>\n          <b>가격표 구독 3행 모호 표기 교정·바로 실행 담당·기한 보강·완성품 최소 동작 폴백(v3.8.8)</b> \n          v3.8.8 — r30(6/6 실표 · 557.4초 · 보완 필요 1건)에서 남은 내용 2건과 완성품 축소 1건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 모호 표기 교정 fixPriceVagueNotation</b> — '미끼 8개 + 음성 60분 무료 + 자동 동기화'·'베이직 14개 + 신규 1, 11 기능'·'프로 20개 + 신규 8, 14 기능' 같은 플랜명 N개+ 가산·'신규 a, b 기능' 표기를 플랜 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정)'·'기능 16개 (LIVE 13종 + 신규 3종 예정)'·'기능 22개 (LIVE 13종 + 신규 9종 예정)' 로 교정합니다. ② <b>'## 바로 실행' 담당·기한 보강 fixActionWhoWhen</b> — 각 줄에 누가(담당)와 2026-12-23 이후 구체 날짜(YYYY-MM-DD)가 없으면 '— 담당: 대표 · 기한: YYYY-MM-DD' 로 보강합니다. ③ <b>완성품 최소 동작 요소 폴백 ensureProtoFloorHtml</b> — 동작 보수(shellRepair)가 실패해 버튼 0·입력 0 정적 화면이 남으면 탭 버튼·검색 입력·동작 스크립트를 결정론으로 덧붙이고, 그래도 최저선 미달이면 경량 HTML(localBuildHtml)로 폴백합니다.<br>\n          <b>참고 출처 검색 잔재·무관 URL 필터·가격표 모호 표기 교정·표 제목 레벨 통일(v3.8.7)</b> \n          v3.8.7 — r29(6/6 실표 · 440.3초 · 보완 필요 1건)에서 남은 내용·형식 5건을 결정론으로 잡았습니다. ① <b>'## 참고 출처' 검색 잔재·무관 URL 필터 fixReferenceSources</b> — utm_source=openai 가 붙은 검색 잔재 URL과 일반 단어('안건'·'발표')만 겹친 무관한 정책 뉴스 URL을 거르고, 남은 출처가 없으면 안건 지정 문구 '확인된 출처 없음'으로 정리합니다. ② <b>가격표 기능 수 모호 표기·괄호형 + 가산 교정 fixPriceVagueNotation</b> — '8개 기능 (LIVE 13 중 일부 포함)'·'일부 신규 예정' 같은 모호 표기와 '(베이직 + 자연어 입력 + 회고)' 괄호형 '+' 가산을 확정 구성 '기능 N개 (LIVE L종 + 신규 A종 예정)' 로 교정합니다. ③ <b>필수 표 제목 레벨 통일 normalizeTableHeadingLevels</b> — '## 5)' vs '### 6)' 혼용을 ### 레벨로 통일합니다. ④ <b>'## 참고 출처' 문서 끝 배치 fixReferencesPlacement</b> — '## 출시 원칙' 앞에 끼어 있던 참고 출처 섹션을 문서 끝('## 바로 실행' 앞)으로 옮깁니다. ⑤ <b>2) 표 환불 문구 통일 fixRefundWording</b> — '자동 환불'을 안건 확정 문구 '환불·해지 자동'으로 바꿉니다.<br>\n          <b>보안 게이트 열 S모듈 매핑·29기능표 행 순서 정렬·가격표 중복 가산 표기 교정(v3.8.6)</b> 
           v3.8.6 — r28(6/6 실표 · 436.0초 · 보완 필요 3건)에서 남은 내용·매핑 3건을 결정론으로 잡았습니다. ① <b>6) 보안표 '필수 게이트' 열 S모듈 매핑 fixSecurityGateColumn</b> — '16/16'·'133/133' 같은 PASS 수로 채워진 필수 게이트 열을 그 행 '현재 상태' 열(없으면 안건 12행↔S모듈 대응)의 S모듈 식별자(S01, S10, S12 …)로 교체하고, S모듈이 빠진 행은 incomplete_table 로 올립니다. ② <b>1) 29기능 배분표 행 순서 정규 정렬 sortFeatureMatrixRows</b> — 14·15·16번이 1~13번 앞에 오는 등 뒤섞인 행을 안건 확정 매트릭스 순서(①~⑬ → 신규 1~16)로 정렬하고, 순서 위반은 incomplete_table 로 올립니다. ③ <b>가격표 '기능 N개 + …' 중복 가산 표기 교정 fixPriceAdditiveNotation</b> — '프로 (월) 기능 16개 + 자연어 입력 + 회고·주간 리포트'처럼 총계 뒤에 '+' 로 기능을 더 붙여 이중 가산으로 읽히는 셀을 확정 기능 수 canon '기능 16개 (LIVE 13종 + 신규 3종 예정) — 포함: …' 으로 바꾸고, 구독 월/연 행은 같은 이름 일회성 플랜이 아니라 '(구독)' 플랜 확정값으로 매핑합니다.<br>
           <b>참고 출처 섹션 보장·표 제목 번호 접두 정규화·가격표 최소 1표·출시 원칙 확정 일정 보장(v3.8.5)</b> 
           v3.8.5 — r27(6/6 실표 · 370.7초 · 보완 필요 2건)에서 남은 2건을 결정론 형식 가드로 잡았습니다. ① <b>참고 출처 섹션 보장 ensureReferencesSection</b> — 1단계 리서치가 거절 한 줄로 끝나 research 가 비어도, 안건이 참고 출처를 요구하면 문서 끝 '## 바로 실행' 앞에 '## 참고 출처' 섹션을 결정론으로 부착합니다(확인된 출처가 있으면 목록, 없으면 안건 지정 문구 '확인된 출처 없음' 정확히). ② <b>표 제목 번호 접두 정규화 normalizeTableHeadings + tableHeadingFormatIssues</b> — '## UI·잠금 구조 비교표'처럼 번호 '2)' 가 빠진 필수 표 제목을 '## 2) UI·잠금 구조 비교표'로 정규화하고, 남은 형식 불일치는 missingParts 사전 감사·최종 검증 보완 히트에 올립니다. ③ <b>가격표 최소 1표 보장 ensurePriceTable</b> — '## 가격표' 섹션이 산문·목록뿐이면 안건 확정 가격·연 환산·할인율·플랜별 확정 기능 수 표를 결정론으로 넣습니다(기능 수 감사·보정이 실제로 돌게). ④ <b>출시 원칙 확정 일정 보장 fixLaunchPrincipleSchedule</b> — 안건 [출시 원칙] 블록의 '51일+버퍼 10일=61일 → 2027-02-21 전후(가정)' 일정이 빠지면 ## 출시 원칙 섹션에 문장으로 보강합니다.<br>
@@ -4753,7 +4753,9 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
      r30: '즉시 시작한다'·'구축한다'·'삼는다'만 있고 담당·날짜가 없어 최종 검증 치명.
      각 줄에 담당과 2026-12-23 이후 구체 날짜(YYYY-MM-DD)가 없으면 '— 담당: 대표 · 기한: YYYY-MM-DD' 로 결정론 보강한다. */
   var ACTION_MIN_DATE = '2026-12-23';
-  var ACTION_WHO_RE = /(담당자|담당|대표|직원|노바|작성자|운영자|개발자|분석가|디자이너|기획자|매니저|책임자|리드|팀장|실장|총괄|CEO|CTO|PM|사용자|본인|파트너|마케팅팀|개발팀|보안팀|회계팀|운영팀|CS팀|디자인팀|영업팀|기획팀|고객지원팀)/;
+  /* v3.8.9 — 담당(who) 인정은 명시적 '담당: …' 라벨만. '전 직원'·'해외 마케팅팀' 같은 문장 속 일반 명사는 담당이 아니다(r31 2·3번 누락 원인). */
+  var ACTION_WHO_LABEL_RE = /담당\s*[:：]\s*[^\s·—–\-|]/;
+  var ACTION_WHO_RE = /(담당자|대표|노바|작성자|운영자|개발자|분석가|디자이너|기획자|매니저|책임자|리드|팀장|실장|총괄|CEO|CTO|PM|파트너)/;
   function _isoAddDays(iso, n){
     const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if(!m) return String(iso || '');
@@ -4807,7 +4809,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         const m = String(lines[i]).match(/^\s*(?:\d{1,2}[.)]|[-*·])\s+(.+?)\s*$/);
         if(!m) continue;
         const line = m[1];
-        const whoOk = ACTION_WHO_RE.test(line);
+        const whoOk = ACTION_WHO_LABEL_RE.test(line);
         const dateOk = _actionConcreteDates(line).some(d => d > ACTION_MIN_DATE);
         if(!whoOk || !dateOk){
           out.push("'## 바로 실행' 줄 '" + line.slice(0, 40) + "' 에 " + (!whoOk ? '누가(담당)' : '') + ((!whoOk && !dateOk) ? '·' : '') + (!dateOk ? '언제(2026-12-23 이후 구체 날짜)' : '') + ' 없음 — 각 줄에 담당과 기한 날짜를 적는다');
@@ -4832,13 +4834,20 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         const m = String(lines[i]).match(/^(\s*(?:\d{1,2}[.)]|[-*·])\s+)(.+?)\s*$/);
         if(!m) continue;
         let bodyTxt = m[2];
-        const whoOk = ACTION_WHO_RE.test(bodyTxt);
+        const whoOk = ACTION_WHO_LABEL_RE.test(bodyTxt);
         const dateOk = _actionConcreteDates(bodyTxt).some(d => d > ACTION_MIN_DATE);
         if(whoOk && dateOk) continue;
         const parts = [];
         if(!whoOk) parts.push('담당: ' + who);
         if(!dateOk){ const dt = _isoAddDays(base, seq); seq++; parts.push('기한: ' + dt); }
-        lines[i] = m[1] + bodyTxt.replace(/\s+$/, '') + ' — ' + parts.join(' · ');
+        let nt = bodyTxt.replace(/\s+$/, '');
+        if(!whoOk && dateOk && /기한\s*[:：]\s*20\d{2}-\d{2}-\d{2}/.test(nt)){
+          /* v3.8.9 — 이미 '기한: 날짜' 꼬리가 있으면 그 앞에 담당을 끼워 '— 담당: … · 기한: 날짜' 순서로 맞춘다 */
+          nt = nt.replace(/(\s*[—–-]\s*)?(기한\s*[:：])/, ' — 담당: ' + who + ' · $2');
+        }else if(parts.length){
+          nt = nt + ' — ' + parts.join(' · ');
+        }
+        lines[i] = m[1] + nt;
         changed++;
         items.push('줄 ' + (i - rg.hi) + ': ' + parts.join(' · '));
       }
@@ -5076,12 +5085,32 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
   /* ══ v3.8.8 — ① 가격표 구독 3행 모호 표기('플랜명 N개+' 가산 · '신규 a, b 기능') 감지 ══
      r30: '미끼 8개 + 음성 60분 무료 + 자동 동기화' · '베이직 14개 + 신규 1, 11 기능' · '프로 20개 + 신규 8, 14 기능'.
      v3.8.7 감지 패턴('N개 기능 (…)') 밖이라 priceVagueNotationIssues 가 0으로 통과했다. */
+  /* ══ v3.8.9 — ① 가격표 구독 3행 'N개 기능 + …' 가산 · 끝 '등' 모호 표기 감지 ══
+     r31: '10개 기능 + 음성 60분 무료' · '16개 기능 + 자연어 입력 등' · '22개 기능 + 실시간 연동 등'.
+     v3.8.8 감지 패턴('플랜명 N개+' · '신규 a, b 기능') 밖이라 priceVagueNotationIssues 가 0으로 통과했다. */
   function _priceSubRowVagueMatch(cell){
     const s = String(cell || '').trim();
     const planPlus = /^(?:미끼|베이직|프로|라이트|프로\s*\(\s*구독\s*\)|팀|풀커스텀)\s*\d{1,2}\s*개\s*\+/.test(s);
+    const countPlus = /^\d{1,2}\s*개\s*기능\s*\+\s*\S/.test(s);
     const newComma = /신규\s*\d{1,2}\s*,\s*\d{1,2}\s*기능/.test(s);
-    if(!planPlus && !newComma) return null;
-    return {subRow: true, planPlus: planPlus, newComma: newComma, text: s};
+    const dengTail = /등\s*$/.test(s) && /\d{1,2}\s*개\s*(?:기능)?/.test(s);
+    if(!planPlus && !countPlus && !newComma && !dengTail) return null;
+    return {subRow: true, planPlus: planPlus, countPlus: countPlus, newComma: newComma, dengTail: dengTail, text: s};
+  }
+  /* v3.8.9 — 'N개 기능 + …' 뒤 기능 목록을 뽑아 끝 '등'을 뺀다 → canon + ' — 포함: …' */
+  function _priceSubRowItems(s, flag){
+    let rest = '';
+    const t = String(s || '').trim();
+    if(flag && flag.countPlus){
+      const m = t.match(/^\d{1,2}\s*개\s*기능\s*\+\s*(.+)$/); rest = m ? m[1] : '';
+    }else if(flag && flag.planPlus){
+      const m = t.match(/^(?:미끼|베이직|프로|라이트|프로\s*\(\s*구독\s*\)|팀|풀커스텀)\s*\d{1,2}\s*개\s*\+\s*(.+)$/); rest = m ? m[1] : '';
+    }else{
+      const m = t.match(/—\s*포함\s*:\s*(.+)$/); rest = m ? m[1] : '';
+    }
+    rest = String(rest || '').replace(/\s+/g, ' ').trim();
+    rest = rest.replace(/\s*등\s*$/, '').replace(/[\s,·]+$/, '').trim();
+    return rest;
   }
   function priceVagueNotationIssues(text, agenda){
     const out = [];
@@ -5112,7 +5141,15 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         const canon = (pk && typeof _pricePlanCanon === 'function') ? _pricePlanCanon(pk, agenda) : '';
         if(sub){
           if(!canon) continue;   /* 안건 확정 플랜 매핑이 없으면 오탐 방지: 건너뛴다 */
-          out.push("가격표 '" + plan + "' 행 '" + sub.text + "' 플랜명 N개+ 가산·신규 a, b 기능 모호 표기 — 확정값 '" + canon + "' 로 적는다");
+          if(sub.countPlus){
+            const items = _priceSubRowItems(sub.text, sub);
+            const target = canon + (items ? (' — 포함: ' + items) : '');
+            out.push("가격표 '" + plan + "' 행 '" + sub.text + "' 'N개 기능 + …'" + (sub.dengTail ? "·끝 '등'" : '') + " 모호 표기 — 확정값 '" + target + "' 로 적는다");
+          }else if(sub.dengTail && !sub.planPlus && !sub.newComma){
+            out.push("가격표 '" + plan + "' 행 '" + sub.text + "' 끝 '등' 모호 표기 — 끝 '등'을 빼고 '" + canon + " — 포함: …' 로 적는다");
+          }else{
+            out.push("가격표 '" + plan + "' 행 '" + sub.text + "' 플랜명 N개+ 가산·신규 a, b 기능 모호 표기 — 확정값 '" + canon + "' 로 적는다");
+          }
           continue;
         }
         out.push("가격표 '" + plan + "' 행 '" + mm.num + "개 기능 (" + mm.inner + ")' " + (mm.basePlus ? "괄호형 '+' 가산" : '모호한 기능 구성') + " — 확정값 '" + (canon || ('기능 ' + mm.num + '개 (LIVE L종 + 신규 A종 예정)')) + "' 로 적는다");
@@ -5153,7 +5190,15 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         const canon = (pk && typeof _pricePlanCanon === 'function') ? _pricePlanCanon(pk, agenda) : '';
         if(sub){
           if(!canon) continue;
-          cs[ci] = canon;
+          let nv = canon;
+          if(sub.countPlus){
+            const items = _priceSubRowItems(String(cs[ci] || ''), sub);
+            nv = canon + (items ? (' — 포함: ' + items) : '');
+          }else if(sub.dengTail && !sub.planPlus && !sub.newComma){
+            const stripped = String(cs[ci] || '').replace(/\s*등\s*$/, '').replace(/[\s,·]+$/, '').trim();
+            nv = stripped || canon;
+          }
+          cs[ci] = nv;
           lines[i] = '| ' + cs.join(' | ') + ' |';
           changed++; rowsCh.push(plan);
           continue;
@@ -5239,6 +5284,19 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     for(let k = 1; k < head.length; k++){ if(/구독/.test(head[k]) && !/일회성/.test(head[k])) return k; }
     return -1;
   }
+  /* v3.8.9 — 환불 칸 모호 표기 판별: '환불·해지 자동' 만 정상.
+     kindMode 'all' = '자동 환불' + '자동' 단독(행 라벨형 구독 칸) · 'standalone_only' = '자동' 단독(열 라벨형 구독 행 칸, r31) */
+  function _refundCellBad(cell, kindMode){
+    const c = String(cell || '').trim();
+    if(!c || c.indexOf('환불·해지 자동') >= 0) return {cell: c, kind: ''};
+    if(kindMode !== 'standalone_only' && /자동\s*환불/.test(c)) return {cell: c, kind: '자동 환불'};
+    if(/^자동$/.test(c.replace(/\s+/g, ''))) return {cell: c, kind: '자동 단독'};
+    return {cell: c, kind: ''};
+  }
+  function _refundColIdx(head){
+    for(let k = 1; k < head.length; k++){ if(/환불/.test(String(head[k] || ''))) return k; }
+    return -1;
+  }
   function refundWordingIssues(text, agenda){
     const out = [];
     try{
@@ -5246,15 +5304,25 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       if(!info) return out;
       const head = _tableRowCells(info.lines[info.hi]);
       const subCol = _refundSubCol(head);
-      if(subCol < 0) return out;
+      const refCol = _refundColIdx(head);
+      if(subCol < 0 && refCol < 0) return out;
       for(let i = info.hi + 2; i < info.te; i++){
         if(/^\s*\|?[\s:|-]+$/.test(info.lines[i])) continue;
         const cs = _tableRowCells(info.lines[i]);
-        if(!cs.length || !/환불/.test(String(cs[0] || ''))) continue;
-        const cell = String(cs[subCol] || '').trim();
-        if(!cell) continue;
-        if(/자동\s*환불/.test(cell) && cell.indexOf('환불·해지 자동') < 0){
-          out.push("2) UI·잠금 구조 비교표 '환불' 행 구독 칸 '" + cell + "' — 안건 확정 문구 '환불·해지 자동' 으로 통일한다('자동 환불' 금지)");
+        if(!cs.length) continue;
+        const rowLabel = String(cs[0] || '').trim();
+        if(/환불/.test(rowLabel) && subCol >= 0 && subCol < cs.length){
+          const bad = _refundCellBad(cs[subCol], 'all');
+          if(bad.kind){
+            out.push("2) UI·잠금 구조 비교표 '환불' 행 구독 칸 '" + bad.cell + "' — 안건 확정 문구 '환불·해지 자동' 으로 통일한다('" + bad.kind + "' 금지)");
+          }
+          continue;
+        }
+        if(refCol >= 0 && refCol < cs.length && /구독/.test(rowLabel)){
+          const bad = _refundCellBad(cs[refCol], 'standalone_only');
+          if(bad.kind){
+            out.push("2) UI·잠금 구조 비교표 '" + rowLabel + "' 환불 칸 '" + bad.cell + "' — 안건 확정 문구 '환불·해지 자동' 으로 통일한다('자동' 단독 표기 금지)");
+          }
         }
       }
     }catch(e){}
@@ -5268,18 +5336,26 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       if(!info) return out;
       const head = _tableRowCells(info.lines[info.hi]);
       const subCol = _refundSubCol(head);
-      if(subCol < 0) return out;
+      const refCol = _refundColIdx(head);
+      if(subCol < 0 && refCol < 0) return out;
       let changed = 0; const cells = [];
       for(let i = info.hi + 2; i < info.te; i++){
         if(/^\s*\|?[\s:|-]+$/.test(info.lines[i])) continue;
         const cs = _tableRowCells(info.lines[i]);
-        if(!cs.length || !/환불/.test(String(cs[0] || ''))) continue;
-        const cell = String(cs[subCol] || '').trim();
-        if(!cell || cell.indexOf('환불·해지 자동') >= 0) continue;
-        if(!/자동\s*환불/.test(cell)) continue;
-        cs[subCol] = '환불·해지 자동';
+        if(!cs.length) continue;
+        const rowLabel = String(cs[0] || '').trim();
+        let ci = -1, bad = null;
+        if(/환불/.test(rowLabel) && subCol >= 0 && subCol < cs.length){
+          const b1 = _refundCellBad(cs[subCol], 'all');
+          if(b1.kind){ ci = subCol; bad = b1; }
+        }else if(refCol >= 0 && refCol < cs.length && /구독/.test(rowLabel)){
+          const b2 = _refundCellBad(cs[refCol], 'standalone_only');
+          if(b2.kind){ ci = refCol; bad = b2; }
+        }
+        if(ci < 0 || !bad) continue;
+        cs[ci] = '환불·해지 자동';
         info.lines[i] = '| ' + cs.join(' | ') + ' |';
-        changed++; cells.push('환불: ' + cell + ' → 환불·해지 자동');
+        changed++; cells.push('환불: ' + bad.cell + ' → 환불·해지 자동');
       }
       if(changed){ out.text = info.lines.join('\n'); out.changed = changed; out.cells = cells; }
       return out;
