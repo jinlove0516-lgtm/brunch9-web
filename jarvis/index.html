@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0B0F14">
 <title>독수리 5형제 자비스</title>
@@ -981,6 +982,19 @@
     .md-tbl table.tbl-cards td::before{content:attr(data-label);flex:0 0 auto;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
   }
 
+  /* v3.8.25 · 캘나인 브리프 #hb= 프리필 배지(로컬 스테이징) */
+  .hbbadge{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:7px 8px 7px 11px;
+    border:1px solid color-mix(in srgb,var(--brass) 45%,transparent);border-radius:12px;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--brass) 15%,var(--surface-2)),color-mix(in srgb,var(--brass) 4%,var(--surface-2)));
+    font-family:var(--f-body);font-size:12.5px;line-height:1.4;color:var(--text)}
+  .hbbadge[hidden]{display:none !important}
+  .hbbadge .hb-ic{flex:none;font-size:12px}
+  .hbbadge .hb-tx{flex:1;min-width:0}
+  .hbbadge .hb-tx b{color:var(--brass);font-weight:800}
+  .hbbadge .hb-x{flex:none;border:0;background:transparent;color:var(--muted);font-family:var(--f-body);
+    font-size:12px;line-height:1;padding:5px 7px;border-radius:8px;cursor:pointer}
+  .hbbadge .hb-x:hover{color:var(--text);background:var(--line)}
+
   @media print{
     .topbar,.res-lines,.res-meta,.res-badge,.more-acts,.res-more,.af-appr,.af-hist{display:none !important}
     .res-summary{border:0 !important;padding:0 !important;background:#fff !important;box-shadow:none !important}
@@ -1045,6 +1059,11 @@
       <div class="seats" id="seats"></div>
 
       <div class="composer">
+        <div class="hbbadge" id="calnineBriefBadge" role="status" hidden>
+          <span class="hb-ic" aria-hidden="true">📅</span>
+          <span class="hb-tx"><b>캘나인에서 불러옴</b> — 내용을 확인하고 회의를 시작하세요</span>
+          <button type="button" class="hb-x" id="calnineBriefBadgeClose" aria-label="닫기" title="배지 닫기">✕</button>
+        </div>
         <h2 class="input-h1">무엇을 만들까요?</h2>
         <div class="comp-top">
           <span class="comp-title">🦅 오늘의 회의</span>
@@ -14358,6 +14377,60 @@ function sanitizeSourceSection(body, agenda){
   render();
   if(!currentMtg) paintStages({1:'wait', 2:'wait', 3:'wait', 4:'wait'});
   bootAuth();
+
+  /* ══ v3.8.25 · 캘나인 → 자비스 #hb= 브리프 프리필 (로컬 스테이징) ══
+     캘나인 PWA 가 만든 https://brunch9.kr/jarvis/#hb=<base64url(UTF-8 JSON)> 을 로드 직후 1회만 읽는다.
+     · 해시는 성공·실패와 무관하게 즉시 history.replaceState 로 주소창에서 지운다(기록·공유·캡처 잔존 방지)
+     · agenda 는 textarea.value 에만 넣는다(innerHTML 0 · 자동 회의 시작 0 — [회의 시작]은 사람이 누른다)
+     · v=1 · kind='calnine.brief' · hb= 포함 6,000자 상한 · 손상/초과 해시는 조용히 무시(평소 화면 그대로) */
+  (function calnineHbPrefill(){
+    try{
+      var badge = document.getElementById('calnineBriefBadge');
+      var showBadge = function(){
+        if (badge) badge.hidden = false;
+        try{ setView('input'); window.scrollTo(0, 0); }catch(e){}       /* 마지막 회의 결과 화면이었으면 입력 화면으로 */
+      };
+      var h = String(location.hash || '');
+      if (h.indexOf('#hb=') !== 0) {
+        /* 서비스워커 첫 설치·새 버전 적용 직후의 자동 새로고침으로 해시만 사라진 같은 탭 —
+           방금 프리필한 배지를 60초 안이면 이어서 보여 준다(안건 본문은 draft 로 이미 복원됨) */
+        try{
+          var at = Number(sessionStorage.getItem('calnineBriefAt') || 0);
+          if (at && Date.now() - at < 60000 && ta.value.trim()) showBadge();
+        }catch(e){}
+        return;
+      }
+      try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+      var raw = h.slice(4);
+      /* 상한: 'hb=' 포함 해시 전체 6,000자(캘나인 LIMITS.linkMax) — 넘으면 조용히 무시 */
+      if (!raw || raw.length + 3 > 6000 || !/^[A-Za-z0-9_-]+$/.test(raw)) return;
+      var data = null;
+      try{
+        var b = raw.replace(/-/g, '+').replace(/_/g, '/');
+        while (b.length % 4) b += '=';
+        var bin = atob(b), bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        data = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+      }catch(_){ data = null; }
+      if (!data || data.v !== 1 || data.kind !== 'calnine.brief' || typeof data.agenda !== 'string') return;
+      if (data.agenda.length === 0 || data.agenda.length > 20000) return;
+      var box = document.getElementById('agenda');
+      if (box){
+        box.value = data.agenda;                                      /* value 대입만 — XSS 0 */
+        box.dispatchEvent(new Event('input', { bubbles: true }));      /* 글자수·임시저장·잠금 표시 갱신 */
+      }
+      try{ sessionStorage.setItem('calnineBriefAt', String(Date.now())); }catch(e){}
+      showBadge();
+    }catch(e){ /* 깨진 해시·미지원 브라우저 — 조용히 평소 화면 */ }
+  })();
+  (function(){
+    var x = document.getElementById('calnineBriefBadgeClose');
+    if (x) x.addEventListener('click', function(){
+      var badge = document.getElementById('calnineBriefBadge');
+      if (badge) badge.hidden = true;
+      try{ sessionStorage.removeItem('calnineBriefAt'); }catch(e){}
+    });
+  })();
 
 </script>
 </body>
