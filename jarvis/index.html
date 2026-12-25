@@ -948,6 +948,12 @@
   .toast{font-size:13px}
   #minutes .mdf{font-size:13px !important}
 
+  /* 641~700px 구간(작은 태블릿) 상단 바 가로 넘침 제거 — 부제 숨김·간격 축소 */
+  @media (max-width:700px){
+    .topbar .tb-in{padding:0 14px;gap:8px}
+    .tb-sub{display:none}
+  }
+
   @media (max-width:640px){
     .topbar .tb-in{padding:0 14px;gap:8px}
     .tb-sub{display:none}
