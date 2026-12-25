@@ -752,3 +752,27 @@ body{ background:var(--cream); color:var(--ink); letter-spacing:0; }
 @media (max-width:680px){
   .holiday-strip .hs-text{ display:inline; }
 }
+
+
+/* ══════════════════════════════════════════════════════════════
+   2026 YEAR-END (12/26~12/31) — 신년 FOOH 예고 카드 · 3D 섹션 숨김
+   ══════════════════════════════════════════════════════════════ */
+.fooh-teaser-media picture{ display:block; width:100%; height:100%; }
+.fooh-teaser-media img{ object-position:center 26%; }
+.fooh-teaser-badge{
+  position:absolute; right:16px; bottom:14px; z-index:2;
+  font-family:var(--display); font-weight:700; font-size:clamp(1.5rem,2.8vw,2.2rem);
+  letter-spacing:.02em; color:#FFF3D6; text-shadow:0 6px 24px rgba(0,0,0,.5);
+}
+.fooh-teaser-count{
+  display:inline-flex; align-items:center; gap:8px; align-self:flex-start; margin-top:4px;
+  padding:7px 12px; border-radius:999px; font-size:.76rem; letter-spacing:.02em;
+  color:#FFF3D6; background:rgba(233,194,135,.14); border:1px dashed rgba(233,194,135,.55);
+}
+.fooh-teaser-count b{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.84rem; letter-spacing:.04em; color:#FFE8B4; }
+.fooh-teaser-count b.is-now{ color:#9BE28A; }
+.friends-3d[hidden]{ display:none !important; }
+@media (max-width:680px){
+  .fooh-teaser-media img{ object-position:center 22%; }
+  .fooh-teaser-badge{ right:14px; bottom:12px; }
+}

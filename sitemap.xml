@@ -19,8 +19,8 @@
       <image:title>브런치나인 내부</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://brunch9.kr/assets/characters/family-group-xmas.jpg</image:loc>
-      <image:title>브런치나인 마스코트 패밀리 — 크리스마스 에디션</image:title>
+      <image:loc>https://brunch9.kr/assets/characters/family-group.jpg</image:loc>
+      <image:title>브런치나인 마스코트 패밀리</image:title>
     </image:image>
   </url>
   <url>
@@ -83,8 +83,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://brunch9.kr/assets/characters/family-group-xmas.jpg</image:loc>
-      <image:title>브런치나인 럭키 매치 게임 — 크리스마스 에디션</image:title>
+      <image:loc>https://brunch9.kr/assets/characters/family-group.jpg</image:loc>
+      <image:title>브런치나인 럭키 매치 게임</image:title>
     </image:image>
   </url>
   <url>
@@ -108,7 +108,7 @@
     </image:image>
     <image:image>
       <image:loc>https://brunch9.kr/game3/img/lv1.jpg</image:loc>
-      <image:title>브런치나인 크리스마스 패밀리 퍼즐</image:title>
+      <image:title>브런치나인 패밀리 퍼즐</image:title>
     </image:image>
   </url>
   <url>

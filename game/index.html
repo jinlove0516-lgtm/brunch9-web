@@ -1679,7 +1679,10 @@
 
   /* ══════════ 시즌 테마 · 눈/반짝이 ══════════ */
   var SEASON_KEY = 'b9season';
-  var season = 'xmas';
+  var _kst = new Date(Date.now() + 9 * 3600 * 1000);
+  var _ymd = _kst.getUTCFullYear() * 10000 + (_kst.getUTCMonth() + 1) * 100 + _kst.getUTCDate();
+  /* YEAR-END: 12/26~12/31 은 기본(basic) · 2027-01-01~02-07 설날까지 신년(newyear) · 그 외 basic (xmas 는 미리보기 버튼으로만) */
+  var season = (_ymd >= 20270101 && _ymd <= 20270207) ? 'newyear' : 'basic';
   try {
     var st0 = sessionStorage.getItem(SEASON_KEY);
     if(st0 === 'xmas' || st0 === 'newyear' || st0 === 'basic') season = st0;
