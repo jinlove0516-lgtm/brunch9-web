@@ -635,9 +635,10 @@
 
   /* ─ v3.5.6 · 결과물 PDF 저장 · 카톡 · 메일 · 문자 공유 (무서버 로컬 전용) ─ */
   .af-acts-main{padding-bottom:6px}
+  .af-acts-main .af-btn{white-space:nowrap;word-break:keep-all}
   .af-acts-share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:0}
   .af-acts-share .af-btn{min-width:0;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  @media (max-width:359px){ .af-acts-share .af-btn{font-size:11px !important;padding:9px 4px !important} }
+  @media (max-width:359px){ .af-acts-share .af-btn{font-size:12px !important;padding:9px 4px !important} }
 
   /* 인쇄·PDF 저장 — 최종 완성 결과물만 A4 흰 배경으로 */
   @media print{
@@ -681,9 +682,318 @@
     .mdf .md-ol li,.mdf .md-ul li{break-inside:avoid;page-break-inside:avoid}
     .mdf p,.mdf li{orphans:3;widows:3}
   }
+
+  /* ════════════════════════════════════════════════════════════════════
+     UI P0 — '결과 우선(Result-First)' 구조 (J-01 ~ J-09)
+     · 화면 2개 상태: body[data-view="input"] ↔ body[data-view="result"]
+     · 결과 뷰 단일 컬럼(최대 1000px) · 요약 카드 → 완성품 → 검증 과정(기본 접힘) → 다시 고치기
+     · 표 넘침 0 · 글자 최소 12px(본문 15px · 표 13px · 머리 12px)
+     ════════════════════════════════════════════════════════════════════ */
+  /* 상단 바 */
+  .topbar{position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;
+    background:color-mix(in srgb,var(--bg) 90%,transparent);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .tb-in{width:100%;max-width:1000px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:10px;height:56px}
+  .tb-logo{font-family:var(--f-body);font-weight:800;font-size:17px;letter-spacing:-.01em;white-space:nowrap;color:var(--text)}
+  .tb-sub{font-size:13px;color:var(--muted);white-space:nowrap}
+  .tb-sp{flex:1;min-width:4px}
+  .tb-status{font-size:13px;font-weight:700;white-space:nowrap;padding:5px 11px;border-radius:999px;
+    border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent)}
+  .tb-status[data-bad="1"]{border-color:color-mix(in srgb,var(--warn) 45%,transparent);color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent)}
+  .tb-btn{font-family:var(--f-body);font-size:13px;font-weight:700;padding:8px 13px;border-radius:10px;cursor:pointer;
+    border:1px solid var(--line-2);background:var(--surface);color:var(--text);white-space:nowrap}
+  .tb-btn.tb-new{border-color:var(--brass-dim);color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,var(--surface))}
+  .tb-tabs{display:flex;gap:4px;margin-left:10px}
+  .tb-tab{font-family:var(--f-body);font-size:14px;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer;
+    border:1px solid transparent;background:transparent;color:var(--muted)}
+  .tb-tab.on{color:var(--text);border-color:var(--line-2);background:var(--surface-2)}
+  body:not([data-view="result"]) .tb-tabs,
+  body:not([data-view="result"]) #tbStatus,
+  body:not([data-view="result"]) #tbLogs,
+  body:not([data-view="result"]) #tbNew{display:none !important}
+
+  /* 입력 화면 */
+  body[data-view="input"] header,
+  body[data-view="input"] .engine,
+  body[data-view="input"] .seats,
+  body[data-view="input"] .live,
+  body[data-view="input"] .rule-h,
+  body[data-view="input"] details.rules,
+  body[data-view="input"] .cost,
+  body[data-view="input"] .comp-top,
+  body[data-view="input"] #chips,
+  body[data-view="input"] #clearAgenda,
+  body[data-view="input"] #hint.hint{display:none !important}
+  body[data-view="input"] .wrap{max-width:720px;padding:12px 16px 24px}
+  body[data-view="input"] .wide{display:block}
+  body[data-view="input"] .composer{margin-top:0;padding:18px 16px}
+  .input-h1{font-family:var(--f-body);font-size:24px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px;line-height:1.3;color:var(--text)}
+  body[data-view="input"] textarea#agenda{min-height:132px;font-size:15px;line-height:1.55}
+  .goal-direct{margin-top:8px}
+  .goal-direct>summary{cursor:pointer;font-size:13px;color:var(--brass);padding:7px 2px;list-style:none}
+  .goal-direct>summary::-webkit-details-marker{display:none}
+  .goal-direct>summary::before{content:'▸ ';}
+  .goal-direct[open]>summary::before{content:'▾ ';}
+  .att-menu{display:inline-block}
+  .att-menu>summary{list-style:none;cursor:pointer}
+  .att-menu>summary::-webkit-details-marker{display:none}
+  .att-menu .att-menu-body{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .webtag{font-size:12px;color:var(--muted);padding:4px 2px}
+  details.adv{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+  details.adv>summary{cursor:pointer;padding:11px 12px;font-size:13px;font-weight:700;color:var(--muted);list-style:none;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  details.adv>summary::-webkit-details-marker{display:none}
+  details.adv>summary::before{content:'▸';color:var(--brass)}
+  details.adv[open]>summary::before{content:'▾'}
+  details.adv>summary small{font-weight:500;font-size:12px;color:var(--faint)}
+  details.adv .adv-body{padding:0 12px 12px}
+  details.adv .adv-body .engrow:first-child{margin-top:2px}
+  body[data-view="input"] #hint.warn{font-size:13px}
+
+  /* 결과 화면 — 단일 컬럼 */
+  body[data-view="result"] header,
+  body[data-view="result"] .engine,
+  body[data-view="result"] .composer,
+  body[data-view="result"] .rule-h,
+  body[data-view="result"] details.rules,
+  body[data-view="result"] .cost{display:none !important}
+  body[data-view="result"]:not([data-running="1"]) .seats{display:none !important}
+  body[data-view="result"] .wrap{max-width:1000px;padding:12px 20px 24px}
+  body[data-view="result"] .wide{display:block !important}
+  body[data-view="result"] .wide > .col{min-width:0}
+  body[data-view="result"] .live{margin-top:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+  body[data-view="result"]:not([data-running="1"]) .live-top,
+  body[data-view="result"]:not([data-running="1"]) .live-ag,
+  body[data-view="result"]:not([data-running="1"]) #liveSearch,
+  body[data-view="result"]:not([data-running="1"]) #stageBar,
+  body[data-view="result"]:not([data-running="1"]) .prog,
+  body[data-view="result"]:not([data-running="1"]) #roster{display:none !important}
+  .res-summary{background:var(--paper);border:1px solid var(--line-2);border-radius:16px;padding:14px 20px 16px;box-shadow:var(--shadow)}
+  body[data-view="result"] .artifact{margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+  body[data-view="result"] .af-h{padding:0 0 6px;border-bottom:0;background:transparent;justify-content:flex-start;gap:8px}
+  body[data-view="result"] .af-title{padding:4px 0 0;font-size:24px;line-height:1.3;font-weight:800}
+  .res-badge{font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;
+    border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+  .res-badge[data-bad="1"]{border-color:color-mix(in srgb,var(--warn) 48%,transparent);color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent)}
+  .res-meta{font-size:13px;color:var(--muted);margin-top:4px}
+  .res-lines{list-style:none;margin:10px 0 0;padding:0}
+  .res-lines li{font-size:15px;line-height:1.55;margin:3px 0;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .res-lines li b{color:var(--brass);font-weight:800;margin-right:6px}
+  body[data-view="result"] .af-acts-main{padding:12px 0 4px;margin:0;flex-wrap:wrap}
+  body[data-view="result"] .af-btn{font-size:13px !important;padding:10px 12px !important}
+  .more-acts{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+  .more-acts>summary{cursor:pointer;font-size:13px;color:var(--muted);padding:5px 2px;list-style:none}
+  .more-acts>summary::-webkit-details-marker{display:none}
+  .more-acts>summary::before{content:'▸ ';color:var(--brass)}
+  .more-acts[open]>summary::before{content:'▾ '}
+  .more-acts .af-acts-share{padding:8px 0 2px}
+  body[data-view="result"] .af-hist{padding:8px 0 0}
+  body[data-view="result"] .af-chg{margin:10px 0 0;font-size:13px}
+  body[data-view="result"] .af-appr{margin:10px 0 0;padding:9px 12px}
+  .res-more{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
+  .res-more>summary{cursor:pointer;font-size:13px;color:var(--brass);padding:5px 2px;list-style:none}
+  .res-more>summary::-webkit-details-marker{display:none}
+  .res-more>summary::before{content:'▸ '}
+  .res-more[open]>summary::before{content:'▾ '}
+  .res-more .live-concl,.res-more .live-win,.res-more .live-dec{margin:8px 0 0}
+  .res-more .live-acts{padding:8px 0 0}
+  body[data-view="result"] .af-body{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 24px 20px;margin-top:14px}
+  body[data-view="result"] details.logs{margin:10px 0 0;border-radius:12px}
+  body[data-view="result"] details.logs>summary{padding:11px 14px;font-size:13px;font-weight:600;font-family:var(--f-body);letter-spacing:0;color:var(--text)}
+  details.logs>summary #logsTitle::before{content:'▸ ';color:var(--brass)}
+  details.logs[open]>summary #logsTitle::before{content:'▾ '}
+  details.logs .af-q{padding:4px 14px 10px}
+
+  /* 회의록 탭(L2) · 다시 고치기 접힘 */
+  #minutesPanel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:4px 16px 16px;margin-top:0}
+  #minutesPanel .rule-h{margin:14px 0 10px}
+  body[data-view="result"][data-rtab="minutes"] #liveArtifact,
+  body[data-view="result"][data-rtab="minutes"] #liveLogs,
+  body[data-view="result"][data-rtab="minutes"] #followWrap{display:none !important}
+  body[data-view="result"][data-rtab="doc"] #minutesPanel,
+  body[data-view="input"] #minutesPanel{display:none !important}
+  .follow-wrap{margin:10px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .follow-wrap>summary{cursor:pointer;padding:11px 14px;font-size:13px;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;gap:6px}
+  .follow-wrap>summary::-webkit-details-marker{display:none}
+  .follow-wrap>summary::before{content:'▸';color:var(--brass)}
+  .follow-wrap[open]>summary::before{content:'▾'}
+  .follow-wrap .follow{margin:0 12px 12px}
+
+  /* 완성품 바로 실행 — 전체 화면 모달(J-09 · 460px iframe 탈출) */
+  body.modal-open{overflow:hidden}
+  #afPrev.af-modal{position:fixed;inset:0;z-index:88;margin:0;border-radius:0;border:0;background:#fff;display:flex;flex-direction:column}
+  #afPrev.af-modal .af-prev-h{flex:none;padding:10px 14px;font-size:13px;font-family:var(--f-body);letter-spacing:0}
+  #afPrev.af-modal #afFrame{flex:1;height:auto;min-height:0}
+  #afPrev .af-prev-links{display:inline-flex;align-items:center;gap:12px}
+  #afPrev .af-prev-h a{font-size:13px}
+  .af-close{border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-family:var(--f-body);font-size:13px;font-weight:700;border-radius:8px;padding:6px 10px;cursor:pointer}
+
+  /* 글자 크기 최소 12px — 11.5px 이하 0% (P5) */
+  .eyebrow{font-size:12px}
+  .sub{font-size:13px}
+  .lineup span{font-size:12px}
+  .engine .pill{font-size:12px}
+  .engine .meta{font-size:12px}
+  .seat .role{font-size:12px}
+  .seat p{font-size:13px}
+  .seat .eng{font-size:12px}
+  .seat .sstat{font-size:12px}
+  .seat .bubble{font-size:12.5px}
+  .composer .lab span{font-size:12.5px}
+  .composer .lab small{font-size:12px}
+  .comp-top .comp-title{font-size:12px}
+  .newmtg{font-size:12.5px}
+  .linkbtn{font-size:12px}
+  .goal-sec .lab span em{font-size:12px}
+  .chip{font-size:13px}
+  .gchip{font-size:13px}
+  textarea{font-size:15px}
+  textarea.goal-ta::placeholder{font-size:13px}
+  .engrow .k{font-size:12px}
+  .seg button{font-size:12.5px}
+  .seg small{font-size:12px}
+  details.lock>summary{font-size:12.5px}
+  details.lock>summary small{font-size:12px}
+  details.lock ul{font-size:12.5px}
+  .guard .gk{font-size:12px}
+  .guard .grule{font-size:13px}
+  .guard .gtag{font-size:12px}
+  .guard input{font-size:13px}
+  .engrow select.scope{font-size:13px}
+  .attbtn{font-size:13px}
+  .attchip{font-size:12.5px}
+  .send{font-size:16px}
+  .hint{font-size:12px}
+  .warn{font-size:13px}
+  .terms-line{font-size:12px}
+  .alt a,.alt .ver{font-size:12px}
+  .grill .gk,.grill-h .gk{font-size:12px}
+  .grill-h .for,.grill-sum,.grill-note,.gq .why,.gq .gt,.gq .gn,.grill-load{font-size:12px}
+  .gq .q,.gq input{font-size:13.5px}
+  .grill-go,.grill-skip{font-size:13.5px}
+  .search-box,.search-box .sbody{font-size:12.5px}
+  .search-box .sk,.search-box details.sfull>summary,.search-box .ssrc a{font-size:12px}
+  .sb,.sb b,.sb em,.sb i{font-size:12px}
+  .ros,.ros b{font-size:12px}
+  .live-k,.live-t{font-size:12px}
+  .live-ag{font-size:15px}
+  .say .n{font-size:13px}
+  .say .r,.say .e{font-size:12px}
+  .say .txt{font-size:13.5px}
+  .say .ho,.say .ho b{font-size:12px}
+  .live-concl .k,.live-win .k,.live-dec .k,.live-acts .lk{font-size:12px}
+  .live-concl p{font-size:14px}
+  .live-risks li{font-size:13px}
+  .live-win p{font-size:14px}
+  .live-dec .d{font-size:13px}
+  .live-dec .do,.live-dec .dr{font-size:13px}
+  .live-acts .a{font-size:13px}
+  .live-acts .n,.live-acts .m b,.live-acts .a .ef{font-size:12px}
+  .live-foot{font-size:12px}
+  .follow .flab{font-size:12.5px}
+  .follow .flab small{font-size:12px}
+  .follow textarea{font-size:15px}
+  .follow-btn{font-size:14px}
+  .af-k{font-size:14px}
+  .af-v{font-size:12px}
+  .af-lv{font-size:12px}
+  .af-chg{font-size:13px}
+  .af-chg b{font-size:12px}
+  .af-chg li{font-size:13px}
+  .af-hl{font-size:12px}
+  .hchip{font-size:12px}
+  .af-q{font-size:12px}
+  .af-appr .k{font-size:12px}
+  .af-appr ol,.af-appr .ok{font-size:13px}
+  .af-prev-h{font-size:13px}
+  .af-prev-h a{font-size:13px}
+  .mdf{font-size:15px;line-height:1.58}
+  .mdf .md-h{font-size:19px;margin:18px 0 6px}
+  .mdf h2.md-h{font-size:20px}
+  .mdf h4.md-h{font-size:16px}
+  .mdf h5.md-h{font-size:15px}
+  .mdf .md-p{margin:6px 0}
+  .mdf .md-ul,.mdf .md-ol{margin:8px 0;padding-left:20px}
+  .mdf .md-ul li,.mdf .md-ol li{margin:4px 0}
+  .mdf .md-bq{font-size:15px;padding:8px 12px}
+  .mdf code{font-size:13px}
+  .md-tbl{margin:12px 0}
+  .md-tbl table{font-size:13px;border-collapse:collapse;width:100%}
+  .md-tbl th,.md-tbl td{padding:6px 8px;font-size:13px;word-break:normal;overflow-wrap:anywhere}
+  .md-tbl th{font-size:12px;white-space:normal}
+  details.logs>summary{font-size:13px;font-weight:600;font-family:var(--f-body);letter-spacing:0;color:var(--text)}
+  details.logs>summary small{font-size:12px}
+  details.mtg-art>summary{font-size:12.5px}
+  details.mtg-art .mdf{font-size:13px}
+  .mtg-top .d,.tag{font-size:12px}
+  .agenda{font-size:16px}
+  .ln .h b{font-size:12.5px}
+  .ln .h em{font-size:12px}
+  .ln .t{font-size:13.5px}
+  .concl .k{font-size:12px}
+  .concl p{font-size:14px}
+  .concl .rk li{font-size:13px}
+  .act .n{font-size:12px}
+  .act .w{font-size:13px}
+  .act .m b{font-size:12px}
+  .mtg-foot{font-size:12px}
+  details.past summary{font-size:13px}
+  details.past summary b{font-size:13.5px}
+  details.past .body{font-size:13px}
+  details.rules summary{font-size:13px}
+  details.rules .body{font-size:13px}
+  .cost .row,.cost .row b{font-size:13px}
+  .cost .cap{font-size:12px}
+  footer{font-size:12px}
+  .rule-h span{font-size:12px}
+  .toast{font-size:13px}
+  #minutes .mdf{font-size:13px !important}
+
+  @media (max-width:640px){
+    .topbar .tb-in{padding:0 14px;gap:8px}
+    .tb-sub{display:none}
+    .tb-status,#tbLogs{display:none !important}
+    .tb-tabs{margin-left:4px;gap:2px}
+    .tb-tab{padding:8px 10px;font-size:13.5px}
+    .tb-btn{padding:8px 10px;font-size:13px}
+    body[data-view="result"] .wrap{padding:10px 14px 20px}
+    .res-summary{padding:14px 16px 14px}
+    body[data-view="result"] .af-h{flex-wrap:nowrap;padding-bottom:2px}
+    body[data-view="result"] .af-h .af-k,
+    body[data-view="result"] .af-h .af-v{display:none !important}
+    body[data-view="result"] .af-title{font-size:22px}
+    .res-lines li{font-size:14px}
+    body[data-view="result"] .af-body{padding:14px 14px 18px}
+    /* 모바일 액션 버튼: 1줄 깔끔한 2행 배치 — [완성품 바로 실행] 전폭 1행 + [결과물 복사 | 파일 저장] 2열 1행 (단어 중간 줄바꿈 0) */
+    body[data-view="result"] .af-acts-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    body[data-view="result"] .af-acts-main .af-btn{min-width:0;padding:10px 8px !important}
+    body[data-view="result"] .af-acts-main .af-run{grid-column:1/-1}
+    .af-acts-share .af-btn#afHtml{grid-column:1/-1}
+    .md-tbl table.tbl-cards,.md-tbl table.tbl-cards tbody{display:block;width:100%}
+    .md-tbl table.tbl-cards thead{display:none}
+    .md-tbl table.tbl-cards tr{display:block;border:1px solid var(--line-2);border-radius:10px;margin:0 0 6px;padding:3px 0;background:var(--surface-2)}
+    .md-tbl table.tbl-cards td{display:inline-flex;gap:4px;border:0;padding:2px 8px;font-size:13px;width:49%;vertical-align:top}
+    .md-tbl table.tbl-cards td::before{content:attr(data-label);flex:0 0 auto;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+  }
+
+  @media print{
+    .topbar,.res-lines,.res-meta,.res-badge,.more-acts,.res-more,.af-appr,.af-hist{display:none !important}
+    .res-summary{border:0 !important;padding:0 !important;background:#fff !important;box-shadow:none !important}
+  }
 </style>
 </head>
-<body>
+<body data-view="input" data-rtab="doc">
+<div class="topbar" id="topbar"><div class="tb-in">
+  <span class="tb-logo">🦅 <b>자비스</b></span>
+  <span class="tb-sub">6인 AI 회의실</span>
+  <div class="tb-tabs" id="tbTabs">
+    <button type="button" class="tb-tab on" id="tabDoc" data-rtab="doc">완성품</button>
+    <button type="button" class="tb-tab" id="tabMinutes" data-rtab="minutes">회의록</button>
+  </div>
+  <span class="tb-sp"></span>
+  <span class="tb-status" id="tbStatus"></span>
+  <button type="button" class="tb-btn" id="tbLogs">검증 과정 보기</button>
+  <button type="button" class="tb-btn tb-new" id="tbNew">＋ 새 회의</button>
+</div></div>
 <div class="gate" id="gate" hidden>
   <div class="gate-card">
     <div class="mark"><img src="icon-192.png" alt="자비스" data-season-logo></div>
@@ -729,6 +1039,7 @@
       <div class="seats" id="seats"></div>
 
       <div class="composer">
+        <h2 class="input-h1">무엇을 만들까요?</h2>
         <div class="comp-top">
           <span class="comp-title">🦅 오늘의 회의</span>
           <button type="button" class="newmtg" id="newMeeting">✨ 새 회의(비우기)</button>
@@ -738,59 +1049,31 @@
         <div class="chips" id="chips"></div>
         <div class="goal-sec">
           <div class="lab"><span><b class="lab-num">②</b> 원하는 결과물 <em>(선택 · 형식·목표)</em></span><small id="goalCount">0자</small></div>
-          <textarea id="goalInput" class="goal-ta" placeholder="예: 그대로 복사해 쓸 인스타 릴스 대본 3편 + 해시태그, 또는 A4 1장 사업기획서·가격표·체크리스트" aria-label="원하는 결과물"></textarea>
           <div class="goalchips" id="goalChips" role="group" aria-label="원하는 결과물 형식 칩"></div>
+          <details class="goal-direct" id="goalDirect">
+            <summary>직접 입력 — 원하는 결과물·형식·목표</summary>
+            <textarea id="goalInput" class="goal-ta" placeholder="예: 그대로 복사해 쓸 인스타 릴스 대본 3편 + 해시태그, 또는 A4 1장 사업기획서·가격표·체크리스트" aria-label="원하는 결과물"></textarea>
+          </details>
         </div>
         <div class="attbar">
-          <button class="attbtn" id="camBtn" type="button">📷 촬영</button>
-          <button class="attbtn" id="galBtn" type="button">🖼️ 갤러리(여러 장)</button>
-          <button class="attbtn" id="fileBtn" type="button">📎 문서</button>
+          <details class="att-menu" id="attBox">
+            <summary class="attbtn">📎 첨부</summary>
+            <div class="att-menu-body">
+              <button class="attbtn" id="camBtn" type="button">📷 촬영</button>
+              <button class="attbtn" id="galBtn" type="button">🖼️ 갤러리(여러 장)</button>
+              <button class="attbtn" id="fileBtn" type="button">📎 문서</button>
+            </div>
+          </details>
+          <span class="webtag" id="webTag">🔍 실시간 검색 ON</span>
           <span class="spacer"></span>
-          <button class="attbtn" id="webToggle" type="button" aria-pressed="true">🔍 실시간 검색 ON</button>
         </div>
         <input id="camIn" type="file" accept="image/*" capture="environment" hidden>
         <input id="galIn" type="file" accept="image/*" multiple hidden>
         <input id="fileIn" type="file" accept=".txt,.md,.csv,.json,.html" multiple hidden>
         <div class="attchips" id="attList" hidden></div>
 
-        <details class="lock" id="lockBox">
-          <summary><span id="lockIcon">🔒</span> 불변 원칙 잠금 <small id="lockLabel">—</small></summary>
-          <ul id="lockList"></ul>
-        </details>
-
-        <div class="engrow">
-          <span class="k">사업 범위</span>
-          <select id="scopeSel" class="scope" aria-label="안건 사업 범위">
-            <option value="auto">자동 — 안건에서 읽기</option>
-            <option value="jarvis">자비스(AI 회의실)</option>
-            <option value="keepin">키핑(포인트 적립)</option>
-            <option value="kmong">크몽 상품</option>
-            <option value="store">브런치나인 매장</option>
-            <option value="apptoss">앱인토스</option>
-            <option value="kculture">K-컬처</option>
-            <option value="none">일반 — 우리 사업 정보 없음</option>
-          </select>
-        </div>
-
-        <div class="engrow">
-          <span class="k">닷츠 모델</span>
-          <div class="seg" id="models"></div>
-        </div>
-
-        <div class="engrow">
-          <span class="k">Grill Me</span>
-          <div class="seg" id="grillSeg">
-            <button type="button" data-grill="0" aria-pressed="true">OFF · 바로 회의<small>안건만 넣고 6인 회의</small></button>
-            <button type="button" data-grill="1" aria-pressed="false">🔥 Grill Me<small>회의 전 3~5개 질문 먼저</small></button>
-          </div>
-        </div>
-
-        <div class="guard" id="guardBox">
-          <div class="gk">🛡️ 대표 승인 · 프로젝트 가드레일</div>
-          <div class="grule"><b>자비스는 대표님 확인 없이 외부에 게시·발행·전송·결제하지 않습니다.</b> 결과의 외부 실행은 모두 <b>[대표 승인 후]</b>로 표시되고, 대표님이 승인하기 전에는 아무것도 나가지 않습니다.</div>
-          <div class="grows" id="guardTags"></div>
-          <input id="guardInput" type="text" placeholder="이번 회의에서 하지 말 것 (선택) — 예: 가격 인하 표현 금지" aria-label="프로젝트 가드레일">
-        </div>
+        <button class="send" id="run" type="button">회의 시작 — 6인이 완성품까지</button>
+        <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
 
         <div class="grill" id="grillPanel" hidden>
           <div class="grill-h"><span class="gk">🔥 GRILL ME · 회의 전 사전 질문</span><span class="for" id="grillFor"></span></div>
@@ -804,10 +1087,58 @@
           <p class="grill-note">답한 항목만 회의 컨텍스트에 합쳐집니다. 비워 두면 그 항목은 건너뜁니다.</p>
         </div>
 
-        <button class="send" id="run" type="button">6인 체제 결과물 뽑기 — 4단계 파이프라인</button>
-        <p class="hint" id="hint">듀엣 리서치 → 닷츠 초안 + 뮤즈 카피 → 오르카 검수 + 클로드 교차검증 → 닷츠 조립·완성품 빌드 + 클로드 얼굴 감수 + 노바 마감. 6인 체제로 돌고, 엔진이 잠시 붐비면 자동으로 다음 엔진으로 넘어가 회의가 중단 없이 끝까지 진행됩니다. 끝나면 [📦 최종 완성 결과물] 카드가 뜹니다.</p>
         <p class="terms-line">불법·위법·사회 통념 위반 목적 사용 시 누적 적발(중대 위반 1회·일반 3회)에 따라 사전 통지 없이 구독 취소 및 환불이 불가하며, 사안에 따라 관계 기관에 고발 및 실행 기록이 제출될 수 있습니다. <a id="termsLink" href="#">약관·제재 기준</a></p>
-        <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.22 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+
+        <details class="adv" id="advBox">
+          <summary>고급 설정 <small>모델 · 범위 · Grill Me · 가드레일 · 불변 원칙</small></summary>
+          <div class="adv-body">
+            <div class="engrow">
+              <span class="k">사업 범위</span>
+              <select id="scopeSel" class="scope" aria-label="안건 사업 범위">
+                <option value="auto">자동 — 안건에서 읽기</option>
+                <option value="jarvis">자비스(AI 회의실)</option>
+                <option value="keepin">키핑(포인트 적립)</option>
+                <option value="kmong">크몽 상품</option>
+                <option value="store">브런치나인 매장</option>
+                <option value="apptoss">앱인토스</option>
+                <option value="kculture">K-컬처</option>
+                <option value="none">일반 — 우리 사업 정보 없음</option>
+              </select>
+            </div>
+
+            <div class="engrow">
+              <span class="k">닷츠 모델</span>
+              <div class="seg" id="models"></div>
+            </div>
+
+            <div class="engrow">
+              <span class="k">Grill Me</span>
+              <div class="seg" id="grillSeg">
+                <button type="button" data-grill="0" aria-pressed="true">OFF · 바로 회의<small>안건만 넣고 6인 회의</small></button>
+                <button type="button" data-grill="1" aria-pressed="false">🔥 Grill Me<small>회의 전 3~5개 질문 먼저</small></button>
+              </div>
+            </div>
+
+            <div class="engrow">
+              <span class="k">실시간 검색</span>
+              <button class="attbtn" id="webToggle" type="button" aria-pressed="true">🔍 실시간 검색 ON</button>
+            </div>
+
+            <details class="lock" id="lockBox">
+              <summary><span id="lockIcon">🔒</span> 불변 원칙 잠금 <small id="lockLabel">—</small></summary>
+              <ul id="lockList"></ul>
+            </details>
+
+            <div class="guard" id="guardBox">
+              <div class="gk">🛡️ 대표 승인 · 프로젝트 가드레일</div>
+              <div class="grule"><b>자비스는 대표님 확인 없이 외부에 게시·발행·전송·결제하지 않습니다.</b> 결과의 외부 실행은 모두 <b>[대표 승인 후]</b>로 표시되고, 대표님이 승인하기 전에는 아무것도 나가지 않습니다.</div>
+              <div class="grows" id="guardTags"></div>
+              <input id="guardInput" type="text" placeholder="이번 회의에서 하지 말 것 (선택) — 예: 가격 인하 표현 금지" aria-label="프로젝트 가드레일">
+            </div>
+
+            <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.22 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+          </div>
+        </details>
       </div>
 
       <div class="live" id="live" hidden>
@@ -821,63 +1152,88 @@
         <div class="prog"><i id="progFill"></i></div>
         <div class="roster" id="roster"></div>
         <div class="artifact" id="liveArtifact" hidden>
-          <div class="af-h"><span class="af-k">📦 최종 완성 결과물</span><span class="af-lv" id="afLv" data-lv="1">L1 · 초안 완성품</span><span class="af-v" id="afVer">v1</span></div>
-          <div class="af-title" id="afTitle"></div>
-          <div class="af-chg" id="afChg" hidden></div>
-          <div class="af-appr" id="afAppr" hidden></div>
+          <div class="res-summary" id="resSummary">
+            <div class="af-h">
+              <span class="af-k">📦 최종 완성 결과물</span>
+              <span class="res-badge" id="resBadge"></span>
+              <span class="af-lv" id="afLv" data-lv="1">L1 · 초안 완성품</span>
+              <span class="af-v" id="afVer">v1</span>
+            </div>
+            <div class="af-title" id="afTitle"></div>
+            <div class="res-meta" id="resMeta"></div>
+            <ul class="res-lines" id="resultLines"></ul>
+            <div class="af-acts af-acts-main">
+              <button class="attbtn af-btn af-run" id="afRun" type="button" hidden>🖥️ 완성품 바로 실행</button>
+              <button class="attbtn af-btn" id="afCopy" type="button">📄 결과물 복사</button>
+              <button class="attbtn af-btn" id="afSave" type="button">💾 파일 저장 (.md)</button>
+            </div>
+            <details class="more-acts" id="moreActs">
+              <summary>더 보기 — PDF · 카톡 · 메일 · 문자 · 실행 파일 저장</summary>
+              <div class="af-acts af-acts-share" id="afShareActs">
+                <button class="attbtn af-btn" id="afPdf" type="button">📑 PDF 저장</button>
+                <button class="attbtn af-btn" id="afKakao" type="button">💬 카톡 공유</button>
+                <button class="attbtn af-btn" id="afMail" type="button">✉️ 메일 공유</button>
+                <button class="attbtn af-btn" id="afSms" type="button">📱 문자 공유</button>
+                <button class="attbtn af-btn" id="afHtml" type="button" hidden>💾 실행 파일 저장 (.html)</button>
+              </div>
+            </details>
+            <div class="af-hist" id="afHist" hidden></div>
+            <div class="af-chg" id="afChg" hidden></div>
+            <div class="af-appr" id="afAppr" hidden></div>
+            <details class="res-more" id="resMore" hidden>
+              <summary>결론·승부처·대표 결정·바로 할 일 자세히 보기</summary>
+              <div class="live-concl" id="liveConcl" hidden>
+                <div class="k">노바 의장 마감</div>
+                <p id="liveConclText"></p>
+                <ul class="live-risks" id="liveRisks" hidden></ul>
+              </div>
+              <div class="live-win" id="liveWin" hidden><div class="k">핵심 승부처</div><p id="liveWinText"></p></div>
+              <div class="live-dec" id="liveDec" hidden><div class="k">대표님 확인·결정 필요</div><div id="liveDecList"></div></div>
+              <div class="live-acts" id="liveActs" hidden></div>
+              <div id="copyPickleWrap" style="margin:10px 0 6px;display:flex;gap:8px;" hidden>
+                <button class="attbtn" id="copyPickleBtn" type="button" style="flex:1;justify-content:center;padding:10px 12px;font-weight:700;background:color-mix(in srgb,var(--brass) 14%,transparent);border-color:color-mix(in srgb,var(--brass) 45%,transparent);color:var(--brass);">📋 결론·액션 복사 (피클 전달용)</button>
+              </div>
+            </details>
+          </div>
           <div class="af-body mdf" id="afBody"></div>
-          <div class="af-acts af-acts-main">
-            <button class="attbtn af-btn" id="afCopy" type="button">📄 결과물 복사</button>
-            <button class="attbtn af-btn" id="afSave" type="button">💾 파일 저장 (.md)</button>
-            <button class="attbtn af-btn af-run" id="afRun" type="button" hidden>🖥️ 완성품 바로 실행</button>
-            <button class="attbtn af-btn" id="afHtml" type="button" hidden>💾 실행 파일 저장 (.html)</button>
-          </div>
-          <div class="af-acts af-acts-share" id="afShareActs">
-            <button class="attbtn af-btn" id="afPdf" type="button">📑 PDF 저장</button>
-            <button class="attbtn af-btn" id="afKakao" type="button">💬 카톡 공유</button>
-            <button class="attbtn af-btn" id="afMail" type="button">✉️ 메일 공유</button>
-            <button class="attbtn af-btn" id="afSms" type="button">📱 문자 공유</button>
-          </div>
           <div class="af-prev" id="afPrev" hidden>
-            <div class="af-prev-h"><span id="afPrevK">완성품 미리보기</span><a id="afOpen" href="#" target="_blank" rel="noopener">새 창으로 열기 ↗</a></div>
+            <div class="af-prev-h"><span id="afPrevK">완성품 미리보기</span><span class="af-prev-links"><a id="afOpen" href="#" target="_blank" rel="noopener">새 창으로 열기 ↗</a><button type="button" class="af-close" id="afClose">닫기 ✕</button></span></div>
             <iframe id="afFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups" title="완성품 미리보기"></iframe>
           </div>
-          <div class="af-hist" id="afHist" hidden></div>
-          <div class="af-q" id="afUse"></div>
-          <div class="af-q" id="afGate" hidden></div>
-          <div class="af-q" id="afQ"></div>
         </div>
-        <div class="live-concl" id="liveConcl" hidden>
-          <div class="k">노바 의장 마감</div>
-          <p id="liveConclText"></p>
-          <ul class="live-risks" id="liveRisks" hidden></ul>
+        <div id="minutesPanel">
+          <div class="rule-h"><span>회의록</span><i></i></div>
+          <div id="minutes"></div>
+          <footer id="stat"></footer>
         </div>
-        <div class="live-win" id="liveWin" hidden><div class="k">핵심 승부처</div><p id="liveWinText"></p></div>
-        <div class="live-dec" id="liveDec" hidden><div class="k">대표님 확인·결정 필요</div><div id="liveDecList"></div></div>
-        <div class="live-acts" id="liveActs" hidden></div>
-        <div id="copyPickleWrap" style="margin:10px 0 6px;display:flex;gap:8px;" hidden>
-          <button class="attbtn" id="copyPickleBtn" type="button" style="flex:1;justify-content:center;padding:10px 12px;font-weight:700;background:color-mix(in srgb,var(--brass) 14%,transparent);border-color:color-mix(in srgb,var(--brass) 45%,transparent);color:var(--brass);">📋 결론·액션 복사 (피클 전달용)</button>
-        </div>
+
         <details class="logs" id="liveLogs">
-          <summary><span>6인 치고받은 과정</span><small id="logsNote">리서치 · 초안 · 카피 · 검수 · 교차검증 · 마감 — 펼쳐 보기</small></summary>
+          <summary><span id="logsTitle">검증 과정 보기 (6인)</span><small id="logsNote">리서치 · 초안 · 카피 · 검수 · 교차검증 · 마감 — 펼쳐 보기</small></summary>
           <div class="live-body" id="liveBody"></div>
+          <div class="af-q" id="afGate" hidden></div>
+          <div class="af-q" id="afUse"></div>
+          <div class="af-q" id="afQ"></div>
+          <div class="live-foot" id="liveFoot" hidden></div>
         </details>
-        <div class="follow" id="liveFollow" hidden>
-          <div class="flab"><span>대표님 의견 · 추가 지시</span><small>적고 누르면 6인이 처음부터 다시 돌며, 이전 결과물을 고친 새 버전을 뽑습니다</small></div>
-          <textarea id="followInput" placeholder="예: 매장 얘기 빼고 크몽 기준으로만 다시 / 월 9,900원으로 다시 따져봐"></textarea>
-          <div class="attbar">
-            <button class="attbtn" id="followCamBtn" type="button">📷 촬영</button>
-            <button class="attbtn" id="followGalBtn" type="button">🖼️ 갤러리(여러 장)</button>
-            <button class="attbtn" id="followFileBtn" type="button">📎 문서</button>
+
+        <details class="follow-wrap" id="followWrap">
+          <summary>이 회의 다시 고치기 — 대표 의견 반영해 새 버전 뽑기</summary>
+          <div class="follow" id="liveFollow" hidden>
+            <div class="flab"><span>대표님 의견 · 추가 지시</span><small>적고 누르면 6인이 처음부터 다시 돌며, 이전 결과물을 고친 새 버전을 뽑습니다</small></div>
+            <textarea id="followInput" placeholder="예: 매장 얘기 빼고 크몽 기준으로만 다시 / 월 9,900원으로 다시 따져봐"></textarea>
+            <div class="attbar">
+              <button class="attbtn" id="followCamBtn" type="button">📷 촬영</button>
+              <button class="attbtn" id="followGalBtn" type="button">🖼️ 갤러리(여러 장)</button>
+              <button class="attbtn" id="followFileBtn" type="button">📎 문서</button>
+            </div>
+            <input id="followCamIn" type="file" accept="image/*" capture="environment" hidden>
+            <input id="followGalIn" type="file" accept="image/*" multiple hidden>
+            <input id="followFileIn" type="file" accept=".txt,.md,.csv,.json,.html" multiple hidden>
+            <div class="attchips" id="followAttList" hidden></div>
+            <button class="follow-btn" id="followBtn" type="button">대표님 의견 반영해 수정 완제품 뽑기</button>
+            <div id="followStatus" style="margin-top:6px;font-size:12px;color:var(--muted);text-align:center;" hidden></div>
           </div>
-          <input id="followCamIn" type="file" accept="image/*" capture="environment" hidden>
-          <input id="followGalIn" type="file" accept="image/*" multiple hidden>
-          <input id="followFileIn" type="file" accept=".txt,.md,.csv,.json,.html" multiple hidden>
-          <div class="attchips" id="followAttList" hidden></div>
-          <button class="follow-btn" id="followBtn" type="button">대표님 의견 반영해 수정 완제품 뽑기</button>
-          <div id="followStatus" style="margin-top:6px;font-size:12px;color:var(--muted);text-align:center;" hidden></div>
-        </div>
-        <div class="live-foot" id="liveFoot" hidden></div>
+        </details>
       </div>
 
       <details class="rules">
@@ -976,12 +1332,6 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         <div class="row"><span>Cloudflare Workers Paid (2026-12-18 가입)</span><b>월 $5</b></div>
         <p class="cap">닷츠 입력 $0.40·출력 $1.60, 듀엣 입력 $0.30·출력 $2.50, 클로드 입력 $2.00·출력 $10.00 (1M 토큰당, 1달러 1,325원 · 클로드는 2026-12-17 공식 단가). 뮤즈·오르카는 Cloudflare Workers AI(유료 플랜 $5/월 · 하루 10,000뉴런 무료)에서 돌고, 그 제공량 안이면 추가 0원입니다. 품질 수정·카피 합치기가 돌면 닷츠가 1~2회 더 불립니다(결과 아래에 실측 토큰·원가가 표시됩니다).</p>
       </div>
-    </div>
-
-    <div class="col">
-      <div class="rule-h"><span>회의록</span><i></i></div>
-      <div id="minutes"></div>
-      <footer id="stat"></footer>
     </div>
   </div>
 </div>
@@ -6801,7 +7151,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       <div class="agenda">${esc(agendaHead(m.agenda))}</div>
       <div class="lines">${lines}</div>
       ${m.conclusion ? `<div class="concl"><div class="k">노바 의장 마감</div><p>${esc(m.conclusion)}</p>${m.winning ? `<p style="font-weight:500;font-size:12px;color:var(--muted);margin-top:6px">승부처 · ${esc(m.winning)}</p>` : ''}${risks}</div>` : ''}
-      ${decs ? `<div class="acts"><div style="font-family:var(--f-mono);font-size:9px;letter-spacing:.12em;color:var(--warn);padding:6px 0 2px">대표님 결정 필요</div>${decs}</div>` : ''}
+      ${decs ? `<div class="acts"><div style="font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:var(--warn);padding:6px 0 2px">대표님 결정 필요</div>${decs}</div>` : ''}
       ${artBlock}
       ${acts ? `<div class="acts">${acts}</div>` : ''}
       <div class="mtg-foot"><span>${esc(m.model || '5형제 회의')}</span><span>${esc(m.cost || '추가 0원')}</span></div>`;
@@ -7006,6 +7356,8 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     hideGrillPanel(); grillState = null;
     sync(); syncGoal();
     if(had) toast('✨ 새 회의 준비 — 주제·결과물·가드레일·첨부를 비웠습니다');
+    setView('input');
+    try{ window.scrollTo(0, 0); }catch(e){}
   }
   document.getElementById('clearAgenda').addEventListener('click', clearAgendaOnly);
   document.getElementById('newMeeting').addEventListener('click', newMeetingReset);
@@ -7322,9 +7674,11 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     if(ws === '0') webSearchOn = false;
   }catch(e){}
   const webToggle = document.getElementById('webToggle');
+  const webTagEl = document.getElementById('webTag');
   function paintWebToggle(){
     webToggle.setAttribute('aria-pressed', String(webSearchOn));
     webToggle.textContent = webSearchOn ? '🔍 실시간 검색 ON' : '🔍 실시간 검색 OFF';
+    if(webTagEl) webTagEl.textContent = webSearchOn ? '🔍 실시간 검색 ON' : '🔍 실시간 검색 OFF';
   }
   paintWebToggle();
   webToggle.addEventListener('click', () => {
@@ -8403,7 +8757,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
   const followBtn = document.getElementById('followBtn');
   let currentMtg = null;
 
-  const RUN_LABEL = '6인 체제 결과물 뽑기 — 4단계 파이프라인';
+  const RUN_LABEL = '회의 시작 — 6인이 완성품까지';
   const emptyAcc = () => ({openai:{in:0,out:0}, gemini:{in:0,out:0}, meta:{in:0,out:0}, ms:{in:0,out:0}, claude:{in:0,out:0}});
 
   /* ══ v3.8.0 — 안건이 "문서 본문에 … 문구를 넣어라/포함하라" 로 지정한 필수 문구 목록 ══
@@ -9636,8 +9990,10 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
           rows.push(L[i].trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
           i++;
         }
-        html += '<div class="md-tbl"><table><thead><tr>' + head.map(h => '<th>' + mdInline(h) + '</th>').join('') + '</tr></thead><tbody>'
-          + rows.map(r => '<tr>' + r.map(c => '<td>' + mdInline(c) + '</td>').join('') + '</tr>').join('')
+        const tblCard = head.length >= 4 ? ' class="tbl-cards"' : '';
+        const labels = head.map(h => esc(String(h || '').replace(/\*\*/g, '').trim()));
+        html += '<div class="md-tbl"><table' + tblCard + '><thead><tr>' + head.map(h => '<th>' + mdInline(h) + '</th>').join('') + '</tr></thead><tbody>'
+          + rows.map(r => '<tr>' + r.map((c, ci) => '<td data-label="' + (labels[ci] || '') + '">' + mdInline(c) + '</td>').join('') + '</tr>').join('')
           + '</tbody></table></div>';
         continue;
       }
@@ -9811,10 +10167,10 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     runBtn.hidden = !hasBuild;
     htmlBtn.hidden = !hasBuild;
     if(hasBuild){
-      runBtn.textContent = '🖥️ ' + (a.levelName || '') + ' 완성품 바로 실행';
+      runBtn.textContent = '🖥️ 완성품 바로 실행';
       document.getElementById('afPrevK').textContent = '완성품 미리보기 · ' + (a.levelName || '') + ' (' + Number(a.build.html.length).toLocaleString() + '자)';
     }
-    document.getElementById('afPrev').hidden = true;
+    closePreview();
     document.getElementById('afFrame').srcdoc = '';
     previewVer = null;
   }
@@ -9843,12 +10199,13 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     const box = document.getElementById('afPrev');
     if(previewVer !== a.ver){ document.getElementById('afFrame').srcdoc = previewHtml(a.build.html); previewVer = a.ver; }
     box.hidden = false;
+    box.classList.add('af-modal');
+    try{ document.body.classList.add('modal-open'); }catch(e){}
     try{
       if(previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = URL.createObjectURL(new Blob([a.build.html], {type: 'text/html;charset=utf-8'}));
       document.getElementById('afOpen').href = previewUrl;
     }catch(e){}
-    try{ box.scrollIntoView({behavior: 'smooth', block: 'center'}); }catch(e){}
   }
 
   function downloadHtml(ver){
@@ -9871,6 +10228,129 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     }catch(e){ return false; }
   }
 
+  /* ══ UI P0 — 결과 우선(Result-First) 상태·요약·탭·과정 서랍 ══ */
+  function setView(view){
+    try{
+      document.body.dataset.view = view;
+      if(view !== 'result') document.body.dataset.rtab = 'doc';
+    }catch(e){}
+  }
+  function setRunningNow(on){ try{ document.body.dataset.running = on ? '1' : '0'; }catch(e){} }
+  function setResultTab(tab){
+    const t = (tab === 'minutes') ? 'minutes' : 'doc';
+    try{
+      document.body.dataset.rtab = t;
+      document.querySelectorAll('.tb-tab').forEach(b => b.classList.toggle('on', b.dataset.rtab === t));
+    }catch(e){}
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  function meetingIssueCount(m){
+    const q = (m && m.quality) || {};
+    let n = 0;
+    ['hits','dups','drift','loose','missing'].forEach(k => { n += (q[k] || []).length; });
+    if((q.tableMissing || 0) >= 2) n++;
+    if(q.docTruncated || q.docFinish === 'length') n++;
+    n += (q.finalVerifyCritical || 0);
+    if(q.finalVerifyParsed === false) n++;
+    n += (q.tableSpecIssues || []).length;
+    n += (q.brokenRows || 0);
+    n += (q.tableIncomplete || []).length;
+    n += (q.tableOrder || 0);
+    return n;
+  }
+  function meetingMinutes(m){
+    let ms = Number(m && m.totalMs) || 0;
+    if(!ms && m && m.stages){
+      ['1','2','3','4'].forEach(k => { ms += Number(m.stages[k]) || 0; });
+    }
+    return ms > 0 ? Math.max(1, Math.round(ms / 60000)) : 0;
+  }
+  function meetingHasFallbackOrFailure(m){
+    if(!m) return false;
+    if(m.stopReason) return true;
+    if(Number(m.fails || 0) > 0) return true;
+    const p = m.participation || {};
+    if(Number(p.alt || 0) > 0 || Number(p.miss || 0) > 0) return true;
+    if((p.alts || []).length || (p.missing || []).length) return true;
+    const q = m.quality || {};
+    if(q.fallbackRecovered > 0) return true;
+    if(q.buildFail) return true;
+    if(q.finalVerifyParsed === false) return true;
+    if(q.faceParsed === false) return true;
+    if(q.factOk === false) return true;
+    if(q.crossOk === false) return true;
+    const badRound = /응답\s*없음|자동\s*전환|중단/;
+    const badEngine = /자동\s*전환|폴백|응답\s*없음/;
+    if((m.lines || []).some(l => badRound.test(String((l && l.round) || '')) || badEngine.test(String((l && l.engine) || '')))) return true;
+    return false;
+  }
+  function updateLogsSummary(m){
+    try{
+      const p = (m && m.participation) || {};
+      const issues = meetingIssueCount(m);
+      const bits = [];
+      bits.push((p.done != null ? p.done : 6) + '인 참여');
+      if((p.alt || 0) > 0) bits.push('대체 ' + p.alt + '건');
+      if((p.miss || 0) > 0) bits.push('응답 없음 ' + p.miss + '명');
+      bits.push('보완 ' + issues + '건');
+      bits.push(((m && m.lines) || []).length + '줄');
+      if(m && m.tokens) bits.push(Number(m.tokens).toLocaleString() + '토큰');
+      if(m && m.cost) bits.push(String(m.cost));
+      const mins = meetingMinutes(m); if(mins) bits.push(mins + '분');
+      const note = document.getElementById('logsNote');
+      if(note) note.textContent = bits.join(' · ');
+      const title = document.getElementById('logsTitle');
+      if(title) title.textContent = '검증 과정 보기 (6인)';
+    }catch(e){}
+  }
+  function renderResultSummary(m){
+    try{
+      const badge = document.getElementById('resBadge');
+      const issues = meetingIssueCount(m);
+      if(badge){
+        badge.textContent = issues > 0 ? ('검토 필요 · 보완 ' + issues + '건') : '완성';
+        badge.dataset.bad = issues > 0 ? '1' : '0';
+      }
+      const tb = document.getElementById('tbStatus');
+      if(tb){
+        tb.textContent = issues > 0 ? ('검토 필요 · 보완 ' + issues + '건') : '완성';
+        tb.dataset.bad = issues > 0 ? '1' : '0';
+      }
+      const p = (m && m.participation) || {};
+      const mins = meetingMinutes(m);
+      const metaBits = [(p.done != null ? p.done : 6) + '인 참여'];
+      metaBits.push('대체 ' + Number(p.alt || 0) + '건');
+      if((p.miss || 0) > 0) metaBits.push('응답 없음 ' + p.miss + '명');
+      if(mins) metaBits.push(mins + '분');
+      const metaEl = document.getElementById('resMeta');
+      if(metaEl) metaEl.textContent = metaBits.join(' · ');
+      const linesEl = document.getElementById('resultLines');
+      if(linesEl){
+        const li = [];
+        if(m && m.conclusion) li.push('<li><b>결론</b>' + esc(m.conclusion) + '</li>');
+        if(m && m.winning) li.push('<li><b>승부처</b>' + esc(m.winning) + '</li>');
+        const aCnt = (typeof APPROVALS !== 'undefined' && APPROVALS) ? APPROVALS.length : 0;
+        const bits3 = [];
+        if(aCnt) bits3.push('대표 승인 ' + aCnt + '건');
+        if((m.decisions || []).length) bits3.push('대표 결정 ' + m.decisions.length + '건');
+        if((m.risks || []).length) bits3.push('리스크 ' + m.risks.length + '건');
+        if((m.actions || []).length) bits3.push('바로 할 일 ' + m.actions.length + '개');
+        if(bits3.length) li.push('<li><b>정리</b>' + esc(bits3.join(' · ')) + '</li>');
+        linesEl.innerHTML = li.join('');
+      }
+      const rm = document.getElementById('resMore');
+      if(rm) rm.hidden = !(m && (m.conclusion || m.winning || (m.decisions || []).length || (m.actions || []).length || (m.risks || []).length));
+      updateLogsSummary(m);
+    }catch(e){}
+  }
+  function closePreview(){
+    try{
+      const box = document.getElementById('afPrev');
+      if(box){ box.hidden = true; box.classList.remove('af-modal'); }
+      document.body.classList.remove('modal-open');
+    }catch(e){}
+  }
+
   function renderArtifact(m){
     const box = document.getElementById('liveArtifact');
     if(!box) return;
@@ -9880,6 +10360,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     box.hidden = false;
     renderQuality(m);
     showArt(m, cur);
+    renderResultSummary(m);
     const hist = document.getElementById('afHist');
     const prev = arts.slice(0, -1);
     if(prev.length){
@@ -9888,7 +10369,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
         + prev.map(a => `<button class="hchip" type="button" data-v="${a.ver}" title="${esc(a.levelName || levelName(a.ver))}">v${a.ver} <i>L${levelOf(a.ver)}</i></button>`).join('');
       hist.querySelectorAll('.hchip').forEach(b => b.addEventListener('click', () => {
         const a = arts.find(x => String(x.ver) === String(b.dataset.v));
-        if(a) showArt(m, a);
+        if(a){ showArt(m, a); try{ renderResultSummary(m); }catch(e){} }
       }));
     }else{
       hist.hidden = true;
@@ -10927,6 +11408,9 @@ function sanitizeSourceSection(body, agenda){
     if(!mtg.lines) mtg.lines = [];
 
     live.hidden = false;
+    setView('result');
+    setResultTab('doc');
+    setRunningNow(true);
     document.getElementById('liveAgenda').textContent = agendaHead(topicRaw);
     if(!follow){
       liveBody.innerHTML = '';
@@ -13316,12 +13800,15 @@ function sanitizeSourceSection(body, agenda){
       livePhase.textContent = (qLeft ? '완성(보완 필요 ' + qLeft + '건) · ' : '완성 · ') + part.text;
       liveK.className = 'live-k done';
       const totalMs = Math.round(performance.now() - startedAt);
+      mtg.totalMs = totalMs;
+      mtg.fails = failed;
+      saveMtgNow(mtg);
       liveFoot.hidden = false;
       liveFoot.innerHTML = '<span>듀엣 ' + fmtSec(stageMs[1]) + ' · 닷츠·뮤즈 ' + fmtSec(stageMs[2]) + ' · 오르카 ' + fmtSec(stageMs[3]) + ' · 팩트체커 ' + fmtSec(fact.ms) + ' · 클로드 ' + fmtSec(crossMs + face.ms) + ' · 닷츠·노바 ' + fmtSec(stageMs[4]) + ' · ' + Number(mtg.tokens || 0).toLocaleString() + '토큰</span>'
         + '<span>' + esc(part.text) + ' · 약 ' + wonOf(mtg.acc) + '원 · ' + fmtSec(totalMs) + (failed ? ' · 실패 ' + failed + '회' : '') + (_jobPollStats.recovered ? ' · 끊김 회수 ' + _jobPollStats.recovered + '회' : '') + '</span>';
-      if(logs) logs.open = true;
-      const logsNote = document.getElementById('logsNote');
-      if(logsNote) logsNote.textContent = '6인 대화 ' + (mtg.lines || []).length + '줄 — 결과 위에 그대로 펼쳐 둠';
+      if(logs) logs.open = meetingHasFallbackOrFailure(mtg);
+      updateLogsSummary(mtg);
+      try{ renderResultSummary(mtg); }catch(e){}
       liveFollow.hidden = false;
       document.getElementById('copyPickleWrap').hidden = false;
       if(follow){
@@ -13340,7 +13827,9 @@ function sanitizeSourceSection(body, agenda){
           agenda: String(agenda || '').slice(0, 120)
         })});
       }catch(e){}
-      if(build) previewArtifact(ver);
+      setRunningNow(false);
+      setView('result');
+      try{ window.scrollTo(0, 0); }catch(e){}
     }catch(e){
       /* ── 중단되어도 회의가 사라지지 않게: 이유를 발언으로 남기고 저장 + 재시도 버튼 유지 ── */
       const why = (e && e.message) ? String(e.message) : 'error';
@@ -13373,8 +13862,9 @@ function sanitizeSourceSection(body, agenda){
       liveFollow.hidden = false;
       document.getElementById('copyPickleWrap').hidden = !((mtg.artifacts || []).length);
       if((mtg.artifacts || []).length){ try{ renderArtifact(mtg); }catch(e2){} }
-      const logsNote = document.getElementById('logsNote');
-      if(logsNote) logsNote.textContent = '중단 지점까지 ' + (mtg.lines || []).length + '줄 — 펼쳐 둠';
+      updateLogsSummary(mtg);
+      setRunningNow(false);
+      setView('result');
       warn(policyHit
         ? ('⛔ ' + why)
         : ('결과물을 끝내지 못했습니다 (' + why + '). 지금까지 단계는 저장했고, 다시 누르면 이어서 돕니다.'));
@@ -13382,6 +13872,7 @@ function sanitizeSourceSection(body, agenda){
       _usageTargetAcc = null;   /* v3.7.8 — 회의 밖 호출(Grill Me 질문 등)은 누적하지 않는다 */
       clearInterval(tick);
       state.running = false;
+      setRunningNow(false);
       runBtn.disabled = false;
       runBtn.textContent = runBtnLabel();
       followBtn.disabled = false;
@@ -13452,14 +13943,17 @@ function sanitizeSourceSection(body, agenda){
       });
       paintSeats();
       const logs = document.getElementById('liveLogs');
-      if(logs) logs.open = true;
-      const logsNote = document.getElementById('logsNote');
-      if(logsNote) logsNote.textContent = '6인 대화 ' + (m.lines || []).length + '줄 — 펼쳐 둠';
+      if(logs) logs.open = meetingHasFallbackOrFailure(m);
+      updateLogsSummary(m);
       liveFoot.hidden = !(m.tokens || m.cost);
       if(m.tokens) liveFoot.innerHTML = '<span>' + esc((m.participation && m.participation.text) || '참여 인원 미기록(이전 버전)') + ' · ' + Number(m.tokens).toLocaleString() + '토큰</span><span>' + esc(m.cost || '') + '</span>';
       liveFollow.hidden = false;
       document.getElementById('copyPickleWrap').hidden = false;
       followInput.value = localStorage.getItem('jarvisFollowDraft') || '';
+      setView('result');
+      setRunningNow(false);
+      setResultTab('doc');
+      try{ window.scrollTo(0, 0); }catch(e){}
     }catch(e){}
   }
   restoreLastMeeting();
@@ -13560,8 +14054,28 @@ function sanitizeSourceSection(body, agenda){
 
   document.getElementById('afRun').addEventListener('click', function(){
     const box = document.getElementById('afPrev');
-    if(!box.hidden){ box.hidden = true; return; }
+    if(box && !box.hidden && box.classList.contains('af-modal')){ closePreview(); return; }
     previewArtifact(shownArtVer);
+  });
+  document.getElementById('afClose').addEventListener('click', closePreview);
+  document.getElementById('tbNew').addEventListener('click', function(){
+    if(state.running) return;
+    newMeetingReset();
+    setView('input');
+    try{ window.scrollTo(0, 0); }catch(e){}
+  });
+  document.getElementById('tbLogs').addEventListener('click', function(){
+    if(document.body.dataset.rtab === 'minutes') setResultTab('doc');
+    const logs = document.getElementById('liveLogs');
+    if(logs){ logs.open = true; try{ logs.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+  });
+  document.getElementById('tabDoc').addEventListener('click', function(){ setResultTab('doc'); });
+  document.getElementById('tabMinutes').addEventListener('click', function(){ setResultTab('minutes'); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      const b = document.getElementById('afPrev');
+      if(b && !b.hidden && b.classList.contains('af-modal')) closePreview();
+    }
   });
 
   document.getElementById('afHtml').addEventListener('click', function(){
