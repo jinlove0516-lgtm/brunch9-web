@@ -713,6 +713,17 @@
   body:not([data-view="result"]) #tbLogs,
   body:not([data-view="result"]) #tbNew{display:none !important}
 
+  /* ══ v3.10.1 · 상단바 ← 뒤로가기 — '새 회의' 입력 화면 전용 · 44×44 터치 타깃 ══ */
+  .tb-back{display:none;align-items:center;justify-content:center;flex:none;
+    width:44px;height:44px;padding:0;border-radius:10px;cursor:pointer;
+    border:1px solid var(--line-2);background:var(--surface);color:var(--text);
+    font-family:var(--f-body);font-size:20px;font-weight:700;line-height:1}
+  .tb-back:hover,.tb-back:focus-visible{border-color:var(--brass-dim);color:var(--brass);
+    background:color-mix(in srgb,var(--brass) 12%,var(--surface))}
+  .tb-back:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+  .tb-back:active{transform:scale(.96)}
+  body[data-view="input"] .tb-back{display:inline-flex}
+
   /* 입력 화면 */
   body[data-view="input"] header,
   body[data-view="input"] .engine,
@@ -1030,6 +1041,7 @@
 </head>
 <body data-view="input" data-rtab="doc">
 <div class="topbar" id="topbar"><div class="tb-in">
+  <button type="button" class="tb-back" id="tbBack" aria-label="뒤로 가기" title="뒤로 가기">←</button>
   <span class="tb-logo">🦅 <b>자비스</b></span>
   <span class="tb-sub">6인 AI 회의실</span>
   <div class="tb-tabs" id="tbTabs">
@@ -10775,6 +10787,26 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     }catch(e){}
     try{ window.scrollTo(0, 0); }catch(e){}
   }
+  /* ══ v3.10.1 · '새 회의' 화면 상단바 ← 뒤로가기 ══
+     입력 화면(data-view="input")에서만 보인다(.tb-back CSS).
+     · 직전 회의가 메모리에 있으면(복원·완료 회의) 결과 화면으로 복귀
+     · 없으면 같은 사이트 이전 페이지 → 없으면 사이트 홈(/) */
+  function jarvisBackFromNew(){
+    if(state.running) return;
+    if(currentMtg && (currentMtg.agenda || (currentMtg.artifacts && currentMtg.artifacts.length))){
+      setView('result');
+      setResultTab('doc');
+      try{ window.scrollTo(0, 0); }catch(e){}
+      return;
+    }
+    try{
+      if(history.length > 1 && document.referrer && document.referrer.indexOf(location.origin) === 0){
+        history.back();
+        return;
+      }
+    }catch(e){}
+    try{ location.href = '/'; }catch(e){}
+  }
   function meetingIssueCount(m){
     const q = (m && m.quality) || {};
     /* v3.9.0 — 검수형은 최종 판정(치명 n · 보완 있음)을 단일 기준으로 센다 */
@@ -18567,6 +18599,10 @@ function selfCheckReal1DiffMd(md) {
     setView('input');
     try{ window.scrollTo(0, 0); }catch(e){}
   });
+  (function(){
+    const tbBack = document.getElementById('tbBack');
+    if(tbBack) tbBack.addEventListener('click', jarvisBackFromNew);
+  })();
   document.getElementById('tbLogs').addEventListener('click', function(){
     if(document.body.dataset.rtab === 'minutes') setResultTab('doc');
     const logs = document.getElementById('liveLogs');
