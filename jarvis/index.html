@@ -1161,7 +1161,7 @@
               <input id="guardInput" type="text" placeholder="이번 회의에서 하지 말 것 (선택) — 예: 가격 인하 표현 금지" aria-label="프로젝트 가드레일">
             </div>
 
-            <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.8.31 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+            <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.9.0 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
           </div>
         </details>
       </div>
@@ -1185,6 +1185,7 @@
               <span class="af-v" id="afVer">v1</span>
             </div>
             <div class="af-title" id="afTitle"></div>
+            <div class="af-q" id="afV39" hidden></div>
             <div class="res-meta" id="resMeta"></div>
             <ul class="res-lines" id="resultLines"></ul>
             <div class="af-acts af-acts-main">
@@ -1264,7 +1265,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
-          <b>문서형 안건 script 오분류 방어 · 이어붙음 잔재 헤딩 정리 · 제목 어절 절단 방지(v3.8.31)</b> \n          v3.8.31 — 12/26 20:56~21:06 v3.8.30 실라이브 2회전(지원사업 심사위원 혹독 검수 · 유튜버학과 수상작 분석)에서 실측된 3건을 로컬에서 고쳤습니다. ① <b>문서형 안건 script 오분류 방어</b> — 2027 지원사업 계획서 심사 안건이 제외어 목록의 '릴스' 한 낱말 때문에 영상 대본(script)으로 분류돼 '컷·자막·클리프행어·번인본·클린본·SRT…' 누락 11건 오탐이 났습니다. 이제 문서형 키워드(사업계획서·서류평가·심사위원·지원사업·탈락 사유·공모전·복기·전략회의…)만 있고 실제 대본 지표(큐·타임코드·컷당·내레이션·대본…)가 없으면 script 대신 audit(검수·심사 보고서)로 판별합니다. ② <b>이어붙음·잔재 헤딩 정리</b> — 2단계 대형 초안 분할(part1+part2)이 합쳐질 때 제목이 '(1/2)' + '(완결)'로 이어 붙고 결론·①·②표가 두 번 반복되며 템플릿 자리표시자 '## 11) 항목 제목' 절이 남던 결함을 '헤딩 분할 표식 제거 · 이어붙은 중복 H1 제거 · 중복 섹션 합침 · 잔재 헤딩 절 제거' 가드로 정리합니다. ③ <b>제목 어절 중간 절단 방지</b> — 제목을 40자에서 잘라 '…10년 차 심사위원'이 '…10년 차 심'으로 끊기던 것을 공백(어절) 경계에서 자르도록 보강하고, H1 없는 수정본 응답이 제목을 안건 40자 컷으로 덮어쓰지 않게 했습니다.<br>\n          <b>final 차선 예산 보장 · 최종 조립 섹션 패치 실패 계측(v3.8.30)</b> \n          v3.8.30 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>final 비동기 예산 재배분</b> — 4단계 최종 조립 전체 재생성(task final)에서 1차 gpt-4.1-mini 가 25초 하드 abort 로 timeout 되면 남은 시간이 2초뿐이라 차선 모델(gemini·gpt-4o-mini)을 시도조차 못 하고 2단계 초안으로 떨어졌습니다. 이제 final 만 1차 상한을 18초로 자르고 차선 몫 7.5초를 예약해(gemini-3.5-flash-lite) 차선 1회를 실제로 시도합니다(최악 18+7.5=25.5초 · 27초 예산 안). repair·item_repair·copy 예산은 그대로입니다. ② <b>최종 조립 섹션 패치 실패 계측</b> — 섹션별 @@PATCH 조립이 실패(unapplied·no_patch·table_worse·error)해도 요약에 실패 코드와 후보 길이(ap.body.length) / 60% 기준(초안 길이 × 0.6)이 없어 원인을 추정으로만 남겼습니다. 이제 summary.json(quality)에 finalPatchCode·finalPatchReplyChars·finalPatchCandChars·finalPatchGateChars·finalPatchMergedChars·finalPatchShortChars 를 기록하고, 회의록과 안내 문구에도 실패 코드·후보/기준 길이를 남깁니다.<br>\n          <b>copy 비한국어 글리치 확장 · 따옴표 인용 추상어 가드(v3.8.29)</b> \n          v3.8.29 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>copy 비한국어 글리치 확장</b> — 뮤즈 카피 '우리가 chờ야 하는 시간이…'의 베트남어 성조 글자(ờ)가 가나·한자 정규식 밖이라 글리치 0건으로 통과해 gpt-4o-mini 폴백이 발동하지 않았습니다. 이제 한국어 안건의 카피에 섞인 베트남어 등 라틴 확장 성조 문자·태국·키릴·아랍·히브리·그리스·인도계 문자도 글리치로 보고 곧바로 gpt-4o-mini 폴백으로 넘어갑니다(결정론 정리는 라틴 확장 문자를 ASCII 로 접고 ờ→o, 그 밖의 외국 문자 토큰은 지웁니다). ② <b>따옴표 안 인용 훅 보호</b> — 안건이 지정한 첫 훅 "완벽한 별점은, 오히려 의심받기 때문입니다."의 '완벽한'이 추상어 결정론 치환에 걸려 '검수표를 통과한'으로 훼손됐습니다. 이제 따옴표("…" · “…” · ‘…’ · 「…」 · 『…』 · `…` · '…') 안의 제목·훅·대사 인용구는 추상어 치환과 품질 검사에서 뺍니다.<br>\n          <b>최종 조립 표 중복 제거 오탐 · 번호 섹션 누락 방어(v3.8.28)</b> \n          v3.8.28 — 12/26 17:13 r48(v3.8.27 실라이브)에서 초안에 있던 EP.22·EP.23 검수 섹션(## 5) · ## 6))이 최종 조립 뒤 문서에서 통째로 사라졌습니다. 원인은 4단계 최종 조립이 섹션 교체 패치(@@PATCH)를 적용한 뒤 부르는 중복 제거 가드(dedupSections)였습니다 — 표 중복을 '머리행만 같으면 중복'으로 보던 규칙 때문에, 열 이름이 같은 EP별 검수 표 4)·5)·6) 중 5)·6) 표를 지우고, 빈 껍데기가 된 5)·6) 제목까지 삭제했습니다. 이제 ① <b>표 중복은 머리행 + 모든 행이 같은 진짜 사본만 지웁니다</b>(머리행이 같아도 내용이 다른 표는 보존) ② <b>번호 섹션의 유일한 내용인 표는 지우지 않습니다</b> ③ <b>내용이 있던 번호 섹션이 ②·③ 에서 사라지면 그 변경을 버리고 직전 결과를 그대로 돌려줍니다</b>.<br>\n          <b>copy 글리치 즉시 gpt-4o-mini 폴백·한자 혼종 매핑 확장(v3.8.27)</b> \n          v3.8.27 — 12/26 16:49 v3.8.26 스모크에서 llama-3.3-70b 카피(774자)에 '현象' ×2 가 나와 결정론 정리가 '현 입니다' 로 끊긴 한계를 로컬에서 고쳤습니다. ① <b>글리치 시 즉시 gpt-4o-mini 폴백</b> — 1차 llama-3.3-70b 응답에 CJK 글리치가 보이면 같은 모델로 2회 다시 뽑지 않고 첫 재시도에서 곧바로 gpt-4o-mini 를 부릅니다(더 빠르고 저렴하며 한국어 글리치 확률이 압도적으로 낮음). ② <b>한자-한글 혼종 매핑 확장·공백 붕괴 방지</b> — '현象→현상'·'象→상'·'人們→사람들'·'後者の→후자의' 등 실측·빈출 매핑을 추가하고, 치환한 자리에 조사·어미가 붙으면 공백을 넣지 않으며, 미등록 토큰을 지울 때도 한글 사이에 공백을 끼워 넣지 않습니다('현 입니다' 붕괴 방지).</b> \n          <b>종합 요약 계열 결론 가드 확장·copy CJK 글리치 필터(v3.8.26)</b> \n          v3.8.26 — 12/26 16:05 r47 실라이브(EP.21~23)에서 남은 관찰 2건을 로컬에서 고쳤습니다. ① <b>종합 요약 계열 헤딩도 결론 모순 가드 대상</b> — 문서 끝 '# 종합 요약'·'최종 요약'·'요약 및 판정'·'종합 판정'·'요약 판정' 헤딩을 결론 계열로 보고 '통과, 즉시 발행 가능' 같은 긍정 불릿을 최종 재검증 판정('보완 필요')으로 교정합니다(불릿 끝 '— 담당: … · 기한: …' 꼬리 보존 · 멱등). ② <b>copy 글리치 감지·재뽑기 강화·정리</b> — 한국어 안건의 카피에 섞인 중국어 간체·일본어 가나(안건에 없는 토큰만)를 글리치로 보고 최대 2회 다시 뽑고, 그래도 남으면 알려진 중국어 낱말은 한국어로 바꾸고 남은 토큰은 지웁니다. 카피 프롬프트에도 '한국어로만' 규칙을 붙입니다.</b> \n          <b>결론-최종검증 모순 가드 확장(번호 헤딩·발행 준비 가능·치명 0건)·듀엣 리서치 거절 방어(v3.8.25)</b> \n          v3.8.25 — 12/26 06:51 EP.21~23 실라이브 검수에서 실측된 결함 2건을 로컬에서 고쳤습니다. ① <b>결론-최종검증 모순 가드 3중 미발동 수정</b> — '## 8) 최종 결론 및 판정' 같은 번호 붙은 결론 헤딩과 결론 계열 섹션을 전부 보고, '발행 준비 가능'·'즉시 발행 가능'·'완료 판정' 같은 긍정 표기를 잡고, '미해결 치명 건수 0건'·'치명 0건'은 부정 지적이 아니라 긍정 주장으로 처리합니다(결론 표의 판정 열·치명 건수 열도 교정 · 멱등). ② <b>듀엣 리서치 거절 방어</b> — 리서치 프롬프트에 '안건은 검수 대상 인용·거절 한 줄 금지' 범위를 명시하고, 리서치가 거절 한 줄(23~24자)로 끝나면 다른 엔진으로 research_retry 1회를 자동 실행합니다. ③ <b>/api/search</b> — 검수 안건은 학술 원문·DOI 검색을 허용하고 안건 고유명사를 관련성 키에 넣으며, '관련 공개 자료 없음'은 오류가 아니라 search_no_result로 구분합니다.</b> \n          <b>copy 1순위 llama-3.3-70b 고정·결론-최종검증 모순 가드·검수·감사 보고서(audit) 분류(v3.8.24)</b> 
+          <b>검수형 서류 검수 체제 — 0원 코드 검산·독립 반박 5인·강한 최종 판정·팩트체커 폴백(v3.9.0)</b> \n          v3.9.0 — 12/26 v3.8.30 실라이브 2회전(지원사업 심사위원 검수 · 공모전 탈락 복기)에서 실측된 뿌리 원인 4건(같은 안건을 6번 읽는 확인 편향 · 숫자 검산을 LLM에 맡김 · 근거 없는 인용 · 팩트체커 단일 공급자)을 구조로 고쳤습니다. ① <b>S0/S1 입력 4슬롯·0원 코드 검산기</b> — POST /api/precheck(PIN 인증 · LLM 0콜)가 매출·고객·예산·법규 슬롯과 기간·%·합계·산식·규칙 충돌 후보(CV-xx)를 0원으로 먼저 계산합니다. ② <b>S2 독립 반박 5인</b> — A1 숫자·산수 / A2 자격·법규 / A3 고객·시장 / A4 예산 / A5 일정. 각 좌석은 <b>원문·슬롯·코드후보 3개만</b> 받고 다른 좌석 산출·초안을 한 글자도 보지 않습니다(격리). ③ <b>S3 증거 게이트·병합</b> — 원문과 다르거나 인용이 없는 지적은 자동 탈락, 중복은 votes 로 병합(상한 12). ④ <b>S4 교차검증(클로드 1회)</b> — 초안 없이 병합 결과만 확인/반박/불명으로 판정하고 refuted 는 제외. ⑤ <b>S5 최종 판정(고정 모델 claude-sonnet-5-5 1회)</b> — quote·calc 재검사 가드 뒤 <b>치명/보완 필요/통과</b> 판정. ⑥ <b>팩트체커 폴백 체인</b> — OpenAI web_search → Gemini grounding(플래그 무관 시도) → <b>offline(검증 불가 배너)</b>. ⑦ <b>결과 카드</b> — 기계 검산 결과(접지 않음) · 최종 판정 카드 · <b>⚠ 외부 사실검증 불가 — 문서 내 대조만 수행</b> 배너. 회전 원가 상한 <b>500원</b> 유지(추정 221원). \n          <b>문서형 안건 script 오분류 방어 · 이어붙음 잔재 헤딩 정리 · 제목 어절 절단 방지(v3.8.31)</b> \n          v3.8.31 — 12/26 20:56~21:06 v3.8.30 실라이브 2회전(지원사업 심사위원 혹독 검수 · 유튜버학과 수상작 분석)에서 실측된 3건을 로컬에서 고쳤습니다. ① <b>문서형 안건 script 오분류 방어</b> — 2027 지원사업 계획서 심사 안건이 제외어 목록의 '릴스' 한 낱말 때문에 영상 대본(script)으로 분류돼 '컷·자막·클리프행어·번인본·클린본·SRT…' 누락 11건 오탐이 났습니다. 이제 문서형 키워드(사업계획서·서류평가·심사위원·지원사업·탈락 사유·공모전·복기·전략회의…)만 있고 실제 대본 지표(큐·타임코드·컷당·내레이션·대본…)가 없으면 script 대신 audit(검수·심사 보고서)로 판별합니다. ② <b>이어붙음·잔재 헤딩 정리</b> — 2단계 대형 초안 분할(part1+part2)이 합쳐질 때 제목이 '(1/2)' + '(완결)'로 이어 붙고 결론·①·②표가 두 번 반복되며 템플릿 자리표시자 '## 11) 항목 제목' 절이 남던 결함을 '헤딩 분할 표식 제거 · 이어붙은 중복 H1 제거 · 중복 섹션 합침 · 잔재 헤딩 절 제거' 가드로 정리합니다. ③ <b>제목 어절 중간 절단 방지</b> — 제목을 40자에서 잘라 '…10년 차 심사위원'이 '…10년 차 심'으로 끊기던 것을 공백(어절) 경계에서 자르도록 보강하고, H1 없는 수정본 응답이 제목을 안건 40자 컷으로 덮어쓰지 않게 했습니다.<br>\n          <b>final 차선 예산 보장 · 최종 조립 섹션 패치 실패 계측(v3.8.30)</b> \n          v3.8.30 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>final 비동기 예산 재배분</b> — 4단계 최종 조립 전체 재생성(task final)에서 1차 gpt-4.1-mini 가 25초 하드 abort 로 timeout 되면 남은 시간이 2초뿐이라 차선 모델(gemini·gpt-4o-mini)을 시도조차 못 하고 2단계 초안으로 떨어졌습니다. 이제 final 만 1차 상한을 18초로 자르고 차선 몫 7.5초를 예약해(gemini-3.5-flash-lite) 차선 1회를 실제로 시도합니다(최악 18+7.5=25.5초 · 27초 예산 안). repair·item_repair·copy 예산은 그대로입니다. ② <b>최종 조립 섹션 패치 실패 계측</b> — 섹션별 @@PATCH 조립이 실패(unapplied·no_patch·table_worse·error)해도 요약에 실패 코드와 후보 길이(ap.body.length) / 60% 기준(초안 길이 × 0.6)이 없어 원인을 추정으로만 남겼습니다. 이제 summary.json(quality)에 finalPatchCode·finalPatchReplyChars·finalPatchCandChars·finalPatchGateChars·finalPatchMergedChars·finalPatchShortChars 를 기록하고, 회의록과 안내 문구에도 실패 코드·후보/기준 길이를 남깁니다.<br>\n          <b>copy 비한국어 글리치 확장 · 따옴표 인용 추상어 가드(v3.8.29)</b> \n          v3.8.29 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>copy 비한국어 글리치 확장</b> — 뮤즈 카피 '우리가 chờ야 하는 시간이…'의 베트남어 성조 글자(ờ)가 가나·한자 정규식 밖이라 글리치 0건으로 통과해 gpt-4o-mini 폴백이 발동하지 않았습니다. 이제 한국어 안건의 카피에 섞인 베트남어 등 라틴 확장 성조 문자·태국·키릴·아랍·히브리·그리스·인도계 문자도 글리치로 보고 곧바로 gpt-4o-mini 폴백으로 넘어갑니다(결정론 정리는 라틴 확장 문자를 ASCII 로 접고 ờ→o, 그 밖의 외국 문자 토큰은 지웁니다). ② <b>따옴표 안 인용 훅 보호</b> — 안건이 지정한 첫 훅 "완벽한 별점은, 오히려 의심받기 때문입니다."의 '완벽한'이 추상어 결정론 치환에 걸려 '검수표를 통과한'으로 훼손됐습니다. 이제 따옴표("…" · “…” · ‘…’ · 「…」 · 『…』 · `…` · '…') 안의 제목·훅·대사 인용구는 추상어 치환과 품질 검사에서 뺍니다.<br>\n          <b>최종 조립 표 중복 제거 오탐 · 번호 섹션 누락 방어(v3.8.28)</b> \n          v3.8.28 — 12/26 17:13 r48(v3.8.27 실라이브)에서 초안에 있던 EP.22·EP.23 검수 섹션(## 5) · ## 6))이 최종 조립 뒤 문서에서 통째로 사라졌습니다. 원인은 4단계 최종 조립이 섹션 교체 패치(@@PATCH)를 적용한 뒤 부르는 중복 제거 가드(dedupSections)였습니다 — 표 중복을 '머리행만 같으면 중복'으로 보던 규칙 때문에, 열 이름이 같은 EP별 검수 표 4)·5)·6) 중 5)·6) 표를 지우고, 빈 껍데기가 된 5)·6) 제목까지 삭제했습니다. 이제 ① <b>표 중복은 머리행 + 모든 행이 같은 진짜 사본만 지웁니다</b>(머리행이 같아도 내용이 다른 표는 보존) ② <b>번호 섹션의 유일한 내용인 표는 지우지 않습니다</b> ③ <b>내용이 있던 번호 섹션이 ②·③ 에서 사라지면 그 변경을 버리고 직전 결과를 그대로 돌려줍니다</b>.<br>\n          <b>copy 글리치 즉시 gpt-4o-mini 폴백·한자 혼종 매핑 확장(v3.8.27)</b> \n          v3.8.27 — 12/26 16:49 v3.8.26 스모크에서 llama-3.3-70b 카피(774자)에 '현象' ×2 가 나와 결정론 정리가 '현 입니다' 로 끊긴 한계를 로컬에서 고쳤습니다. ① <b>글리치 시 즉시 gpt-4o-mini 폴백</b> — 1차 llama-3.3-70b 응답에 CJK 글리치가 보이면 같은 모델로 2회 다시 뽑지 않고 첫 재시도에서 곧바로 gpt-4o-mini 를 부릅니다(더 빠르고 저렴하며 한국어 글리치 확률이 압도적으로 낮음). ② <b>한자-한글 혼종 매핑 확장·공백 붕괴 방지</b> — '현象→현상'·'象→상'·'人們→사람들'·'後者の→후자의' 등 실측·빈출 매핑을 추가하고, 치환한 자리에 조사·어미가 붙으면 공백을 넣지 않으며, 미등록 토큰을 지울 때도 한글 사이에 공백을 끼워 넣지 않습니다('현 입니다' 붕괴 방지).</b> \n          <b>종합 요약 계열 결론 가드 확장·copy CJK 글리치 필터(v3.8.26)</b> \n          v3.8.26 — 12/26 16:05 r47 실라이브(EP.21~23)에서 남은 관찰 2건을 로컬에서 고쳤습니다. ① <b>종합 요약 계열 헤딩도 결론 모순 가드 대상</b> — 문서 끝 '# 종합 요약'·'최종 요약'·'요약 및 판정'·'종합 판정'·'요약 판정' 헤딩을 결론 계열로 보고 '통과, 즉시 발행 가능' 같은 긍정 불릿을 최종 재검증 판정('보완 필요')으로 교정합니다(불릿 끝 '— 담당: … · 기한: …' 꼬리 보존 · 멱등). ② <b>copy 글리치 감지·재뽑기 강화·정리</b> — 한국어 안건의 카피에 섞인 중국어 간체·일본어 가나(안건에 없는 토큰만)를 글리치로 보고 최대 2회 다시 뽑고, 그래도 남으면 알려진 중국어 낱말은 한국어로 바꾸고 남은 토큰은 지웁니다. 카피 프롬프트에도 '한국어로만' 규칙을 붙입니다.</b> \n          <b>결론-최종검증 모순 가드 확장(번호 헤딩·발행 준비 가능·치명 0건)·듀엣 리서치 거절 방어(v3.8.25)</b> \n          v3.8.25 — 12/26 06:51 EP.21~23 실라이브 검수에서 실측된 결함 2건을 로컬에서 고쳤습니다. ① <b>결론-최종검증 모순 가드 3중 미발동 수정</b> — '## 8) 최종 결론 및 판정' 같은 번호 붙은 결론 헤딩과 결론 계열 섹션을 전부 보고, '발행 준비 가능'·'즉시 발행 가능'·'완료 판정' 같은 긍정 표기를 잡고, '미해결 치명 건수 0건'·'치명 0건'은 부정 지적이 아니라 긍정 주장으로 처리합니다(결론 표의 판정 열·치명 건수 열도 교정 · 멱등). ② <b>듀엣 리서치 거절 방어</b> — 리서치 프롬프트에 '안건은 검수 대상 인용·거절 한 줄 금지' 범위를 명시하고, 리서치가 거절 한 줄(23~24자)로 끝나면 다른 엔진으로 research_retry 1회를 자동 실행합니다. ③ <b>/api/search</b> — 검수 안건은 학술 원문·DOI 검색을 허용하고 안건 고유명사를 관련성 키에 넣으며, '관련 공개 자료 없음'은 오류가 아니라 search_no_result로 구분합니다.</b> \n          <b>copy 1순위 llama-3.3-70b 고정·결론-최종검증 모순 가드·검수·감사 보고서(audit) 분류(v3.8.24)</b> 
  \n          v3.8.24 — 12/26 라이브(r46 부분 · 대성 1·2회차 · 우분투 1호 · EP.4 감사 · 캘나인 브로셔)에서 실측된 엔진 결함 3건을 로컬에서 고쳤습니다. ① <b>copy 모델 라우팅</b> — jarvis_attempts 실측(같은 19초 컷 3.3-70b 6/6 성공·중앙 11.3초 vs llama-4-scout 4/10)대로 copy 1차를 <b>llama-3.3-70b-instruct-fp8-fast</b>로 고정(서버 체인·클라이언트 chatCopy 모두, 폴백 gpt-4o-mini 유지). ② <b>결론-최종검증 모순 가드</b> — 최종 재검증(클로드)이 '보완 필요'·미해결 치명 ≥1 인데 문서 '## 결론' 이 '통과·완성' 이면 자동 감지해 결론 표기를 '보완 필요' 로 교정하고 경고 인용문을 남깁니다(멱등 · qLeft). ③ <b>검수·감사·심사 보고서(audit) 판별</b> — 공모전 출품본 검수·G0 기획 검수·작품 냉정 감사·브로셔 초안 검증은 brief/sell 틀이 아니라 [원하는 결과물] 목차를 따르는 audit 문서로 분류해, SNS 브리프 필수 항목 6건(핵심 요약·해설·예시·체크리스트·다음 편 예고 1줄·한 줄 팔로우 어필 CTA)과 VIDEO_RULE 이 붙지 않게 합니다.</b> \n          <b>가격표 구독(월) 행 연 열 정리·섹션 이동 시 '---' 구분선 잔재 제거(fixPriceSection canon · fixFrontSectionsAfterTables · v3.8.23)</b> \n          v3.8.23 — r45(2,405초 · 보완 필요 1건 · 최종 검증 미해결 치명 2건)에서 남은 2건을 결정론 가드로 잡았습니다. ① <b>가격표 구독(월) 행의 연 결제 열 정리</b> — '## 가격표' canon 10행(일회성 4 + 구독 월 3 + 구독 연 3)에서 구독(월) 3행의 <b>연 결제 월 환산·연 총액·연 할인율</b>을 '—'로 두고 연 값은 구독(연) 행에만 표기합니다. priceSectionCanonIssues 가 연 열까지 canon 과 대조하므로 v3.8.22 이하 산출 문서도 자동 normalize 됩니다. ② <b>섹션 이동 '---' 구분선 잔재 제거</b> — fixFrontSectionsAfterTables 가 '## 근거'·'## 마진·BEP' 블록을 표 뒤로 옮길 때 블록 끝에 딸려온 수평선('---')을 떼고 삽입 지점 앞에 남은 '---'도 지웁니다. placement 검사가 '## 마진·BEP' 바로 뒤에 남은 '---'를 적발합니다(멱등 · 표 내용 무변경).</b> \n          <b>섹션 순서 사각지대 확장·'## 가격표' 덮어쓰기 근본 수정·가격표 표 헤딩 직후 삽입(fixFrontSectionsAfterTables 확장·fixPriceSection · v3.8.22)</b> \n          v3.8.22 — r44(1,614초 · 보완 필요 3건)에서 적발된 결함 2건을 결정론 가드로 잡았습니다. ① <b>fixFrontSectionsAfterTables 사각지대 확장</b> — 첫 표(1)) 앞뿐 아니라 1)~6) 필수 표 '사이'에 끼어든 '## 마진·BEP'·'## 근거', '## 출시 원칙' 뒤로 밀려난 경우, '### 마진·BEP' 같은 레벨 3 혼용 헤딩까지 전부 탐지해 표 뒤 정규 위치(## 근거 → ## 마진·BEP → ## 출시 원칙)로 옮기고 헤딩 레벨을 '##'로 통일합니다(멱등 · 표 내용 무변경). ② <b>fixPriceSection 덮어쓰기 근본 수정</b> — _priceSectionRange 가 가격표 섹션 경계를 다음 '##'(레벨 2)에서만 끊어, '## 가격표' 제목 아래 표가 없을 때 뒤따르는 '### 1) 29기능 배분표'의 매트릭스 표를 가격표 표로 오인해 통째로 치환(매트릭스 소실)했습니다. 이제 가격표 섹션은 다음 헤딩(레벨 1~6)에서 끝나고, 제목 아래 표가 없으면 '## 가격표' 제목 바로 다음 줄에만 가격표 10행을 삽입하며 ### 1)~6) 본문·매트릭스는 건드리지 않습니다(ensurePriceTable 경계도 동일 기준). ③ <b>29기능 확정 매트릭스 구분선 열 수 수정</b> — _agendaMatrixCanonRows 가 8열 머리행에 구분선을 7열(new Array(head.length - 1))로 만들어 재치환 때마다 '구분선 7열 ≠ 머리행 8열' 치명을 다시 심었습니다 → 머리행과 같은 8열로 고칩니다.<br>\n          <b>섹션 순서 정규화·보안표 적용 티어 '전 상품 공통' 통일·바로 실행 완료형 교정(fixFrontSectionsAfterTables·fixSecurityTierAllCommon·fixActionCompletionWording · v3.8.21)</b> \n          v3.8.21 — r43(424.5초 · 보완 필요 1건 · 구조 감사 46/49) 최종 클로드 재검증에 남은 결정론 결함 3건을 잡았습니다. ① <b>'## 근거'·'## 마진·BEP' 섹션 순서 정규화 fixFrontSectionsAfterTables</b> — r42·r43 반복 지적: '## 마진·BEP'가 1)~6) 표 제목 앞에 와서 표들이 그 h2 아래로 들어가 보였다. 두 섹션(제목+본문)이 첫 필수 표 제목 앞에 있으면 마지막 필수 표 섹션 뒤('## 출시 원칙' 앞)로 결정론 이동합니다(표 내용 무변경 · 멱등). ② <b>6) 보안표 '적용 티어' 열 전 행 '전 상품 공통' 통일 fixSecurityTierAllCommon</b> — 안건 원칙('티어 배분과 무관하게 0순위·전 상품 공통')대로 ⑨ 공유 캘린더 권한 분리 등 '팀·풀커스텀' 오기재를 포함해 전 행을 '전 상품 공통'으로 통일합니다(멱등). ③ <b>'## 바로 실행' 완료형·출시 원칙 충돌 문구 교정 fixActionCompletionWording</b> — "즉시 판매 개시 준비 완료" 같은 출시 원칙('미완성 판매 금지'·'전 기능 완성 후 정식 출시'·2027-02-21 전후) 충돌 표현을 확정 일정 기준으로 바꾸고, '삽입 완료'·'검증 완료'·'충족 확인' 같은 완료형을 실행형('~ 예정'·'충족 여부 점검')으로 교정합니다(꼬리 '— 담당: … · 기한: …' 보존 · 멱등). 세 가드 모두 0차(품질 잠금 전)·1차(최종 검증 전)·재검증 전 재보강·2차(최종 검증 뒤)·3차(마감 직전)에 배선.<br>\n          <b>잘린 퍼센트 URL 크래시 차단·바로 실행 기한: 라벨 보존 가드(safeDecodeURIComponent·_actionWhenOk · v3.8.20)</b> \n          v3.8.20 — r42(보완 필요 0건 · 품질 검사 통과 · 6인 전원 참여 · 305.1초)에서 남은 결함 2건을 잡았습니다. ① <b>URI malformed 크래시 원천 차단 safeDecodeURIComponent</b> — 듀엣 리서치 응답에 섞인 잘린 퍼센트 인코딩 URL(...%EC%8B%A0...)을 sourceRelevance()의 decodeURIComponent가 try/catch 없이 디코드하다 예외를 던져 4단계 출처 필터가 파이프라인 밖으로 이탈했습니다(r42 1차 시도 중단 원인). index.html·worker.js의 모든 URL 디코드 호출을 try/catch 안전 헬퍼 safeDecodeURIComponent(s)로 교체해 잘린 URL도 예외 없이 원문 그대로 씁니다. ② <b>## 바로 실행 기한: 라벨 보존 actionPlanIssues / fixActionWhoWhen</b> — 문장 속 날짜('2026-12-24 내 …')만 있고 '기한:' 라벨이 없는 줄을 기한 누락으로 인정하도록 _actionWhenOk를 신설('기한: 날짜' 라벨 또는 날짜+까지/에 마감 표현만 기한으로 인정). 보강할 때는 문장 속 그 날짜를 '기한: YYYY-MM-DD'로 보존해 붙입니다(없으면 기존대로 base+seq · 멱등). r42 3번 줄 '… — 담당: 담당자' → '… — 담당: 담당자 · 기한: 2026-12-24'.<br>\n          <b>표 고아 꼬리 제거·바로 실행 임의 퍼센트·5) 녹음 표 막연 지적 가드(fixMatrixOrphanTail·fixActionPlanPercents · v3.8.19)</b> \n          v3.8.19 — r41(보완 필요 3건 · 418.4초 · 450원 · 완성품 26,477자 15/15 PASS)에서 남은 원인 3건을 결정론으로 잡았습니다. ① <b>1) 29기능표 고아 중복 꼬리 제거 matrixOrphanTailIssues / fixMatrixOrphanTail</b> — 확정 매트릭스 치환 뒤 표 밖에 머리행·구분선 없이 달라붙은 옛 모델 표 조각(예: r41 7~16+합계 10행)을 지웁니다(멱등). ② <b>## 바로 실행 임의 퍼센트 목표 가드 actionPlanPercentIssues / fixActionPlanPercents</b> — 안건·표에 없는 '20% 증가'·'15% 상승'·'% 향상' 같은 퍼센트 목표 절을 지웁니다(담당·기한 꼬리 보존 · 멱등). ③ <b>최종 검증 오탐 필터 보강</b> — 금액만 보던 오탐 필터가 퍼센트 목표 지적까지 실물 대조하고, 5) 녹음 표가 24행 + 별도 '#### C) … 소표' 3행으로 정상이면 '점검 필요·위험' 막연 [치명]을 오탐으로 제외합니다. 품질 잠금 전 0차 + 최종 검증 전 1차 + 최종 검증 뒤 2차 + 마감 직전 3차 배선(멱등).<br>\n          <b>표 구분선 열 수·바로 실행 안건 충돌 결정론 가드(fixTableSeparatorCols·fixActionPlanConflicts · v3.8.18)</b> \n          v3.8.18 — r40(보완 필요 1건 · 269.4초 · 586원 · 구조 감사 40/40 PASS · 완성품 15/15 PASS)에서 남은 치명 2건을 결정론으로 잡았습니다. ① <b>표 구분선 열 수 정규화 tableSeparatorColIssues / fixTableSeparatorCols</b> — 마크다운 표의 구분선(| --- | …) 열 수가 머리행 열 수와 다르면(예: 1) 29기능 배분표 머리행 8열 · 구분선 7열) 머리행 열 수에 맞춰 | --- | 를 그 수만큼 다시 적습니다(멱등). ② <b>## 바로 실행 안건 충돌 문구 가드 actionPlanConflictIssues / fixActionPlanConflicts</b> — 안건이 D(단가 할인) 비권장인데 D 할인 즉시 적용·안내를 지시하거나, 확정 일정(2027-02-21 전후)이 있는데 "2주 내" 같은 안건에 없는 임의 기간을 쓰면 → 권장안 B+C · 2027-02-21 전후 확정 일정 기준으로 결정론 정규화합니다. 출시 원칙 패처 뒤 1·2차 + 마감 직전 3차 배선(멱등).<br>\n          <b>안건에 없는 '무료 체험' 혜택 표현 결정론 가드(fixLooseBenefitClaims · v3.8.17)</b> \n          v3.8.17 — r39(보완 필요 1건 · 333.1초 · 339원 · 구조 감사 39/40 PASS · 완성품 15/15 PASS)에서 보완 0건을 막은 마지막 1구절을 결정론으로 잡았습니다. ① <b>안건에 없는 '무료 체험' 혜택 표현 가드 looseBenefitClaimIssues / fixLooseBenefitClaims</b> — 안건에 '무료 체험'·'무료체험' 이 없는데 본문에 그 표현(예: 출시 원칙 1번 "잠금 배지와 무료 체험 기능으로")이 남으면 looseClaims '근거 없음: 무료 체험' 1건으로 보완 필요가 됩니다 → 안건 확정 표현('월 60분 무료') 또는 일반 표현('미리보기')으로 결정론 치환합니다. 출시 원칙 패처 뒤 1·2차 + 마감 직전 3차 배선(멱등), 안건 자체에 해당 표현이 있으면 유지합니다.<br>\n          <b>최종 검증 개수 오산 오탐 필터 · ## 바로 실행 미검증 금액·산술 가드 · 해지 행 자동 단독 정리(v3.8.16)</b> \n          v3.8.16 — r38(보완 필요 1건 · 434.2초 · 95/95 PASS · 완성품 15/15 PASS)에서 보완 0건을 막은 마지막 2건을 결정론으로 잡았습니다. ① <b>최종 검증 개수 세기 오산 오탐 필터 verifyCriticalFalsePositives 보강</b> — 가격표 기능 수와 매트릭스 열별 ✅(LIVE/신규)·합계 행을 실측하고 매트릭스 canon(featureMatrixCanonIssues)·가격표 canon(priceSectionCanonIssues)이 통과한 상태에서 모두 일치하면 '가격표 기능 수 모순'·'합계 행 불일치' 지적을 오탐으로 제외합니다(클로드 개수 오산 2건). ② <b>'## 바로 실행' 미검증 금액·산술 가드 actionPlanNumberIssues / fixActionPlanNumbers</b> — 안건·표(바로 실행 제외)에 없는 '원' 금액·'×…=' 산술 절(예: '순마진 5,100원 × 50명 = 255,000원 예상')을 검출해 제거하고 산술 검산 게이트 재확인 경고를 없앱니다(최종 검증 전 · 검증 뒤 · 의장 마감 뒤 3회). ③ 전치형 2) 표 '해지' 행 구독 칸 '자동' 단독 표기를 '해지 시 다음 결제일까지 이용'으로 정리합니다.<br>\n          <b>환불 행형 변형 교정 · ## 가격표 7열 canon 형식 검증 · 탭·인터랙션 누락 시 로컬 완성품 즉시 폴백(v3.8.15)</b> \n          v3.8.15 — r37(보완 필요 1건 · 458.7초 · 6/6 실표)에서 남은 3건을 결정론으로 잡았습니다. ① <b>환불 칸 행형 변형 교정 fixRefundWording 확장</b> — 행형(구독 행+환불 열)에서 '자동 환불·해지 (해지 시 다음 결제일까지 이용)'·'자동(…)' 변형도 '환불·해지 자동'으로 교정합니다(행형·전치형 공통). ② <b>'## 가격표' 7열 canon 형식 검증 priceSectionCanonIssues</b> — 행 수(10)만 보고 통과시키지 않고 7열 canon 헤더·정규 행 이름('프로(연)' 등)·기능 수 표기('기능 N개 (LIVE L종 + 신규 A종 예정)')까지 일치하는지 검사하고, 불일치하면(4열 표·'라이트(월)' 행 등) 7열 10행 canon 표로 정규화합니다. ③ <b>탭 전환 구조·핵심 인터랙션 기준 강화 buildInteractionInfo</b> — protoFloor(버튼≥3·입력≥1·script)를 넘어도 탭 전환 구조(data-tab/role="tab" ≥2)와 핵심 인터랙션(#tab-doc·#chkList·#q·#copyBtn·#toast·localStorage)이 없으면 localBuildHtml(15/15 PASS)로 즉시 폴백합니다.<br>\n          <b>29기능 확정 매트릭스 치환 · ## 가격표 10행 정규화 · 환불 자동(…) 변형 교정 · 동작 실패 시 로컬 완성품 폴백(v3.8.14)</b> \n          v3.8.14 — r36(보완 필요 1건 · 482.6초 · 6/6 실표)에서 남은 4건을 결정론으로 잡았습니다. ① <b>1) 29기능 배분표 확정 매트릭스 치환 fixFeatureMatrixCanon</b> — 신규 11~16 기능 이름이 임의 생성되거나 '합계 ✅' 행이 빠지고 칸에 '✅ 3개'가 뭉치면, 안건 확정 29기능 매트릭스(합계 ✅ 행 포함)로 결정론 치환합니다. ② <b>'## 가격표' 7행 → 10행 정규화 fixPriceSection</b> — 구독 월·연을 한 행에 병기한 7행 표를 일회성 4 + 구독 월 3 + 구독 연 3 = 10행 canon 표로 정규화합니다. ③ <b>환불 '자동(해지…)' 변형 교정 fixRefundWording</b> — '자동(해지 시 다음 결제일까지 이용)' 같은 자동(…) 변형도 '환불·해지 자동'으로 교정합니다. ④ <b>동작 검사 실패 시 로컬 완성품 폴백 buildLocalFallbackHtml</b> — 완성품 HTML이 입력 0·floor 미충족이면 셸 보수가 성공을 주장해도 경량 로컬 완성품(localBuildHtml · 15/15 PASS)으로 즉시 폴백합니다.<br>\n          <b>'## 가격표' 섹션 누락 복구 · 6) 보안표 위반 시 조치 문구 통일 · 2) 표 환불 전치형 인식(v3.8.13)</b> \n          v3.8.13 — r35(보완 필요 2건 · 424.2초 · 6/6 실표)에서 남은 2건을 결정론으로 잡았습니다. ① <b>'## 가격표' 섹션 누락 복구 fixPriceSection</b> — 최종 조립 응답 없이 초안이 올라오며 '## 가격표' 섹션 자체가 사라졌을 때, 안건 확정 가격(일회성 미끼·베이직·프로·풀커스텀 + 구독 월 3 + 구독 연 3 = 10행 · v3.8.9 canon '기능 N개 (LIVE L종 + 신규 A종 예정)')으로 섹션을 결정론 삽입합니다. ② <b>6) 보안표 '0순위 위반 시 조치' 문구 통일 fixSecurityActionColumn</b> — 행마다 '즉시 경고 및 차단'·'법적 제재' 등으로 제각각인 조치 칸을 안건 기준 '해당 티어 배치 지연·보류 (판매 중단)' 하나로 통일합니다. ③ <b>2) UI·잠금 구조 비교표 전치형 환불 칸 인식 refundCellCanonInfo</b> — '구분 | 일회성 4단 | 구독 3단' 전치형에서 '환불 정책' 행 구독 칸 '환불·해지 자동' 도 정상(canon)으로 인식합니다.<br>\n          <b>추상어 결정론 치환 · 6) 보안표 표 안 키워드 · 재검증 전 재보강(v3.8.12)</b> \n          v3.8.12 — r34(보완 필요 2건 · 340.7초)에서 남은 2건을 결정론으로 잡았습니다. ① <b>추상어 결정론 치환 fixAbstractPhrases</b> — r34 출시 원칙 문단의 '체계적으로 관리' 같은 추상어·구호를 구체 문구(역할·기한 기준 관리 · 월 1회 점검 · 단계별 기능 확장 등)로 바꿔 qualityScan []를 보장합니다. ② <b>6) 보안표 표 안 필수 키워드 fixSecurityTableKeywords</b> — 표 아래 문단과 별도로 표 안 '현재 상태' 칸에 'Part 1 53/53 PASS · S07 해시 체인 14/14 PASS'를 함께 적어 표 자체만으로도 53/53 · 14/14 · S07 이 충족되게 합니다. ③ <b>재검증 전 재보강</b> — @@PATCH 가 6) 보안표 섹션을 다시 쓰며 표 아래 문단을 덮어쓰지 않도록, 재검증(클로드) 직전에 fixSecurityRowPass · fixSecurityTableKeywords · fixSecurityBodyPhrases 를 다시 돌립니다.<br>\n          <b>3) PG 순마진·BEP 표 결정론 복구 · ## 마진·BEP 레벨 교정 · jv-floor 섹션 밖 배치 · &lt;pre&gt; 표 → &lt;table&gt; 변환(v3.8.11)</b> \n          v3.8.11 — r33(보완 필요 3건 · 468.6초 · final 미호출 → 초안 승격)에서 남은 3건을 결정론으로 잡았습니다. ① <b>3) PG 순마진·BEP 표 결정론 복구 fixPgMarginTable</b> — 안건 [3) PG 순마진·BEP 확정 계산 결과]의 확정값 20행을 그대로 옮겨, 표가 통째로 빠졌으면 ### 3) PG 순마진·BEP 표로 삽입하고 미달이면 안건 확정값 20행 표로 치환합니다. ② <b>'## 마진·BEP' 레벨 교정 fixMarginBepHeading</b> — '###/#### 마진·BEP' 제목을 정확한 '## 마진·BEP'로 고칩니다. ③ <b>동작 보완 폴백 jv-floor 배치 수정 ensureProtoFloorHtml</b> — 닫히지 않은 &lt;section&gt;을 먼저 닫아 탭·검색 도구가 숨은 섹션 밖(항상 보이는 영역)에 붙게 합니다. ④ <b>완성품 HTML &lt;pre&gt; 표 → &lt;table&gt; 변환 fixBuildPreTables</b> — &lt;pre&gt; 텍스트 덩어리로 찍힌 마크다운 표를 이스케이프한 안전한 &lt;table class="tbl"&gt;로 바꿉니다.<br>\n          <b>보안표 행별 S모듈 정확 대응·PASS 수·본문 문구 보강, 출시 원칙 제목 병합(v3.8.10)</b> \n          v3.8.10 — r32(6/6 실표 · 467.2초 · final 2연속 timeout → 초안 폴백)에서 폴백 때문에 남은 3건을 결정론으로 잡았습니다. ① <b>6) 0순위 보안 조건 표 행별 S모듈 정확 매핑·PASS 수 보강 fixSecurityRowPass</b> — 안건 12행↔S모듈 대응(④ S05, S12 · ⑧ S04, S05, S09 · ⑨ S09 · ⑫ S11, S12 등)으로 '필수 게이트' 열을 바로잡고, '현재 상태' 열을 '실증 PASS · S01 16/16 PASS · 133/133 PASS (로컬 프로토타입)' 형식으로 채웁니다. ② <b>본문 필수 보안 문구 보강 fixSecurityBodyPhrases</b> — '12/12 항목 · 133/133 PASS (로컬 프로토타입)'·'53/53 PASS'·'S07 해시 체인 14/14 PASS'가 본문에 없으면 6) 표 아래 문단으로 결정론 보강합니다. ③ <b>'## 7) 출시 원칙' 번호 제거·중복 '## 출시 원칙' 병합 mergeLaunchPrincipleSections</b> — 번호 접두를 떼고 중복 제목 섹션을 하나의 '## 출시 원칙'으로 합칩니다.<br>\n          <b>가격표 N개 기능+·끝 등 교정, 바로 실행 담당 라벨 한정, 환불 자동 단독 교정(v3.8.9)</b> \n          v3.8.9 — r31(6/6 실표 · 537.0초 · 보완 필요 1건)에서 남은 치명 2건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 'N개 기능 + …'·끝 '등' 교정 fixPriceVagueNotation</b> — '10개 기능 + 음성 60분 무료'·'16개 기능 + 자연어 입력 등'·'22개 기능 + 실시간 연동 등' 같은 표기를 끝 '등' 없이 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정) — 포함: 음성 60분 무료' 형식으로 교정합니다. ② <b>'## 바로 실행' 담당 라벨 한정 fixActionWhoWhen</b> — 담당은 명시적 '담당: …' 라벨만 인정하고 '전 직원'·'해외 마케팅팀' 같은 문장 속 일반 명사는 담당으로 보지 않아 누락 줄에 '담당: …'을 보강합니다. ③ <b>2) 표 환불 '자동' 단독 표기 교정 fixRefundWording</b> — 구독 환불 칸의 '자동' 단독 표기도 '환불·해지 자동'으로 교정·감지합니다.<br>\n          <b>가격표 구독 3행 모호 표기 교정·바로 실행 담당·기한 보강·완성품 최소 동작 폴백(v3.8.8)</b> \n          v3.8.8 — r30(6/6 실표 · 557.4초 · 보완 필요 1건)에서 남은 내용 2건과 완성품 축소 1건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 모호 표기 교정 fixPriceVagueNotation</b> — '미끼 8개 + 음성 60분 무료 + 자동 동기화'·'베이직 14개 + 신규 1, 11 기능'·'프로 20개 + 신규 8, 14 기능' 같은 플랜명 N개+ 가산·'신규 a, b 기능' 표기를 플랜 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정)'·'기능 16개 (LIVE 13종 + 신규 3종 예정)'·'기능 22개 (LIVE 13종 + 신규 9종 예정)' 로 교정합니다. ② <b>'## 바로 실행' 담당·기한 보강 fixActionWhoWhen</b> — 각 줄에 누가(담당)와 2026-12-23 이후 구체 날짜(YYYY-MM-DD)가 없으면 '— 담당: 대표 · 기한: YYYY-MM-DD' 로 보강합니다. ③ <b>완성품 최소 동작 요소 폴백 ensureProtoFloorHtml</b> — 동작 보수(shellRepair)가 실패해 버튼 0·입력 0 정적 화면이 남으면 탭 버튼·검색 입력·동작 스크립트를 결정론으로 덧붙이고, 그래도 최저선 미달이면 경량 HTML(localBuildHtml)로 폴백합니다.<br>\n          <b>참고 출처 검색 잔재·무관 URL 필터·가격표 모호 표기 교정·표 제목 레벨 통일(v3.8.7)</b> \n          v3.8.7 — r29(6/6 실표 · 440.3초 · 보완 필요 1건)에서 남은 내용·형식 5건을 결정론으로 잡았습니다. ① <b>'## 참고 출처' 검색 잔재·무관 URL 필터 fixReferenceSources</b> — utm_source=openai 가 붙은 검색 잔재 URL과 일반 단어('안건'·'발표')만 겹친 무관한 정책 뉴스 URL을 거르고, 남은 출처가 없으면 안건 지정 문구 '확인된 출처 없음'으로 정리합니다. ② <b>가격표 기능 수 모호 표기·괄호형 + 가산 교정 fixPriceVagueNotation</b> — '8개 기능 (LIVE 13 중 일부 포함)'·'일부 신규 예정' 같은 모호 표기와 '(베이직 + 자연어 입력 + 회고)' 괄호형 '+' 가산을 확정 구성 '기능 N개 (LIVE L종 + 신규 A종 예정)' 로 교정합니다. ③ <b>필수 표 제목 레벨 통일 normalizeTableHeadingLevels</b> — '## 5)' vs '### 6)' 혼용을 ### 레벨로 통일합니다. ④ <b>'## 참고 출처' 문서 끝 배치 fixReferencesPlacement</b> — '## 출시 원칙' 앞에 끼어 있던 참고 출처 섹션을 문서 끝('## 바로 실행' 앞)으로 옮깁니다. ⑤ <b>2) 표 환불 문구 통일 fixRefundWording</b> — '자동 환불'을 안건 확정 문구 '환불·해지 자동'으로 바꿉니다.<br>\n          <b>보안 게이트 열 S모듈 매핑·29기능표 행 순서 정렬·가격표 중복 가산 표기 교정(v3.8.6)</b> 
           v3.8.6 — r28(6/6 실표 · 436.0초 · 보완 필요 3건)에서 남은 내용·매핑 3건을 결정론으로 잡았습니다. ① <b>6) 보안표 '필수 게이트' 열 S모듈 매핑 fixSecurityGateColumn</b> — '16/16'·'133/133' 같은 PASS 수로 채워진 필수 게이트 열을 그 행 '현재 상태' 열(없으면 안건 12행↔S모듈 대응)의 S모듈 식별자(S01, S10, S12 …)로 교체하고, S모듈이 빠진 행은 incomplete_table 로 올립니다. ② <b>1) 29기능 배분표 행 순서 정규 정렬 sortFeatureMatrixRows</b> — 14·15·16번이 1~13번 앞에 오는 등 뒤섞인 행을 안건 확정 매트릭스 순서(①~⑬ → 신규 1~16)로 정렬하고, 순서 위반은 incomplete_table 로 올립니다. ③ <b>가격표 '기능 N개 + …' 중복 가산 표기 교정 fixPriceAdditiveNotation</b> — '프로 (월) 기능 16개 + 자연어 입력 + 회고·주간 리포트'처럼 총계 뒤에 '+' 로 기능을 더 붙여 이중 가산으로 읽히는 셀을 확정 기능 수 canon '기능 16개 (LIVE 13종 + 신규 3종 예정) — 포함: …' 으로 바꾸고, 구독 월/연 행은 같은 이름 일회성 플랜이 아니라 '(구독)' 플랜 확정값으로 매핑합니다.<br>
           <b>참고 출처 섹션 보장·표 제목 번호 접두 정규화·가격표 최소 1표·출시 원칙 확정 일정 보장(v3.8.5)</b> 
@@ -3751,6 +3752,8 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     if(/가격표|가격\s*(설계|책정|표|정하기|비교|전략|인상|인하|조정|모델)|요금\s*(제|표|설계|인상|모델)|수익화|마진|손익\s*분기|티어\s*(설계|별)?|플랜\s*설계/.test(t)) return 'price';
     if(/체크\s*리스트|할\s*일\s*목록|실행\s*체크/.test(t)) return 'check';
     /* 5.5) 검수·감사·심사 보고서 → audit (v3.8.24 — brief/sell/SNS 브리프 틀 금지) */
+    /* v3.9.0 — audit > brief > script: 문서형 검토 키워드(서류평가·심사위원·탈락 사유…)가 있고 대본 지표가 없으면 '보고서'→brief 보다 audit 우선 */
+    if(isDocReviewAgenda(t) && !isScriptMetric(t)) return 'audit';
     if(isAuditReportAgenda(t)) return 'audit';
     if(/쉽게\s*(?:풀어\s*)?설명|쉽게\s*해설|풀어\s*설명|알람\s*봇|알림\s*봇|브리핑|요약|뉴스레터|해설|가이드|보고서|정리해|알려\s*줘/.test(t)) return 'brief';
     if(/정책|기능|설계|시스템|스키마|DB|데이터|보안|해킹|권한|화면|절차|명세|구조|규칙|매뉴얼|로드맵|분쟁|약관|이관|이전/.test(t)) return 'spec';
@@ -10397,6 +10400,16 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     const qEl = document.getElementById('afQ');
     if(!qEl) return;
     const q = m && m.quality;
+    try{ renderAuditV39(m); }catch(e){}
+    if(q && q.v39 && q.v39.view){
+      /* v3.9.0 — 검수형: 품질 줄을 최종 판정(verdict) 기준으로 단일화한다 */
+      const v39v = q.v39.view;
+      const failV = q.v39.verdict_failed || !(v39v.verdict && v39v.verdict.available);
+      qEl.innerHTML = '<span class="' + (failV ? 'q-bad' : 'q-ok') + '">' + esc(v39v.qualityLine || ('판정: ' + ((v39v.verdict && v39v.verdict.label) || '판정 전'))) + '</span>';
+      const useElV = document.getElementById('afUse');
+      if(useElV) useElV.innerHTML = '<span class="q-copy">' + esc('검수형 v3.9.0 · S1 코드 후보 ' + ((q.v39.precheck && q.v39.precheck.code_count) || 0) + '건 · S2 반박 ' + ((q.v39.rebut && q.v39.rebut.ok_count) || 0) + '/5 · 병합 ' + (q.v39.merged || 0) + '건 · 조립 ' + (q.v39.final_mode || '') + ' · 의장 ' + (q.v39.chair || '')) + '</span>';
+      return;
+    }
     if(!q){ qEl.innerHTML = ''; return; }
     const bad = (q.hits || []).slice(0, 3).concat((q.dups || []).slice(0, 2).map(x => '반복: ' + x))
       .concat((q.drift || []).map(x => '가격: ' + x)).concat((q.loose || []).map(x => '근거 없음: ' + x))
@@ -10727,6 +10740,12 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
   }
   function meetingIssueCount(m){
     const q = (m && m.quality) || {};
+    /* v3.9.0 — 검수형은 최종 판정(치명 n · 보완 있음)을 단일 기준으로 센다 */
+    if(q.v39 && q.v39.view){
+      const vv = q.v39.view.verdict || {};
+      if(q.v39.verdict_failed || !vv.available) return 1;
+      return (vv.criticalCount || 0) + ((vv.majorCount || 0) > 0 ? 1 : 0);
+    }
     let n = 0;
     ['hits','dups','drift','loose','missing'].forEach(k => { n += (q[k] || []).length; });
     if((q.tableMissing || 0) >= 2) n++;
@@ -12035,6 +12054,1888 @@ function sanitizeSourceSection(body, agenda){
     paintGrillSeg();
   }catch(e){}
 
+  /* ==== JARVIS_V39_S3_START ==== */
+  /* ══ v3.9.0 — S3 증거 게이트·병합 + 클라이언트 검수형 오케스트레이터 이식본 · work/jarvis-v39-s3-local/merge_v39.js ══ */
+// ══════════════════════════════════════════════════════════════════════════
+// 자비스 v3.9 — S3 (증거 게이트 + 병합) · 클라이언트 검수형 오케스트레이터 플랜
+// 독립 로컬 모듈 · Cloudflare Worker / 브라우저 호환 ESM · 외부 의존성 0 · LLM 호출 0(순수 함수)
+//
+// 설계: work/jarvis-v39-blueprint/V39_ARCHITECTURE_REBUILD_SPEC.md §2 S3 · §4-2 C1~C6 · §7
+// 원본 worker.js / index.html 무수정 — 통합 시 이 파일의 export 를 그대로 이식한다.
+//
+// export:
+//   normalizeKey(finding) / inferFindingType(finding) / inferRuleSubtype(finding)
+//   evidenceGate(findings, sourceText)
+//   mergeFindings(precheckFindings, rebuttalLists, sourceText, opts)
+//   normalizeRebuttalLists(rebuttalLists)
+//   buildClientOrchestratorPlan(kind, precheckResult, factStatus)
+//   initialOrchestratorState(plan, opts) / nextOrchestratorAction(plan, state)
+//   applyOrchestratorOutcome(plan, state, stepId, outcome) / renderOrchestratorView(plan, state)
+//   isAuditKind(kind) / normalizeFactStatus(factStatus)
+//   상수: VERSION_S3 · SEAT_IDS · SEVERITIES · SEVERITY_RANK · MAX_MERGED · MAX_CRITICAL
+//         FREE_SEATS · FACT_WARNING_TEXT · VERDICT_MODEL · SEAT_ROUTING · TURN_COST_CAP_KRW
+// ══════════════════════════════════════════════════════════════════════════
+
+const VERSION_S3 = '3.9.0-local-s3';
+
+const SEAT_IDS = ['A1', 'A2', 'A3', 'A4', 'A5'];
+const SEVERITIES = ['critical', 'major', 'minor'];
+const SEVERITY_RANK = { critical: 3, major: 2, minor: 1 };
+const MAX_MERGED = 12;
+const MAX_CRITICAL = 6;
+const FREE_SEATS = ['A4', 'A5']; /* 무료 좌석(meta·ms) 단독 발견은 critical 금지(최대 major) */
+
+const FACT_WARNING_TEXT = '⚠ 외부 사실검증 불가 — 문서 내 대조만 수행';
+const VERDICT_MODEL = 'claude-sonnet-5-5';
+const VERDICT_GRADES = ['치명', '보완 필요', '통과'];
+const TURN_COST_CAP_KRW = 500;
+
+/* S2 좌석 라우팅 사본(설계서 §2 S2 표 · rebuttal_v39.js REBUT_SEATS 와 1:1) */
+const SEAT_ROUTING = {
+  A1: { label: '숫자·산수', provider: 'openai', model: 'gpt-4.1-mini', costKrwEst: 6 },
+  A2: { label: '자격·법규·인허가', provider: 'claude', model: 'claude-sonnet-5-5', costKrwEst: 34 },
+  A3: { label: '고객·시장·매출 근거', provider: 'gemini', model: 'gemini-3.5-flash-lite', costKrwEst: 7 },
+  A4: { label: '예산·사업비', provider: 'meta', model: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', costKrwEst: 0 },
+  A5: { label: '일정·운영', provider: 'ms', model: '@cf/mistralai/mistral-small-3.1-24b-instruct', costKrwEst: 0 },
+};
+
+/* S2 보고서 실측(§2-1) 기준 회전 원가 추정 — 예산 가드·표시용 */
+const AUDIT_TURN_ESTIMATE_KRW = {
+  s0s1: 0, research: 5, s2: 47, s4: 37, s5: 52, s6_final: 10, chair: 4, factcheck: 15,
+  subtotal: 170, buffer: 51, total: 221, cap: TURN_COST_CAP_KRW, withinCap: true,
+};
+
+/* ══════════════════════════════ 공통 유틸 ══════════════════════════════ */
+
+function normSpace(s) {
+  return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function stripMd(s) {
+  return String(s == null ? '' : s).replace(/\*\*|__|`/g, '');
+}
+
+/* 인용 앵커용 정규화 — 마크다운·공백·대소문자·끝 문장부호 제거 */
+function normQuote(q) {
+  return stripMd(q == null ? '' : q)
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase()
+    .replace(/[.,;:·…"'\u201c\u201d\u2018\u2019\s]+$/g, '')
+    .trim();
+}
+
+function hash32(str) {
+  let h = 5381;
+  const s = String(str || '');
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return h.toString(16);
+}
+
+function calcText(c) {
+  if (c == null) return '';
+  if (typeof c === 'string') return c;
+  try { return JSON.stringify(c); } catch (e) { return ''; }
+}
+
+function textOf(f) {
+  if (f == null) return '';
+  if (typeof f === 'string') return f;
+  const parts = [f.claim, f.defect, f.why, f.quote, f.quote2, f.rule_quote, f.message, calcText(f.calc)];
+  if (Array.isArray(f.rule_quotes)) parts.push(f.rule_quotes.join(' '));
+  if (Array.isArray(f.quotes)) parts.push(f.quotes.join(' '));
+  return parts.filter((x) => typeof x === 'string' && x).join(' ');
+}
+
+/* ≥1,000 숫자(연도 1900~2100 제외) — 앵커·유사도용 */
+function significantNumbers(str) {
+  const out = [];
+  const re = /\d[\d,]*(?:\.\d+)?/g;
+  const s = String(str == null ? '' : str);
+  let m;
+  while ((m = re.exec(s))) {
+    const n = Number(m[0].replace(/,/g, ''));
+    if (!Number.isFinite(n) || n < 1000) continue;
+    if (n >= 1900 && n <= 2100) continue; /* 연도 제외 */
+    out.push(n);
+  }
+  return Array.from(new Set(out));
+}
+
+/* 2자리 이상 숫자(연도·1000 이상 제외) — 약한 겹침 보조 신호 */
+function smallNumbers(str) {
+  const out = [];
+  const re = /\d[\d,]*(?:\.\d+)?/g;
+  const s = String(str == null ? '' : str);
+  let m;
+  while ((m = re.exec(s))) {
+    const n = Number(m[0].replace(/,/g, ''));
+    if (!Number.isFinite(n) || n < 10 || n >= 1000) continue;
+    out.push(n);
+  }
+  return Array.from(new Set(out));
+}
+
+const STOP_WORDS = new Set([
+  '그리고', '있어', '있다', '경우', '때문', '대한', '다른', '같은', '위해', '한다', '했다', '된다', '하는',
+  '에서', '으로', '되는', '하면', '아니다', '아니라', '보다', '매우', '또는', '하지만', '따라', '그러나',
+  '이것', '저것', '것이', '것은', '것을', '수도', '있는', '없는', '없다', '있다', '한다', '됩니다', '합니다',
+]);
+
+function wordsOf(str) {
+  const s = stripMd(String(str == null ? '' : str)).toLowerCase();
+  const raw = s.match(/[가-힣]{2,}|[a-z]{3,}/g) || [];
+  return Array.from(new Set(raw.filter((w) => !STOP_WORDS.has(w))));
+}
+
+function intersect(a, b) {
+  const set = new Set(b);
+  return a.filter((x) => set.has(x));
+}
+
+function uniq(arr) {
+  const seen = new Set();
+  const out = [];
+  for (const x of arr) {
+    if (seen.has(x)) continue;
+    seen.add(x);
+    out.push(x);
+  }
+  return out;
+}
+
+function seatIndex(seat) {
+  const i = SEAT_IDS.indexOf(seat);
+  return i >= 0 ? i : SEAT_IDS.length;
+}
+
+/* ══════════════════════════════ 유형 추정 ══════════════════════════════ */
+
+const CODE_TYPES = [
+  'period_mismatch', 'pct_mismatch', 'sum_mismatch', 'formula_cell_mismatch',
+  'unit_count_mismatch', 'zero_paid_customer', 'rule_conflict',
+];
+
+/* rule_conflict 하위 주제 — '동시수행' | '상용화' | '지역반경' | null */
+function inferRuleSubtype(finding) {
+  const f = (finding && typeof finding === 'object') ? finding : {};
+  const topic = String(f.topic || '').trim();
+  if (topic) {
+    if (/동시\s*수행/.test(topic)) return '동시수행';
+    if (/상용화|선출고/.test(topic)) return '상용화';
+    if (/지역|반경/.test(topic)) return '지역반경';
+  }
+  const ruleKind = f.calc && typeof f.calc === 'object' ? String(f.calc.rule_kind || '') : '';
+  if (/동시\s*수행/.test(ruleKind)) return '동시수행';
+  if (/상용화/.test(ruleKind)) return '상용화';
+  if (/반경|지역/.test(ruleKind)) return '지역반경';
+
+  const t = textOf(f);
+  if (/이미\s*상용화|상용화\(|상용화된|상용화\s*여부|선정\s*취소|환수/.test(t)) return '상용화';
+  if (/동시\s*수행|동시에\s*수행|함께\s*신청|동시\s*신청|동시수행\s*불가|두\s*사업을\s*동시/.test(t)) return '동시수행';
+  if (/반경\s*\d+(?:\.\d+)?\s*km|식육가공업|전국\s*(?:거래처|도매|마트|식당|판매|공급)/.test(t)) return '지역반경';
+  return null;
+}
+
+function inferFindingType(finding) {
+  const f = (finding && typeof finding === 'object') ? finding : {};
+  const declared = String(f.type || '').trim();
+  if (CODE_TYPES.includes(declared)) return declared;
+
+  const t = textOf(f);
+  if (inferRuleSubtype(f) || f.rule_quote || Array.isArray(f.rule_quotes)) return 'rule_conflict';
+  if (/무료\s*체험|유료\s*(?:고객|매장|전환|결제)[^0-9]{0,8}0|구독\s*(?:수입|매출)[^0-9]{0,6}0|유료\s*실적[^0-9]{0,6}0|목표\s*유료|유료\s*(?:고객|매장)[^0-9]{0,6}(?:0|없)/.test(t)) return 'zero_paid_customer';
+  if (/산식|금액\s*칸|월차임|곱해|곱한|×\s*\d|[가-힣A-Za-z0-9]\s*×\s*[0-9]/.test(t)) return 'formula_cell_mismatch';
+  if (/일평균|일\s*수|일수|27일|30일|25일|기간\s*(?:이|을)?\s*(?:다르|비교)|일\s*차이/.test(t) && /%|증감|감소|증가|대비|퍼센트|매출|합계/.test(t)) return 'period_mismatch';
+  if (/합계|소계|세목|비목|총사업비|항목\s*합/.test(t)) return 'sum_mismatch';
+  if (/단가|수량|\d+\s*곳\s*×|\d+\s*명\s*×|구독료|월\s*구독/.test(t)) return 'unit_count_mismatch';
+  if (/%|퍼센트|증감률|비중|점유율/.test(t)) return 'pct_mismatch';
+  return 'general';
+}
+
+/* 앵커 — 같은 결함이면 (좌석·코드 후보 불문) 같은 문자열이 나오게 */
+function anchorOf(f, kind) {
+  if (kind === 'rule_conflict') {
+    const sub = inferRuleSubtype(f) || '기타';
+    const t = textOf(f);
+    if (sub === '동시수행') return sub + ':' + (/창업도약패키지|도약패키지/.test(t) ? '창업도약패키지' : '동시수행');
+    if (sub === '상용화') return sub + ':상용화';
+    if (sub === '지역반경') {
+      const m = t.match(/반경\s*(\d+(?:\.\d+)?)\s*km/);
+      return sub + ':' + (m ? '반경' + m[1] + 'km' : '지역반경');
+    }
+    return sub + ':기타';
+  }
+  const nums = significantNumbers(f && f.quote);
+  if (nums.length) return 'n' + Math.max.apply(null, nums);
+  const digest = hash32(normQuote((f && f.quote) || (f && f.claim) || ''));
+  return 'q' + digest;
+}
+
+/**
+ * 같은 결함을 가리키는 반박 좌석(A1~A5)·S1 코드 후보(CV-xx)가 같은 키로 묶이도록 정규화.
+ * @param {object} finding
+ * @returns {string} `<type>|<anchor>`
+ */
+function normalizeKey(finding) {
+  const f = (finding && typeof finding === 'object' && !Array.isArray(finding)) ? finding : {};
+  const kind = inferFindingType(f);
+  return kind + '|' + anchorOf(f, kind);
+}
+
+/* ══════════════════════════════ S3 · evidenceGate ══════════════════════════════ */
+/* S1(precheck_v39.js) evidenceGate 와 같은 계약 — 필드·사유 코드·정규화 동일. */
+/* S3 모듈이 독립 동작하도록 같은 구현을 내장한다(의존성 0). */
+
+const EXTRA_QUOTE_FIELDS = ['quote2', 'rule_quote', 'header_quote', 'secondary_quote'];
+
+function collectQuotes(f) {
+  const qs = [];
+  if (f && typeof f.quote === 'string') qs.push({ field: 'quote', text: f.quote });
+  for (const k of EXTRA_QUOTE_FIELDS) {
+    if (f && typeof f[k] === 'string' && f[k].trim()) qs.push({ field: k, text: f[k] });
+  }
+  for (const k of ['rule_quotes', 'quotes', 'also_quotes']) {
+    if (f && Array.isArray(f[k])) {
+      f[k].forEach((q, i) => {
+        if (typeof q === 'string') qs.push({ field: k + '[' + i + ']', text: q });
+      });
+    }
+  }
+  return qs;
+}
+
+function evidenceGate(findings, sourceText) {
+  const srcNorm = normSpace(sourceText);
+  const list = Array.isArray(findings) ? findings : [];
+  const passed = [];
+  const reasons = [];
+  for (const f of list) {
+    if (!f || typeof f !== 'object' || typeof f.quote !== 'string' || !normSpace(f.quote)) {
+      reasons.push({ id: f && f.id ? f.id : null, reason: 'quote_missing', field: 'quote' });
+      continue;
+    }
+    const qs = collectQuotes(f);
+    let bad = null;
+    for (const q of qs) {
+      const t = normSpace(q.text);
+      if (!srcNorm.includes(t)) { bad = q; break; }
+    }
+    if (bad) {
+      reasons.push({ id: f.id || null, reason: 'quote_not_in_source', field: bad.field, quote: bad.text });
+      continue;
+    }
+    passed.push(f);
+  }
+  return { passed, rejected: reasons.length, reasons, total: list.length, ok: reasons.length === 0 };
+}
+
+/* ══════════════════════════════ S3 · mergeFindings ══════════════════════════════ */
+
+function normalizeSeverity(raw) {
+  const s = String(raw == null ? '' : raw).trim().toLowerCase();
+  if (SEVERITIES.includes(s)) return s;
+  if (s === 'high' || s === '보완' || s === '보완 필요') return 'major';
+  return 'minor';
+}
+
+/**
+ * 반박 좌석 출력(배열/객체/좌석별 배열)을 표준 좌석 목록으로 정규화.
+ * 부분 실패(타임아웃·null·무응답)는 failed 에 기록하고 계속 진행한다.
+ */
+function normalizeRebuttalLists(rebuttalLists) {
+  const lists = [];
+  const okSeats = [];
+  const failed = [];
+  if (rebuttalLists == null) return { lists, okSeats, failed, ok_count: 0, failed_count: 0, partial: false };
+
+  let entries = [];
+  if (Array.isArray(rebuttalLists)) {
+    entries = rebuttalLists.map((v, i) => ({ explicitSeat: null, value: v, index: i }));
+  } else if (typeof rebuttalLists === 'object') {
+    entries = Object.keys(rebuttalLists).map((k) => ({ explicitSeat: k, value: rebuttalLists[k], index: null }));
+  }
+
+  entries.forEach((ent) => {
+    const { explicitSeat, value, index } = ent;
+    let seat = explicitSeat;
+    let ok = true;
+    let findings = [];
+    let code = null;
+
+    if (Array.isArray(value)) {
+      findings = value;
+    } else if (value && typeof value === 'object') {
+      seat = value.seat || value.seatId || value.rebutSeat || seat;
+      if (Array.isArray(value.findings)) findings = value.findings;
+      if (value.ok === false) {
+        if (findings.length > 0) ok = true;
+        else { ok = false; code = value.code || value.error || 'failed'; }
+      } else if (value.ok === undefined && value.none === undefined && !Array.isArray(value.findings)) {
+        /* findings 도 없고 ok 표시도 없으면 빈 응답으로 간주 */
+        ok = true; findings = [];
+      }
+    } else {
+      ok = false;
+      code = value == null ? 'no_response' : 'invalid_output';
+    }
+
+    if (!seat) seat = SEAT_IDS[index] || ('A' + ((index == null ? lists.length : index) + 1));
+
+    const rec = { seat: String(seat), ok, findings: findings.slice(), code };
+    lists.push(rec);
+    if (ok) okSeats.push(rec.seat); else failed.push({ seat: rec.seat, code });
+  });
+
+  return {
+    lists, okSeats, failed,
+    ok_count: okSeats.length,
+    failed_count: failed.length,
+    partial: failed.length > 0,
+  };
+}
+
+let _orderSeq = 0;
+
+function normalizeFinding(raw, seat) {
+  const f = raw || {};
+  const sev = normalizeSeverity(f.severity);
+  return {
+    seat,
+    id: f.id != null ? String(f.id) : null,
+    declared_type: typeof f.type === 'string' ? f.type : null,
+    topic: typeof f.topic === 'string' ? f.topic : null,
+    claim: normSpace(f.claim == null ? (f.defect == null ? '' : f.defect) : f.claim),
+    quote: typeof f.quote === 'string' ? f.quote : '',
+    quote2: f.quote2,
+    rule_quote: f.rule_quote,
+    rule_quotes: Array.isArray(f.rule_quotes) ? f.rule_quotes.slice() : undefined,
+    header_quote: f.header_quote,
+    calc: f.calc == null ? '' : f.calc,
+    severity: sev,
+    severity_raw: f.severity == null ? null : String(f.severity),
+    why: normSpace(f.why || ''),
+    fix: normSpace(f.fix || ''),
+    code_id: f.code_id || f.codeId || null,
+    _order: _orderSeq++,
+    _key: null,
+  };
+}
+
+function summarizeGroup(items) {
+  const kinds = items.map((it) => inferFindingType(it));
+  const kind = kinds[0] || 'general';
+  const subtype = kind === 'rule_conflict' ? (inferRuleSubtype(items[0]) || null) : null;
+  const normQuotes = uniq(items.map((it) => normQuote(it.quote)).filter(Boolean));
+  const sigNums = uniq(items.flatMap((it) => significantNumbers(it.quote)));
+  const smallNums = uniq(items.flatMap((it) => smallNumbers(it.quote)));
+  const words = uniq(items.flatMap((it) => wordsOf((it.claim || '') + ' ' + (it.quote || '') + ' ' + (it.why || ''))));
+  const text = items.map((it) => textOf(it)).join(' ');
+  return { items, kind, subtype, normQuotes, sigNums, smallNums, words, text };
+}
+
+function quotesOverlap(a, b) {
+  for (const qa of a.normQuotes) {
+    for (const qb of b.normQuotes) {
+      if (qa.length < 8 || qb.length < 8) continue;
+      if (qa.includes(qb) || qb.includes(qa)) return true;
+    }
+  }
+  return false;
+}
+
+function sameCluster(a, b) {
+  if (a.kind !== b.kind) return false;
+  if (a.kind === 'rule_conflict') {
+    if (a.subtype && b.subtype) return a.subtype === b.subtype;
+    if (quotesOverlap(a, b)) return true;
+    return intersect(a.words, b.words).length >= 2;
+  }
+  if (quotesOverlap(a, b)) return true;
+  if (intersect(a.sigNums, b.sigNums).length >= 1) return true;
+  if (intersect(a.smallNums, b.smallNums).length >= 2 && intersect(a.words, b.words).length >= 2) return true;
+  return false;
+}
+
+function clusterItems(items) {
+  const byKey = new Map();
+  for (const it of items) {
+    const key = normalizeKey(it);
+    it._key = key;
+    if (!byKey.has(key)) byKey.set(key, []);
+    byKey.get(key).push(it);
+  }
+  const groups = Array.from(byKey.entries()).map(([key, list]) => {
+    const g = summarizeGroup(list);
+    g.key = key;
+    return g;
+  });
+
+  /* 유사 클러스터 합집합(union-find) — 같은 유형 + 인용 겹침/핵심 숫자 겹침 */
+  const parent = groups.map((_, i) => i);
+  const find = (i) => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  const union = (i, j) => { const ri = find(i), rj = find(j); if (ri !== rj) parent[rj] = ri; };
+  for (let i = 0; i < groups.length; i++) {
+    for (let j = i + 1; j < groups.length; j++) {
+      if (sameCluster(groups[i], groups[j])) union(i, j);
+    }
+  }
+  const merged = new Map();
+  for (let i = 0; i < groups.length; i++) {
+    const r = find(i);
+    if (!merged.has(r)) merged.set(r, []);
+    merged.get(r).push(groups[i]);
+  }
+  return Array.from(merged.values()).map((gs) => {
+    const allItems = gs.flatMap((g) => g.items);
+    const s = summarizeGroup(allItems);
+    s.key = gs[0].key;
+    s.keys = gs.map((g) => g.key);
+    return s;
+  });
+}
+
+function codeIdsOf(code) {
+  return uniq(code.map((c) => (c && (c.code_id || c.id) != null ? String(c.code_id || c.id) : null)).filter(Boolean));
+}
+
+function findCodeLinks(cluster, code) {
+  const links = [];
+  const clusterKind = cluster.kind;
+  const clusterSub = cluster.kind === 'rule_conflict' ? (inferRuleSubtype(cluster.items[0]) || null) : null;
+  for (const c of code) {
+    const cid = c && (c.code_id || c.id) != null ? String(c.code_id || c.id) : null;
+    if (!cid) continue;
+    let match = false;
+
+    /* ① finding 이 코드 id 를 직접 달고 있으면 */
+    if (cluster.items.some((it) => it.code_id === cid || it.id === cid)) match = true;
+
+    /* ② 코드 후보 인용과 클러스터 인용 겹침 */
+    if (!match) {
+      const cq = normQuote(c.quote);
+      if (cq && cq.length >= 8) {
+        for (const q of cluster.normQuotes) {
+          if (q && q.length >= 8 && (q.includes(cq) || cq.includes(q))) { match = true; break; }
+        }
+      }
+    }
+
+    /* ③ 같은 유형 + 핵심 숫자 겹침(인용 기준) — rule_conflict 는 subtype 일치로만 연결 */
+    if (!match) {
+      const ckind = String(c.type || '').trim();
+      if (ckind && clusterKind === ckind) {
+        if (ckind === 'rule_conflict') {
+          if (clusterSub && inferRuleSubtype(c) === clusterSub) match = true;
+        } else {
+          const cNums = significantNumbers(c.quote);
+          if (intersect(cluster.sigNums, cNums).length >= 1) match = true;
+          if (!match) {
+            const cw = wordsOf((c.quote || '') + ' ' + (c.message || ''));
+            if (intersect(cluster.words, cw).length >= 4) match = true;
+          }
+        }
+      }
+    }
+    if (match) links.push(cid);
+  }
+  return uniq(links);
+}
+
+function buildMergedEntry(cluster, links, order) {
+  const items = cluster.items.slice().sort((a, b) => {
+    const d = (SEVERITY_RANK[b.severity] || 0) - (SEVERITY_RANK[a.severity] || 0);
+    if (d) return d;
+    const s = seatIndex(a.seat) - seatIndex(b.seat);
+    if (s) return s;
+    return a._order - b._order;
+  });
+  const seats = uniq(items.map((it) => it.seat)).sort((a, b) => seatIndex(a) - seatIndex(b));
+  const votes = seats.length;
+  let severity = SEVERITIES.find((s) => items.some((it) => it.severity === s)) || 'minor';
+
+  const quoteSeen = new Set();
+  const quotes = [];
+  for (const it of items) {
+    const nq = normQuote(it.quote);
+    if (!it.quote || quoteSeen.has(nq)) continue;
+    quoteSeen.add(nq);
+    quotes.push(it.quote);
+  }
+  const claims = uniq(items.map((it) => it.claim).filter(Boolean));
+  const fixes = uniq(items.map((it) => it.fix).filter(Boolean));
+  const whys = uniq(items.map((it) => it.why).filter(Boolean));
+  const best = items[0];
+  const calcItem = items.find((it) => it.calc && calcText(it.calc).trim().length > 0);
+  const code_backed = links.length > 0;
+
+  const entry = {
+    id: null,
+    f_id: null,
+    key: cluster.key,
+    keys: cluster.keys || [cluster.key],
+    type: cluster.kind,
+    subtype: cluster.subtype || null,
+    severity,
+    votes,
+    seats,
+    code_id: links.length ? links[0] : null,
+    code_ids: links.slice(),
+    code_backed,
+    claim: best.claim || '',
+    quote: best.quote || '',
+    quotes,
+    calc: calcItem ? calcItem.calc : '',
+    why: best.why || '',
+    fix: best.fix || '',
+    claims,
+    fixes,
+    whys,
+    source: code_backed ? 'code+rebut' : 'rebut',
+    adjustments: [],
+    _order: order,
+  };
+
+  /* 위험 규칙(설계서 §8): 무료 좌석(A4·A5) 단독 critical 금지 — 코드 근거 없고 유료 좌석 지지 없으면 major 로 */
+  if (severity === 'critical' && !code_backed && seats.every((s) => FREE_SEATS.includes(s))) {
+    entry.severity = 'major';
+    entry.adjustments.push('free_seat_only_critical_cap');
+  }
+  return entry;
+}
+
+/**
+ * S3 — 증거 게이트 + 병합.
+ * @param {Array} precheckFindings  S1 code_findings (CV-xx 후보)
+ * @param {Array|object} rebuttalLists  좌석별 반박 결과(배열/객체/좌석별 findings 배열)
+ * @param {string} sourceText  안건 원문
+ * @param {object} [opts]
+ * @returns {object} {ok, merged_findings, code, dropped, overflow, gate, seats, counts, stats, partial, warnings}
+ */
+function mergeFindings(precheckFindings, rebuttalLists, sourceText, opts) {
+  const o = opts || {};
+  const source = String(sourceText == null ? '' : sourceText);
+  const dropped = [];
+  const warnings = [];
+
+  /* 1) S1 코드 후보 — evidenceGate 통과분만 code[] 로 */
+  const codeIn = Array.isArray(precheckFindings)
+    ? precheckFindings.filter((f) => f && typeof f === 'object' && !Array.isArray(f))
+    : [];
+  const codeGate = evidenceGate(codeIn, source);
+  const code = codeGate.passed.map((f) => Object.assign({}, f, { code_id: f.code_id || f.id || null }));
+  for (const r of codeGate.reasons) {
+    dropped.push({
+      scope: 'code', seat: null, id: r.id == null ? null : r.id,
+      reason: r.reason, field: r.field || null,
+      quote: r.quote != null ? String(r.quote).slice(0, 200) : null, claim: '',
+    });
+  }
+
+  /* 2) 좌석별 반박 결과 정규화 */
+  const seatData = normalizeRebuttalLists(rebuttalLists);
+  if (seatData.failed_count > 0) {
+    warnings.push('s2_partial_failure:' + seatData.failed.map((x) => x.seat).join(','));
+  }
+  if (seatData.ok_count === 0 && seatData.lists.length > 0) warnings.push('s2_all_failed');
+
+  /* 3) 증거 게이트 — 원문 인용 불일치 자동 탈락 */
+  let rebutTotal = 0;
+  let rebutPassed = 0;
+  const passedItems = [];
+  for (const list of seatData.lists) {
+    if (!list.ok) continue;
+    for (const raw of list.findings) {
+      rebutTotal++;
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+        dropped.push({ scope: 'rebut', seat: list.seat, id: null, reason: 'invalid_finding', field: null, quote: null, claim: '' });
+        continue;
+      }
+      const f = normalizeFinding(raw, list.seat);
+      const g = evidenceGate([f], source);
+      if (g.rejected) {
+        const r = g.reasons[0];
+        dropped.push({
+          scope: 'rebut', seat: list.seat, id: f.id,
+          reason: r.reason, field: r.field || null,
+          quote: r.quote != null ? String(r.quote).slice(0, 200) : (f.quote ? String(f.quote).slice(0, 200) : null),
+          claim: f.claim,
+          key: normalizeKey(f),
+        });
+        continue;
+      }
+      rebutPassed++;
+      passedItems.push(f);
+    }
+  }
+
+  /* 4) 클러스터링(중복 병합) */
+  const clusters = clusterItems(passedItems);
+
+  /* 5) 병합 항목 생성 + code_id 연결 */
+  const codeIds = codeIdsOf(code);
+  let order = 0;
+  let entries = clusters.map((cl) => {
+    const links = findCodeLinks(cl, code).filter((id) => codeIds.includes(id));
+    return buildMergedEntry(cl, links, order++);
+  });
+
+  /* 6) critical 6건 상한 — votes≥2 또는 code 근거 없는 항목부터 major 로 내린다 */
+  const critAdjustments = [];
+  let crit = entries.filter((e) => e.severity === 'critical');
+  if (crit.length > MAX_CRITICAL) {
+    for (const e of crit) {
+      if (!e.code_backed && e.votes < 2) {
+        e.severity = 'major';
+        e.adjustments.push('critical_cap_no_backing');
+        critAdjustments.push({ id: e.id, key: e.key, reason: 'critical_cap_no_backing' });
+      }
+    }
+    crit = entries.filter((e) => e.severity === 'critical');
+    if (crit.length > MAX_CRITICAL) {
+      const weakest = crit.slice().sort((a, b) => {
+        const v = a.votes - b.votes; if (v) return v;
+        const c = Number(a.code_backed) - Number(b.code_backed); if (c) return c;
+        return b._order - a._order;
+      });
+      for (const e of weakest.slice(MAX_CRITICAL)) {
+        e.severity = 'major';
+        e.adjustments.push('critical_cap_overflow');
+        critAdjustments.push({ id: e.id, key: e.key, reason: 'critical_cap_overflow' });
+      }
+    }
+  }
+
+  /* 7) 심각도 우선 정렬: critical > major > minor · votes ↓ · code 근거 ↓ · 입력 순서 */
+  const sortFn = (a, b) => {
+    const s = (SEVERITY_RANK[b.severity] || 0) - (SEVERITY_RANK[a.severity] || 0);
+    if (s) return s;
+    const v = b.votes - a.votes; if (v) return v;
+    const c = Number(b.code_backed) - Number(a.code_backed); if (c) return c;
+    return a._order - b._order;
+  };
+  entries.sort(sortFn);
+
+  /* 8) 상한 12건 — 초과분은 overflow 로 (자동 탈락 아님 · 잘림 기록) */
+  const overflow = [];
+  if (entries.length > MAX_MERGED) {
+    for (const e of entries.slice(MAX_MERGED)) {
+      overflow.push({ key: e.key, type: e.type, severity: e.severity, votes: e.votes, claim: e.claim, reason: 'cap_overflow' });
+    }
+    entries = entries.slice(0, MAX_MERGED);
+  }
+
+  /* 9) id 부여 F1.. */
+  entries.forEach((e, i) => {
+    e.id = 'F' + (i + 1);
+    e.f_id = e.id;
+    delete e._order;
+  });
+
+  const counts = {
+    critical: entries.filter((e) => e.severity === 'critical').length,
+    major: entries.filter((e) => e.severity === 'major').length,
+    minor: entries.filter((e) => e.severity === 'minor').length,
+    total: entries.length,
+    overflow: overflow.length,
+  };
+
+  const duplicatesMerged = passedItems.length - entries.length - overflow.length;
+
+  const stats = {
+    input_code: codeIn.length,
+    input_rebut_findings: rebutTotal,
+    clusters: entries.length,
+    duplicates_merged: Math.max(0, duplicatesMerged),
+    passed_rebut: rebutPassed,
+    dropped_rebut: dropped.filter((d) => d.scope === 'rebut').length,
+    dropped_code: dropped.filter((d) => d.scope === 'code').length,
+    code_linked: entries.filter((e) => e.code_backed).length,
+    overflow: overflow.length,
+    votes_total: entries.reduce((a, e) => a + e.votes, 0),
+    critical_adjusted: critAdjustments.length,
+  };
+
+  return {
+    ok: true,
+    merged_findings: entries,
+    code,
+    dropped,
+    overflow,
+    gate: {
+      rebut: { total: rebutTotal, passed: rebutPassed, rejected: rebutTotal - rebutPassed },
+      code: { total: codeIn.length, passed: code.length, rejected: codeGate.rejected },
+    },
+    seats: { ok: seatData.okSeats.slice(), failed: seatData.failed.slice(), ok_count: seatData.ok_count, failed_count: seatData.failed_count },
+    counts,
+    stats,
+    partial: seatData.failed_count > 0,
+    warnings,
+  };
+}
+
+/* ══════════════════════════════ 클라이언트 오케스트레이터 플랜 ══════════════════════════════ */
+/* index.html C1~C6 — runFactory 가 검수형(audit)일 때의 호출·표시 순서(순수 상태 머신/어댑터). */
+
+function isAuditKind(kind) {
+  return String(kind == null ? '' : kind).trim().toLowerCase() === 'audit';
+}
+
+function normalizeFactStatus(factStatus) {
+  const s = String(factStatus == null ? '' : factStatus).trim().toLowerCase();
+  if (s === 'verified') return 'verified';
+  if (s === 'unverified_no_search') return 'unverified_no_search';
+  if (s === 'offline_only' || s === 'unverified') return 'unverified_no_search';
+  return null;
+}
+
+const VERDICT_CHAIN = [
+  { provider: 'claude', model: 'claude-sonnet-5-5' },
+  { provider: 'openai', model: 'gpt-4o' },
+  { provider: 'gemini', model: 'gemini-3.5-flash' },
+];
+const CROSS_CHAIN = [
+  { provider: 'claude', model: 'claude-sonnet-5-5' },
+  { provider: 'openai', model: 'gpt-4.1-mini' },
+  { provider: 'openai', model: 'gpt-4o-mini' },
+];
+
+function makePrecheckStep(preloaded, slots, codeFindings, preMs, audit) {
+  return {
+    id: 'S0S1', order: 1, label: 'S0+S1 기계 검산(0원)',
+    type: 'precheck', audit_only: false, attached: !audit, required: false,
+    action: preloaded
+      ? { type: 'use_precheck', result: { slots: slots || null, code_findings: codeFindings.slice(), ms: preMs } }
+      : { type: 'http', method: 'POST', path: '/api/precheck', body: { agenda: true }, timeoutMs: 5000, costKrw: 0 },
+    onError: 'proceed_empty_slots',
+    costKrw: 0,
+    dependsOn: [],
+    ui: { phaseText: '0단계 · 기계 검산(0원)', seatIds: [] },
+  };
+}
+
+function makeS2Step() {
+  return {
+    id: 'S2', order: 2, label: 'S2 독립 반박 5인 병렬',
+    type: 'parallel', audit_only: true, required: true,
+    parallel: true, minSeats: 3, retryBelowMinOnce: true, onPartial: 'proceed',
+    seats: SEAT_IDS.map((id) => ({
+      id,
+      label: SEAT_ROUTING[id].label,
+      provider: SEAT_ROUTING[id].provider,
+      model: SEAT_ROUTING[id].model,
+      task: 'rebut',
+      data: { rebutSeat: id, agenda: true, slots: true, codeFindings: true },
+      maxTokens: 1400, json: true, timeoutMs: 45000,
+      costKrwEst: SEAT_ROUTING[id].costKrwEst,
+    })),
+    isolation: { peer_output_included: false, inputs: ['agenda(sourceText)', 'slots', 'code_findings'] },
+    action: { type: 'parallel', task: 'rebut', calls: 5, parallel: true },
+    costKrwEst: 47,
+    dependsOn: ['S0S1'],
+    ui: { phaseText: '2단계 · 독립 반박 5인 병렬', seatIds: SEAT_IDS.slice(), stage: 2 },
+  };
+}
+
+function makeS3Step() {
+  return {
+    id: 'S3', order: 3, label: 'S3 증거 게이트 + 병합(0원)',
+    type: 'local', audit_only: true, required: true,
+    action: { type: 'local', fn: 'mergeFindings', inputs: ['precheck.code_findings', 'S2.findings', 'agenda'], costKrw: 0 },
+    post: ['evidenceGate', 'severitySort', 'cap12'],
+    costKrw: 0,
+    dependsOn: ['S2'],
+    ui: { phaseText: '3단계 · 증거 게이트 · 병합(0원)', seatIds: [] },
+  };
+}
+
+function makeS4Step() {
+  return {
+    id: 'S4', order: 4, label: 'S4 교차검증(클로드 1회)',
+    type: 'call', audit_only: true, required: true,
+    action: {
+      type: 'call', task: 'cross', provider: 'claude', model: 'claude-sonnet-5-5',
+      chain: CROSS_CHAIN.map((x) => Object.assign({}, x)),
+      calls: 1, maxTokens: 1800, timeoutMs: 38000, json: true,
+      data: { agenda: true, mergedFindings: true, codeFindings: true, draft: false },
+      exclude: ['draft', 'research'],
+    },
+    post: ['refuted_excluded', 'blindspot_evidence_gate'],
+    costKrwEst: 37,
+    dependsOn: ['S3'],
+    ui: { phaseText: '4단계 · 클로드 교차검증', seatIds: ['cross'], stage: 3 },
+  };
+}
+
+function makeS5Step(fact) {
+  return {
+    id: 'S5', order: 5, label: 'S5 최종 판정(고정 모델 1회)',
+    type: 'call', audit_only: true, required: true,
+    action: {
+      type: 'call', task: 'verdict', provider: 'claude', model: VERDICT_MODEL,
+      chain: VERDICT_CHAIN.map((x) => Object.assign({}, x)),
+      calls: 1, maxTokens: 2600, retryMaxTokens: 3200, timeoutMs: 30000, json: true,
+      data: { agenda: true, slots: true, codeFindings: true, mergedFindings: true, crossVerdicts: true, factStatus: fact },
+    },
+    post: ['finalizeVerdict'],
+    onFail: { verdict_failed: true, show: 'S3 결과 + 판정 미완', retryOnce: true },
+    costKrwEst: 52,
+    dependsOn: ['S4'],
+    ui: { phaseText: '5단계 · 최종 판정(1회)', seatIds: ['judge'], stage: 4 },
+  };
+}
+
+function makeS6Step() {
+  return {
+    id: 'S6', order: 6, label: 'S6 보고서 조립(final)',
+    type: 'call', audit_only: true, required: false, optional: true,
+    budgetGate: { skipIfRemainingKrwLessThan: 400, skipOrder: ['chair', 'final'] },
+    action: {
+      type: 'call', task: 'final', provider: 'openai', model: 'gpt-4.1-mini',
+      calls: 1, maxTokens: 2500, timeoutMs: 45000,
+      data: { verdict: true, quotesOnly: true, freeSummary: false },
+    },
+    onError: 'template_fallback',
+    costKrwEst: 10,
+    dependsOn: ['S5'],
+    ui: { phaseText: '6단계 · 보고서 조립', seatIds: ['final'], stage: 5 },
+  };
+}
+
+function makeChairStep() {
+  return {
+    id: 'CHAIR', order: 7, label: '의장 마감',
+    type: 'call', audit_only: true, required: false, optional: true,
+    budgetGate: { skipIfRemainingKrwLessThan: 400, skipOrder: ['chair', 'final'] },
+    action: { type: 'call', task: 'chair', provider: 'openai', model: 'gpt-4.1-mini', calls: 1, data: { verdict: true } },
+    onError: 'skip_chair',
+    costKrwEst: 4,
+    dependsOn: ['S6'],
+    ui: { phaseText: '마감 · 의장', seatIds: ['lead'] },
+  };
+}
+
+function legacySteps() {
+  return [
+    {
+      id: 'L_RESEARCH', order: 2, label: '1단계 리서치(듀엣)', type: 'call', audit_only: false, required: false,
+      action: {
+        type: 'call', task: 'research', provider: 'gemini', model: 'gemini-3.5-flash-lite',
+        chain: [{ provider: 'gemini', model: 'gemini-3.5-flash-lite' }, { provider: 'openai', model: 'gpt-4o-mini' }],
+        calls: 1, maxTokens: 1400, timeoutMs: 45000,
+        data: { agenda: true, slots: true, codeFindings: true },
+      },
+      costKrwEst: 5,
+      dependsOn: ['S0S1'],
+      ui: { phaseText: '1단계 · 실시간 리서치', seatIds: ['research'], stage: 1 },
+    },
+    {
+      id: 'L_DRAFT_COPY', order: 3, label: '2단계 초안(닷츠)+카피(뮤즈)', type: 'parallel', audit_only: false, required: true,
+      parallel: true,
+      action: { type: 'parallel', task: 'draft+copy', calls: 2, parallel: true },
+      seats: [
+        { id: 'plan', task: 'draft', provider: 'openai', model: 'gpt-4.1-mini' },
+        { id: 'mkt', task: 'copy', provider: 'meta', model: '@cf/meta/llama-3.3-70b-instruct-fp8-fast' },
+      ],
+      dependsOn: ['L_RESEARCH'],
+      ui: { phaseText: '2단계 · 초안+카피', seatIds: ['plan', 'mkt'], stage: 2 },
+    },
+    {
+      id: 'L_REVIEW', order: 4, label: '3단계 허점 검수(오르카)', type: 'call', audit_only: false, required: true,
+      action: {
+        type: 'call', task: 'review', provider: 'ms', model: '@cf/mistralai/mistral-small-3.1-24b-instruct',
+        chain: [{ provider: 'ms', model: '@cf/mistralai/mistral-small-3.1-24b-instruct' }, { provider: 'openai', model: 'gpt-4o-mini' }],
+        maxTokens: 1200, timeoutMs: 45000, json: true,
+      },
+      dependsOn: ['L_DRAFT_COPY'],
+      ui: { phaseText: '3단계 · 허점 검수', seatIds: ['pnl'], stage: 3 },
+    },
+    {
+      id: 'L_FACTCHECK', order: 5, label: '3.4단계 팩트체커(폴백 체인)', type: 'call', audit_only: false, required: false,
+      action: {
+        type: 'call', task: 'factcheck', engineChain: ['openai-websearch', 'gemini-grounding', 'offline'],
+        fallbackFlagRemoved: true, setsFactStatus: true,
+      },
+      onUnverified: 'show_banner',
+      dependsOn: ['L_REVIEW'],
+      ui: { phaseText: '3.4단계 · 팩트체커', seatIds: [] },
+    },
+    {
+      id: 'L_CROSS', order: 6, label: '3.5단계 이종 교차검증(클로드)', type: 'call', audit_only: false, required: false,
+      action: {
+        type: 'call', task: 'cross', provider: 'claude', model: 'claude-sonnet-5-5',
+        chain: CROSS_CHAIN.map((x) => Object.assign({}, x)),
+        calls: 1, maxTokens: 1800, timeoutMs: 38000, json: true,
+        data: { agenda: true, draft: true, codeFindings: true, slots: true },
+      },
+      attachCodeFindings: true,
+      dependsOn: ['L_FACTCHECK'],
+      ui: { phaseText: '3.5단계 · 교차검증', seatIds: ['cross'], stage: 3 },
+    },
+    {
+      id: 'L_FINAL', order: 7, label: '4단계 최종 조립(final)', type: 'call', audit_only: false, required: false,
+      action: {
+        type: 'call', task: 'final', provider: 'openai', model: 'gpt-4.1-mini',
+        calls: 1, maxTokens: 2500, timeoutMs: 45000,
+        data: { codeFindings: true, slots: true },
+      },
+      attachCodeFindings: true,
+      dependsOn: ['L_CROSS'],
+      ui: { phaseText: '4단계 · 최종 조립', seatIds: ['plan'], stage: 4 },
+    },
+    {
+      id: 'L_BUILD', order: 8, label: '4단계 완성품 빌드', type: 'call', audit_only: false, required: false, optional: true,
+      action: { type: 'call', task: 'build', provider: 'openai', model: 'gpt-4.1-mini' },
+      onError: 'local_build_fallback',
+      dependsOn: ['L_FINAL'],
+      ui: { phaseText: '4단계 · 완성품 빌드', seatIds: ['plan'], stage: 4 },
+    },
+    {
+      id: 'L_CHAIR', order: 9, label: '의장 마감', type: 'call', audit_only: false, required: false,
+      action: { type: 'call', task: 'chair', provider: 'openai', model: 'gpt-4.1-mini' },
+      dependsOn: ['L_BUILD'],
+      ui: { phaseText: '마감 · 의장', seatIds: ['lead'] },
+    },
+  ];
+}
+
+/**
+ * 클라이언트 runFactory 분기 플랜(순수 데이터).
+ * @param {string} kind — docKind() 결과. 'audit' 일 때만 검수형.
+ * @param {object|null} precheckResult — /api/precheck 응답 {slots, code_findings, ms} (이미 있으면 preloaded)
+ * @param {string|null} factStatus — 'verified' | 'unverified_no_search' | null
+ */
+function buildClientOrchestratorPlan(kind, precheckResult, factStatus) {
+  const k = String(kind == null ? '' : kind).trim();
+  const audit = isAuditKind(k);
+  const pre = (precheckResult && typeof precheckResult === 'object' && !Array.isArray(precheckResult)) ? precheckResult : null;
+  const preloaded = !!(pre && (pre.slots !== undefined || pre.code_findings !== undefined));
+  const slots = pre && pre.slots ? pre.slots : null;
+  const codeFindings = pre && Array.isArray(pre.code_findings) ? pre.code_findings.slice() : [];
+  const preMs = pre && Number.isFinite(pre.ms) ? pre.ms : null;
+
+  const fact = normalizeFactStatus(factStatus);
+  const unverified = fact === 'unverified_no_search';
+  const banner = unverified ? {
+    show: true, level: 'warning', code: 'fact_unverified_no_search', title: '외부 사실검증 불가',
+    text: FACT_WARNING_TEXT, fact_status: 'unverified_no_search',
+  } : null;
+
+  const steps = [makePrecheckStep(preloaded, slots, codeFindings, preMs, audit)];
+  if (audit) {
+    steps.push(makeS2Step(), makeS3Step(), makeS4Step(), makeS5Step(fact), makeS6Step(), makeChairStep());
+  } else {
+    steps.push(...legacySteps());
+  }
+  const lastBeforeRender = steps[steps.length - 1];
+  steps.push({
+    id: 'RENDER', order: steps.length + 1, label: '배너·판정 렌더링',
+    type: 'render', audit_only: false, required: true,
+    action: { type: 'render', targets: audit ? ['banner', 'verdictCard', 'machineCheck', 'qualityLine'] : ['banner', 'qualityLine'] },
+    costKrw: 0,
+    dependsOn: [lastBeforeRender.id],
+    ui: { phaseText: '결과 카드 렌더', seatIds: [] },
+  });
+
+  return {
+    version: VERSION_S3,
+    kind: k,
+    mode: audit ? 'audit' : 'generate',
+    audit,
+    factStatus: fact,
+    unverified,
+    precheck: { preloaded, slots_included: !!slots, code_count: codeFindings.length, ms: preMs },
+    steps,
+    stepIds: steps.map((s) => s.id),
+    banner,
+    bannerText: unverified ? FACT_WARNING_TEXT : null,
+    budget: audit
+      ? { capKrw: TURN_COST_CAP_KRW, estimateKrw: Object.assign({}, AUDIT_TURN_ESTIMATE_KRW) }
+      : { capKrw: TURN_COST_CAP_KRW, estimateKrw: { precheck: 0, subtotal: null, cap: TURN_COST_CAP_KRW, note: '기존 4단계 원가 유지 + precheck 0원' } },
+    ui: {
+      banner,
+      machineCheck: { title: '기계 검산 결과', collapsed: false, shownInResult: true },
+      verdictCard: { title: '최종 판정', grades: VERDICT_GRADES.slice(), source: 'S5 ' + VERDICT_MODEL },
+      qualityVerdictUnified: true,
+      renderTargets: audit ? ['banner', 'verdictCard', 'machineCheck', 'qualityLine'] : ['banner', 'qualityLine'],
+    },
+  };
+}
+
+/* ─────────────────────────── 순수 상태 머신 ─────────────────────────── */
+
+function initialOrchestratorState(plan, opts) {
+  const o = opts || {};
+  return {
+    planVersion: plan && plan.version ? plan.version : VERSION_S3,
+    mode: plan ? plan.mode : null,
+    audit: !!(plan && plan.audit),
+    kind: plan ? plan.kind : null,
+    factStatus: plan ? plan.factStatus : null,
+    sourceText: typeof o.sourceText === 'string' ? o.sourceText : '',
+    stepIndex: 0,
+    status: 'ready',
+    outcomes: {},
+    slotData: { slots: null, codeFindings: [], precheckOk: null, precheckMs: null },
+    seatMap: {},
+    seatResults: null,
+    mergeResult: null,
+    crossResult: null,
+    verifiedFindings: [],
+    verdict: null,
+    verdictFailed: false,
+    retries: { S2: 0 },
+    pendingRetry: null,
+    budgetExhausted: !!o.budgetExhausted,
+    warnings: [],
+    errors: [],
+    banner: plan ? plan.banner : null,
+  };
+}
+
+function nextOrchestratorAction(plan, state) {
+  if (!plan || !Array.isArray(plan.steps)) return { done: true, error: 'no_plan', view: null };
+  if (!state || state.status === 'done' || state.stepIndex >= plan.steps.length) {
+    return { done: true, view: renderOrchestratorView(plan, state) };
+  }
+  const step = plan.steps[state.stepIndex];
+  if (state.pendingRetry && state.pendingRetry.stepId === step.id) {
+    const retryIds = state.pendingRetry.seats || [];
+    return {
+      done: false, stepId: step.id, index: state.stepIndex, retry: true, seats: retryIds,
+      action: { type: 'parallel', task: 'rebut', retry: true, seats: (step.seats || []).filter((s) => retryIds.includes(s.id)) },
+      step,
+    };
+  }
+  if (step.optional && state.budgetExhausted) {
+    return { done: false, stepId: step.id, index: state.stepIndex, skip: true, action: { type: 'skip', reason: 'budget_guard' }, step };
+  }
+  return { done: false, stepId: step.id, index: state.stepIndex, action: step.action, step };
+}
+
+function parseLooseJson(raw) {
+  if (raw && typeof raw === 'object') return raw;
+  let s = String(raw == null ? '' : raw).trim();
+  if (!s) return null;
+  s = s.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
+  try {
+    const v = JSON.parse(s);
+    return (v && typeof v === 'object' && !Array.isArray(v)) ? v : null;
+  } catch (e) { /* 괄호 추출 */ }
+  const start = s.indexOf('{');
+  if (start < 0) return null;
+  let depth = 0, inStr = false, esc = false;
+  for (let i = start; i < s.length; i++) {
+    const ch = s[i];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (ch === '\\') esc = true;
+      else if (ch === '"') inStr = false;
+      continue;
+    }
+    if (ch === '"') { inStr = true; continue; }
+    if (ch === '{') depth++;
+    else if (ch === '}') {
+      depth--;
+      if (depth === 0) {
+        try {
+          const v = JSON.parse(s.slice(start, i + 1));
+          return (v && typeof v === 'object' && !Array.isArray(v)) ? v : null;
+        } catch (e) { return null; }
+      }
+    }
+  }
+  return null;
+}
+
+function normalizeGrade(g) {
+  const s = String(g == null ? '' : g).replace(/\s+/g, ' ').trim();
+  if (!s) return null;
+  if (/^치명/.test(s)) return '치명';
+  if (/^(보완|보완\s*필요|보완필요)/.test(s)) return '보완 필요';
+  if (/^(통과|이상\s*없음|합격|pass)/i.test(s)) return '통과';
+  return null;
+}
+
+function addWarning(state, w) {
+  if (!w) return;
+  if (!state.warnings.includes(w)) state.warnings.push(w);
+}
+
+function advance(state, plan) {
+  state.stepIndex += 1;
+  if (state.stepIndex >= plan.steps.length) state.status = 'done';
+  else if (state.status === 'ready') state.status = 'running';
+  return state;
+}
+
+function cloneState(state) {
+  const s = Object.assign({}, state);
+  s.outcomes = Object.assign({}, state.outcomes);
+  s.slotData = Object.assign({}, state.slotData);
+  s.seatMap = Object.assign({}, state.seatMap);
+  s.retries = Object.assign({}, state.retries);
+  s.warnings = (state.warnings || []).slice();
+  s.errors = (state.errors || []).slice();
+  s.verifiedFindings = (state.verifiedFindings || []).slice();
+  s.pendingRetry = state.pendingRetry ? Object.assign({}, state.pendingRetry) : null;
+  return s;
+}
+
+function outcomeSeatMap(outcome) {
+  const src = (outcome && typeof outcome === 'object' && !Array.isArray(outcome) && outcome.seats) ? outcome.seats : outcome;
+  const out = {};
+  if (Array.isArray(src)) {
+    src.forEach((v, i) => {
+      let seat = null;
+      if (v && typeof v === 'object' && !Array.isArray(v)) seat = v.seat || v.seatId || v.rebutSeat || null;
+      if (!seat) seat = SEAT_IDS[i] || ('A' + (i + 1));
+      out[seat] = v;
+    });
+  } else if (src && typeof src === 'object') {
+    for (const k of Object.keys(src)) out[k] = src[k];
+  }
+  return out;
+}
+
+function computeVerifiedFindings(state) {
+  const merged = state.mergeResult ? state.mergeResult.merged_findings : [];
+  const cross = state.crossResult;
+  const vmap = {};
+  if (cross && Array.isArray(cross.verdicts)) {
+    for (const v of cross.verdicts) if (v && v.id != null) vmap[String(v.id)] = v;
+  }
+  const verified = [];
+  for (const m of merged) {
+    const v = vmap[String(m.id)];
+    const cv = v ? String(v.verdict || '').toLowerCase() : null;
+    if (cv === 'refuted') continue; /* 반박된 항목은 판정 입력에서 제외 */
+    verified.push(Object.assign({}, m, {
+      cross_verdict: cv || null,
+      cross_reason: v && v.reason ? String(v.reason) : null,
+    }));
+  }
+  if (cross && Array.isArray(cross.new_blindspots)) {
+    cross.new_blindspots.forEach((b, i) => {
+      verified.push({
+        id: 'B' + (i + 1), type: 'cross_blindspot', severity: 'major', votes: 1, seats: ['cross'],
+        code_id: null, code_ids: [], code_backed: false,
+        claim: b.claim || '', quote: b.quote || '', quotes: b.quote ? [b.quote] : [], calc: '',
+        why: b.why || '', fix: b.fix || '', source: 'cross', cross_verdict: 'confirmed', adjustments: [],
+      });
+    });
+  }
+  return verified;
+}
+
+/**
+ * 단계 결과를 상태에 반영하는 순수 리듀서 — 원본 state 를 변형하지 않는다.
+ */
+function applyOrchestratorOutcome(plan, state, stepId, outcome) {
+  const cur = state.stepIndex < plan.steps.length ? plan.steps[state.stepIndex] : null;
+  if (!cur || cur.id !== stepId) {
+    const s = cloneState(state);
+    s.errors.push({ code: 'step_out_of_order', stepId, expected: cur ? cur.id : null });
+    return s;
+  }
+  const s = cloneState(state);
+  const step = cur;
+
+  if (step.type === 'precheck') {
+    let res = outcome;
+    if (res == null && step.action && step.action.type === 'use_precheck') res = Object.assign({ ok: true }, step.action.result);
+    const ok = !!(res && res.ok !== false && (res.slots !== undefined || res.code_findings !== undefined));
+    if (ok) {
+      s.slotData = {
+        slots: res.slots || null,
+        codeFindings: Array.isArray(res.code_findings) ? res.code_findings.slice() : [],
+        precheckOk: true,
+        precheckMs: Number.isFinite(res.ms) ? res.ms : null,
+      };
+      s.outcomes[step.id] = { ok: true, code_count: s.slotData.codeFindings.length, ms: s.slotData.precheckMs };
+    } else {
+      s.slotData = { slots: null, codeFindings: [], precheckOk: false, precheckMs: null };
+      s.outcomes[step.id] = { ok: false };
+      addWarning(s, 'precheck_failed');
+    }
+    return advance(s, plan);
+  }
+
+  if (step.type === 'parallel' && step.id === 'S2') {
+    const incoming = outcomeSeatMap(outcome);
+    for (const k of Object.keys(incoming)) s.seatMap[k] = incoming[k];
+    const norm = normalizeRebuttalLists(s.seatMap);
+    s.seatResults = { ok: norm.okSeats.slice(), failed: norm.failed.slice(), ok_count: norm.ok_count, failed_count: norm.failed_count, partial: norm.partial };
+
+    if (norm.ok_count < (step.minSeats || 3) && (s.retries.S2 || 0) < 1) {
+      s.retries.S2 = (s.retries.S2 || 0) + 1;
+      s.pendingRetry = { stepId: step.id, seats: norm.failed.map((f) => f.seat) };
+      if (norm.failed.length === 0) {
+        /* 실패 좌석이 없는데도 최소 좌석 미달(빈 응답 등) — 재시도 대상은 미응답 좌석 전체 */
+        s.pendingRetry.seats = SEAT_IDS.slice();
+      }
+      s.outcomes[step.id] = { ok_count: norm.ok_count, retry: true };
+      s.status = 'running';
+      return s;
+    }
+    s.pendingRetry = null;
+    if (norm.failed_count > 0) addWarning(s, 's2_partial_failure:' + norm.failed.map((f) => f.seat).join(','));
+    if (norm.ok_count < (step.minSeats || 3)) addWarning(s, 's2_below_min_seats:' + norm.ok_count + '/5');
+    s.outcomes[step.id] = { ok_count: norm.ok_count, failed_count: norm.failed_count };
+    return advance(s, plan);
+  }
+
+  if (step.type === 'local' && step.id === 'S3') {
+    let merge = outcome;
+    if (!merge || typeof merge !== 'object' || !Array.isArray(merge.merged_findings)) {
+      merge = mergeFindings(
+        s.slotData.codeFindings,
+        s.seatMap,
+        s.sourceText,
+      );
+    }
+    s.mergeResult = merge;
+    s.outcomes[step.id] = {
+      merged_count: merge.merged_findings.length,
+      dropped_count: merge.dropped ? merge.dropped.length : 0,
+      critical: merge.counts ? merge.counts.critical : null,
+    };
+    return advance(s, plan);
+  }
+
+  if (step.type === 'call' && step.id === 'S4') {
+    let cross = outcome;
+    if (typeof cross === 'string') cross = parseLooseJson(cross);
+    if (!cross || cross.ok === false) {
+      s.crossResult = null;
+      s.outcomes[step.id] = { ok: false };
+      addWarning(s, 'cross_failed');
+      s.verifiedFindings = computeVerifiedFindings(s);
+      return advance(s, plan);
+    }
+    const verdicts = Array.isArray(cross.verdicts) ? cross.verdicts.map((v) => ({
+      id: v && v.id != null ? String(v.id) : '',
+      verdict: v && v.verdict ? String(v.verdict).toLowerCase() : 'unclear',
+      reason: v && v.reason ? String(v.reason) : '',
+    })) : [];
+    const bsRaw = Array.isArray(cross.new_blindspots) ? cross.new_blindspots.slice(0, 3) : [];
+    const bsGate = evidenceGate(bsRaw.map((b) => ({ claim: b && b.claim, quote: b && b.quote, why: b && b.why, fix: b && b.fix })), s.sourceText);
+    const confirmed = verdicts.filter((v) => v.verdict === 'confirmed').length;
+    const refuted = verdicts.filter((v) => v.verdict === 'refuted').length;
+    const unclear = verdicts.filter((v) => v.verdict === 'unclear').length;
+    s.crossResult = {
+      verdicts,
+      new_blindspots: bsGate.passed.map((b) => ({ claim: b.claim || '', quote: b.quote || '', why: b.why || '', fix: b.fix || '' })),
+      blindspots_dropped: bsGate.rejected,
+      confirmed, refuted, unclear,
+    };
+    s.outcomes[step.id] = { confirmed, refuted, unclear, blindspots: s.crossResult.new_blindspots.length };
+    s.verifiedFindings = computeVerifiedFindings(s);
+    return advance(s, plan);
+  }
+
+  if (step.type === 'call' && step.id === 'S5') {
+    let v = outcome;
+    if (typeof v === 'string') v = parseLooseJson(v);
+    /* {ok:true, verdict:{…}} 래퍼 해제 — 안쪽 판정 객체에 fallback_from 만 보존 */
+    if (v && typeof v === 'object' && v.verdict && typeof v.verdict === 'object') {
+      v = Object.assign({}, v.verdict, { fallback_from: v.fallback_from || null, ok: v.ok });
+    }
+    if (!v || v.ok === false || v.verdict_failed === true || (!v.verdict && !Array.isArray(v.critical) && !Array.isArray(v.major))) {
+      s.verdictFailed = true;
+      s.verdict = null;
+      s.outcomes[step.id] = { ok: false };
+      addWarning(s, 'verdict_failed');
+      return advance(s, plan);
+    }
+    const critical = Array.isArray(v.critical) ? v.critical.filter((x) => x && typeof x === 'object') : [];
+    const major = Array.isArray(v.major) ? v.major.filter((x) => x && typeof x === 'object') : [];
+    let grade = normalizeGrade(v.verdict);
+    if (!grade) grade = critical.length > 0 ? '치명' : (major.length > 0 ? '보완 필요' : '통과');
+    s.verdict = {
+      verdict: grade,
+      grade,
+      critical, major,
+      checks: (v.checks && typeof v.checks === 'object') ? v.checks : {},
+      score_line: String(v.score_line == null ? '' : v.score_line).trim() || ('치명 ' + critical.length + ' · 보완 ' + major.length),
+      fallback_from: v.fallback_from || null,
+    };
+    s.verdictFailed = false;
+    s.outcomes[step.id] = { ok: true, grade };
+    return advance(s, plan);
+  }
+
+  if (step.type === 'call' && step.id === 'L_FACTCHECK') {
+    const fs = normalizeFactStatus((outcome && (outcome.fact_status || outcome.factStatus)) || null);
+    s.outcomes[step.id] = outcome || { ok: false };
+    if (fs === 'unverified_no_search') {
+      s.banner = {
+        show: true, level: 'warning', code: 'fact_unverified_no_search', title: '외부 사실검증 불가',
+        text: FACT_WARNING_TEXT, fact_status: 'unverified_no_search',
+      };
+      s.factStatus = 'unverified_no_search';
+      addWarning(s, FACT_WARNING_TEXT);
+    } else if (fs === 'verified') {
+      s.banner = null;
+      s.factStatus = 'verified';
+    }
+    return advance(s, plan);
+  }
+
+  if (step.type === 'call' || step.type === 'parallel') {
+    s.outcomes[step.id] = outcome == null ? { ok: false } : outcome;
+    if (outcome && outcome.ok === false) {
+      if (step.optional) addWarning(s, 'optional_failed:' + step.id);
+      else addWarning(s, 'step_failed:' + step.id);
+    }
+    return advance(s, plan);
+  }
+
+  if (step.type === 'render') {
+    s.outcomes[step.id] = { rendered: true };
+    s.status = 'done';
+    s.stepIndex = plan.steps.length;
+    return s;
+  }
+
+  s.outcomes[step.id] = outcome == null ? null : outcome;
+  return advance(s, plan);
+}
+
+/**
+ * 결과 카드 렌더용 순수 뷰 — 배너·판정 배지·기계 검산 섹션·품질 판정 한 줄.
+ */
+function renderOrchestratorView(plan, state) {
+  if (!plan) return null;
+  const st = state || {};
+  const warnings = [];
+  const unverified = plan.factStatus === 'unverified_no_search' || plan.unverified === true ||
+    !!(st.banner && st.banner.show);
+  if (unverified) warnings.push(FACT_WARNING_TEXT);
+  for (const w of (st.warnings || [])) if (w && !warnings.includes(w)) warnings.push(w);
+
+  const banner = unverified
+    ? (st.banner && st.banner.show ? st.banner : plan.banner || {
+      show: true, level: 'warning', code: 'fact_unverified_no_search', title: '외부 사실검증 불가',
+      text: FACT_WARNING_TEXT, fact_status: 'unverified_no_search',
+    })
+    : null;
+
+  const v = st.verdict || null;
+  let verdictView;
+  if (plan.audit) {
+    if (st.verdictFailed) {
+      verdictView = {
+        available: false, failed: true, grade: null, label: '판정 미완', failed_label: '판정 미완',
+        criticalCount: null, majorCount: null, scoreLine: '', checks: {}, source: null,
+      };
+    } else if (v) {
+      verdictView = {
+        available: true, failed: false, grade: v.verdict, label: v.verdict,
+        criticalCount: v.critical.length, majorCount: v.major.length,
+        scoreLine: v.score_line || '', checks: v.checks || {}, source: 'S5 ' + VERDICT_MODEL,
+      };
+    } else {
+      verdictView = { available: false, failed: false, grade: null, label: '판정 전', criticalCount: null, majorCount: null, scoreLine: '', checks: {}, source: null };
+    }
+  } else {
+    verdictView = { available: false, failed: false, grade: null, label: null, notApplicable: true, criticalCount: null, majorCount: null, scoreLine: '', checks: {}, source: null };
+  }
+
+  const merge = st.mergeResult || null;
+  const codeItems = (st.slotData && Array.isArray(st.slotData.codeFindings)) ? st.slotData.codeFindings : [];
+  const machineCheck = {
+    title: '기계 검산 결과',
+    shown: true,
+    collapsed: false,
+    codeCount: codeItems.length,
+    mergedCount: merge ? merge.merged_findings.length : 0,
+    droppedCount: merge ? merge.dropped.length : 0,
+    overflowCount: merge ? (merge.overflow || []).length : 0,
+    items: merge ? merge.merged_findings.map((x) => ({
+      id: x.id, type: x.type, severity: x.severity, votes: x.votes, codeId: x.code_id || null, claim: x.claim,
+    })) : [],
+    codeItems: codeItems.map((c) => ({ id: c.code_id || c.id || null, type: c.type || null })),
+  };
+
+  let qualityLine = null;
+  if (plan.audit) {
+    const factNote = unverified ? ' (외부 사실검증 불가 — 문서 내 대조만)' : '';
+    if (st.verdictFailed) {
+      qualityLine = '판정 미완 — S1 기계 검산·S3 병합 결과만 표시' + factNote;
+    } else if (v) {
+      qualityLine = '판정: ' + v.verdict + ' · 치명 ' + v.critical.length + '건 · 보완 ' + v.major.length + '건' +
+        (v.score_line ? ' — ' + v.score_line : '') + factNote;
+    } else {
+      qualityLine = '검수 진행 중';
+    }
+  }
+
+  return {
+    mode: plan.mode,
+    audit: plan.audit,
+    kind: plan.kind,
+    factStatus: plan.factStatus,
+    banner,
+    verdict: verdictView,
+    qualityLine,
+    machineCheck,
+    warnings,
+    precheck: {
+      preloaded: plan.precheck.preloaded,
+      ok: st.slotData ? st.slotData.precheckOk : null,
+      codeCount: codeItems.length,
+      ms: st.slotData ? st.slotData.precheckMs : plan.precheck.ms,
+    },
+    seats: st.seatResults || null,
+    mergeStats: merge ? merge.stats : null,
+    renderTargets: plan.ui ? plan.ui.renderTargets : [],
+    status: st.status || 'ready',
+  };
+}
+  /* ==== JARVIS_V39_S3_END ==== */
+
+  /* ==== JARVIS_V39_AUDIT_START ==== */
+  /* ══ v3.9.0 — 검수형(audit) 어댑터 · 오케스트레이터 배선 (C1·C2·C4·C6) ══
+     · S0S1(0원 코드 검산 /api/precheck) → S2 독립 반박 5인 병렬 → S3 병합(0원) → S4 교차검증 → S5 최종 판정 1회 → S6 조립 → CHAIR → RENDER
+     · 생성형(kind !== 'audit')은 기존 4단계 경로를 한 글자도 바꾸지 않는다(runFactory 의 _v39 분기만 탄다). */
+  const V39_FACT_BANNER_TEXT = '⚠ 외부 사실검증 불가 — 문서 내 대조만 수행';
+
+  /* C2 ① — /api/precheck (5초 상한 · 실패 시 {ok:false} 로 원문만 진행) */
+  async function precheckCall(agenda){
+    try{
+      let ctl = null, tm = null;
+      try{ ctl = new AbortController(); tm = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 5000); }catch(e){}
+      const opts = { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ agenda: String(agenda || '').slice(0, 16000) }) };
+      if(ctl) opts.signal = ctl.signal;
+      const r = await apiFetch('/api/precheck', opts);
+      if(tm) clearTimeout(tm);
+      if(!r || !r.ok) return { ok: false, code: 'precheck_http_' + (r ? r.status : 0) };
+      const j = await r.json().catch(function(){ return null; });
+      if(!j || j.ok !== true) return { ok: false, code: (j && j.code) || 'precheck_failed' };
+      return { ok: true, slots: j.slots || null, code_findings: Array.isArray(j.code_findings) ? j.code_findings : [], ms: (typeof j.ms === 'number' ? j.ms : null) };
+    }catch(e){ return { ok: false, code: 'precheck_error' }; }
+  }
+
+  /* C2 ② — S2 독립 반박 5좌석 병렬(좌석당 data.rebutSeat · slots · codeFindings 만 싣는다) */
+  async function rebutAll(opts){
+    const o = opts || {};
+    const seats = (Array.isArray(SEAT_IDS) && SEAT_IDS.length) ? SEAT_IDS.slice() : ['A1','A2','A3','A4','A5'];
+    const only = (Array.isArray(o.onlySeats) && o.onlySeats.length) ? o.onlySeats : null;
+    const jobs = seats.map(function(id){
+      if(only && only.indexOf(id) < 0) return Promise.resolve(null);
+      const rt = (typeof SEAT_ROUTING !== 'undefined' && SEAT_ROUTING[id]) ? SEAT_ROUTING[id] : { provider: 'openai', model: 'gpt-4.1-mini' };
+      const task = { task: 'rebut', data: { rebutSeat: id, slots: o.slots || null, codeFindings: Array.isArray(o.codeFindings) ? o.codeFindings : [] } };
+      return chatOnce(rt.provider, task, 1400, true, null, 38000, rt.model)
+        .then(function(res){
+          if(!res || !res.ok || !res.reply) return { seat: id, ok: false, code: (res && res.code) || 'no_reply' };
+          const parsed = parseLooseJson(res.reply);
+          if(!parsed) return { seat: id, ok: false, code: 'unparsable_rebuttal' };
+          return { seat: id, findings: Array.isArray(parsed.findings) ? parsed.findings : [], none: !!parsed.none };
+        })
+        .catch(function(){ return { seat: id, ok: false, code: 'rebut_error' }; });
+    });
+    const arr = await Promise.all(jobs);
+    const map = {};
+    arr.forEach(function(x){ if(x && x.seat) map[x.seat] = x; });
+    return map;
+  }
+
+  /* C2 ③ — S5 최종 판정(claude-sonnet-5-5 고정 1회 · 재시도는 max_tokens 3200) — 가드는 worker finalizeVerdict 가 한다 */
+  async function verdictCall(vctx, retry){
+    const c = vctx || {};
+    const data = {
+      slots: c.slots || null,
+      codeFindings: Array.isArray(c.codeFindings) ? c.codeFindings : [],
+      verifiedFindings: Array.isArray(c.verifiedFindings) ? c.verifiedFindings : [],
+      crossVerdicts: c.crossVerdicts || null,
+      factStatus: c.factStatus || null,
+      retry: !!retry
+    };
+    let res = null;
+    try{ res = await chatOnce('claude', { task: 'verdict', data: data }, retry ? 3200 : 2600, true, null, 30000, VERDICT_MODEL); }catch(e){ res = null; }
+    if(!res || !res.ok || !res.reply) return { ok: false, code: (res && res.code) || 'verdict_failed' };
+    const raw = parseLooseJson(res.reply);
+    if(!raw || typeof raw !== 'object') return { ok: false, code: 'verdict_unparsable' };
+    let crit = Array.isArray(raw.critical) ? raw.critical.filter(function(x){ return x && typeof x === 'object'; }) : [];
+    let maj = Array.isArray(raw.major) ? raw.major.filter(function(x){ return x && typeof x === 'object'; }) : [];
+    /* 판정 가드 ① — 원문과 일치하지 않거나 인용이 없는 critical 은 major 로 강등(worker finalizeVerdict 규칙) */
+    if(c.sourceText){
+      const _ns = normSpace(c.sourceText);
+      crit = crit.filter(function(it){ const q = normSpace(it && it.quote); const okIn = !!q && _ns.indexOf(q) >= 0; if(!okIn) maj.push(it); return okIn; });
+    }
+    /* 판정 가드 ③ — 등급은 개수에서 결정: critical>0 → 치명, major>0 → 보완 필요, 없으면 통과 */
+    const grade = crit.length ? '치명' : (maj.length ? '보완 필요' : '통과');
+    return {
+      ok: true,
+      verdict: {
+        verdict: grade, grade: grade, critical: crit, major: maj,
+        checks: (raw.checks && typeof raw.checks === 'object') ? raw.checks : {},
+        score_line: String(raw.score_line == null ? '' : raw.score_line).trim() || ('치명 ' + crit.length + ' · 보완 ' + maj.length),
+        fallback_from: res.fallback_from || null
+      },
+      provider: res.provider || 'claude', model: res.model || VERDICT_MODEL
+    };
+  }
+
+  /* S6 폴백 — 판정 JSON 만으로 결정론 조립(0원 템플릿 · 새 사실 0) */
+  function v39TemplateDoc(agenda, verdict, meta){
+    const v = verdict || { critical: [], major: [], verdict: '판정 미완', score_line: '' };
+    const crit = Array.isArray(v.critical) ? v.critical : [];
+    const maj = Array.isArray(v.major) ? v.major : [];
+    const head = '# 서류 검수 결과 — ' + String(agenda || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    const out = [head, '', '## 결론', '최종 판정: ' + (v.verdict || '판정 미완') + ' — 치명 ' + crit.length + '건 · 보완 필요 ' + maj.length + '건' + (v.score_line ? ' · ' + v.score_line : ''), ''];
+    const all = crit.concat(maj);
+    all.forEach(function(it, i){
+      out.push('## ' + (i + 1) + ') ' + String((it && (it.defect || it.claim || it.id)) || '지적 사항').replace(/\s+/g, ' ').slice(0, 90));
+      out.push('- 근거: ' + String((it && it.quote) || '(인용 없음)'));
+      if(it && it.calc) out.push('- 계산: ' + String(it.calc));
+      if(it && it.why_critical) out.push('- 왜 문제인가: ' + String(it.why_critical));
+      if(it && it.fix) out.push('- 수정안: ' + String(it.fix));
+      out.push('');
+    });
+    out.push('## 참고 출처');
+    out.push((meta && meta.unverified) ? V39_FACT_BANNER_TEXT : '문서 내 대조 및 코드 검산 기준');
+    out.push('');
+    out.push('## 바로 실행');
+    const acts = (crit.length ? crit : maj).slice(0, 3);
+    if(acts.length){
+      acts.forEach(function(it, i){ out.push((i + 1) + '. ' + String((it && (it.fix || it.defect || it.claim)) || '지적 사항 보완')); });
+    } else {
+      out.push('1. 지적된 항목 없음 — 문서 그대로 제출');
+    }
+    return out.join('\n');
+  }
+
+  /* CHAIR 폴백 — 판정·병합 결과만으로 의장 마감을 결정론 조립 */
+  function v39ChairFromVerdict(verdict, agenda, title, state){
+    const v = verdict || { critical: [], major: [], verdict: '판정 미완' };
+    const crit = Array.isArray(v.critical) ? v.critical : [];
+    const maj = Array.isArray(v.major) ? v.major : [];
+    const top = crit.concat(maj).slice(0, 3);
+    const acts = top.map(function(it){
+      return { who: '대표', what: String((it && (it.fix || it.defect || it.claim)) || '지적 사항 보완').slice(0, 200), due: '', cost: '', effect: '' };
+    });
+    if(!acts.length){ acts.push({ who: '대표', what: '지적된 항목 없음 — 문서 그대로 제출', due: '', cost: '', effect: '' }); }
+    return {
+      headline: String(title || agenda || '').slice(0, 60),
+      conclusion: verdict ? ('최종 판정 ' + v.verdict + ' — 치명 ' + crit.length + '건 · 보완 필요 ' + maj.length + '건' + (v.score_line ? ' · ' + v.score_line : '')) : '최종 판정 미완 — S1 기계 검산·S3 병합 결과만 표시',
+      winning_point: top.length ? String((top[0].defect || top[0].claim || '') || '').slice(0, 200) : '',
+      decisions: top.length ? [{ item: String((top[0].defect || top[0].claim || '') || '').slice(0, 100), options: '수정안 반영 / 그대로 제출', recommend: String((top[0].fix || '') || '').slice(0, 160) }] : [],
+      risks: top.slice(1).map(function(it){ return String((it && (it.defect || it.claim)) || '').slice(0, 160); }),
+      actions: acts
+    };
+  }
+
+  /* C4 — 결과 카드: 기계 검산 결과(접지 않음) · 최종 판정 카드 · 검증 불가 배너 */
+  function renderAuditV39(m){
+    const el = document.getElementById('afV39');
+    if(!el) return;
+    const q = m && m.quality;
+    const v39 = q && q.v39;
+    if(!v39){ el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    const view = v39.view || {};
+    const vd = view.verdict || {};
+    const mc = view.machineCheck || { items: [], codeItems: [] };
+    const escv = function(x){ return esc(String(x == null ? '' : x)); };
+    let h = '';
+    if(view.banner && view.banner.show){
+      h += '<div class="q-bad" style="font-weight:700;margin-bottom:6px;">' + escv(view.banner.text || V39_FACT_BANNER_TEXT) + '</div>';
+    }
+    if(v39.verdict_failed || (vd && vd.failed)){
+      h += '<div class="q-bad"><b>최종 판정: 판정 미완</b> — S1 기계 검산·S3 병합 결과만 표시</div>';
+    } else if(vd && vd.available !== false && (vd.label || vd.grade)){
+      h += '<div class="' + (vd.grade === '치명' ? 'q-bad' : 'q-ok') + '"><b>최종 판정: ' + escv(vd.label || vd.grade) + '</b> · 치명 ' + (vd.criticalCount || 0) + '건 · 보완 필요 ' + (vd.majorCount || 0) + '건' + (vd.scoreLine ? ' — ' + escv(vd.scoreLine) : '') + '</div>';
+    }
+    h += '<div style="margin-top:6px;"><b>기계 검산 결과</b> (S1 코드 검산 후보 ' + (mc.codeItems ? mc.codeItems.length : 0) + '건 · 병합 ' + (mc.mergedCount || 0) + '건' + (mc.droppedCount ? ' · 인용 불일치 탈락 ' + mc.droppedCount + '건' : '') + ')</div>';
+    const items = mc.items || [];
+    if(items.length){
+      h += '<ul style="margin:4px 0 0 16px;padding:0;">' + items.map(function(x){
+        return '<li>[' + escv(x.severity || '') + '] ' + escv(x.id || '') + ' · ' + escv(x.type || '') + (x.votes ? ' · 투표 ' + x.votes : '') + ' — ' + escv(String(x.claim || '').slice(0, 120)) + '</li>';
+      }).join('') + '</ul>';
+    } else {
+      h += '<div>기계 검산에서 올라온 항목 없음</div>';
+    }
+    const _codes = mc.codeItems || [];
+    if(_codes.length){
+      h += '<div style="margin-top:4px;">S1 코드 후보: ' + _codes.map(function(x){ return escv(x.id || '') + ' ' + escv(x.type || ''); }).join(' · ') + '</div>';
+    }
+    el.innerHTML = h;
+  }
+
+  /* C1 — 검수형(audit) 파이프라인 실행 전체. runFactory 의 try 첫머리에서 호출하고 곧바로 return 한다. */
+  async function runAuditV390(rc){
+    const mtg = rc.mtg, agenda = rc.agenda, note = rc.note || '', kind = rc.kind, level = rc.level || 1;
+    const bump = rc.bump, stageMs = rc.stageMs || {1:0, 2:0, 3:0, 4:0}, saveMtgNow = rc.saveMtgNow || function(){};
+    const logsEl = document.getElementById('liveLogs');
+    let failedCount = 0;
+    const line = function(role, round, text, engine){ try{ mtg.lines.push({role: role, round: round, text: text, engine: engine || ''}); }catch(e){} };
+    const say = function(role, round, engKey, chip, text, cls){
+      try{ const row = sayRow(role, round, engKey, chip); setSay(row, text, cls || '', (role === 'lead' || role === 'user') ? 'lead' : role); }catch(e){}
+    };
+
+    const plan = buildClientOrchestratorPlan(kind, null, null);
+    let state = initialOrchestratorState(plan, { sourceText: String(agenda || '') });
+    const ctx = { slots: null, codeFindings: [], verifiedFindings: [], crossVerdicts: null, factStatus: null };
+    let body = '', title = '', vres = null, finalMode = 'template', chair = null, chairOk = false, okSeats = 0;
+
+    /* ── S0S1 — 기계 검산(0원 · LLM 0콜) ── */
+    livePhase.textContent = '0단계 · 기계 검산(0원)';
+    setSeats([], 'S0+S1 기계 검산');
+    const pre0 = await precheckCall(agenda);
+    state = applyOrchestratorOutcome(plan, state, 'S0S1', pre0);
+    ctx.slots = state.slotData.slots;
+    ctx.codeFindings = state.slotData.codeFindings || [];
+    const cfN = ctx.codeFindings.length;
+    say('plan', '0단계 · 기계 검산(0원)', 'lead', 'S0+S1', pre0.ok
+      ? ('코드 검산 후보 ' + cfN + '건 · 슬롯 ' + (ctx.slots ? '4종' : '없음') + ' · ' + (typeof state.slotData.precheckMs === 'number' ? state.slotData.precheckMs + 'ms' : '0ms') + ' (LLM 0원)')
+      : '기계 검산 서버 응답 없음 — 원문만으로 진행합니다.');
+    line('artifact', '0단계 · 기계 검산(0원)', pre0.ok
+      ? ('· S1 코드 검산 후보 ' + cfN + '건: ' + ctx.codeFindings.map(function(f){ return (f.id || '') + ' ' + (f.type || ''); }).join(' · '))
+      : '· /api/precheck 실패 — 슬롯·코드 후보 없이 진행', '시스템');
+    saveMtgNow(mtg);
+
+    /* ── S2 — 독립 반박 5인 병렬(원문·슬롯·코드후보만) ── */
+    livePhase.textContent = '2단계 · 독립 반박 5인 병렬';
+    paintStages({1: 'done', 2: 'run'});
+    setSeats(['research','plan','mkt','pnl','cross'], 'S2 독립 반박 5인');
+    const t2 = performance.now();
+    let seatMap = await rebutAll({ slots: ctx.slots, codeFindings: ctx.codeFindings });
+    state = applyOrchestratorOutcome(plan, state, 'S2', { seats: seatMap });
+    const actRetry = nextOrchestratorAction(plan, state);
+    if(actRetry && actRetry.retry){
+      livePhase.textContent = '2단계 · 반박 재시도(실패 좌석)';
+      const retryIds = (actRetry.seats || []).map(function(s){ return (s && s.id) || s; });
+      const retryMap = await rebutAll({ slots: ctx.slots, codeFindings: ctx.codeFindings, onlySeats: retryIds });
+      const mergedSeats = Object.assign({}, state.seatMap);
+      Object.keys(retryMap).forEach(function(k){ mergedSeats[k] = retryMap[k]; });
+      state = applyOrchestratorOutcome(plan, state, 'S2', { seats: mergedSeats });
+    }
+    stageMs[1] = Math.round(performance.now() - t2);
+    okSeats = state.seatResults ? state.seatResults.ok_count : 0;
+    if(state.seatResults) failedCount += state.seatResults.failed_count;
+    say('plan', '2단계 · 독립 반박 5인', 'lead', 'S2', '반박 좌석 ' + okSeats + '/5 응답 · 원문만 보고 독립 공격(다른 좌석 산출 차단) — ' + fmtSec(stageMs[1]));
+    line('artifact', '2단계 · 독립 반박 5인', '· 좌석별 응답 ' + okSeats + '/5' + (state.seatResults && state.seatResults.failed.length ? ' (실패: ' + state.seatResults.failed.map(function(f){ return f.seat; }).join(', ') + ')' : '') + ' · 격리 입력 = 원문·슬롯·코드후보', '시스템');
+    saveMtgNow(mtg);
+
+    /* ── S3 — 증거 게이트 + 병합(0원) ── */
+    livePhase.textContent = '3단계 · 증거 게이트 · 병합(0원)';
+    paintStages({1: 'done', 2: 'done', 3: 'run'});
+    const t3 = performance.now();
+    let s3Outcome = null;
+    try{ s3Outcome = mergeFindings(ctx.codeFindings, state.seatMap, agenda); }catch(e){ s3Outcome = null; }
+    state = applyOrchestratorOutcome(plan, state, 'S3', s3Outcome);
+    const mg = state.mergeResult || { merged_findings: [], dropped: [], counts: {} };
+    stageMs[2] = Math.round(performance.now() - t3);
+    say('pnl', '3단계 · 증거 게이트 · 병합', 'lead', 'S3', '병합 ' + mg.merged_findings.length + '건 · 인용 불일치 탈락 ' + ((mg.dropped || []).length) + '건 (0원)');
+    line('artifact', '3단계 · 증거 게이트 · 병합(0원)', '· 병합 ' + mg.merged_findings.length + '건 — ' + mg.merged_findings.slice(0, 8).map(function(x){ return (x.id || '') + '[' + (x.severity || '') + ']'; }).join(' ') + ((mg.dropped || []).length ? ' · 탈락 ' + mg.dropped.length + '건(원문 인용 불일치)' : ''), '시스템');
+
+    /* ── S4 — 교차검증(클로드 1회 · 초안 없음) ── */
+    livePhase.textContent = '4단계 · 클로드 교차검증';
+    const t4 = performance.now();
+    let xres = null;
+    try{
+      xres = await chatOnce('claude', { task: 'cross', data: { mergedFindings: mg.merged_findings, codeFindings: ctx.codeFindings, slots: ctx.slots } }, 1800, true, null, 38000);
+    }catch(e){ xres = null; }
+    const xok = !!(xres && xres.ok && xres.reply);
+    if(xok) bump(xres);
+    let xparsed = null;
+    if(xok) xparsed = parseLooseJson(xres.reply);
+    state = applyOrchestratorOutcome(plan, state, 'S4', xparsed || { ok: false });
+    ctx.crossVerdicts = state.crossResult ? state.crossResult.verdicts : null;
+    ctx.verifiedFindings = state.verifiedFindings || [];
+    stageMs[2] += Math.round(performance.now() - t4);
+    say('cross', '4단계 · 클로드 교차검증', 'claude', '클로드', state.crossResult
+      ? ('교차검증 — confirmed ' + state.crossResult.confirmed + ' · refuted ' + state.crossResult.refuted + ' · unclear ' + state.crossResult.unclear + ' · 새 맹점 ' + state.crossResult.new_blindspots.length + '건')
+      : '교차검증 응답 없음 — S2·S3 결과로 판정 진행');
+    line('artifact', '4단계 · 클로드 교차검증', state.crossResult
+      ? ('· confirmed ' + state.crossResult.confirmed + ' · refuted ' + state.crossResult.refuted + ' · unclear ' + state.crossResult.unclear + ' (refuted 는 판정 입력에서 제외) · 새 맹점 ' + state.crossResult.new_blindspots.length + '건(인용 게이트 통과분만)')
+      : '· 교차검증 실패 — S2·S3 결과로 진행', '시스템');
+
+    /* ── S5 — 최종 판정(고정 모델 1회 · 실패 시 1회 재시도) ── */
+    livePhase.textContent = '5단계 · 최종 판정(1회)';
+    setSeats(['lead'], 'S5 최종 판정');
+    const t5 = performance.now();
+    const vctx = { slots: ctx.slots, codeFindings: ctx.codeFindings, verifiedFindings: ctx.verifiedFindings, crossVerdicts: ctx.crossVerdicts, factStatus: ctx.factStatus, sourceText: agenda };
+    let vr = await verdictCall(vctx, false);
+    if(!vr.ok) vr = await verdictCall(vctx, true);
+    state = applyOrchestratorOutcome(plan, state, 'S5', vr.ok ? vr.verdict : { ok: false, verdict_failed: true });
+    vres = state.verdict || null;
+    stageMs[3] = Math.round(performance.now() - t5);
+    if(vr.ok && vres){
+      say('lead', '5단계 · 최종 판정', 'claude', 'S5 ' + (vr.model || VERDICT_MODEL), '최종 판정: ' + vres.verdict + ' · 치명 ' + vres.critical.length + '건 · 보완 필요 ' + vres.major.length + '건' + (vres.score_line ? ' — ' + vres.score_line : ''));
+    } else {
+      failedCount++;
+      say('lead', '5단계 · 최종 판정', 'claude', 'S5', '판정 실패 — S1 기계 검산·S3 병합 결과만 보고서에 싣습니다(판정 미완).', 'err');
+    }
+    line('artifact', '5단계 · 최종 판정', vres
+      ? ('· 판정 ' + vres.verdict + ' · 치명 ' + vres.critical.length + ' · 보완 필요 ' + vres.major.length + ' · ' + (vres.score_line || ''))
+      : '· 판정 미완(verdict_failed) — S1·S3 결과만 표시', '판정');
+
+    /* ── S6 — 보고서 조립(final · 판정 JSON 만) — 예산 잔여 400원 미만이면 템플릿 조립 ── */
+    const t6 = performance.now();
+    const spentKrw = (typeof wonOf === 'function') ? wonOf(mtg.acc) : 0;
+    const s6skip = spentKrw > 400;
+    if(s6skip){
+      body = v39TemplateDoc(agenda, vres, { unverified: ctx.factStatus === 'unverified_no_search' });
+      finalMode = 'template_budget';
+      state = applyOrchestratorOutcome(plan, state, 'S6', { ok: false, skipped: true, reason: 'budget_guard' });
+      line('artifact', '6단계 · 보고서 조립', '· 예산 가드(누적 ' + spentKrw + '원) — 템플릿 결정론 조립(0원)', '시스템');
+    } else {
+      livePhase.textContent = '6단계 · 보고서 조립';
+      let fres = null;
+      try{
+        fres = await chatOnce('openai', { task: 'final', data: { verdictJson: (vres || { verdict: '판정 미완', critical: [], major: [] }), slots: ctx.slots, codeFindings: ctx.codeFindings } }, 2500, false, null, 45000);
+      }catch(e){ fres = null; }
+      const fok = !!(fres && fres.ok && fres.reply && String(fres.reply).trim().length > 60);
+      if(fok){
+        bump(fres);
+        body = String(fres.reply).trim();
+        finalMode = 'final';
+        state = applyOrchestratorOutcome(plan, state, 'S6', { ok: true, chars: body.length });
+        say('artifact', '6단계 · 보고서 조립', 'openai', '닷츠', '보고서 조립 완료 — ' + body.replace(/\s/g, '').length + '자');
+      } else {
+        body = v39TemplateDoc(agenda, vres, { unverified: ctx.factStatus === 'unverified_no_search' });
+        finalMode = 'template_fallback';
+        state = applyOrchestratorOutcome(plan, state, 'S6', { ok: false, fallback: 'template' });
+        say('artifact', '6단계 · 보고서 조립', 'lead', '시스템', '최종 조립 응답 없음 — 판정 JSON 템플릿으로 결정론 조립(0원).');
+      }
+    }
+    stageMs[4] = Math.round(performance.now() - t6);
+
+    /* 제목 분리 + 이어붙음 위생 */
+    const parsedTitle = splitTitle(body, agenda);
+    body = parsedTitle.body;
+    title = parsedTitle.title;
+    try{ const mg0 = fixMergeArtifacts(String(body)); if(mg0 && mg0.changed) body = mg0.text; }catch(e){}
+
+    /* ── CHAIR — 의장 마감(예산 가드 · 실패 시 판정 기반 결정론 폴백) ── */
+    livePhase.textContent = '마감 · 의장';
+    const t7 = performance.now();
+    const fvForChair = { ok: !!vres, parsed: !!vres, verdict: vres ? vres.verdict : '판정 미완', critical: vres ? vres.critical : [], major: vres ? vres.major : [], issues: [], missingTables: [], repaired: false, repairRounds: 0, retryRounds: 0 };
+    if(spentKrw > 400){
+      state = applyOrchestratorOutcome(plan, state, 'CHAIR', { ok: false, skipped: true });
+    } else {
+      let cres = null;
+      try{
+        cres = await chatOnce('openai', { task: 'chair', level: level, data: { title: title, body: body, fixes: '', useInfo: null, fact: { ok: ctx.factStatus === 'verified' }, buildInfo: { ok: false, code: 'not_built' }, buildChars: 0, finalVerify: fvForChair, verdict: vres || null } }, 750, true, null, 45000);
+      }catch(e){ cres = null; }
+      chairOk = !!(cres && cres.ok && cres.reply);
+      if(chairOk){ bump(cres); chair = parseChair(cres.reply, agenda); }
+      state = applyOrchestratorOutcome(plan, state, 'CHAIR', chairOk ? { ok: true } : { ok: false });
+    }
+    if(!chair || (!chair.winning_point && !(chair.decisions || []).length && !(chair.actions || []).length)){
+      chair = v39ChairFromVerdict(vres, agenda, title, state);
+    }
+    try{ if(typeof ensureChair === 'function') chair = ensureChair(chair, body, agenda, title); }catch(e){}
+    try{ if(typeof stripRefusalChair === 'function') chair = stripRefusalChair(chair); }catch(e){}
+    if(!/바로\s*실행/.test(body) && (chair.actions || []).length){
+      body += '\n\n## 바로 실행\n' + chair.actions.map(function(a, i){ return (i + 1) + '. ' + a.what + (a.who ? ' — ' + a.who : '') + (a.due ? ' (~' + a.due + ')' : ''); }).join('\n');
+    }
+    stageMs[4] += Math.round(performance.now() - t7);
+
+    /* C6 ② — audit 모드의 finalVerify 등가 객체(S5 판정) + 결론-판정 모순 가드 */
+    const finalVerify = { ok: !!vres, parsed: !!vres, verdict: vres ? vres.verdict : '판정 미완', critical: vres ? vres.critical : [], major: vres ? vres.major : [], issues: [], missingTables: [], specIssues: [], repaired: false, repairRounds: 0, retryRounds: 0, verdict_failed: !vres };
+    let conclusionVerdictFix = { changed: 0, verdict: '', critical: 0, reason: '' };
+    try{
+      if(vres){
+        const cvc = fixConclusionVerdictConflict(body, finalVerify);
+        if(cvc && cvc.changed){ body = cvc.text; conclusionVerdictFix = { changed: cvc.changed, verdict: cvc.verdict || '', critical: cvc.critical || 0, reason: cvc.reason || '' }; }
+      }
+    }catch(e){}
+
+    /* ── RENDER — 뷰 확정 ── */
+    state = applyOrchestratorOutcome(plan, state, 'RENDER', { rendered: true });
+    const view = renderOrchestratorView(plan, state);
+
+    /* ── 최종 결과를 회의·카드·UI 에 반영 ── */
+    const ver = ((mtg.artifacts || []).length) + 1;
+    const lv = levelOf(ver);
+    const qAudit = tableAudit(body, agenda);
+    const qMissing = missingParts(body, 'audit', agenda, note);
+    const art = { ver: ver, level: lv, levelName: levelName(ver), title: title, body: body, at: TODAY, note: note || '',
+                  approvals: [], changes: [], build: null, buildFail: false, buildCode: 'skipped', buildTries: 0 };
+    mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
+    mtg.quality = {
+      kind: kind,
+      hits: qualityScan(body), dups: dupScan(body), drift: priceDrift(body), loose: looseClaims(body), missing: qMissing,
+      before: 0, chars: body.replace(/\s/g, '').length,
+      tableRequired: qAudit.required.length, tablePresent: qAudit.present.length, tableMissing: qAudit.missing.length,
+      tableMissingTitles: qAudit.missing.map(function(x){ return x.title; }), brokenRows: qAudit.brokenRows,
+      finalVerifyCritical: vres ? vres.critical.length : 0, finalVerifyParsed: !!vres,
+      finalVerifyVerdict: vres ? vres.verdict : '판정 미완', conclusionVerdictFix: conclusionVerdictFix.changed,
+      factOk: state.factStatus === 'verified', factSources: 0, factEngine: '', factMs: 0, factNote: '',
+      level: lv, build: false, buildChars: 0, buildFail: false, buildCode: 'skipped', buildTries: 0,
+      crossOk: !!(state.crossResult), crossParsed: !!(state.crossResult),
+      crossIssues: state.crossResult ? (state.crossResult.confirmed + state.crossResult.unclear) : 0,
+      crossBlind: state.crossResult ? state.crossResult.new_blindspots.length : 0,
+      v39: {
+        mode: 'audit', model: 'v3.9.0', stepIds: plan.stepIds, steps: state.outcomes,
+        precheck: { ok: state.slotData.precheckOk, slots: ctx.slots ? Object.keys(ctx.slots).length : 0, code_count: ctx.codeFindings.length, ms: state.slotData.precheckMs },
+        rebut: { ok_count: okSeats, failed: state.seatResults ? state.seatResults.failed_count : 0 },
+        merged: mg.merged_findings.length, dropped: (mg.dropped || []).length,
+        cross: state.crossResult ? { confirmed: state.crossResult.confirmed, refuted: state.crossResult.refuted, unclear: state.crossResult.unclear, blindspots: state.crossResult.new_blindspots.length } : null,
+        verdict: vres ? { verdict: vres.verdict, critical: vres.critical.length, major: vres.major.length, score_line: vres.score_line || '' } : null,
+        verdict_failed: !!state.verdictFailed,
+        final_mode: finalMode, chair: chairOk ? 'llm' : 'fallback',
+        fact_status: state.factStatus || null,
+        banner: view.banner || null,
+        warnings: state.warnings || [],
+        qualityLine: view.qualityLine,
+        machine_check: view.machineCheck,
+        view: view
+      }
+    };
+    mtg.conclusion = chair.conclusion;
+    mtg.headline = chair.headline;
+    mtg.winning = chair.winning_point;
+    mtg.decisions = chair.decisions || [];
+    mtg.risks = chair.risks || [];
+    mtg.actions = chair.actions || [];
+    mtg.tag = 'v3.9.0 검수형(서류 검수)';
+    mtg.model = modelLabel();
+    mtg.tokens = Object.keys(mtg.acc || {}).reduce(function(a, k){ return a + ((mtg.acc[k] && mtg.acc[k].in) || 0) + ((mtg.acc[k] && mtg.acc[k].out) || 0); }, 0);
+    mtg.cost = '약 ' + wonOf(mtg.acc) + '원';
+    mtg.stages = stageMs;
+    mtg.level = lv;
+    mtg.participation = participation();
+    line('artifact', 'v3.9.0 · 최종 완제품 v' + ver + ' · ' + levelName(ver), '📦 ' + title, '검수');
+    line('lead', '노바 의장 마감', '· 승부처: ' + (chair.winning_point || '(없음)') + '\n· ' + chair.conclusion + '\n· 대표님 결정 ' + (chair.decisions || []).length + '건 · 액션 ' + (chair.actions || []).length + '개 · 리스크 ' + (chair.risks || []).length + '건', '의장');
+    saveMtgNow(mtg);
+
+    setSeats(null);
+    paintStages({1: 'done', 2: 'done', 3: 'done', 4: 'done'});
+    paintProg(100);
+    const totalMs = Math.round(performance.now() - startedAt);
+    mtg.totalMs = totalMs;
+    mtg.fails = failedCount;
+    livePhase.textContent = (state.verdictFailed || !vres ? '검수 완료 — 최종 판정 미완 · ' : ('검수 완료(' + vres.verdict + ') · ')) + mtg.participation.text;
+    liveK.className = 'live-k done';
+    renderArtifact(mtg);
+    renderConclusion(mtg);
+    render();
+    saveMtgNow(mtg);
+    liveFoot.hidden = false;
+    liveFoot.innerHTML = '<span>' + esc(mtg.participation.text) + ' · 약 ' + wonOf(mtg.acc) + '원 · ' + fmtSec(totalMs) + (failedCount ? ' · 실패 ' + failedCount + '회' : '') + '</span>';
+    if(logsEl) logsEl.open = meetingHasFallbackOrFailure(mtg);
+    updateLogsSummary(mtg);
+    try{ renderResultSummary(mtg); }catch(e){}
+    liveFollow.hidden = false;
+    const cpw = document.getElementById('copyPickleWrap'); if(cpw) cpw.hidden = false;
+    try{ mainAtts.length = 0; renderAtts(document.getElementById('attList'), mainAtts); }catch(e){}
+    const fi = document.getElementById('followInput'); if(fi) fi.value = '';
+    normalHint(levelName(ver) + ' 완성 — [📄 결과물 복사]로 피클에 붙여넣으세요.');
+    try{
+      apiFetch('/api/telemetry', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ event: 'done', lv: 'L' + lv, ms: totalMs, tokens: mtg.tokens, engines: Object.keys(mtg.acc || {}).filter(function(k){ return mtg.acc[k] && (mtg.acc[k].in || mtg.acc[k].out); }), agenda: String(agenda || '').slice(0, 120) }) });
+    }catch(e){}
+    setRunningNow(false);
+    setView('result');
+    try{ window.scrollTo(0, 0); }catch(e){}
+    return mtg;
+  }
+  /* ==== JARVIS_V39_AUDIT_END ==== */
+
   /* ══ 결과물 공장 — 4단계 파이프라인 ══ */
   async function runFactory(mode, opts){
     const follow = mode === 'follow';
@@ -12177,6 +14078,13 @@ function sanitizeSourceSection(body, agenda){
     }
 
     try{
+      /* ══ v3.9.0 — 검수형(audit) 분기: S0S1 → S2(독립 반박 5인) → S3(병합) → S4(교차검증) → S5(최종 판정) → S6(조립) → CHAIR → RENDER ══
+         kind==='audit' 이고 추가 의견 라운드(follow)가 아니면 검수형 파이프라인을 돌린 뒤 곧바로 마칩니다.
+         생성형(kind !== 'audit')은 아래 기존 1~4단계 경로를 한 글자도 바꾸지 않고 그대로 탑니다. */
+      if(isAuditKind(kind) && !follow){
+        await runAuditV390({ mtg: mtg, agenda: agenda, note: note, kind: kind, level: level, bump: bump, stageMs: stageMs, saveMtgNow: saveMtgNow });
+        return;
+      }
       /* ── 1단계 · 실시간 리서치(듀엣) — 추가 의견 라운드에서도 5인이 다 돌린다 ── */
       paintStages({1:'run'});
       let webTxt = '';
