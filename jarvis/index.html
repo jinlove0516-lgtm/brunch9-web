@@ -1037,6 +1037,28 @@
     .af-real-btn{padding:7px 6px}
   }
   @media print{ .af-real{display:none !important} }
+  /* ══ v3.10.1 — A-2 닫힌 루프 바(#afLoop): 편집 이력 JSON → 2차 재검산 (접힘 기본 · 글자 12.5px 이상) ══ */
+  .af-loop{margin:6px 0 2px;border:1px solid color-mix(in srgb,var(--brass) 30%,transparent);border-radius:12px;
+    background:color-mix(in srgb,var(--brass) 4%,var(--surface-2));padding:0 9px}
+  .af-loop[hidden]{display:none !important}
+  .af-loop>summary{cursor:pointer;list-style:none;font-size:12.5px;font-weight:700;color:var(--brass);
+    padding:7px 2px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .af-loop>summary::-webkit-details-marker{display:none}
+  .af-loop>summary::before{content:'▸ '}
+  .af-loop[open]>summary::before{content:'▾ '}
+  .af-loop-stat{font-weight:600;color:var(--muted)}
+  .af-loop-body{padding:2px 0 8px}
+  .af-loop textarea{width:100%;min-height:66px;box-sizing:border-box;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:12.5px;line-height:1.4;padding:7px 8px;border-radius:9px;border:1px solid var(--line-2);
+    background:var(--paper);color:var(--text);resize:vertical}
+  .af-loop-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .af-loop-acts .af-real-btn{flex:1 1 auto}
+  .af-loop-out{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
+  .af-loop-sum{font-size:13px;font-weight:800;color:var(--text)}
+  .af-loop-meta{font-size:12.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+  .af-loop-list{margin:3px 0 0;padding-left:18px}
+  .af-loop-new{font-size:12.5px;color:var(--text);margin:2px 0;overflow-wrap:anywhere}
+  @media print{ .af-loop{display:none !important} }
 </style>
 </head>
 <body data-view="input" data-rtab="doc">
@@ -1200,7 +1222,7 @@
               <input id="guardInput" type="text" placeholder="이번 회의에서 하지 말 것 (선택) — 예: 가격 인하 표현 금지" aria-label="프로젝트 가드레일">
             </div>
 
-            <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.10.0 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+            <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.10.1 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
           </div>
         </details>
       </div>
@@ -1229,6 +1251,18 @@
               <div class="af-real-h"><span class="af-real-k">📦 실물</span><span class="af-real-sub" id="afRealSub"></span></div>
               <div class="af-real-list" id="afRealList"></div>
             </div>
+            <details class="af-loop" id="afLoop" hidden>
+              <summary>✏️ 편집 이력으로 2차 재검산<span class="af-loop-stat" id="afLoopStat"></span></summary>
+              <div class="af-loop-body">
+                <textarea id="afLoopText" rows="3" placeholder="검산표의 🧾 편집 이력 복사 (JSON) 내용을 붙여넣으세요" aria-label="편집 이력 JSON"></textarea>
+                <div class="af-loop-acts">
+                  <button type="button" class="af-real-btn pri" id="afLoopRun">2차 재검산</button>
+                  <button type="button" class="af-real-btn" id="afLoopReset" hidden>↺ 원문 기준으로</button>
+                  <button type="button" class="af-real-btn" id="afLoopDl" hidden>⬇ 수정본 .md 저장</button>
+                </div>
+                <div class="af-loop-out" id="afLoopOut"></div>
+              </div>
+            </details>
             <div class="res-meta" id="resMeta"></div>
             <ul class="res-lines" id="resultLines"></ul>
             <div class="af-acts af-acts-main">
@@ -1308,7 +1342,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
-          <b>실물 v3.10.0 — REAL-2 인터랙티브 검산표 HTML · REAL-1 수정본 diff(.md) 결과 카드 부착(v3.10.0)</b> \n          v3.10.0 — 12/27 검수형(audit) 결과 카드에 <b>📦 실물</b> 바를 붙였습니다. ① <b>🧮 검산표 열기</b> — S1 기계 검산 슬롯(매출·예산·고객)과 지적(CV-xx)을 단일 HTML 검산표로 만들어 sandbox iframe 모달에서 엽니다. 숫자 칸을 고치면 일평균·세목 합계·차액·구독매출과 지적 ✓ 해소 표시가 브라우저 안에서 0원으로 즉시 다시 계산되고, ⬇ .html 저장으로 오프라인 파일이 됩니다(생성 LLM 0원 · 외부 요청 0 · 금지 토큰 24종 selfCheck 통과분만 부착). ② <b>🔀 바뀐 곳 diff</b> — 원문 인용 앵커가 실제로 일치하는 수정만 자동 반영한 수정본 diff(.md · 복붙용 본문·수동 확인 목록)를 만들고 diff .md 로 저장합니다(원문 줄 수 유지 · 없는 내용 추가 0 · @@PATCH 잔존 문서 skip). ③ 저장은 메타만 — HTML 원문은 저장하지 않고 열기·다운로드 때 v39in 스냅샷(≤24KB · 최근 2버전)으로 재생성하며, 새 탭 Blob 미리보기(#afOpen)는 REAL 문서에 쓰지 않습니다. worker 로직 무변경(/api/health version 3.9.2 유지 · 정적 자산만 재동기화). \n          <b>검수형 v3.9.2 —검수형 v3.9.2 — S1 범용 코드 검산기 v3 머지: 3자리 일수·B2B 수량·단가·인증 적합성평가·중복지원 검산(v3.9.2)</b> \n          v3.9.2 — 12/26 S1 v3(문서 A 한상푸드·B 배움노트·C 클린센서 3종 모두 5/5·오탐 0·단위 테스트 291/291)를 worker 인라인 S1 에 머지했습니다. ① <b>3자리 일수</b> — 181일·153일·365일 같은 반기·분기·연간 일수까지 기간 검산합니다. ② <b>B2B 수량·단가</b> — 수량 단위 건 추가 · 무상/유상 판정 · 곳당 N원 단가 · 매출 0원 실적을 인식합니다. ③ <b>인증 규정 검산</b> — 적합성평가·전파법·KC·CE·FCC 취득 전 판매·출하·통관 일정과 인증 예산 0원을 대조합니다. ④ <b>중복지원 검산</b> — 기존 지원 과제와 동일 과제명·동일 개발 항목 중복 계상과 기간 겹침을 대조합니다. ⑤ <b>선집행 오탐 가드</b> — 금액 0원·부정 문맥(미체결·없음 등)은 선집행 결함에서 제외합니다. \n          <b>검수형 v3.9.1 로컬 패치 — 잘림 상한 확대·참여 0/6 버그·팩트체커 배선·기계 검산 채택/미채택 분리(v3.9.1)</b> \n          v3.9.1 — 12/26 v3.9.0 블라인드 A 재시험에서 실측된 결함 4건을 로컬에서 고쳤습니다. ① <b>Claude 잘림 상한 확대</b> — A2 반박 1400→2600 · S4 교차검증 1800→3200 · 의장 마감 750→1400 토큰. ② <b>참여 표시 0/6 버그</b> — 검수형(audit) 경로에서도 S2 반박 5좌석(A1~A5)·S5 최종 판정의 성공 좌석으로 SEAT_OK 를 갱신해 실제 참여 수(6/6 등)를 표시합니다. ③ <b>검수형 팩트체커 배선</b> — S3 병합 뒤 /api/factcheck 를 호출해 fact_status 를 채우고, 웹 검증 불가 시 ⚠ 외부 사실검증 불가(unverified_no_search) 배너를 띄웁니다. ④ <b>기계 검산 카드 채택/미채택 분리</b> — S5 최종 판정이 채택한 critical·major 와 연결된 후보만 '✓ 최종 판정 채택'으로 보이고, 미채택 후보(F7·F9·F10 등)는 '미채택 참고'로 접어 둡니다. \n          <b>검수형 서류 검수 체제 — 0원 코드 검산·독립 반박 5인·강한 최종 판정·팩트체커 폴백(v3.9.0)</b> \n          v3.9.0 — 12/26 v3.8.30 실라이브 2회전(지원사업 심사위원 검수 · 공모전 탈락 복기)에서 실측된 뿌리 원인 4건(같은 안건을 6번 읽는 확인 편향 · 숫자 검산을 LLM에 맡김 · 근거 없는 인용 · 팩트체커 단일 공급자)을 구조로 고쳤습니다. ① <b>S0/S1 입력 4슬롯·0원 코드 검산기</b> — POST /api/precheck(PIN 인증 · LLM 0콜)가 매출·고객·예산·법규 슬롯과 기간·%·합계·산식·규칙 충돌 후보(CV-xx)를 0원으로 먼저 계산합니다. ② <b>S2 독립 반박 5인</b> — A1 숫자·산수 / A2 자격·법규 / A3 고객·시장 / A4 예산 / A5 일정. 각 좌석은 <b>원문·슬롯·코드후보 3개만</b> 받고 다른 좌석 산출·초안을 한 글자도 보지 않습니다(격리). ③ <b>S3 증거 게이트·병합</b> — 원문과 다르거나 인용이 없는 지적은 자동 탈락, 중복은 votes 로 병합(상한 12). ④ <b>S4 교차검증(클로드 1회)</b> — 초안 없이 병합 결과만 확인/반박/불명으로 판정하고 refuted 는 제외. ⑤ <b>S5 최종 판정(고정 모델 claude-sonnet-5-5 1회)</b> — quote·calc 재검사 가드 뒤 <b>치명/보완 필요/통과</b> 판정. ⑥ <b>팩트체커 폴백 체인</b> — OpenAI web_search → Gemini grounding(플래그 무관 시도) → <b>offline(검증 불가 배너)</b>. ⑦ <b>결과 카드</b> — 기계 검산 결과(접지 않음) · 최종 판정 카드 · <b>⚠ 외부 사실검증 불가 — 문서 내 대조만 수행</b> 배너. 회전 원가 상한 <b>500원</b> 유지(추정 221원). \n          <b>문서형 안건 script 오분류 방어 · 이어붙음 잔재 헤딩 정리 · 제목 어절 절단 방지(v3.8.31)</b> \n          v3.8.31 — 12/26 20:56~21:06 v3.8.30 실라이브 2회전(지원사업 심사위원 혹독 검수 · 유튜버학과 수상작 분석)에서 실측된 3건을 로컬에서 고쳤습니다. ① <b>문서형 안건 script 오분류 방어</b> — 2027 지원사업 계획서 심사 안건이 제외어 목록의 '릴스' 한 낱말 때문에 영상 대본(script)으로 분류돼 '컷·자막·클리프행어·번인본·클린본·SRT…' 누락 11건 오탐이 났습니다. 이제 문서형 키워드(사업계획서·서류평가·심사위원·지원사업·탈락 사유·공모전·복기·전략회의…)만 있고 실제 대본 지표(큐·타임코드·컷당·내레이션·대본…)가 없으면 script 대신 audit(검수·심사 보고서)로 판별합니다. ② <b>이어붙음·잔재 헤딩 정리</b> — 2단계 대형 초안 분할(part1+part2)이 합쳐질 때 제목이 '(1/2)' + '(완결)'로 이어 붙고 결론·①·②표가 두 번 반복되며 템플릿 자리표시자 '## 11) 항목 제목' 절이 남던 결함을 '헤딩 분할 표식 제거 · 이어붙은 중복 H1 제거 · 중복 섹션 합침 · 잔재 헤딩 절 제거' 가드로 정리합니다. ③ <b>제목 어절 중간 절단 방지</b> — 제목을 40자에서 잘라 '…10년 차 심사위원'이 '…10년 차 심'으로 끊기던 것을 공백(어절) 경계에서 자르도록 보강하고, H1 없는 수정본 응답이 제목을 안건 40자 컷으로 덮어쓰지 않게 했습니다.<br>\n          <b>final 차선 예산 보장 · 최종 조립 섹션 패치 실패 계측(v3.8.30)</b> \n          v3.8.30 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>final 비동기 예산 재배분</b> — 4단계 최종 조립 전체 재생성(task final)에서 1차 gpt-4.1-mini 가 25초 하드 abort 로 timeout 되면 남은 시간이 2초뿐이라 차선 모델(gemini·gpt-4o-mini)을 시도조차 못 하고 2단계 초안으로 떨어졌습니다. 이제 final 만 1차 상한을 18초로 자르고 차선 몫 7.5초를 예약해(gemini-3.5-flash-lite) 차선 1회를 실제로 시도합니다(최악 18+7.5=25.5초 · 27초 예산 안). repair·item_repair·copy 예산은 그대로입니다. ② <b>최종 조립 섹션 패치 실패 계측</b> — 섹션별 @@PATCH 조립이 실패(unapplied·no_patch·table_worse·error)해도 요약에 실패 코드와 후보 길이(ap.body.length) / 60% 기준(초안 길이 × 0.6)이 없어 원인을 추정으로만 남겼습니다. 이제 summary.json(quality)에 finalPatchCode·finalPatchReplyChars·finalPatchCandChars·finalPatchGateChars·finalPatchMergedChars·finalPatchShortChars 를 기록하고, 회의록과 안내 문구에도 실패 코드·후보/기준 길이를 남깁니다.<br>\n          <b>copy 비한국어 글리치 확장 · 따옴표 인용 추상어 가드(v3.8.29)</b> \n          v3.8.29 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>copy 비한국어 글리치 확장</b> — 뮤즈 카피 '우리가 chờ야 하는 시간이…'의 베트남어 성조 글자(ờ)가 가나·한자 정규식 밖이라 글리치 0건으로 통과해 gpt-4o-mini 폴백이 발동하지 않았습니다. 이제 한국어 안건의 카피에 섞인 베트남어 등 라틴 확장 성조 문자·태국·키릴·아랍·히브리·그리스·인도계 문자도 글리치로 보고 곧바로 gpt-4o-mini 폴백으로 넘어갑니다(결정론 정리는 라틴 확장 문자를 ASCII 로 접고 ờ→o, 그 밖의 외국 문자 토큰은 지웁니다). ② <b>따옴표 안 인용 훅 보호</b> — 안건이 지정한 첫 훅 "완벽한 별점은, 오히려 의심받기 때문입니다."의 '완벽한'이 추상어 결정론 치환에 걸려 '검수표를 통과한'으로 훼손됐습니다. 이제 따옴표("…" · “…” · ‘…’ · 「…」 · 『…』 · `…` · '…') 안의 제목·훅·대사 인용구는 추상어 치환과 품질 검사에서 뺍니다.<br>\n          <b>최종 조립 표 중복 제거 오탐 · 번호 섹션 누락 방어(v3.8.28)</b> \n          v3.8.28 — 12/26 17:13 r48(v3.8.27 실라이브)에서 초안에 있던 EP.22·EP.23 검수 섹션(## 5) · ## 6))이 최종 조립 뒤 문서에서 통째로 사라졌습니다. 원인은 4단계 최종 조립이 섹션 교체 패치(@@PATCH)를 적용한 뒤 부르는 중복 제거 가드(dedupSections)였습니다 — 표 중복을 '머리행만 같으면 중복'으로 보던 규칙 때문에, 열 이름이 같은 EP별 검수 표 4)·5)·6) 중 5)·6) 표를 지우고, 빈 껍데기가 된 5)·6) 제목까지 삭제했습니다. 이제 ① <b>표 중복은 머리행 + 모든 행이 같은 진짜 사본만 지웁니다</b>(머리행이 같아도 내용이 다른 표는 보존) ② <b>번호 섹션의 유일한 내용인 표는 지우지 않습니다</b> ③ <b>내용이 있던 번호 섹션이 ②·③ 에서 사라지면 그 변경을 버리고 직전 결과를 그대로 돌려줍니다</b>.<br>\n          <b>copy 글리치 즉시 gpt-4o-mini 폴백·한자 혼종 매핑 확장(v3.8.27)</b> \n          v3.8.27 — 12/26 16:49 v3.8.26 스모크에서 llama-3.3-70b 카피(774자)에 '현象' ×2 가 나와 결정론 정리가 '현 입니다' 로 끊긴 한계를 로컬에서 고쳤습니다. ① <b>글리치 시 즉시 gpt-4o-mini 폴백</b> — 1차 llama-3.3-70b 응답에 CJK 글리치가 보이면 같은 모델로 2회 다시 뽑지 않고 첫 재시도에서 곧바로 gpt-4o-mini 를 부릅니다(더 빠르고 저렴하며 한국어 글리치 확률이 압도적으로 낮음). ② <b>한자-한글 혼종 매핑 확장·공백 붕괴 방지</b> — '현象→현상'·'象→상'·'人們→사람들'·'後者の→후자의' 등 실측·빈출 매핑을 추가하고, 치환한 자리에 조사·어미가 붙으면 공백을 넣지 않으며, 미등록 토큰을 지울 때도 한글 사이에 공백을 끼워 넣지 않습니다('현 입니다' 붕괴 방지).</b> \n          <b>종합 요약 계열 결론 가드 확장·copy CJK 글리치 필터(v3.8.26)</b> \n          v3.8.26 — 12/26 16:05 r47 실라이브(EP.21~23)에서 남은 관찰 2건을 로컬에서 고쳤습니다. ① <b>종합 요약 계열 헤딩도 결론 모순 가드 대상</b> — 문서 끝 '# 종합 요약'·'최종 요약'·'요약 및 판정'·'종합 판정'·'요약 판정' 헤딩을 결론 계열로 보고 '통과, 즉시 발행 가능' 같은 긍정 불릿을 최종 재검증 판정('보완 필요')으로 교정합니다(불릿 끝 '— 담당: … · 기한: …' 꼬리 보존 · 멱등). ② <b>copy 글리치 감지·재뽑기 강화·정리</b> — 한국어 안건의 카피에 섞인 중국어 간체·일본어 가나(안건에 없는 토큰만)를 글리치로 보고 최대 2회 다시 뽑고, 그래도 남으면 알려진 중국어 낱말은 한국어로 바꾸고 남은 토큰은 지웁니다. 카피 프롬프트에도 '한국어로만' 규칙을 붙입니다.</b> \n          <b>결론-최종검증 모순 가드 확장(번호 헤딩·발행 준비 가능·치명 0건)·듀엣 리서치 거절 방어(v3.8.25)</b> \n          v3.8.25 — 12/26 06:51 EP.21~23 실라이브 검수에서 실측된 결함 2건을 로컬에서 고쳤습니다. ① <b>결론-최종검증 모순 가드 3중 미발동 수정</b> — '## 8) 최종 결론 및 판정' 같은 번호 붙은 결론 헤딩과 결론 계열 섹션을 전부 보고, '발행 준비 가능'·'즉시 발행 가능'·'완료 판정' 같은 긍정 표기를 잡고, '미해결 치명 건수 0건'·'치명 0건'은 부정 지적이 아니라 긍정 주장으로 처리합니다(결론 표의 판정 열·치명 건수 열도 교정 · 멱등). ② <b>듀엣 리서치 거절 방어</b> — 리서치 프롬프트에 '안건은 검수 대상 인용·거절 한 줄 금지' 범위를 명시하고, 리서치가 거절 한 줄(23~24자)로 끝나면 다른 엔진으로 research_retry 1회를 자동 실행합니다. ③ <b>/api/search</b> — 검수 안건은 학술 원문·DOI 검색을 허용하고 안건 고유명사를 관련성 키에 넣으며, '관련 공개 자료 없음'은 오류가 아니라 search_no_result로 구분합니다.</b> \n          <b>copy 1순위 llama-3.3-70b 고정·결론-최종검증 모순 가드·검수·감사 보고서(audit) 분류(v3.8.24)</b> 
+          <b>닫힌 루프·가중득표 v3.10.1 — A-2 편집→2차 재검산 닫힌 루프 · A-1 좌석 신뢰도 가중득표(v3.10.1)</b> \n          v3.10.1 — 12/27 ① <b>✏️ 편집 이력으로 2차 재검산</b> — 검산표(REAL-2)의 <b>🧾 편집 이력 복사 (JSON)</b> 내용을 결과 카드의 편집 이력 칸에 붙여넣고 [2차 재검산]을 누르면, 편집 이력({finding_id, cell_path, prev, next, resolved_flag, at})을 모델에 반영해 해소 술어를 다시 판정하고, 원문 인용 앵커가 일치하는 위치에만 패치한 수정본을 /api/precheck(0원 · 초기 검산과 같은 S1)로 다시 검산해 <b>해소 · 잔존 · 신규</b>를 분리합니다. 신규 지적(DLT-xx)에 대해서만 델타 판정을 다시 돌리고(잔존=승계 · 해소=제외), ⬇ 수정본 .md 저장으로 패치된 문서를 받습니다. ② <b>좌석 신뢰도 가중득표</b> — S3 병합의 치명 상한을 좌석-유형별 채택(U)/기각(R) 이력 가중치 w = clip(2(U+1)/(U+R+2), 0.5, 1.5)로 계산한 가중득표 W로 판정합니다(콜드스타트 w=1.0 · 이력은 브라우저 localStorage jarvisSeatOutcomes 최대 500건 · worker 무변경). ③ <b>상단바 ← 뒤로가기</b> — 새 회의 입력 화면에서 직전 결과로 돌아옵니다. \n          <b>실물 v3.10.0 — REAL-2 인터랙티브 검산표 HTML · REAL-1 수정본 diff(.md) 결과 카드 부착(v3.10.0)</b> \n          v3.10.0 — 12/27 검수형(audit) 결과 카드에 <b>📦 실물</b> 바를 붙였습니다. ① <b>🧮 검산표 열기</b> — S1 기계 검산 슬롯(매출·예산·고객)과 지적(CV-xx)을 단일 HTML 검산표로 만들어 sandbox iframe 모달에서 엽니다. 숫자 칸을 고치면 일평균·세목 합계·차액·구독매출과 지적 ✓ 해소 표시가 브라우저 안에서 0원으로 즉시 다시 계산되고, ⬇ .html 저장으로 오프라인 파일이 됩니다(생성 LLM 0원 · 외부 요청 0 · 금지 토큰 24종 selfCheck 통과분만 부착). ② <b>🔀 바뀐 곳 diff</b> — 원문 인용 앵커가 실제로 일치하는 수정만 자동 반영한 수정본 diff(.md · 복붙용 본문·수동 확인 목록)를 만들고 diff .md 로 저장합니다(원문 줄 수 유지 · 없는 내용 추가 0 · @@PATCH 잔존 문서 skip). ③ 저장은 메타만 — HTML 원문은 저장하지 않고 열기·다운로드 때 v39in 스냅샷(≤24KB · 최근 2버전)으로 재생성하며, 새 탭 Blob 미리보기(#afOpen)는 REAL 문서에 쓰지 않습니다. worker 로직 무변경(/api/health version 3.9.2 유지 · 정적 자산만 재동기화). \n          <b>검수형 v3.9.2 —검수형 v3.9.2 — S1 범용 코드 검산기 v3 머지: 3자리 일수·B2B 수량·단가·인증 적합성평가·중복지원 검산(v3.9.2)</b> \n          v3.9.2 — 12/26 S1 v3(문서 A 한상푸드·B 배움노트·C 클린센서 3종 모두 5/5·오탐 0·단위 테스트 291/291)를 worker 인라인 S1 에 머지했습니다. ① <b>3자리 일수</b> — 181일·153일·365일 같은 반기·분기·연간 일수까지 기간 검산합니다. ② <b>B2B 수량·단가</b> — 수량 단위 건 추가 · 무상/유상 판정 · 곳당 N원 단가 · 매출 0원 실적을 인식합니다. ③ <b>인증 규정 검산</b> — 적합성평가·전파법·KC·CE·FCC 취득 전 판매·출하·통관 일정과 인증 예산 0원을 대조합니다. ④ <b>중복지원 검산</b> — 기존 지원 과제와 동일 과제명·동일 개발 항목 중복 계상과 기간 겹침을 대조합니다. ⑤ <b>선집행 오탐 가드</b> — 금액 0원·부정 문맥(미체결·없음 등)은 선집행 결함에서 제외합니다. \n          <b>검수형 v3.9.1 로컬 패치 — 잘림 상한 확대·참여 0/6 버그·팩트체커 배선·기계 검산 채택/미채택 분리(v3.9.1)</b> \n          v3.9.1 — 12/26 v3.9.0 블라인드 A 재시험에서 실측된 결함 4건을 로컬에서 고쳤습니다. ① <b>Claude 잘림 상한 확대</b> — A2 반박 1400→2600 · S4 교차검증 1800→3200 · 의장 마감 750→1400 토큰. ② <b>참여 표시 0/6 버그</b> — 검수형(audit) 경로에서도 S2 반박 5좌석(A1~A5)·S5 최종 판정의 성공 좌석으로 SEAT_OK 를 갱신해 실제 참여 수(6/6 등)를 표시합니다. ③ <b>검수형 팩트체커 배선</b> — S3 병합 뒤 /api/factcheck 를 호출해 fact_status 를 채우고, 웹 검증 불가 시 ⚠ 외부 사실검증 불가(unverified_no_search) 배너를 띄웁니다. ④ <b>기계 검산 카드 채택/미채택 분리</b> — S5 최종 판정이 채택한 critical·major 와 연결된 후보만 '✓ 최종 판정 채택'으로 보이고, 미채택 후보(F7·F9·F10 등)는 '미채택 참고'로 접어 둡니다. \n          <b>검수형 서류 검수 체제 — 0원 코드 검산·독립 반박 5인·강한 최종 판정·팩트체커 폴백(v3.9.0)</b> \n          v3.9.0 — 12/26 v3.8.30 실라이브 2회전(지원사업 심사위원 검수 · 공모전 탈락 복기)에서 실측된 뿌리 원인 4건(같은 안건을 6번 읽는 확인 편향 · 숫자 검산을 LLM에 맡김 · 근거 없는 인용 · 팩트체커 단일 공급자)을 구조로 고쳤습니다. ① <b>S0/S1 입력 4슬롯·0원 코드 검산기</b> — POST /api/precheck(PIN 인증 · LLM 0콜)가 매출·고객·예산·법규 슬롯과 기간·%·합계·산식·규칙 충돌 후보(CV-xx)를 0원으로 먼저 계산합니다. ② <b>S2 독립 반박 5인</b> — A1 숫자·산수 / A2 자격·법규 / A3 고객·시장 / A4 예산 / A5 일정. 각 좌석은 <b>원문·슬롯·코드후보 3개만</b> 받고 다른 좌석 산출·초안을 한 글자도 보지 않습니다(격리). ③ <b>S3 증거 게이트·병합</b> — 원문과 다르거나 인용이 없는 지적은 자동 탈락, 중복은 votes 로 병합(상한 12). ④ <b>S4 교차검증(클로드 1회)</b> — 초안 없이 병합 결과만 확인/반박/불명으로 판정하고 refuted 는 제외. ⑤ <b>S5 최종 판정(고정 모델 claude-sonnet-5-5 1회)</b> — quote·calc 재검사 가드 뒤 <b>치명/보완 필요/통과</b> 판정. ⑥ <b>팩트체커 폴백 체인</b> — OpenAI web_search → Gemini grounding(플래그 무관 시도) → <b>offline(검증 불가 배너)</b>. ⑦ <b>결과 카드</b> — 기계 검산 결과(접지 않음) · 최종 판정 카드 · <b>⚠ 외부 사실검증 불가 — 문서 내 대조만 수행</b> 배너. 회전 원가 상한 <b>500원</b> 유지(추정 221원). \n          <b>문서형 안건 script 오분류 방어 · 이어붙음 잔재 헤딩 정리 · 제목 어절 절단 방지(v3.8.31)</b> \n          v3.8.31 — 12/26 20:56~21:06 v3.8.30 실라이브 2회전(지원사업 심사위원 혹독 검수 · 유튜버학과 수상작 분석)에서 실측된 3건을 로컬에서 고쳤습니다. ① <b>문서형 안건 script 오분류 방어</b> — 2027 지원사업 계획서 심사 안건이 제외어 목록의 '릴스' 한 낱말 때문에 영상 대본(script)으로 분류돼 '컷·자막·클리프행어·번인본·클린본·SRT…' 누락 11건 오탐이 났습니다. 이제 문서형 키워드(사업계획서·서류평가·심사위원·지원사업·탈락 사유·공모전·복기·전략회의…)만 있고 실제 대본 지표(큐·타임코드·컷당·내레이션·대본…)가 없으면 script 대신 audit(검수·심사 보고서)로 판별합니다. ② <b>이어붙음·잔재 헤딩 정리</b> — 2단계 대형 초안 분할(part1+part2)이 합쳐질 때 제목이 '(1/2)' + '(완결)'로 이어 붙고 결론·①·②표가 두 번 반복되며 템플릿 자리표시자 '## 11) 항목 제목' 절이 남던 결함을 '헤딩 분할 표식 제거 · 이어붙은 중복 H1 제거 · 중복 섹션 합침 · 잔재 헤딩 절 제거' 가드로 정리합니다. ③ <b>제목 어절 중간 절단 방지</b> — 제목을 40자에서 잘라 '…10년 차 심사위원'이 '…10년 차 심'으로 끊기던 것을 공백(어절) 경계에서 자르도록 보강하고, H1 없는 수정본 응답이 제목을 안건 40자 컷으로 덮어쓰지 않게 했습니다.<br>\n          <b>final 차선 예산 보장 · 최종 조립 섹션 패치 실패 계측(v3.8.30)</b> \n          v3.8.30 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>final 비동기 예산 재배분</b> — 4단계 최종 조립 전체 재생성(task final)에서 1차 gpt-4.1-mini 가 25초 하드 abort 로 timeout 되면 남은 시간이 2초뿐이라 차선 모델(gemini·gpt-4o-mini)을 시도조차 못 하고 2단계 초안으로 떨어졌습니다. 이제 final 만 1차 상한을 18초로 자르고 차선 몫 7.5초를 예약해(gemini-3.5-flash-lite) 차선 1회를 실제로 시도합니다(최악 18+7.5=25.5초 · 27초 예산 안). repair·item_repair·copy 예산은 그대로입니다. ② <b>최종 조립 섹션 패치 실패 계측</b> — 섹션별 @@PATCH 조립이 실패(unapplied·no_patch·table_worse·error)해도 요약에 실패 코드와 후보 길이(ap.body.length) / 60% 기준(초안 길이 × 0.6)이 없어 원인을 추정으로만 남겼습니다. 이제 summary.json(quality)에 finalPatchCode·finalPatchReplyChars·finalPatchCandChars·finalPatchGateChars·finalPatchMergedChars·finalPatchShortChars 를 기록하고, 회의록과 안내 문구에도 실패 코드·후보/기준 길이를 남깁니다.<br>\n          <b>copy 비한국어 글리치 확장 · 따옴표 인용 추상어 가드(v3.8.29)</b> \n          v3.8.29 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>copy 비한국어 글리치 확장</b> — 뮤즈 카피 '우리가 chờ야 하는 시간이…'의 베트남어 성조 글자(ờ)가 가나·한자 정규식 밖이라 글리치 0건으로 통과해 gpt-4o-mini 폴백이 발동하지 않았습니다. 이제 한국어 안건의 카피에 섞인 베트남어 등 라틴 확장 성조 문자·태국·키릴·아랍·히브리·그리스·인도계 문자도 글리치로 보고 곧바로 gpt-4o-mini 폴백으로 넘어갑니다(결정론 정리는 라틴 확장 문자를 ASCII 로 접고 ờ→o, 그 밖의 외국 문자 토큰은 지웁니다). ② <b>따옴표 안 인용 훅 보호</b> — 안건이 지정한 첫 훅 "완벽한 별점은, 오히려 의심받기 때문입니다."의 '완벽한'이 추상어 결정론 치환에 걸려 '검수표를 통과한'으로 훼손됐습니다. 이제 따옴표("…" · “…” · ‘…’ · 「…」 · 『…』 · `…` · '…') 안의 제목·훅·대사 인용구는 추상어 치환과 품질 검사에서 뺍니다.<br>\n          <b>최종 조립 표 중복 제거 오탐 · 번호 섹션 누락 방어(v3.8.28)</b> \n          v3.8.28 — 12/26 17:13 r48(v3.8.27 실라이브)에서 초안에 있던 EP.22·EP.23 검수 섹션(## 5) · ## 6))이 최종 조립 뒤 문서에서 통째로 사라졌습니다. 원인은 4단계 최종 조립이 섹션 교체 패치(@@PATCH)를 적용한 뒤 부르는 중복 제거 가드(dedupSections)였습니다 — 표 중복을 '머리행만 같으면 중복'으로 보던 규칙 때문에, 열 이름이 같은 EP별 검수 표 4)·5)·6) 중 5)·6) 표를 지우고, 빈 껍데기가 된 5)·6) 제목까지 삭제했습니다. 이제 ① <b>표 중복은 머리행 + 모든 행이 같은 진짜 사본만 지웁니다</b>(머리행이 같아도 내용이 다른 표는 보존) ② <b>번호 섹션의 유일한 내용인 표는 지우지 않습니다</b> ③ <b>내용이 있던 번호 섹션이 ②·③ 에서 사라지면 그 변경을 버리고 직전 결과를 그대로 돌려줍니다</b>.<br>\n          <b>copy 글리치 즉시 gpt-4o-mini 폴백·한자 혼종 매핑 확장(v3.8.27)</b> \n          v3.8.27 — 12/26 16:49 v3.8.26 스모크에서 llama-3.3-70b 카피(774자)에 '현象' ×2 가 나와 결정론 정리가 '현 입니다' 로 끊긴 한계를 로컬에서 고쳤습니다. ① <b>글리치 시 즉시 gpt-4o-mini 폴백</b> — 1차 llama-3.3-70b 응답에 CJK 글리치가 보이면 같은 모델로 2회 다시 뽑지 않고 첫 재시도에서 곧바로 gpt-4o-mini 를 부릅니다(더 빠르고 저렴하며 한국어 글리치 확률이 압도적으로 낮음). ② <b>한자-한글 혼종 매핑 확장·공백 붕괴 방지</b> — '현象→현상'·'象→상'·'人們→사람들'·'後者の→후자의' 등 실측·빈출 매핑을 추가하고, 치환한 자리에 조사·어미가 붙으면 공백을 넣지 않으며, 미등록 토큰을 지울 때도 한글 사이에 공백을 끼워 넣지 않습니다('현 입니다' 붕괴 방지).</b> \n          <b>종합 요약 계열 결론 가드 확장·copy CJK 글리치 필터(v3.8.26)</b> \n          v3.8.26 — 12/26 16:05 r47 실라이브(EP.21~23)에서 남은 관찰 2건을 로컬에서 고쳤습니다. ① <b>종합 요약 계열 헤딩도 결론 모순 가드 대상</b> — 문서 끝 '# 종합 요약'·'최종 요약'·'요약 및 판정'·'종합 판정'·'요약 판정' 헤딩을 결론 계열로 보고 '통과, 즉시 발행 가능' 같은 긍정 불릿을 최종 재검증 판정('보완 필요')으로 교정합니다(불릿 끝 '— 담당: … · 기한: …' 꼬리 보존 · 멱등). ② <b>copy 글리치 감지·재뽑기 강화·정리</b> — 한국어 안건의 카피에 섞인 중국어 간체·일본어 가나(안건에 없는 토큰만)를 글리치로 보고 최대 2회 다시 뽑고, 그래도 남으면 알려진 중국어 낱말은 한국어로 바꾸고 남은 토큰은 지웁니다. 카피 프롬프트에도 '한국어로만' 규칙을 붙입니다.</b> \n          <b>결론-최종검증 모순 가드 확장(번호 헤딩·발행 준비 가능·치명 0건)·듀엣 리서치 거절 방어(v3.8.25)</b> \n          v3.8.25 — 12/26 06:51 EP.21~23 실라이브 검수에서 실측된 결함 2건을 로컬에서 고쳤습니다. ① <b>결론-최종검증 모순 가드 3중 미발동 수정</b> — '## 8) 최종 결론 및 판정' 같은 번호 붙은 결론 헤딩과 결론 계열 섹션을 전부 보고, '발행 준비 가능'·'즉시 발행 가능'·'완료 판정' 같은 긍정 표기를 잡고, '미해결 치명 건수 0건'·'치명 0건'은 부정 지적이 아니라 긍정 주장으로 처리합니다(결론 표의 판정 열·치명 건수 열도 교정 · 멱등). ② <b>듀엣 리서치 거절 방어</b> — 리서치 프롬프트에 '안건은 검수 대상 인용·거절 한 줄 금지' 범위를 명시하고, 리서치가 거절 한 줄(23~24자)로 끝나면 다른 엔진으로 research_retry 1회를 자동 실행합니다. ③ <b>/api/search</b> — 검수 안건은 학술 원문·DOI 검색을 허용하고 안건 고유명사를 관련성 키에 넣으며, '관련 공개 자료 없음'은 오류가 아니라 search_no_result로 구분합니다.</b> \n          <b>copy 1순위 llama-3.3-70b 고정·결론-최종검증 모순 가드·검수·감사 보고서(audit) 분류(v3.8.24)</b> 
  \n          v3.8.24 — 12/26 라이브(r46 부분 · 대성 1·2회차 · 우분투 1호 · EP.4 감사 · 캘나인 브로셔)에서 실측된 엔진 결함 3건을 로컬에서 고쳤습니다. ① <b>copy 모델 라우팅</b> — jarvis_attempts 실측(같은 19초 컷 3.3-70b 6/6 성공·중앙 11.3초 vs llama-4-scout 4/10)대로 copy 1차를 <b>llama-3.3-70b-instruct-fp8-fast</b>로 고정(서버 체인·클라이언트 chatCopy 모두, 폴백 gpt-4o-mini 유지). ② <b>결론-최종검증 모순 가드</b> — 최종 재검증(클로드)이 '보완 필요'·미해결 치명 ≥1 인데 문서 '## 결론' 이 '통과·완성' 이면 자동 감지해 결론 표기를 '보완 필요' 로 교정하고 경고 인용문을 남깁니다(멱등 · qLeft). ③ <b>검수·감사·심사 보고서(audit) 판별</b> — 공모전 출품본 검수·G0 기획 검수·작품 냉정 감사·브로셔 초안 검증은 brief/sell 틀이 아니라 [원하는 결과물] 목차를 따르는 audit 문서로 분류해, SNS 브리프 필수 항목 6건(핵심 요약·해설·예시·체크리스트·다음 편 예고 1줄·한 줄 팔로우 어필 CTA)과 VIDEO_RULE 이 붙지 않게 합니다.</b> \n          <b>가격표 구독(월) 행 연 열 정리·섹션 이동 시 '---' 구분선 잔재 제거(fixPriceSection canon · fixFrontSectionsAfterTables · v3.8.23)</b> \n          v3.8.23 — r45(2,405초 · 보완 필요 1건 · 최종 검증 미해결 치명 2건)에서 남은 2건을 결정론 가드로 잡았습니다. ① <b>가격표 구독(월) 행의 연 결제 열 정리</b> — '## 가격표' canon 10행(일회성 4 + 구독 월 3 + 구독 연 3)에서 구독(월) 3행의 <b>연 결제 월 환산·연 총액·연 할인율</b>을 '—'로 두고 연 값은 구독(연) 행에만 표기합니다. priceSectionCanonIssues 가 연 열까지 canon 과 대조하므로 v3.8.22 이하 산출 문서도 자동 normalize 됩니다. ② <b>섹션 이동 '---' 구분선 잔재 제거</b> — fixFrontSectionsAfterTables 가 '## 근거'·'## 마진·BEP' 블록을 표 뒤로 옮길 때 블록 끝에 딸려온 수평선('---')을 떼고 삽입 지점 앞에 남은 '---'도 지웁니다. placement 검사가 '## 마진·BEP' 바로 뒤에 남은 '---'를 적발합니다(멱등 · 표 내용 무변경).</b> \n          <b>섹션 순서 사각지대 확장·'## 가격표' 덮어쓰기 근본 수정·가격표 표 헤딩 직후 삽입(fixFrontSectionsAfterTables 확장·fixPriceSection · v3.8.22)</b> \n          v3.8.22 — r44(1,614초 · 보완 필요 3건)에서 적발된 결함 2건을 결정론 가드로 잡았습니다. ① <b>fixFrontSectionsAfterTables 사각지대 확장</b> — 첫 표(1)) 앞뿐 아니라 1)~6) 필수 표 '사이'에 끼어든 '## 마진·BEP'·'## 근거', '## 출시 원칙' 뒤로 밀려난 경우, '### 마진·BEP' 같은 레벨 3 혼용 헤딩까지 전부 탐지해 표 뒤 정규 위치(## 근거 → ## 마진·BEP → ## 출시 원칙)로 옮기고 헤딩 레벨을 '##'로 통일합니다(멱등 · 표 내용 무변경). ② <b>fixPriceSection 덮어쓰기 근본 수정</b> — _priceSectionRange 가 가격표 섹션 경계를 다음 '##'(레벨 2)에서만 끊어, '## 가격표' 제목 아래 표가 없을 때 뒤따르는 '### 1) 29기능 배분표'의 매트릭스 표를 가격표 표로 오인해 통째로 치환(매트릭스 소실)했습니다. 이제 가격표 섹션은 다음 헤딩(레벨 1~6)에서 끝나고, 제목 아래 표가 없으면 '## 가격표' 제목 바로 다음 줄에만 가격표 10행을 삽입하며 ### 1)~6) 본문·매트릭스는 건드리지 않습니다(ensurePriceTable 경계도 동일 기준). ③ <b>29기능 확정 매트릭스 구분선 열 수 수정</b> — _agendaMatrixCanonRows 가 8열 머리행에 구분선을 7열(new Array(head.length - 1))로 만들어 재치환 때마다 '구분선 7열 ≠ 머리행 8열' 치명을 다시 심었습니다 → 머리행과 같은 8열로 고칩니다.<br>\n          <b>섹션 순서 정규화·보안표 적용 티어 '전 상품 공통' 통일·바로 실행 완료형 교정(fixFrontSectionsAfterTables·fixSecurityTierAllCommon·fixActionCompletionWording · v3.8.21)</b> \n          v3.8.21 — r43(424.5초 · 보완 필요 1건 · 구조 감사 46/49) 최종 클로드 재검증에 남은 결정론 결함 3건을 잡았습니다. ① <b>'## 근거'·'## 마진·BEP' 섹션 순서 정규화 fixFrontSectionsAfterTables</b> — r42·r43 반복 지적: '## 마진·BEP'가 1)~6) 표 제목 앞에 와서 표들이 그 h2 아래로 들어가 보였다. 두 섹션(제목+본문)이 첫 필수 표 제목 앞에 있으면 마지막 필수 표 섹션 뒤('## 출시 원칙' 앞)로 결정론 이동합니다(표 내용 무변경 · 멱등). ② <b>6) 보안표 '적용 티어' 열 전 행 '전 상품 공통' 통일 fixSecurityTierAllCommon</b> — 안건 원칙('티어 배분과 무관하게 0순위·전 상품 공통')대로 ⑨ 공유 캘린더 권한 분리 등 '팀·풀커스텀' 오기재를 포함해 전 행을 '전 상품 공통'으로 통일합니다(멱등). ③ <b>'## 바로 실행' 완료형·출시 원칙 충돌 문구 교정 fixActionCompletionWording</b> — "즉시 판매 개시 준비 완료" 같은 출시 원칙('미완성 판매 금지'·'전 기능 완성 후 정식 출시'·2027-02-21 전후) 충돌 표현을 확정 일정 기준으로 바꾸고, '삽입 완료'·'검증 완료'·'충족 확인' 같은 완료형을 실행형('~ 예정'·'충족 여부 점검')으로 교정합니다(꼬리 '— 담당: … · 기한: …' 보존 · 멱등). 세 가드 모두 0차(품질 잠금 전)·1차(최종 검증 전)·재검증 전 재보강·2차(최종 검증 뒤)·3차(마감 직전)에 배선.<br>\n          <b>잘린 퍼센트 URL 크래시 차단·바로 실행 기한: 라벨 보존 가드(safeDecodeURIComponent·_actionWhenOk · v3.8.20)</b> \n          v3.8.20 — r42(보완 필요 0건 · 품질 검사 통과 · 6인 전원 참여 · 305.1초)에서 남은 결함 2건을 잡았습니다. ① <b>URI malformed 크래시 원천 차단 safeDecodeURIComponent</b> — 듀엣 리서치 응답에 섞인 잘린 퍼센트 인코딩 URL(...%EC%8B%A0...)을 sourceRelevance()의 decodeURIComponent가 try/catch 없이 디코드하다 예외를 던져 4단계 출처 필터가 파이프라인 밖으로 이탈했습니다(r42 1차 시도 중단 원인). index.html·worker.js의 모든 URL 디코드 호출을 try/catch 안전 헬퍼 safeDecodeURIComponent(s)로 교체해 잘린 URL도 예외 없이 원문 그대로 씁니다. ② <b>## 바로 실행 기한: 라벨 보존 actionPlanIssues / fixActionWhoWhen</b> — 문장 속 날짜('2026-12-24 내 …')만 있고 '기한:' 라벨이 없는 줄을 기한 누락으로 인정하도록 _actionWhenOk를 신설('기한: 날짜' 라벨 또는 날짜+까지/에 마감 표현만 기한으로 인정). 보강할 때는 문장 속 그 날짜를 '기한: YYYY-MM-DD'로 보존해 붙입니다(없으면 기존대로 base+seq · 멱등). r42 3번 줄 '… — 담당: 담당자' → '… — 담당: 담당자 · 기한: 2026-12-24'.<br>\n          <b>표 고아 꼬리 제거·바로 실행 임의 퍼센트·5) 녹음 표 막연 지적 가드(fixMatrixOrphanTail·fixActionPlanPercents · v3.8.19)</b> \n          v3.8.19 — r41(보완 필요 3건 · 418.4초 · 450원 · 완성품 26,477자 15/15 PASS)에서 남은 원인 3건을 결정론으로 잡았습니다. ① <b>1) 29기능표 고아 중복 꼬리 제거 matrixOrphanTailIssues / fixMatrixOrphanTail</b> — 확정 매트릭스 치환 뒤 표 밖에 머리행·구분선 없이 달라붙은 옛 모델 표 조각(예: r41 7~16+합계 10행)을 지웁니다(멱등). ② <b>## 바로 실행 임의 퍼센트 목표 가드 actionPlanPercentIssues / fixActionPlanPercents</b> — 안건·표에 없는 '20% 증가'·'15% 상승'·'% 향상' 같은 퍼센트 목표 절을 지웁니다(담당·기한 꼬리 보존 · 멱등). ③ <b>최종 검증 오탐 필터 보강</b> — 금액만 보던 오탐 필터가 퍼센트 목표 지적까지 실물 대조하고, 5) 녹음 표가 24행 + 별도 '#### C) … 소표' 3행으로 정상이면 '점검 필요·위험' 막연 [치명]을 오탐으로 제외합니다. 품질 잠금 전 0차 + 최종 검증 전 1차 + 최종 검증 뒤 2차 + 마감 직전 3차 배선(멱등).<br>\n          <b>표 구분선 열 수·바로 실행 안건 충돌 결정론 가드(fixTableSeparatorCols·fixActionPlanConflicts · v3.8.18)</b> \n          v3.8.18 — r40(보완 필요 1건 · 269.4초 · 586원 · 구조 감사 40/40 PASS · 완성품 15/15 PASS)에서 남은 치명 2건을 결정론으로 잡았습니다. ① <b>표 구분선 열 수 정규화 tableSeparatorColIssues / fixTableSeparatorCols</b> — 마크다운 표의 구분선(| --- | …) 열 수가 머리행 열 수와 다르면(예: 1) 29기능 배분표 머리행 8열 · 구분선 7열) 머리행 열 수에 맞춰 | --- | 를 그 수만큼 다시 적습니다(멱등). ② <b>## 바로 실행 안건 충돌 문구 가드 actionPlanConflictIssues / fixActionPlanConflicts</b> — 안건이 D(단가 할인) 비권장인데 D 할인 즉시 적용·안내를 지시하거나, 확정 일정(2027-02-21 전후)이 있는데 "2주 내" 같은 안건에 없는 임의 기간을 쓰면 → 권장안 B+C · 2027-02-21 전후 확정 일정 기준으로 결정론 정규화합니다. 출시 원칙 패처 뒤 1·2차 + 마감 직전 3차 배선(멱등).<br>\n          <b>안건에 없는 '무료 체험' 혜택 표현 결정론 가드(fixLooseBenefitClaims · v3.8.17)</b> \n          v3.8.17 — r39(보완 필요 1건 · 333.1초 · 339원 · 구조 감사 39/40 PASS · 완성품 15/15 PASS)에서 보완 0건을 막은 마지막 1구절을 결정론으로 잡았습니다. ① <b>안건에 없는 '무료 체험' 혜택 표현 가드 looseBenefitClaimIssues / fixLooseBenefitClaims</b> — 안건에 '무료 체험'·'무료체험' 이 없는데 본문에 그 표현(예: 출시 원칙 1번 "잠금 배지와 무료 체험 기능으로")이 남으면 looseClaims '근거 없음: 무료 체험' 1건으로 보완 필요가 됩니다 → 안건 확정 표현('월 60분 무료') 또는 일반 표현('미리보기')으로 결정론 치환합니다. 출시 원칙 패처 뒤 1·2차 + 마감 직전 3차 배선(멱등), 안건 자체에 해당 표현이 있으면 유지합니다.<br>\n          <b>최종 검증 개수 오산 오탐 필터 · ## 바로 실행 미검증 금액·산술 가드 · 해지 행 자동 단독 정리(v3.8.16)</b> \n          v3.8.16 — r38(보완 필요 1건 · 434.2초 · 95/95 PASS · 완성품 15/15 PASS)에서 보완 0건을 막은 마지막 2건을 결정론으로 잡았습니다. ① <b>최종 검증 개수 세기 오산 오탐 필터 verifyCriticalFalsePositives 보강</b> — 가격표 기능 수와 매트릭스 열별 ✅(LIVE/신규)·합계 행을 실측하고 매트릭스 canon(featureMatrixCanonIssues)·가격표 canon(priceSectionCanonIssues)이 통과한 상태에서 모두 일치하면 '가격표 기능 수 모순'·'합계 행 불일치' 지적을 오탐으로 제외합니다(클로드 개수 오산 2건). ② <b>'## 바로 실행' 미검증 금액·산술 가드 actionPlanNumberIssues / fixActionPlanNumbers</b> — 안건·표(바로 실행 제외)에 없는 '원' 금액·'×…=' 산술 절(예: '순마진 5,100원 × 50명 = 255,000원 예상')을 검출해 제거하고 산술 검산 게이트 재확인 경고를 없앱니다(최종 검증 전 · 검증 뒤 · 의장 마감 뒤 3회). ③ 전치형 2) 표 '해지' 행 구독 칸 '자동' 단독 표기를 '해지 시 다음 결제일까지 이용'으로 정리합니다.<br>\n          <b>환불 행형 변형 교정 · ## 가격표 7열 canon 형식 검증 · 탭·인터랙션 누락 시 로컬 완성품 즉시 폴백(v3.8.15)</b> \n          v3.8.15 — r37(보완 필요 1건 · 458.7초 · 6/6 실표)에서 남은 3건을 결정론으로 잡았습니다. ① <b>환불 칸 행형 변형 교정 fixRefundWording 확장</b> — 행형(구독 행+환불 열)에서 '자동 환불·해지 (해지 시 다음 결제일까지 이용)'·'자동(…)' 변형도 '환불·해지 자동'으로 교정합니다(행형·전치형 공통). ② <b>'## 가격표' 7열 canon 형식 검증 priceSectionCanonIssues</b> — 행 수(10)만 보고 통과시키지 않고 7열 canon 헤더·정규 행 이름('프로(연)' 등)·기능 수 표기('기능 N개 (LIVE L종 + 신규 A종 예정)')까지 일치하는지 검사하고, 불일치하면(4열 표·'라이트(월)' 행 등) 7열 10행 canon 표로 정규화합니다. ③ <b>탭 전환 구조·핵심 인터랙션 기준 강화 buildInteractionInfo</b> — protoFloor(버튼≥3·입력≥1·script)를 넘어도 탭 전환 구조(data-tab/role="tab" ≥2)와 핵심 인터랙션(#tab-doc·#chkList·#q·#copyBtn·#toast·localStorage)이 없으면 localBuildHtml(15/15 PASS)로 즉시 폴백합니다.<br>\n          <b>29기능 확정 매트릭스 치환 · ## 가격표 10행 정규화 · 환불 자동(…) 변형 교정 · 동작 실패 시 로컬 완성품 폴백(v3.8.14)</b> \n          v3.8.14 — r36(보완 필요 1건 · 482.6초 · 6/6 실표)에서 남은 4건을 결정론으로 잡았습니다. ① <b>1) 29기능 배분표 확정 매트릭스 치환 fixFeatureMatrixCanon</b> — 신규 11~16 기능 이름이 임의 생성되거나 '합계 ✅' 행이 빠지고 칸에 '✅ 3개'가 뭉치면, 안건 확정 29기능 매트릭스(합계 ✅ 행 포함)로 결정론 치환합니다. ② <b>'## 가격표' 7행 → 10행 정규화 fixPriceSection</b> — 구독 월·연을 한 행에 병기한 7행 표를 일회성 4 + 구독 월 3 + 구독 연 3 = 10행 canon 표로 정규화합니다. ③ <b>환불 '자동(해지…)' 변형 교정 fixRefundWording</b> — '자동(해지 시 다음 결제일까지 이용)' 같은 자동(…) 변형도 '환불·해지 자동'으로 교정합니다. ④ <b>동작 검사 실패 시 로컬 완성품 폴백 buildLocalFallbackHtml</b> — 완성품 HTML이 입력 0·floor 미충족이면 셸 보수가 성공을 주장해도 경량 로컬 완성품(localBuildHtml · 15/15 PASS)으로 즉시 폴백합니다.<br>\n          <b>'## 가격표' 섹션 누락 복구 · 6) 보안표 위반 시 조치 문구 통일 · 2) 표 환불 전치형 인식(v3.8.13)</b> \n          v3.8.13 — r35(보완 필요 2건 · 424.2초 · 6/6 실표)에서 남은 2건을 결정론으로 잡았습니다. ① <b>'## 가격표' 섹션 누락 복구 fixPriceSection</b> — 최종 조립 응답 없이 초안이 올라오며 '## 가격표' 섹션 자체가 사라졌을 때, 안건 확정 가격(일회성 미끼·베이직·프로·풀커스텀 + 구독 월 3 + 구독 연 3 = 10행 · v3.8.9 canon '기능 N개 (LIVE L종 + 신규 A종 예정)')으로 섹션을 결정론 삽입합니다. ② <b>6) 보안표 '0순위 위반 시 조치' 문구 통일 fixSecurityActionColumn</b> — 행마다 '즉시 경고 및 차단'·'법적 제재' 등으로 제각각인 조치 칸을 안건 기준 '해당 티어 배치 지연·보류 (판매 중단)' 하나로 통일합니다. ③ <b>2) UI·잠금 구조 비교표 전치형 환불 칸 인식 refundCellCanonInfo</b> — '구분 | 일회성 4단 | 구독 3단' 전치형에서 '환불 정책' 행 구독 칸 '환불·해지 자동' 도 정상(canon)으로 인식합니다.<br>\n          <b>추상어 결정론 치환 · 6) 보안표 표 안 키워드 · 재검증 전 재보강(v3.8.12)</b> \n          v3.8.12 — r34(보완 필요 2건 · 340.7초)에서 남은 2건을 결정론으로 잡았습니다. ① <b>추상어 결정론 치환 fixAbstractPhrases</b> — r34 출시 원칙 문단의 '체계적으로 관리' 같은 추상어·구호를 구체 문구(역할·기한 기준 관리 · 월 1회 점검 · 단계별 기능 확장 등)로 바꿔 qualityScan []를 보장합니다. ② <b>6) 보안표 표 안 필수 키워드 fixSecurityTableKeywords</b> — 표 아래 문단과 별도로 표 안 '현재 상태' 칸에 'Part 1 53/53 PASS · S07 해시 체인 14/14 PASS'를 함께 적어 표 자체만으로도 53/53 · 14/14 · S07 이 충족되게 합니다. ③ <b>재검증 전 재보강</b> — @@PATCH 가 6) 보안표 섹션을 다시 쓰며 표 아래 문단을 덮어쓰지 않도록, 재검증(클로드) 직전에 fixSecurityRowPass · fixSecurityTableKeywords · fixSecurityBodyPhrases 를 다시 돌립니다.<br>\n          <b>3) PG 순마진·BEP 표 결정론 복구 · ## 마진·BEP 레벨 교정 · jv-floor 섹션 밖 배치 · &lt;pre&gt; 표 → &lt;table&gt; 변환(v3.8.11)</b> \n          v3.8.11 — r33(보완 필요 3건 · 468.6초 · final 미호출 → 초안 승격)에서 남은 3건을 결정론으로 잡았습니다. ① <b>3) PG 순마진·BEP 표 결정론 복구 fixPgMarginTable</b> — 안건 [3) PG 순마진·BEP 확정 계산 결과]의 확정값 20행을 그대로 옮겨, 표가 통째로 빠졌으면 ### 3) PG 순마진·BEP 표로 삽입하고 미달이면 안건 확정값 20행 표로 치환합니다. ② <b>'## 마진·BEP' 레벨 교정 fixMarginBepHeading</b> — '###/#### 마진·BEP' 제목을 정확한 '## 마진·BEP'로 고칩니다. ③ <b>동작 보완 폴백 jv-floor 배치 수정 ensureProtoFloorHtml</b> — 닫히지 않은 &lt;section&gt;을 먼저 닫아 탭·검색 도구가 숨은 섹션 밖(항상 보이는 영역)에 붙게 합니다. ④ <b>완성품 HTML &lt;pre&gt; 표 → &lt;table&gt; 변환 fixBuildPreTables</b> — &lt;pre&gt; 텍스트 덩어리로 찍힌 마크다운 표를 이스케이프한 안전한 &lt;table class="tbl"&gt;로 바꿉니다.<br>\n          <b>보안표 행별 S모듈 정확 대응·PASS 수·본문 문구 보강, 출시 원칙 제목 병합(v3.8.10)</b> \n          v3.8.10 — r32(6/6 실표 · 467.2초 · final 2연속 timeout → 초안 폴백)에서 폴백 때문에 남은 3건을 결정론으로 잡았습니다. ① <b>6) 0순위 보안 조건 표 행별 S모듈 정확 매핑·PASS 수 보강 fixSecurityRowPass</b> — 안건 12행↔S모듈 대응(④ S05, S12 · ⑧ S04, S05, S09 · ⑨ S09 · ⑫ S11, S12 등)으로 '필수 게이트' 열을 바로잡고, '현재 상태' 열을 '실증 PASS · S01 16/16 PASS · 133/133 PASS (로컬 프로토타입)' 형식으로 채웁니다. ② <b>본문 필수 보안 문구 보강 fixSecurityBodyPhrases</b> — '12/12 항목 · 133/133 PASS (로컬 프로토타입)'·'53/53 PASS'·'S07 해시 체인 14/14 PASS'가 본문에 없으면 6) 표 아래 문단으로 결정론 보강합니다. ③ <b>'## 7) 출시 원칙' 번호 제거·중복 '## 출시 원칙' 병합 mergeLaunchPrincipleSections</b> — 번호 접두를 떼고 중복 제목 섹션을 하나의 '## 출시 원칙'으로 합칩니다.<br>\n          <b>가격표 N개 기능+·끝 등 교정, 바로 실행 담당 라벨 한정, 환불 자동 단독 교정(v3.8.9)</b> \n          v3.8.9 — r31(6/6 실표 · 537.0초 · 보완 필요 1건)에서 남은 치명 2건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 'N개 기능 + …'·끝 '등' 교정 fixPriceVagueNotation</b> — '10개 기능 + 음성 60분 무료'·'16개 기능 + 자연어 입력 등'·'22개 기능 + 실시간 연동 등' 같은 표기를 끝 '등' 없이 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정) — 포함: 음성 60분 무료' 형식으로 교정합니다. ② <b>'## 바로 실행' 담당 라벨 한정 fixActionWhoWhen</b> — 담당은 명시적 '담당: …' 라벨만 인정하고 '전 직원'·'해외 마케팅팀' 같은 문장 속 일반 명사는 담당으로 보지 않아 누락 줄에 '담당: …'을 보강합니다. ③ <b>2) 표 환불 '자동' 단독 표기 교정 fixRefundWording</b> — 구독 환불 칸의 '자동' 단독 표기도 '환불·해지 자동'으로 교정·감지합니다.<br>\n          <b>가격표 구독 3행 모호 표기 교정·바로 실행 담당·기한 보강·완성품 최소 동작 폴백(v3.8.8)</b> \n          v3.8.8 — r30(6/6 실표 · 557.4초 · 보완 필요 1건)에서 남은 내용 2건과 완성품 축소 1건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 모호 표기 교정 fixPriceVagueNotation</b> — '미끼 8개 + 음성 60분 무료 + 자동 동기화'·'베이직 14개 + 신규 1, 11 기능'·'프로 20개 + 신규 8, 14 기능' 같은 플랜명 N개+ 가산·'신규 a, b 기능' 표기를 플랜 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정)'·'기능 16개 (LIVE 13종 + 신규 3종 예정)'·'기능 22개 (LIVE 13종 + 신규 9종 예정)' 로 교정합니다. ② <b>'## 바로 실행' 담당·기한 보강 fixActionWhoWhen</b> — 각 줄에 누가(담당)와 2026-12-23 이후 구체 날짜(YYYY-MM-DD)가 없으면 '— 담당: 대표 · 기한: YYYY-MM-DD' 로 보강합니다. ③ <b>완성품 최소 동작 요소 폴백 ensureProtoFloorHtml</b> — 동작 보수(shellRepair)가 실패해 버튼 0·입력 0 정적 화면이 남으면 탭 버튼·검색 입력·동작 스크립트를 결정론으로 덧붙이고, 그래도 최저선 미달이면 경량 HTML(localBuildHtml)로 폴백합니다.<br>\n          <b>참고 출처 검색 잔재·무관 URL 필터·가격표 모호 표기 교정·표 제목 레벨 통일(v3.8.7)</b> \n          v3.8.7 — r29(6/6 실표 · 440.3초 · 보완 필요 1건)에서 남은 내용·형식 5건을 결정론으로 잡았습니다. ① <b>'## 참고 출처' 검색 잔재·무관 URL 필터 fixReferenceSources</b> — utm_source=openai 가 붙은 검색 잔재 URL과 일반 단어('안건'·'발표')만 겹친 무관한 정책 뉴스 URL을 거르고, 남은 출처가 없으면 안건 지정 문구 '확인된 출처 없음'으로 정리합니다. ② <b>가격표 기능 수 모호 표기·괄호형 + 가산 교정 fixPriceVagueNotation</b> — '8개 기능 (LIVE 13 중 일부 포함)'·'일부 신규 예정' 같은 모호 표기와 '(베이직 + 자연어 입력 + 회고)' 괄호형 '+' 가산을 확정 구성 '기능 N개 (LIVE L종 + 신규 A종 예정)' 로 교정합니다. ③ <b>필수 표 제목 레벨 통일 normalizeTableHeadingLevels</b> — '## 5)' vs '### 6)' 혼용을 ### 레벨로 통일합니다. ④ <b>'## 참고 출처' 문서 끝 배치 fixReferencesPlacement</b> — '## 출시 원칙' 앞에 끼어 있던 참고 출처 섹션을 문서 끝('## 바로 실행' 앞)으로 옮깁니다. ⑤ <b>2) 표 환불 문구 통일 fixRefundWording</b> — '자동 환불'을 안건 확정 문구 '환불·해지 자동'으로 바꿉니다.<br>\n          <b>보안 게이트 열 S모듈 매핑·29기능표 행 순서 정렬·가격표 중복 가산 표기 교정(v3.8.6)</b> 
           v3.8.6 — r28(6/6 실표 · 436.0초 · 보완 필요 3건)에서 남은 내용·매핑 3건을 결정론으로 잡았습니다. ① <b>6) 보안표 '필수 게이트' 열 S모듈 매핑 fixSecurityGateColumn</b> — '16/16'·'133/133' 같은 PASS 수로 채워진 필수 게이트 열을 그 행 '현재 상태' 열(없으면 안건 12행↔S모듈 대응)의 S모듈 식별자(S01, S10, S12 …)로 교체하고, S모듈이 빠진 행은 incomplete_table 로 올립니다. ② <b>1) 29기능 배분표 행 순서 정규 정렬 sortFeatureMatrixRows</b> — 14·15·16번이 1~13번 앞에 오는 등 뒤섞인 행을 안건 확정 매트릭스 순서(①~⑬ → 신규 1~16)로 정렬하고, 순서 위반은 incomplete_table 로 올립니다. ③ <b>가격표 '기능 N개 + …' 중복 가산 표기 교정 fixPriceAdditiveNotation</b> — '프로 (월) 기능 16개 + 자연어 입력 + 회고·주간 리포트'처럼 총계 뒤에 '+' 로 기능을 더 붙여 이중 가산으로 읽히는 셀을 확정 기능 수 canon '기능 16개 (LIVE 13종 + 신규 3종 예정) — 포함: …' 으로 바꾸고, 구독 월/연 행은 같은 이름 일회성 플랜이 아니라 '(구독)' 플랜 확정값으로 매핑합니다.<br>
           <b>참고 출처 섹션 보장·표 제목 번호 접두 정규화·가격표 최소 1표·출시 원칙 확정 일정 보장(v3.8.5)</b> 
@@ -10454,7 +10488,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       const failV = q.v39.verdict_failed || !(v39v.verdict && v39v.verdict.available);
       qEl.innerHTML = '<span class="' + (failV ? 'q-bad' : 'q-ok') + '">' + esc(v39v.qualityLine || ('판정: ' + ((v39v.verdict && v39v.verdict.label) || '판정 전'))) + '</span>';
       const useElV = document.getElementById('afUse');
-      if(useElV) useElV.innerHTML = '<span class="q-copy">' + esc('검수형 v3.10.0 · S1 코드 후보 ' + ((q.v39.precheck && q.v39.precheck.code_count) || 0) + '건 · S2 반박 ' + ((q.v39.rebut && q.v39.rebut.ok_count) || 0) + '/5 · 병합 ' + (q.v39.merged || 0) + '건 · 조립 ' + (q.v39.final_mode || '') + ' · 의장 ' + (q.v39.chair || '') + ' · 팩트 ' + (q.v39.fact_status || '미호출')) + '</span>';
+      if(useElV) useElV.innerHTML = '<span class="q-copy">' + esc('검수형 v3.10.1 · S1 코드 후보 ' + ((q.v39.precheck && q.v39.precheck.code_count) || 0) + '건 · S2 반박 ' + ((q.v39.rebut && q.v39.rebut.ok_count) || 0) + '/5 · 병합 ' + (q.v39.merged || 0) + '건 · 조립 ' + (q.v39.final_mode || '') + ' · 의장 ' + (q.v39.chair || '') + ' · 팩트 ' + (q.v39.fact_status || '미호출')) + '</span>';
       return;
     }
     if(!q){ qEl.innerHTML = ''; return; }
@@ -12750,8 +12784,16 @@ function mergeFindings(precheckFindings, rebuttalLists, sourceText, opts) {
     return buildMergedEntry(cl, links, order++);
   });
 
+  /* 6~8) v3.10.1 A-1 — opts.trustTable 이 있으면 좌석 신뢰도 가중득표 게이트(치명 상한·정렬·12건 상한)로 대체, 없으면 기존 경로 그대로(콜드스타트 회귀 0) */
+  let critAdjustments = [];
+  let overflow = [];
+  if (o.trustTable) {
+    const tg = JV351_TRUST.applyTrustGate(entries, o.trustTable);
+    entries = tg.merged_findings;
+    overflow = (tg.overflow || []).map(function (x) { return { key: x.key != null ? x.key : (x.type || ''), type: x.type, severity: x.severity, votes: x.votes, claim: x.claim || '', reason: x.reason, weighted_votes: x.weighted_votes }; });
+    critAdjustments = (tg.adjustments || []).map(function (x) { return { id: x.id != null ? x.id : null, key: x.key != null ? x.key : (x.type || ''), reason: x.reason }; });
+  } else {
   /* 6) critical 6건 상한 — votes≥2 또는 code 근거 없는 항목부터 major 로 내린다 */
-  const critAdjustments = [];
   let crit = entries.filter((e) => e.severity === 'critical');
   if (crit.length > MAX_CRITICAL) {
     for (const e of crit) {
@@ -12787,12 +12829,14 @@ function mergeFindings(precheckFindings, rebuttalLists, sourceText, opts) {
   entries.sort(sortFn);
 
   /* 8) 상한 12건 — 초과분은 overflow 로 (자동 탈락 아님 · 잘림 기록) */
-  const overflow = [];
+  overflow = [];
   if (entries.length > MAX_MERGED) {
     for (const e of entries.slice(MAX_MERGED)) {
       overflow.push({ key: e.key, type: e.type, severity: e.severity, votes: e.votes, claim: e.claim, reason: 'cap_overflow' });
     }
     entries = entries.slice(0, MAX_MERGED);
+  }
+
   }
 
   /* 9) id 부여 F1.. */
@@ -12824,6 +12868,7 @@ function mergeFindings(precheckFindings, rebuttalLists, sourceText, opts) {
     overflow: overflow.length,
     votes_total: entries.reduce((a, e) => a + e.votes, 0),
     critical_adjusted: critAdjustments.length,
+    weighted: !!o.trustTable,
   };
 
   return {
@@ -13912,7 +13957,7 @@ function renderOrchestratorView(plan, state) {
     paintStages({1: 'done', 2: 'done', 3: 'run'});
     const t3 = performance.now();
     let s3Outcome = null;
-    try{ s3Outcome = mergeFindings(ctx.codeFindings, state.seatMap, agenda); }catch(e){ s3Outcome = null; }
+    try{ s3Outcome = mergeFindings(ctx.codeFindings, state.seatMap, agenda, { trustTable: (typeof JV351_TRUST !== 'undefined' ? JV351_TRUST.seatTrustWeights() : null) }); }catch(e){ s3Outcome = null; }
     state = applyOrchestratorOutcome(plan, state, 'S3', s3Outcome);
     const mg = state.mergeResult || { merged_findings: [], dropped: [], counts: {} };
     stageMs[2] = Math.round(performance.now() - t3);
@@ -13986,6 +14031,7 @@ function renderOrchestratorView(plan, state) {
     line('artifact', '5단계 · 최종 판정', vres
       ? ('· 판정 ' + vres.verdict + ' · 치명 ' + vres.critical.length + ' · 보완 필요 ' + vres.major.length + ' · ' + (vres.score_line || ''))
       : '· 판정 미완(verdict_failed) — S1·S3 결과만 표시', '판정');
+    try{ JV351_TRUST.recordAuditOutcomes({ merged: mg.merged_findings, dropped: mg.dropped, verdict: vres, mtgId: mtg.id }); }catch(e){}
 
     /* ── S6 — 보고서 조립(final · 판정 JSON 만) — 예산 잔여 400원 미만이면 템플릿 조립 ── */
     const t6 = performance.now();
@@ -14101,7 +14147,7 @@ function renderOrchestratorView(plan, state) {
       crossBlind: state.crossResult ? state.crossResult.new_blindspots.length : 0,
       docFinish: s6finish, docTruncated: s6truncated,
       v39: {
-        mode: 'audit', model: 'v3.10.0', stepIds: plan.stepIds, steps: state.outcomes,
+        mode: 'audit', model: 'v3.10.1', stepIds: plan.stepIds, steps: state.outcomes,
         precheck: { ok: state.slotData.precheckOk, slots: ctx.slots ? Object.keys(ctx.slots).length : 0, code_count: ctx.codeFindings.length, ms: state.slotData.precheckMs },
         rebut: { ok_count: okSeats, failed: state.seatResults ? state.seatResults.failed_count : 0 },
         merged: mg.merged_findings.length, dropped: (mg.dropped || []).length,
@@ -14125,14 +14171,14 @@ function renderOrchestratorView(plan, state) {
     mtg.decisions = chair.decisions || [];
     mtg.risks = chair.risks || [];
     mtg.actions = chair.actions || [];
-    mtg.tag = 'v3.10.0 검수형(서류 검수)';
+    mtg.tag = 'v3.10.1 검수형(서류 검수)';
     mtg.model = modelLabel();
     mtg.tokens = Object.keys(mtg.acc || {}).reduce(function(a, k){ return a + ((mtg.acc[k] && mtg.acc[k].in) || 0) + ((mtg.acc[k] && mtg.acc[k].out) || 0); }, 0);
     mtg.cost = '약 ' + wonOf(mtg.acc) + '원';
     mtg.stages = stageMs;
     mtg.level = lv;
     mtg.participation = participation();
-    line('artifact', 'v3.10.0 · 최종 완제품 v' + ver + ' · ' + levelName(ver), '📦 ' + title, '검수');
+    line('artifact', 'v3.10.1 · 최종 완제품 v' + ver + ' · ' + levelName(ver), '📦 ' + title, '검수');
     line('lead', '노바 의장 마감', '· 승부처: ' + (chair.winning_point || '(없음)') + '\n· ' + chair.conclusion + '\n· 대표님 결정 ' + (chair.decisions || []).length + '건 · 액션 ' + (chair.actions || []).length + '개 · 리스크 ' + (chair.risks || []).length + '건', '의장');
     try{
       JV310.attachReal(mtg, art, kind);
@@ -17121,9 +17167,10 @@ const REAL2_TEMPLATE = String.raw`<!doctype html>
   ul.find .id{font-weight:800;color:var(--brass);overflow-wrap:anywhere}
   ul.find .fmsg{margin-top:4px;overflow-wrap:anywhere}
   ul.find .q{display:block;margin-top:4px;font-size:12px;color:var(--sub);word-break:break-word;white-space:pre-wrap}
-  .bar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 0;background:linear-gradient(transparent,var(--bg) 35%)}
+  .bar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 0;background:linear-gradient(transparent,var(--bg) 35%)}
   button{flex:1;padding:11px 10px;border-radius:12px;border:1px solid var(--brass2);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
   button.primary{background:var(--brass);color:#fff;border-color:var(--brass)}
+  #btnEdits{flex:1 1 100%;font-size:12.5px;padding:9px 10px}
   footer{margin-top:12px;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
   @media (max-width:560px){h1{font-size:18px} .wrap{padding:12px 10px 34px} section.card{padding:12px 10px}
     table{min-width:0;font-size:12.5px} th,td{padding:6px 3px}
@@ -17198,6 +17245,7 @@ const REAL2_TEMPLATE = String.raw`<!doctype html>
   <div class="bar">
     <button type="button" id="btnReset">↺ 초기값으로</button>
     <button type="button" class="primary" id="btnCopy">📋 고친 숫자 요약 복사</button>
+    <button type="button" id="btnEdits">🧾 편집 이력 복사 (JSON)</button>
   </div>
   <footer id="docFoot"></footer>
 </div>
@@ -17215,8 +17263,23 @@ const toNum = v => { const n = Number(String(v == null ? '' : v).replace(/,/g, '
 const norm = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
 
 let S = null;
+let EDIT_LOG = [];
+function nowIso() { try { return new Date().toISOString(); } catch (e) { return ''; } }
+function pushEdit(cellPath, prev, next, findingId, resolvedFlag) {
+  if (prev === next) return;
+  const fid = findingId || null;
+  const last = EDIT_LOG.length ? EDIT_LOG[EDIT_LOG.length - 1] : null;
+  if (last && last.cell_path === cellPath && last.finding_id === fid) {
+    if (next === last.prev) { EDIT_LOG.pop(); return; }
+    last.next = next; last.at = nowIso();
+    if (typeof resolvedFlag === 'boolean') last.resolved_flag = resolvedFlag;
+    return;
+  }
+  EDIT_LOG.push({ finding_id: fid, cell_path: cellPath, prev: (prev === undefined ? null : prev), next: (next === undefined ? null : next), resolved_flag: (typeof resolvedFlag === 'boolean') ? resolvedFlag : null, at: nowIso() });
+}
 
 function init() {
+  EDIT_LOG = [];
   S = JSON.parse(JSON.stringify(REAL2_DATA));
   if (!Array.isArray(S.revenue)) S.revenue = [];
   if (!Array.isArray(S.customers)) S.customers = [];
@@ -17256,8 +17319,8 @@ function renderRevenue() {
   S.revenue.forEach((r, i) => {
     const tr = document.createElement('tr');
     const td0 = document.createElement('td'); td0.textContent = r.period || ''; tr.appendChild(td0);
-    const tdD = document.createElement('td'); const inD = document.createElement('input'); inD.type = 'number'; inD.min = '1'; inD.step = '1'; if (r._days != null) inD.value = r._days; inD.setAttribute('aria-label', '일수 ' + (r.period || '')); inD.addEventListener('input', () => { r._days = Math.max(1, num(inD)); recalc(); }); tdD.appendChild(inD); tr.appendChild(tdD);
-    const tdA = document.createElement('td'); const inA = document.createElement('input'); inA.type = 'number'; inA.step = '1'; inA.value = r._amount; inA.setAttribute('aria-label', '금액 ' + (r.period || '')); inA.addEventListener('input', () => { r._amount = num(inA); recalc(); }); tdA.appendChild(inA); tr.appendChild(tdA);
+    const tdD = document.createElement('td'); const inD = document.createElement('input'); inD.type = 'number'; inD.min = '1'; inD.step = '1'; if (r._days != null) inD.value = r._days; inD.setAttribute('aria-label', '일수 ' + (r.period || '')); inD.addEventListener('input', () => { const prev = r._days; const next = Math.max(1, num(inD)); if (next !== prev) { r._days = next; pushEdit('revenue.' + i + '.days', prev, next, null, null); recalc(); } }); tdD.appendChild(inD); tr.appendChild(tdD);
+    const tdA = document.createElement('td'); const inA = document.createElement('input'); inA.type = 'number'; inA.step = '1'; inA.value = r._amount; inA.setAttribute('aria-label', '금액 ' + (r.period || '')); inA.addEventListener('input', () => { const prev = r._amount; const next = num(inA); if (next !== prev) { r._amount = next; pushEdit('revenue.' + i + '.amount', prev, next, null, null); recalc(); } }); tdA.appendChild(inA); tr.appendChild(tdA);
     const tdC = document.createElement('td'); tdC.className = 'calc'; tdC.id = 'revDaily' + i; tr.appendChild(tdC);
     const tdS = document.createElement('td'); tdS.className = 'col-hide-sm'; tdS.id = 'revStated' + i; tdS.textContent = r.daily_stated != null ? fmt(r.daily_stated) : '—'; tr.appendChild(tdS);
     tb.appendChild(tr);
@@ -17273,12 +17336,12 @@ function renderBudget() {
     const tr = document.createElement('tr');
     const td0 = document.createElement('td'); td0.textContent = it.name || ''; tr.appendChild(td0);
     const td1 = document.createElement('td'); td1.className = 'col-hide-sm'; td1.style.textAlign = 'left'; td1.style.whiteSpace = 'normal'; td1.style.fontSize = '12px'; td1.style.color = 'var(--sub)'; td1.textContent = it.expr || ''; tr.appendChild(td1);
-    const td2 = document.createElement('td'); const inp = document.createElement('input'); inp.type = 'number'; inp.step = '1'; inp.value = (it._amt == null ? '' : it._amt); inp.setAttribute('aria-label', '금액 ' + (it.name || '')); inp.addEventListener('input', () => { it._amt = num(inp); recalc(); }); td2.appendChild(inp); tr.appendChild(td2);
+    const td2 = document.createElement('td'); const inp = document.createElement('input'); inp.type = 'number'; inp.step = '1'; inp.value = (it._amt == null ? '' : it._amt); inp.setAttribute('aria-label', '금액 ' + (it.name || '')); inp.addEventListener('input', () => { const prev = it._amt; const next = num(inp); if (next !== prev) { it._amt = next; pushEdit('budget.items.' + i + '.cell', prev, next, null, null); recalc(); } }); td2.appendChild(inp); tr.appendChild(td2);
     tb.appendChild(tr);
   });
   const st = $('budStated');
   st.value = (S._stated == null) ? '' : S._stated;
-  st.oninput = () => { S._stated = (String(st.value).trim() === '') ? null : num(st); recalc(); };
+  st.oninput = () => { const prev = S._stated; const next = (String(st.value).trim() === '') ? null : num(st); if (next !== prev) { S._stated = next; pushEdit('budget.stated_total', prev, next, null, null); recalc(); } };
 }
 
 function renderCustomers() {
@@ -17289,9 +17352,9 @@ function renderCustomers() {
   S.customers.forEach((c, i) => {
     const tr = document.createElement('tr');
     const td0 = document.createElement('td'); td0.textContent = c.label || ''; tr.appendChild(td0);
-    const td1 = document.createElement('td'); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'chk'; cb.checked = c._paid; cb.setAttribute('aria-label', '유료 ' + (c.label || '')); cb.addEventListener('change', () => { c._paid = cb.checked; recalc(); }); td1.appendChild(cb); tr.appendChild(td1);
-    const td2 = document.createElement('td'); const inN = document.createElement('input'); inN.type = 'number'; inN.min = '0'; inN.step = '1'; inN.value = c._count; inN.setAttribute('aria-label', '수 ' + (c.label || '')); inN.addEventListener('input', () => { c._count = num(inN); recalc(); }); td2.appendChild(inN); tr.appendChild(td2);
-    const td3 = document.createElement('td'); const inP = document.createElement('input'); inP.type = 'number'; inP.step = '1'; inP.value = c._price; inP.setAttribute('aria-label', '단가 ' + (c.label || '')); inP.addEventListener('input', () => { c._price = num(inP); recalc(); }); td3.appendChild(inP); tr.appendChild(td3);
+    const td1 = document.createElement('td'); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'chk'; cb.checked = c._paid; cb.setAttribute('aria-label', '유료 ' + (c.label || '')); cb.addEventListener('change', () => { const prev = c._paid; const next = !!cb.checked; if (next !== prev) { c._paid = next; pushEdit('customers.' + i + '.paid', prev, next, null, null); recalc(); } }); td1.appendChild(cb); tr.appendChild(td1);
+    const td2 = document.createElement('td'); const inN = document.createElement('input'); inN.type = 'number'; inN.min = '0'; inN.step = '1'; inN.value = c._count; inN.setAttribute('aria-label', '수 ' + (c.label || '')); inN.addEventListener('input', () => { const prev = c._count; const next = num(inN); if (next !== prev) { c._count = next; pushEdit('customers.' + i + '.count', prev, next, null, null); recalc(); } }); td2.appendChild(inN); tr.appendChild(td2);
+    const td3 = document.createElement('td'); const inP = document.createElement('input'); inP.type = 'number'; inP.step = '1'; inP.value = c._price; inP.setAttribute('aria-label', '단가 ' + (c.label || '')); inP.addEventListener('input', () => { const prev = c._price; const next = num(inP); if (next !== prev) { c._price = next; pushEdit('customers.' + i + '.price', prev, next, null, null); recalc(); } }); td3.appendChild(inP); tr.appendChild(td3);
     const td4 = document.createElement('td'); td4.className = 'calc'; td4.id = 'cusRev' + i; tr.appendChild(td4);
     tb.appendChild(tr);
   });
@@ -17423,7 +17486,7 @@ function renderFindings(c) {
     const head = document.createElement('label'); head.className = 'fhead';
     const cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'chk'; cb.checked = done;
     cb.setAttribute('aria-label', '해소 확인 ' + (f.id || ''));
-    cb.addEventListener('change', () => { f._manual = cb.checked ? true : false; recalc(); });
+    cb.addEventListener('change', () => { const prevB = (f._manual === true); const nextB = !!cb.checked; f._manual = nextB; if (nextB !== prevB) pushEdit('finding.' + (f.id || '') + '.resolved', prevB, nextB, f.id || null, nextB); recalc(); });
     head.appendChild(cb);
     const id = document.createElement('span'); id.className = 'id';
     id.textContent = (done ? '✓ ' : '') + (f.id || '') + ' · ' + (f.type || '') + (f.subtype ? ' / ' + f.subtype : '');
@@ -17470,6 +17533,17 @@ $('btnCopy').addEventListener('click', async () => {
     else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
     btn.textContent = '✓ 복사됨'; setTimeout(() => { btn.textContent = '📋 고친 숫자 요약 복사'; }, 1600);
   } catch (e) { btn.textContent = '복사 실패 — 길게 눌러 선택'; }
+});
+
+$('btnEdits').addEventListener('click', async () => {
+  const txt = JSON.stringify(EDIT_LOG, null, 2);
+  const btn = $('btnEdits');
+  const reset = () => { btn.textContent = '🧾 편집 이력 복사 (JSON)'; };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(txt); }
+    else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    btn.textContent = '✓ 복사됨 (' + EDIT_LOG.length + '건)'; setTimeout(reset, 1600);
+  } catch (e) { btn.textContent = '복사 실패 — 길게 눌러 선택'; setTimeout(reset, 1600); }
 });
 
 init();
@@ -18227,6 +18301,8 @@ function selfCheckReal1DiffMd(md) {
       const f2 = files.filter(function (f) { return f && f.id === 'real2'; })[0] || null;
       const f1 = files.filter(function (f) { return f && f.id === 'real1'; })[0] || null;
       const hasIn = !!(a && a.v39in && a.v39in.precheckOk !== false);
+      /* v3.10.1 — A-2 닫힌 루프 바(#afLoop) 표시 동기화: REAL-2 가 있을 때만 */
+      try { if (typeof JV351_LOOP !== 'undefined' && JV351_LOOP.onBarRender) JV351_LOOP.onBarRender(m, a, !!(f2 && hasIn)); } catch (e) {}
       if (!r || !files.length || !hasIn || (!f2 && !f1)) { box.hidden = true; return; }
       box.hidden = false;
       if (sub) sub.textContent = (f2 && f1) ? '검산표 · 수정본 diff' : (f2 ? '검산표(살아 있는 계산기)' : '수정본 diff');
@@ -18415,6 +18491,1421 @@ function selfCheckReal1DiffMd(md) {
              previewRealDoc: previewRealDoc, downloadRealFile: downloadRealFile, realFileName: realFileName, mdShell: mdShell };
   })();
   /* ==== JARVIS_V310_REAL_END ==== */
+  /* ==== JARVIS_V351_LOOP_START ==== */
+  const JV351_LOOP = (function(){
+    'use strict';
+    const normalizeV39Result = JV310.normalizeV39Result;
+/**
+ * 자비스 특허 차선책 A-2 — REAL-2 닫힌 루프 (편집 → 해소 술어 재판정 → 앵커 패치 수정본 → 2차 재검산 → 델타 분리)
+ * =====================================================================================================
+ * · 로컬 독립 모듈 · LLM 호출 0 · 네트워크 0 · 0원 · 100% 결정적
+ * · 기존 본체(worker.js · index.html · artifact_gen_v310.js · precheck_v39.js) 무수정 — import 만 한다
+ * · 특허 실시예 대응(work/jarvis-patent-20261226/FALLBACK_PATENT_STRATEGY.md §2 A-2):
+ *     (b) 결함 후보(지적 식별자)에 유형별 해소 판정 함수를 바인딩
+ *     (d) 편집 입력(숫자 필드) → 파생 필드 재계산 + 해소 판정 함수 재평가(해소 여부·해소 건수 갱신)
+ *     (e) 편집된 값으로 원문 인용 앵커와 일치하는 위치에만 적용해 수정본 생성 → 결정적 검산기 재실행
+ *         → 초기 결함 후보 집합과 대조해  해소(resolved) · 잔존(persisting) · 신규(new) 3분류
+ *         → 신규 지적에 대해서만 반박·판정을 다시 돌리는 '델타 판정' 입력(신규 한정) 생성
+ *     편집 이력 계약: {finding_id, cell_path, prev, next, resolved_flag, at}
+ *
+ * 공개 API
+ *   buildLoopModel(v39Result)                      → 편집 가능한 REAL-2 모델(정규화 데이터 사본)
+ *   computeTotals(model)                           → 파생 필드(일평균·세목 합계·차이·월 구독매출)
+ *   evaluateResolution(model)                      → 해소 술어 재판정(지적별 resolved/mode/reason)
+ *   applyEdits(model, edits)                       → 편집 적용(+ prev 불일치·미지원 경로 반려)
+ *   buildAnchoredRevision(sourceText, edits, opts)→ 앵커 일치 위치에만 적용한 수정본 + 패치 목록
+ *   classifyDelta(initialFindings, recheckFindings, opts) → resolved / persisting / new 분리
+ *   runClosedLoop({sourceText, edits, v39Result?, precheckFn?, defectMap?}) → 전체 결과
+ */
+
+const CLOSED_LOOP_VERSION = '1.0.0';
+
+/* ───────────────────────────── 공용 유틸 ───────────────────────────── */
+
+function v351NormSpace(s) {
+  return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/[\s\u3000]+/g, ' ').trim();
+}
+
+function fmtAmount(n) {
+  const v = Math.round(Number(n));
+  if (!isFinite(v)) return '';
+  return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function round2(x) {
+  return Math.round(Number(x) * 100) / 100;
+}
+
+function nowMs() {
+  return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+}
+
+function clone(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+function parseBool(v) {
+  if (v === true || v === 'true' || v === 1 || v === '1') return true;
+  if (v === false || v === 'false' || v === 0 || v === '0') return false;
+  return null;
+}
+
+/** artifact_gen_v310.js 의 findAnchorLine 과 같은 규칙 — 원문 줄에서 인용 앵커 찾기 */
+function findAnchorLine(lines, quote, lineHint) {
+  const q = v351NormSpace(quote);
+  if (!q) return -1;
+  const hit = (L) => {
+    const t = v351NormSpace(L);
+    if (!t) return false;
+    if (t === q) return true;
+    if (t.includes(q)) return true;
+    if (t.length >= 6 && q.includes(t)) return true;
+    return false;
+  };
+  if (lineHint != null && lineHint >= 1 && lineHint <= lines.length && hit(lines[lineHint - 1])) return lineHint - 1;
+  for (let i = 0; i < lines.length; i++) if (v351NormSpace(lines[i]) === q) return i;
+  for (let i = 0; i < lines.length; i++) { const t = v351NormSpace(lines[i]); if (t && t.includes(q)) return i; }
+  for (let i = 0; i < lines.length; i++) { const t = v351NormSpace(lines[i]); if (t.length >= 6 && q.includes(t)) return i; }
+  return -1;
+}
+
+/* ───────────────────────────── REAL-2 모델 ───────────────────────────── */
+
+/** v3.9 결과(slots · code_findings) → 편집 가능한 REAL-2 모델(숫자·지적·해소 표시) */
+function buildLoopModel(v39Result) {
+  const norm = normalizeV39Result(v39Result);
+  return {
+    meta: norm.meta,
+    revenue: norm.revenue.map((r) => ({
+      period: r.period, days: r.days, amount: r.amount, daily: r.daily,
+      daily_stated: r.daily_stated, quote: r.quote, line: r.line,
+    })),
+    budget: norm.budget ? {
+      items: norm.budget.items.map((it) => ({ name: it.name, expr: it.expr, cell: it.cell, quote: it.quote, line: it.line })),
+      stated_total: norm.budget.stated_total,
+      item_sum: norm.budget.item_sum,
+      gap: norm.budget.gap,
+      quote: norm.budget.quote,
+    } : null,
+    customers: norm.customers.map((c) => ({ label: c.label, count: c.count, paid: c.paid, price: c.price, quote: c.quote })),
+    targets: norm.targets.map((t) => Object.assign({}, t)),
+    findings: norm.findings.map((f) => ({
+      id: f.id, type: f.type, subtype: f.subtype || '', message: f.message, quote: f.quote,
+      calc: f.calc || null, line: f.line,
+      resolved: (typeof f.resolved === 'boolean') ? f.resolved : null, /* null=표시 없음 · true=수동 해소 확인 · false=수동 미해소 */
+    })),
+  };
+}
+
+/** 파생 항목 계산 — REAL-2 HTML 의 compute() 와 동일 규칙 */
+function computeTotals(model) {
+  const rev = model.revenue.map((r) => ({
+    days: r.days, amount: r.amount,
+    daily: (r.days && r.days > 0) ? r.amount / r.days : null,
+  }));
+  let itemsSum = 0;
+  let gap = null;
+  const hasBudget = !!(model.budget && Array.isArray(model.budget.items) && model.budget.items.length > 0);
+  if (hasBudget) {
+    itemsSum = model.budget.items.reduce((a, it) => a + (Number(it.cell) || 0), 0);
+    gap = (model.budget.stated_total == null) ? null : itemsSum - model.budget.stated_total;
+  }
+  const custTotal = model.customers.reduce((a, c) => a + (c.paid ? (Number(c.count) || 0) * (Number(c.price) || 0) : 0), 0);
+  return { rev, hasBudget, itemsSum, gap, custTotal, statedTotal: hasBudget ? model.budget.stated_total : null };
+}
+
+/** 지적 인용(quote)으로 매출 행 찾기 — artifact_gen_v310.js revRowIndexByQuote 와 동일 */
+function revRowIndexByQuote(revenue, q) {
+  const qn = v351NormSpace(q);
+  if (!qn) return -1;
+  for (let i = 0; i < revenue.length; i++) {
+    const rq = v351NormSpace(revenue[i].quote || '');
+    if (rq && (rq === qn || rq.includes(qn) || qn.includes(rq))) return i;
+  }
+  return -1;
+}
+
+/**
+ * 자동 해소 술어 — REAL-2 HTML 의 findingAutoResolved(f, c) 와 같은 규칙.
+ *   sum_mismatch            → 차이(gap) === 0
+ *   period_mismatch         → 대상 행 일수 == 기준 행(calc.days_a) 일수  (daily_stated_mismatch 는 자동 아님)
+ *   zero_paid_customer      → 월 구독매출 > 0
+ *   그 외 유형(수동)         → 자동 해소 없음 → resolved_flag(수동 체크) 로만 해소
+ */
+function autoResolved(finding, model, totals) {
+  const f = finding || {};
+  const c = totals || computeTotals(model);
+  if (f.type === 'sum_mismatch') return !!(c.hasBudget && c.gap === 0);
+  if (f.type === 'period_mismatch') {
+    if (f.subtype === 'daily_stated_mismatch') return false;
+    const idx = revRowIndexByQuote(model.revenue, f.quote);
+    if (idx > 0) {
+      const dA = (f.calc && f.calc.days_a != null) ? Number(f.calc.days_a) : null;
+      let p = -1;
+      for (let i = idx - 1; i >= 0; i--) {
+        if (model.revenue[i].days != null && model.revenue[i].days > 0) {
+          p = i;
+          if (dA == null || model.revenue[i].days === dA) break;
+        }
+      }
+      if (p >= 0 && model.revenue[idx].days != null) return model.revenue[p].days === model.revenue[idx].days;
+    }
+    const dd = model.revenue.filter((r) => r.days != null && r.days > 0).map((r) => r.days);
+    return dd.length <= 1;
+  }
+  if (f.type === 'zero_paid_customer') return c.custTotal > 0;
+  return false;
+}
+
+function resolutionDetail(finding, model, totals, auto, manual, done, mode) {
+  const f = finding || {};
+  if (f.type === 'sum_mismatch') {
+    return `세목 합계 ${fmtAmount(totals.itemsSum)}원 − 기재 총액 ${fmtAmount(totals.statedTotal)}원 = 차이 ${totals.gap == null ? '—' : fmtAmount(totals.gap) + '원'}`;
+  }
+  if (f.type === 'period_mismatch') {
+    const idx = revRowIndexByQuote(model.revenue, f.quote);
+    if (idx > 0) {
+      const rows = model.revenue;
+      return `대상 행 일수 ${rows[idx].days}일 vs 기준 행(calc.days_a=${f.calc && f.calc.days_a != null ? f.calc.days_a : '—'}) 일수 ${rows[idx - 1] ? rows[idx - 1].days : '—'}일`;
+    }
+    return '일수 비교 대상 행 없음';
+  }
+  if (f.type === 'zero_paid_customer') return `월 구독매출 ${fmtAmount(totals.custTotal)}원 (유료 매출 > 0 이면 해소)`;
+  if (manual === true && !auto) return '수동 해소 확인(resolved_flag=true · 표로 풀 수 없는 지적)';
+  if (manual === false && !auto) return '수동 미해소(resolved_flag=false)';
+  if (done) return '해소';
+  return '해소 술어 미충족(자동 술어 없음 · 수동 확인 필요)';
+}
+
+/** 해소 술어 재판정 — 편집된 모델 위에서 지적별 해소 여부·건수를 다시 계산 */
+function evaluateResolution(model) {
+  const totals = computeTotals(model);
+  const byId = {};
+  const resolvedIds = [];
+  const unresolvedIds = [];
+  for (const f of model.findings) {
+    const auto = autoResolved(f, model, totals);
+    const manual = (typeof f.resolved === 'boolean') ? f.resolved : null;
+    const done = (manual === true) || (manual !== false && auto);
+    const mode = done ? ((manual !== false && auto) ? 'auto' : 'manual') : 'none';
+    const rec = {
+      id: f.id, type: f.type, subtype: f.subtype || null,
+      resolved: done, mode, auto, manual,
+      reason: resolutionDetail(f, model, totals, auto, manual, done, mode),
+    };
+    byId[f.id] = rec;
+    if (done) resolvedIds.push(f.id); else unresolvedIds.push(f.id);
+  }
+  return {
+    total: model.findings.length,
+    resolvedCount: resolvedIds.length,
+    unresolvedCount: unresolvedIds.length,
+    resolvedIds, unresolvedIds, byId, totals,
+  };
+}
+
+/* ───────────────────────────── 편집 적용 ───────────────────────────── */
+
+/** 편집 이력 계약 정규화 — {finding_id, cell_path, prev, next, resolved_flag, at} */
+function normalizeEdit(raw, index = 0) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const cell_path = v351NormSpace(raw.cell_path != null ? raw.cell_path : (raw.cellPath != null ? raw.cellPath : raw.path));
+  if (!cell_path) return null;
+  const fid = v351NormSpace(raw.finding_id != null ? raw.finding_id : (raw.findingId != null ? raw.findingId : ''));
+  const e = {
+    index,
+    finding_id: fid || null,
+    cell_path,
+    prev: raw.prev === undefined ? null : raw.prev,
+    next: raw.next === undefined ? null : raw.next,
+    resolved_flag: (typeof raw.resolved_flag === 'boolean') ? raw.resolved_flag : null,
+    at: raw.at != null ? String(raw.at) : null,
+  };
+  if (raw.anchor_quote != null) e.anchor_quote = String(raw.anchor_quote);
+  if (raw.note != null) e.note = String(raw.note);
+  return e;
+}
+
+function applyOneEdit(model, e) {
+  const path = e.cell_path;
+  /* text.<line> — 본문 앵커 패치(모델 변경 없음 · 패치 단계에서 검증) */
+  if (/^text\.\d+$/.test(path)) {
+    return { ok: true, info: { kind: 'text', model_changed: false } };
+  }
+
+  let m = /^revenue\.(\d+)\.(days|amount)$/.exec(path);
+  if (m) {
+    const i = Number(m[1]);
+    const field = m[2];
+    const row = model.revenue[i];
+    if (!row) return { ok: false, reason: 'row_out_of_range' };
+    const cur = row[field];
+    const prevN = Number(e.prev);
+    if (cur == null || !isFinite(prevN) || Number(cur) !== prevN) return { ok: false, reason: 'prev_mismatch', current: cur };
+    const nextN = Number(e.next);
+    if (!isFinite(nextN)) return { ok: false, reason: 'next_invalid' };
+    if (field === 'days' && !(nextN >= 1)) return { ok: false, reason: 'next_invalid' };
+    if (field === 'amount' && nextN < 0) return { ok: false, reason: 'next_invalid' };
+    const before = cur;
+    row[field] = nextN;
+    row.daily = (row.days && row.days > 0 && row.amount != null) ? Math.round(row.amount / row.days) : null;
+    return { ok: true, info: { kind: 'model', field: path, from: before, to: nextN } };
+  }
+
+  m = /^budget\.items\.(\d+)\.cell$/.exec(path);
+  if (m) {
+    const i = Number(m[1]);
+    const items = model.budget && model.budget.items;
+    const it = items ? items[i] : null;
+    if (!it) return { ok: false, reason: 'row_out_of_range' };
+    const cur = it.cell;
+    const prevN = Number(e.prev);
+    if (cur == null || !isFinite(prevN) || Number(cur) !== prevN) return { ok: false, reason: 'prev_mismatch', current: cur };
+    const nextN = Number(e.next);
+    if (!isFinite(nextN)) return { ok: false, reason: 'next_invalid' };
+    it.cell = nextN;
+    return { ok: true, info: { kind: 'model', field: path, from: cur, to: nextN } };
+  }
+
+  if (path === 'budget.stated_total') {
+    const b = model.budget;
+    if (!b) return { ok: false, reason: 'row_out_of_range' };
+    const cur = b.stated_total;
+    const prevN = Number(e.prev);
+    if (cur == null || !isFinite(prevN) || Number(cur) !== prevN) return { ok: false, reason: 'prev_mismatch', current: cur };
+    const nextN = Number(e.next);
+    if (!isFinite(nextN)) return { ok: false, reason: 'next_invalid' };
+    b.stated_total = nextN;
+    return { ok: true, info: { kind: 'model', field: path, from: cur, to: nextN } };
+  }
+
+  m = /^customers\.(\d+)\.(paid|count|price)$/.exec(path);
+  if (m) {
+    const i = Number(m[1]);
+    const field = m[2];
+    const c = model.customers[i];
+    if (!c) return { ok: false, reason: 'row_out_of_range' };
+    if (field === 'paid') {
+      const prevB = parseBool(e.prev);
+      if (prevB == null || !!c.paid !== prevB) return { ok: false, reason: 'prev_mismatch', current: c.paid };
+      const nextB = parseBool(e.next);
+      if (nextB == null) return { ok: false, reason: 'next_invalid' };
+      const before = !!c.paid;
+      c.paid = nextB;
+      return { ok: true, info: { kind: 'model', field: path, from: before, to: nextB } };
+    }
+    const cur = c[field];
+    const prevN = Number(e.prev);
+    if (cur == null || !isFinite(prevN) || Number(cur) !== prevN) return { ok: false, reason: 'prev_mismatch', current: cur };
+    const nextN = Number(e.next);
+    if (!isFinite(nextN) || nextN < 0) return { ok: false, reason: 'next_invalid' };
+    c[field] = nextN;
+    return { ok: true, info: { kind: 'model', field: path, from: cur, to: nextN } };
+  }
+
+  m = /^finding\.(.+)\.resolved$/.exec(path);
+  if (m) {
+    const id = m[1];
+    const f = model.findings.find((x) => x.id === id);
+    if (!f) return { ok: false, reason: 'finding_not_found' };
+    const curB = f.resolved === true;
+    const prevB = (e.prev === null || e.prev === undefined) ? false : parseBool(e.prev);
+    if (prevB == null || prevB !== curB) return { ok: false, reason: 'prev_mismatch', current: curB };
+    const nextB = parseBool(e.next);
+    if (nextB == null) return { ok: false, reason: 'next_invalid' };
+    f.resolved = nextB;
+    return { ok: true, info: { kind: 'model', field: path, from: curB, to: nextB } };
+  }
+
+  return { ok: false, reason: 'unknown_cell_path' };
+}
+
+/** 편집 배열을 모델에 순서대로 적용 — prev 불일치 등은 반려(rejected)하고 계속 진행 */
+function applyEdits(model, edits) {
+  const cur = clone(model);
+  const applied = [];
+  const rejected = [];
+  const list = Array.isArray(edits) ? edits : [];
+  list.forEach((raw, i) => {
+    const e = normalizeEdit(raw, i);
+    if (!e) { rejected.push({ index: i, reason: 'invalid_edit' }); return; }
+    const res = applyOneEdit(cur, e);
+    if (res.ok) applied.push(Object.assign({}, e, res.info));
+    else rejected.push(Object.assign({}, e, { reason: res.reason, current: res.current }));
+  });
+  return { model: cur, applied, rejected };
+}
+
+/* ───────────────────────────── 앵커 패치 수정본 ───────────────────────────── */
+
+/** 본문 줄에서 "N일" 토큰 찾기 — "1~27일" 같은 범위 표기의 끝 숫자는 제외 */
+function findDayToken(line, prevDays) {
+  const re = /(\d{1,3})\s*일/g;
+  let m;
+  while ((m = re.exec(line))) {
+    const num = parseInt(m[1], 10);
+    if (num !== prevDays) continue;
+    const before = m.index > 0 ? line[m.index - 1] : '';
+    if (/[0-9~∼\-–—.]/.test(before)) continue;
+    const after = line[m.index + m[0].length] || '';
+    if (/[0-9]/.test(after)) continue;
+    return { index: m.index, len: m[0].length, text: m[0] };
+  }
+  return null;
+}
+
+function planTextPatch(e, originalLines, working, baseModel) {
+  const path = e.cell_path;
+
+  /* ① text.<line> — 줄 번호 앵커 + 원문 부분문자열(prev) 일치 시에만 치환 */
+  let m = /^text\.(\d+)$/.exec(path);
+  if (m) {
+    const lineIndex = Number(m[1]) - 1;
+    if (lineIndex < 0 || lineIndex >= originalLines.length) return { ok: false, reason: 'line_out_of_range' };
+    const find = String(e.prev == null ? '' : e.prev);
+    const repl = String(e.next == null ? '' : e.next);
+    if (!find) return { ok: false, reason: 'empty_find' };
+    if (e.anchor_quote && !v351NormSpace(originalLines[lineIndex]).includes(v351NormSpace(e.anchor_quote))) {
+      return { ok: false, reason: 'anchor_quote_mismatch' };
+    }
+    const cur = working[lineIndex];
+    if (!cur.includes(find)) {
+      return { ok: false, reason: working[lineIndex] !== originalLines[lineIndex] ? 'anchor_token_mismatch_after_prior_patch' : 'anchor_token_mismatch' };
+    }
+    const newLine = cur.split(find).join(repl);
+    return { ok: true, kind: 'text', lineIndex, newLine, find, replace: repl, anchorQuote: e.anchor_quote || null };
+  }
+
+  if (!baseModel) return { ok: false, reason: 'no_base_model' };
+
+  /* ② revenue.<i>.days|amount — 매출 행 인용 앵커 줄에서 토큰 치환 */
+  m = /^revenue\.(\d+)\.(days|amount)$/.exec(path);
+  if (m) {
+    const row = baseModel.revenue[Number(m[1])];
+    if (!row) return { ok: false, reason: 'row_out_of_range' };
+    const lineIndex = findAnchorLine(originalLines, row.quote, row.line);
+    if (lineIndex < 0) return { ok: false, reason: 'anchor_not_found' };
+    const cur = working[lineIndex];
+    if (m[2] === 'days') {
+      const tok = findDayToken(cur, Number(e.prev));
+      if (!tok) return { ok: false, reason: 'anchor_token_mismatch' };
+      const nextStr = `${Number(e.next)}일`;
+      const newLine = cur.slice(0, tok.index) + nextStr + cur.slice(tok.index + tok.len);
+      return { ok: true, kind: 'cell', lineIndex, newLine, find: tok.text, replace: nextStr, anchorQuote: row.quote };
+    }
+    const find = `${fmtAmount(e.prev)}원`;
+    const at = cur.indexOf(find);
+    if (at < 0) return { ok: false, reason: 'anchor_token_mismatch' };
+    const nextStr = `${fmtAmount(e.next)}원`;
+    const newLine = cur.slice(0, at) + nextStr + cur.slice(at + find.length);
+    return { ok: true, kind: 'cell', lineIndex, newLine, find, replace: nextStr, anchorQuote: row.quote };
+  }
+
+  /* ③ budget.items.<i>.cell — 비목 행 인용 앵커 줄의 금액 칸(마지막 금액 토큰) 치환 */
+  m = /^budget\.items\.(\d+)\.cell$/.exec(path);
+  if (m) {
+    const item = baseModel.budget && baseModel.budget.items ? baseModel.budget.items[Number(m[1])] : null;
+    if (!item) return { ok: false, reason: 'row_out_of_range' };
+    const lineIndex = findAnchorLine(originalLines, item.quote, item.line);
+    if (lineIndex < 0) return { ok: false, reason: 'anchor_not_found' };
+    const cur = working[lineIndex];
+    const find = `${fmtAmount(e.prev)}원`;
+    const at = cur.lastIndexOf(find);
+    if (at < 0) return { ok: false, reason: 'anchor_token_mismatch' };
+    const nextStr = `${fmtAmount(e.next)}원`;
+    const newLine = cur.slice(0, at) + nextStr + cur.slice(at + find.length);
+    return { ok: true, kind: 'cell', lineIndex, newLine, find, replace: nextStr, anchorQuote: item.quote };
+  }
+
+  /* ④ budget.stated_total — 합계 행 인용 앵커 */
+  if (path === 'budget.stated_total') {
+    const b = baseModel.budget;
+    if (!b || !b.quote) return { ok: false, reason: 'anchor_not_found' };
+    const lineIndex = findAnchorLine(originalLines, b.quote, null);
+    if (lineIndex < 0) return { ok: false, reason: 'anchor_not_found' };
+    const cur = working[lineIndex];
+    const find = `${fmtAmount(e.prev)}원`;
+    const at = cur.indexOf(find);
+    if (at < 0) return { ok: false, reason: 'anchor_token_mismatch' };
+    const nextStr = `${fmtAmount(e.next)}원`;
+    const newLine = cur.slice(0, at) + nextStr + cur.slice(at + find.length);
+    return { ok: true, kind: 'cell', lineIndex, newLine, find, replace: nextStr, anchorQuote: b.quote };
+  }
+
+  /* ⑤ customers.* · finding.*.resolved 는 본문 토큰이 없어 패치 없음(모델 전용 — 텍스트는 text.<line> 편집으로) */
+  return { ok: false, reason: 'no_text_patch', silent: true };
+}
+
+/**
+ * 앵커 패치 수정본 생성 — 원문 인용 앵커(또는 줄 번호)와 일치하는 위치에만 적용. 줄 수 유지.
+ * @returns {{revisedText:string, originalLines:string[], revisedLines:string[], patches:object[], skipped:object[], changedLines:number[], lineCount:number, lineCountKept:boolean}}
+ */
+function buildAnchoredRevision(sourceText, edits, opts = {}) {
+  const src = String(sourceText == null ? '' : sourceText).replace(/\r\n?/g, '\n');
+  const originalLines = src.split('\n');
+  const working = originalLines.slice();
+  const baseModel = opts.model || null;
+  const patches = [];
+  const skipped = [];
+  const list = Array.isArray(edits) ? edits : [];
+  list.forEach((raw, i) => {
+    const e = normalizeEdit(raw, i);
+    if (!e) { skipped.push({ index: i, reason: 'invalid_edit' }); return; }
+    const plan = planTextPatch(e, originalLines, working, baseModel);
+    if (!plan.ok) {
+      if (!plan.silent) skipped.push({ index: i, finding_id: e.finding_id, cell_path: e.cell_path, reason: plan.reason });
+      return;
+    }
+    working[plan.lineIndex] = plan.newLine;
+    patches.push({
+      index: i, finding_id: e.finding_id, cell_path: e.cell_path, kind: plan.kind,
+      anchor_line: plan.lineIndex + 1, anchor_quote: plan.anchorQuote || null,
+      find: plan.find, replace: plan.replace, anchor_ok: true,
+      before: originalLines[plan.lineIndex], after: plan.newLine,
+    });
+  });
+  const revisedText = working.join('\n');
+  const changedLines = [];
+  for (let i = 0; i < working.length; i++) if (working[i] !== originalLines[i]) changedLines.push(i + 1);
+  return {
+    revisedText, originalLines, revisedLines: working, patches, skipped, changedLines,
+    lineCount: originalLines.length, lineCountKept: working.length === originalLines.length,
+  };
+}
+
+/* ───────────────────────────── 델타 분류 ───────────────────────────── */
+
+/** 지적의 원문 앵커 줄(1-based · 못 찾으면 0) */
+function anchorLineOfFinding(finding, lines) {
+  const f = finding || {};
+  const hint = (f.line != null && isFinite(Number(f.line))) ? Number(f.line) : null;
+  const idx = findAnchorLine(lines, f.quote || '', hint);
+  return idx >= 0 ? idx + 1 : 0;
+}
+
+function deltaKeyOf(f, anchor) {
+  return [v351NormSpace(f.type).toLowerCase(), v351NormSpace(f.subtype).toLowerCase(), v351NormSpace(f.topic).toLowerCase(), anchor || 0].join('|');
+}
+
+function deltaItem(f, anchor, idx, idPrefix) {
+  return {
+    finding_id: f.id || `${idPrefix}${String(idx + 1).padStart(2, '0')}`,
+    type: f.type || null,
+    subtype: f.subtype || null,
+    topic: f.topic || null,
+    anchor_line: anchor || null,
+    quote: f.quote || '',
+    message: f.message || '',
+    calc: f.calc || null,
+  };
+}
+
+/**
+ * 초기 결함 후보 집합 vs 수정본 2차 재검산 결과 집합 대조 →
+ *   resolved(해소) / persisting(잔존) / new(신규 — 2차 검산에서 새로 생긴 지적)
+ * 지적 동일성 = 유형 + 세부유형 + topic(규정충돌) + 원문 앵커 줄.
+ */
+function classifyDelta(initialFindings, recheckFindings, opts = {}) {
+  const srcLines = String(opts.sourceText == null ? '' : opts.sourceText).replace(/\r\n?/g, '\n').split('\n');
+  const revLines = String(opts.revisedText == null ? (opts.sourceText == null ? '' : opts.sourceText) : opts.revisedText).replace(/\r\n?/g, '\n').split('\n');
+  const init = (Array.isArray(initialFindings) ? initialFindings : []).map((f, i) => ({ f, i, anchor: anchorLineOfFinding(f, srcLines) }));
+  const rec = (Array.isArray(recheckFindings) ? recheckFindings : []).map((f, i) => ({ f, i, anchor: anchorLineOfFinding(f, revLines) }));
+
+  const recByKey = new Map();
+  for (const r of rec) {
+    const k = deltaKeyOf(r.f, r.anchor);
+    if (!recByKey.has(k)) recByKey.set(k, []);
+    recByKey.get(k).push(r);
+  }
+  const used = new Set();
+  const resolved = [];
+  const persisting = [];
+  for (const it of init) {
+    const k = deltaKeyOf(it.f, it.anchor);
+    const arr = recByKey.get(k);
+    if (arr && arr.length) {
+      const r = arr.shift();
+      used.add(r);
+      const item = deltaItem(it.f, it.anchor, it.i, 'INIT-');
+      item.recheck_anchor_line = r.anchor || null;
+      persisting.push(item);
+    } else {
+      resolved.push(deltaItem(it.f, it.anchor, it.i, 'INIT-'));
+    }
+  }
+  const news = [];
+  rec.forEach((r) => {
+    if (used.has(r)) return;
+    /* 2차 검산기의 CV-xx 번호는 1부터 다시 매겨지므로 초기 지적과 섞이지 않게 DLT-xx 로 새로 부여 */
+    const item = deltaItem(r.f, r.anchor, news.length, 'DLT-');
+    item.finding_id = `DLT-${String(news.length + 1).padStart(2, '0')}`;
+    item.recheck_id = r.f.id || null;
+    news.push(item);
+  });
+
+  return {
+    resolved, persisting, new: news,
+    counts: { initial: init.length, resolved: resolved.length, persisting: persisting.length, new: news.length, recheck: rec.length },
+  };
+}
+
+/* ───────────────────────────── 닫힌 루프 전체 ───────────────────────────── */
+
+/**
+ * A-2 닫힌 루프 1회전.
+ * @param {object} input
+ *   sourceText  원문 텍스트
+ *   edits       편집 이력 배열 [{finding_id, cell_path, prev, next, resolved_flag?, at?}]
+ *   v39Result?  초기 v3.9 결과 {slots, code_findings} — 없으면 precheckFn(sourceText) 로 생성
+ *   precheckFn? 결정적 검산기(기본: 고정 스냅샷 precheck_v39_pin_20261226.js)
+ *   defectMap?  {D1:['CV-01'], ...} — 블라인드 정답 결함 커버리지 표시용(선택)
+ */
+function runClosedLoop(rawInput = {}) {
+  const input = (rawInput && typeof rawInput === 'object' && !Array.isArray(rawInput)) ? rawInput : {};
+  const t0 = nowMs();
+  const sourceText = String(input.sourceText == null ? '' : input.sourceText).replace(/\r\n?/g, '\n');
+  const precheckFn = typeof input.precheckFn === 'function' ? input.precheckFn : null;
+  if (typeof precheckFn !== 'function') throw new Error('precheckFn_required');
+  const edits = Array.isArray(input.edits) ? input.edits : [];
+
+  let initialResult = input.v39Result;
+  if (!initialResult || !(Array.isArray(initialResult.code_findings) || Array.isArray(initialResult.codeFindings) || Array.isArray(initialResult.findings))) {
+    initialResult = precheckFn(sourceText);
+  }
+  const initialFindings = Array.isArray(initialResult.code_findings) ? initialResult.code_findings
+    : Array.isArray(initialResult.codeFindings) ? initialResult.codeFindings
+    : Array.isArray(initialResult.findings) ? initialResult.findings : [];
+  const initialSlots = initialResult.slots || null;
+
+  /* ① 모델 구성 → ② 편집 적용 → ③ 해소 술어 재판정 */
+  const baseModel = buildLoopModel({ slots: initialSlots || undefined, code_findings: initialFindings });
+  const editRes = applyEdits(baseModel, edits);
+  const predicate = evaluateResolution(editRes.model);
+
+  /* ④ 앵커 패치 수정본 → ⑤ 2차 재검산 */
+  const revision = buildAnchoredRevision(sourceText, edits, { model: baseModel });
+  const recheckRaw = precheckFn(revision.revisedText);
+  const recheckFindings = Array.isArray(recheckRaw.code_findings) ? recheckRaw.code_findings : [];
+
+  /* ⑥ 델타 분리 — 해소 / 잔존 / 신규 */
+  const delta = classifyDelta(initialFindings, recheckFindings, { sourceText, revisedText: revision.revisedText });
+  for (const item of delta.resolved) {
+    const p = predicate.byId[item.finding_id];
+    item.predicate = p ? { resolved: p.resolved, mode: p.mode, auto: p.auto, manual: p.manual, reason: p.reason } : null;
+  }
+  for (const item of delta.persisting) {
+    const p = predicate.byId[item.finding_id];
+    item.predicate = p ? { resolved: p.resolved, mode: p.mode, auto: p.auto, manual: p.manual, reason: p.reason } : null;
+  }
+
+  /* ⑦ 델타 판정 입력 — 신규 지적에 대해서만 S2·S3·S5 재판정(잔존은 승계 · 해소는 제외) */
+  const deltaJudgment = {
+    scope: 'new_only',
+    rule: '잔존 지적=기존 판정 승계 · 해소 지적=재판정 제외 · 신규(2차) 지적에 대해서만 반박·판정 재실행',
+    rejudge_targets: delta.new.map((x) => Object.assign({}, x)),
+    inherited: delta.persisting.map((x) => Object.assign({}, x)),
+    skipped_resolved: delta.counts.resolved,
+    llm_cycles: delta.counts.new > 0 ? 1 : 0,
+  };
+
+  /* ⑧ 블라인드 정답 결함(D1~D5) 커버리지(선택) */
+  let defectCoverage = null;
+  if (input.defectMap && typeof input.defectMap === 'object') {
+    const resolvedSet = new Set(delta.resolved.map((x) => x.finding_id));
+    defectCoverage = Object.keys(input.defectMap).map((d) => {
+      const ids = Array.isArray(input.defectMap[d]) ? input.defectMap[d] : [];
+      return { defect: d, findings: ids, resolved: ids.length > 0 && ids.every((id) => resolvedSet.has(id)) };
+    });
+  }
+
+  const summary = {
+    line: `초기 ${delta.counts.initial}건 → 2차 재검산 ${recheckFindings.length}건 · 해소 ${delta.counts.resolved} · 잔존 ${delta.counts.persisting} · 신규 ${delta.counts.new} · 편집 ${edits.length}건(모델 반려 ${editRes.rejected.length} · 패치 skip ${revision.skipped.length}) · 줄 수 ${revision.lineCount} 유지 ${revision.lineCountKept}`,
+    initial: delta.counts.initial,
+    recheck: recheckFindings.length,
+    resolved: delta.counts.resolved,
+    persisting: delta.counts.persisting,
+    new: delta.counts.new,
+    edits_total: edits.length,
+    edits_rejected: editRes.rejected.length,
+    patches_applied: revision.patches.length,
+    patches_skipped: revision.skipped.length,
+    changed_lines: revision.changedLines,
+    line_count_kept: revision.lineCountKept,
+    predicate_resolved: predicate.resolvedCount,
+  };
+
+  return {
+    version: CLOSED_LOOP_VERSION,
+    elapsedMs: round2(nowMs() - t0),
+    initial: {
+      count: initialFindings.length,
+      findings: initialFindings.map((f, i) => deltaItem(f, anchorLineOfFinding(f, sourceText.split('\n')), i, 'INIT-')),
+    },
+    edits: {
+      total: edits.length,
+      applied: editRes.applied,
+      rejected: editRes.rejected,
+      patches: revision.patches,
+      patches_skipped: revision.skipped,
+    },
+    model: {
+      totals: predicate.totals,
+      revenue: editRes.model.revenue,
+      budget: editRes.model.budget,
+      customers: editRes.model.customers,
+      findings_resolved_flag: editRes.model.findings.map((f) => ({ id: f.id, resolved: f.resolved })),
+    },
+    predicate: {
+      total: predicate.total,
+      resolvedCount: predicate.resolvedCount,
+      unresolvedIds: predicate.unresolvedIds,
+      resolvedIds: predicate.resolvedIds,
+      byId: predicate.byId,
+    },
+    revision: {
+      lineCount: revision.lineCount,
+      lineCountKept: revision.lineCountKept,
+      changedLines: revision.changedLines,
+      patches: revision.patches,
+      patches_skipped: revision.skipped,
+      revisedText: revision.revisedText,
+    },
+    recheck: {
+      findingCount: recheckFindings.length,
+      findings: recheckFindings,
+      ms: recheckRaw && recheckRaw.ms != null ? recheckRaw.ms : null,
+    },
+    delta,
+    deltaJudgment,
+    defectCoverage,
+    summary,
+  };
+}
+
+    /* ══════════════════════════════════════════════════════════════════════
+       v3.10.1 A-2 UI 어댑터 — #afLoop (편집 이력 JSON → 2차 재검산 → 델타 분리)
+       · DOM 은 createElement + textContent 만 (S-4) · 외부 요청은 precheckCall 1회(0원 · 5초 상한)
+       · 편집 이력 계약 {finding_id, cell_path, prev, next, resolved_flag, at}
+       ══════════════════════════════════════════════════════════════════════ */
+    let loopKey = null;
+    let loopState = null;
+
+    function _lEl(id) { return document.getElementById(id); }
+    function _lMk(tag, cls, txt) { const el = document.createElement(tag); if (cls) el.className = cls; if (txt != null) el.textContent = txt; return el; }
+    function _lCurArt() {
+      const m = currentMtg;
+      if (!m) return null;
+      const arts = m.artifacts || [];
+      let a = null;
+      for (let i = 0; i < arts.length; i++) if (String(arts[i].ver) === String(shownArtVer)) a = arts[i];
+      if (!a) a = arts[arts.length - 1] || null;
+      return a ? { m: m, a: a } : null;
+    }
+    function _lOut(text) {
+      const out = _lEl('afLoopOut');
+      if (!out) return;
+      out.textContent = '';
+      if (text) out.appendChild(_lMk('div', 'af-loop-meta', text));
+    }
+    function _lReset(clearText) {
+      loopState = null;
+      const out = _lEl('afLoopOut'); if (out) out.textContent = '';
+      const stat = _lEl('afLoopStat'); if (stat) stat.textContent = '';
+      const rst = _lEl('afLoopReset'); if (rst) rst.hidden = true;
+      const dl = _lEl('afLoopDl'); if (dl) dl.hidden = true;
+      if (clearText) { const ta = _lEl('afLoopText'); if (ta) ta.value = ''; }
+    }
+    /* JV310.renderRealBar 훅 — REAL-2 가 있는 버전일 때만 펼침 줄을 보인다 */
+    function onBarRender(m, a, show) {
+      const box = _lEl('afLoop');
+      if (!box) return;
+      const key = a ? ('v' + (a.ver == null ? '' : a.ver) + '|' + (a.at || '')) : '';
+      if (key !== loopKey) { loopKey = key; _lReset(true); }
+      box.hidden = !show;
+      if (!show) { try { box.open = false; } catch (e) {} }
+    }
+
+    function _lRenderResult() {
+      const out = _lEl('afLoopOut');
+      if (!out || !loopState) return;
+      out.textContent = '';
+      const st = loopState, c = st.delta.counts;
+      out.appendChild(_lMk('div', 'af-loop-sum', '해소 ' + c.resolved + ' · 잔존 ' + c.persisting + ' · 신규 ' + c.new));
+      out.appendChild(_lMk('div', 'af-loop-meta',
+        '초기 지적 ' + c.initial + '건 → 2차 재검산 ' + c.recheck + '건 · 편집 ' + st.edTotal + '(반영 ' + st.ed.applied.length + ' · 반려 ' + st.ed.rejected.length + ') · 앵커 패치 ' + st.rev.patches.length + '줄 · 줄 수 ' + st.rev.lineCount + (st.rev.lineCountKept ? ' 유지' : ' 변동')));
+      if (c.new > 0) {
+        out.appendChild(_lMk('div', 'af-loop-meta', '신규 지적 (2차 재검산에서 새로 생김):'));
+        const ul = _lMk('ul', 'af-loop-list');
+        (st.delta.new || []).forEach(function (x) {
+          const li = _lMk('li', 'af-loop-new');
+          li.textContent = (x.finding_id || 'DLT') + ' · ' + (x.type || '') + (x.subtype ? ' / ' + x.subtype : '') + (x.anchor_line ? ' · L' + x.anchor_line : '') + (x.message ? ' — ' + String(x.message).slice(0, 160) : '');
+          ul.appendChild(li);
+        });
+        out.appendChild(ul);
+      } else {
+        out.appendChild(_lMk('div', 'af-loop-meta', '신규 지적 없음 — 수정이 만든 새 오류 0건'));
+      }
+      if (c.persisting > 0) {
+        out.appendChild(_lMk('div', 'af-loop-meta', '잔존 ' + c.persisting + '건: ' +
+          (st.delta.persisting || []).map(function (x) { return (x.finding_id || '') + ' ' + (x.type || ''); }).join(' · ')));
+      }
+      out.appendChild(_lMk('div', 'af-loop-meta', '델타 판정 입력: 신규 ' + c.new + '건만 재판정 (잔존 ' + c.persisting + '건 승계 · 해소 ' + c.resolved + '건 제외)'));
+      const rst = _lEl('afLoopReset'); if (rst) rst.hidden = false;
+      const dl = _lEl('afLoopDl'); if (dl) dl.hidden = !(st.rev && st.rev.patches.length > 0);
+      const stat = _lEl('afLoopStat'); if (stat) stat.textContent = ' — 해소 ' + c.resolved + ' · 잔존 ' + c.persisting + ' · 신규 ' + c.new;
+    }
+
+    async function runLoop() {
+      const runBtn = _lEl('afLoopRun');
+      try {
+        const cur = _lCurArt();
+        if (!cur) { _lOut('검수할 결과물이 없습니다.'); return; }
+        const m = cur.m, a = cur.a;
+        if (!a || !a.v39in || a.v39in.precheckOk === false) { _lOut('검산표 스냅샷이 없어 2차 재검산을 할 수 없습니다.'); return; }
+        const ta = _lEl('afLoopText');
+        const raw = ta ? String(ta.value || '').trim() : '';
+        let edits = [];
+        if (raw) {
+          try {
+            const j = JSON.parse(raw);
+            edits = Array.isArray(j) ? j : (j && Array.isArray(j.edits) ? j.edits : []);
+          } catch (e) { _lOut('편집 이력 JSON을 읽을 수 없습니다 — 🧾 편집 이력 복사 (JSON) 내용을 그대로 붙여넣어 주세요.'); return; }
+        }
+        if (!edits.length) { _lOut('검수할 편집이 없습니다 — 검산표에서 숫자를 고친 뒤 편집 이력을 붙여넣어 주세요.'); return; }
+        const sourceText = String(m.agenda || '');
+        if (!sourceText) { _lOut('원문 안건이 없어 수정본 앵커를 찾을 수 없습니다.'); return; }
+        if (runBtn) runBtn.disabled = true;
+        _lOut('2차 재검산 중…');
+        const initialFindings = Array.isArray(a.v39in.codeFindings) ? a.v39in.codeFindings : [];
+        const baseModel = buildLoopModel(a.v39in);
+        const ed = applyEdits(baseModel, edits);
+        const pred = evaluateResolution(ed.model);
+        const rev = buildAnchoredRevision(sourceText, edits, { model: baseModel });
+        const re = await precheckCall(rev.revisedText);
+        if (!re || !re.ok) { _lOut('2차 재검산 서버 응답 없음 — 잠시 후 다시 시도해 주세요. (편집 이력은 그대로 둡니다)'); return; }
+        const recheckFindings = Array.isArray(re.code_findings) ? re.code_findings : [];
+        const delta = classifyDelta(initialFindings, recheckFindings, { sourceText: sourceText, revisedText: rev.revisedText });
+        for (const item of delta.resolved) {
+          const p = pred.byId[item.finding_id];
+          item.predicate = p ? { resolved: p.resolved, mode: p.mode, auto: p.auto, manual: p.manual, reason: p.reason } : null;
+        }
+        for (const item of delta.persisting) {
+          const p = pred.byId[item.finding_id];
+          item.predicate = p ? { resolved: p.resolved, mode: p.mode, auto: p.auto, manual: p.manual, reason: p.reason } : null;
+        }
+        loopState = { mtgId: m.id, ver: a.ver, at: a.at, title: a.title, revisedText: rev.revisedText, delta: delta, rev: rev, pred: pred, ed: ed, edTotal: edits.length, recheck: recheckFindings.length };
+        _lRenderResult();
+        try {
+          if (typeof JV351_TRUST !== 'undefined' && JV351_TRUST.recordLoopResolved) {
+            JV351_TRUST.recordLoopResolved({ mtgId: m.id, resolved: delta.resolved });
+          }
+        } catch (e) {}
+      } catch (e) {
+        _lOut('2차 재검산 처리 중 오류가 났습니다.');
+      } finally {
+        if (runBtn) runBtn.disabled = false;
+      }
+    }
+
+    function _loopDownload() {
+      try {
+        if (!loopState || !loopState.revisedText) return false;
+        const cur = _lCurArt(); if (!cur) return false;
+        const name = JV310.realFileName(cur.m, cur.a, '수정본.md');
+        return !!JV310.downloadRealFile(name, loopState.revisedText, 'text/markdown');
+      } catch (e) { return false; }
+    }
+
+    try {
+      const _run = _lEl('afLoopRun'); if (_run) _run.addEventListener('click', function () { runLoop(); });
+      const _rst = _lEl('afLoopReset'); if (_rst) _rst.addEventListener('click', function () { _lReset(true); });
+      const _dl = _lEl('afLoopDl'); if (_dl) _dl.addEventListener('click', function () { _loopDownload(); });
+    } catch (e) {}
+
+    return { CLOSED_LOOP_VERSION: CLOSED_LOOP_VERSION, buildLoopModel: buildLoopModel, computeTotals: computeTotals,
+             revRowIndexByQuote: revRowIndexByQuote, autoResolved: autoResolved, evaluateResolution: evaluateResolution,
+             normalizeEdit: normalizeEdit, applyEdits: applyEdits, buildAnchoredRevision: buildAnchoredRevision,
+             anchorLineOfFinding: anchorLineOfFinding, classifyDelta: classifyDelta, runClosedLoop: runClosedLoop,
+             runLoop: runLoop, onBarRender: onBarRender, _loopState: function () { return loopState; } };
+  })();
+  const JV351_TRUST = (function(){
+    'use strict';
+/**
+ * 자비스 특허 차선책 A-1 — 좌석-유형별 채택/기각 이력 기반 신뢰도 가중득표(Seat-Weighted Quorum)
+ * ============================================================================
+ * · 로컬 독립 모듈 · LLM 호출 0 · 네트워크 0 · 0원 · 100% 결정적
+ * · 기존 본체(worker.js · index.html · merge_v39.js) 무수정 — 입력은 S3 병합 항목 배열 + 이산 이력뿐
+ * · 특허 실시예 대응(work/jarvis-patent-20261226/FALLBACK_PATENT_STRATEGY.md §2 A-1):
+ *     (1) 좌석 s × 결함 유형 t 셀마다 채택(U)/기각(R) 이산 카운트 누적
+ *     (2) 라플라스 평활 + 절단으로 신뢰도 가중치 w[s,t] ∈ [0.5, 1.5] 산출
+ *     (3) 클러스터별 가중득표 W(f) = Σ w[s,t] (+ 코드 후보 앵커 1)
+ *     (4) 치명 등급 상한: W ≥ 2.0 또는 (코드 근거 && W ≥ 1.3)
+ *         · W < 1.0 → 최하 등급(minor) 강등
+ *         · w < 0.6 && U+R ≥ 10 인 좌석-유형 셀의 지적 → 치명 불가(상한 major)
+ *         · 치명 6건 상한 · 상위 12건 상한 유지(가중득표 순 정렬)
+ *     (5) 갱신 사건: 최종 판정 잔존·검산표 해소 확인 = U / 증거 게이트 탈락·등급 강등·오탐 표시 = R
+ *         (좌석의 자기보고 확신도는 쓰지 않는다)
+ *     (6) D1(jarvis_audit) 스키마 무수정 — kind='seat_outcome' 행 1줄(prompt_excerpt 짧은 JSON)로 적재·복원
+ *
+ * ── 수식에 관한 주의(설계서 문장의 산술 모순을 구현 시 교정) ──────────────────
+ *   설계서: w = clip((U+1)/(U+R+2), 0.5, 1.5)  그리고 "U=R=0 이면 w=1.0"
+ *   그러나 (U+1)/(U+R+2) 는 U=R=0 에서 0.5 이므로 두 문장이 동시에 성립하지 않는다.
+ *   → 라플라스 채택률 p = (U+1)/(U+R+2) ∈ (0,1) 를 그대로 두고,
+ *     무정보(p=0.5)를 1.0 으로 중심화한 동치식  w = clip(2p, 0.5, 1.5) = clip(1 + (U-R)/(U+R+2), 0.5, 1.5)
+ *     로 구현했다. (U=R=0 → 1.0 · U≫R → 1.5 · R≫U → 0.5 · 단조성 유지)
+ *   → 청구항 문장은 `w = clip(2(U+1)/(U+R+2), 0.5, 1.5)` 로 고쳐 쓰는 것을 권장(보고서 §4).
+ */
+
+const SEAT_TRUST_VERSION = '1.0.0';
+
+const WEIGHT_MIN = 0.5;
+const WEIGHT_MAX = 1.5;
+const COLD_START_WEIGHT = 1.0;
+const CODE_ANCHOR_WEIGHT = 1.0;
+const CRITICAL_W = 2.0;            /* 치명 최소 가중득표 */
+const CRITICAL_W_WITH_CODE = 1.3;  /* 코드 근거가 있을 때 치명 최소 가중득표 */
+const MINOR_DEMOTE_W = 1.0;        /* W < 1.0 → 최하 등급(minor) 강등 */
+const LOW_TRUST_W = 0.6;           /* w < 0.6 ... */
+const LOW_TRUST_MIN_SAMPLES = 10;  /* ... 이고 U+R ≥ 10 이면 치명 불가(상한 major) */
+const MAX_CRITICAL = 6;
+const MAX_MERGED = 12;
+const SEVERITY_ORDER = ['critical', 'major', 'minor'];
+const SEVERITY_RANK = { critical: 3, major: 2, minor: 1 };
+
+/* jarvis_audit(migration 0001 + 후속 열) 그대로 — 새 열·새 테이블 0 */
+const AUDIT_ROW_COLUMNS = [
+  'ts', 'user_id', 'user_kind', 'session_id', 'kind', 'provider', 'model', 'agenda',
+  'prompt_excerpt', 'status', 'chars', 'reply_chars', 'tokens', 'ms',
+];
+const AUDIT_KIND_SEAT_OUTCOME = 'seat_outcome';
+const AUDIT_EXCERPT_MAX = 200; /* prompt_excerpt = "추가 지시/오류 코드 앞 200자" */
+
+/* ───────────────────────────── 공용 유틸 ───────────────────────────── */
+
+function normStr(v) {
+  return String(v == null ? '' : v).trim();
+}
+
+function normType(v) {
+  return normStr(v).toLowerCase();
+}
+
+function normSeat(v) {
+  return normStr(v).toUpperCase();
+}
+
+function r6(x) {
+  return Math.round(Number(x) * 1e6) / 1e6;
+}
+
+function uniq(arr) {
+  const seen = new Set();
+  const out = [];
+  for (const x of arr) {
+    if (seen.has(x)) continue;
+    seen.add(x);
+    out.push(x);
+  }
+  return out;
+}
+
+function normSeverity(s) {
+  const v = normStr(s).toLowerCase();
+  if (v === 'critical' || v === '치명') return 'critical';
+  if (v === 'major' || v === '보완 필요' || v === '보완' || v === 'major_need') return 'major';
+  if (v === 'minor' || v === '보완 사항' || v === '참고') return 'minor';
+  return 'minor';
+}
+
+/** 절단 함수 clip(x, 0.5, 1.5) */
+function clip(x, lo = WEIGHT_MIN, hi = WEIGHT_MAX) {
+  const v = Number(x);
+  if (!isFinite(v)) return COLD_START_WEIGHT;
+  return v < lo ? lo : v > hi ? hi : v;
+}
+
+/**
+ * 라플라스 평활 채택률 p(U,R) = (U+1)/(U+R+2) ∈ (0,1) — U=R=0 이면 0.5
+ * (음수·NaN 은 0 으로 본다)
+ */
+function adoptionRate(U, R) {
+  const u = Math.max(0, Number(U) || 0);
+  const r = Math.max(0, Number(R) || 0);
+  return (u + 1) / (u + r + 2);
+}
+
+/**
+ * 좌석-유형 셀 신뢰도 가중치
+ *   w = clip(2p, 0.5, 1.5) = clip(1 + (U-R)/(U+R+2), 0.5, 1.5)
+ *   · 이력 없음(U=R=0) → 1.0 (콜드스타트 = 현행 단순 득표와 동일)
+ *   · 채택 편향(U≫R) → 1.5, 기각 편향(R≫U) → 0.5 로 절단
+ */
+function seatWeight(U, R) {
+  return r6(clip(2 * adoptionRate(U, R), WEIGHT_MIN, WEIGHT_MAX));
+}
+
+function outcomeKey(seat, type) {
+  return normSeat(seat) + '|' + normType(type);
+}
+
+/* ───────────────────────────── 이산 이력(원장) ───────────────────────────── */
+
+/**
+ * 이력 사건 정규화 — {seat, type, outcome:'U'|'R', finding_id?, cycle?, at?}
+ *  갱신 사건 정의(청구항 한정):
+ *   U = 최종 판정에 잔존(채택)하거나 검산표(REAL-2)에서 해소 확인된 지적
+ *   R = 증거 게이트 인용 탈락 · 수치 대조 강등 · 판정 가드(치명 불가) 탈락 · 오탐 표시(기각)
+ */
+function normalizeOutcomeEvent(evt) {
+  if (!evt || typeof evt !== 'object' || Array.isArray(evt)) return null;
+  const seat = normSeat(evt.seat != null ? evt.seat : evt.s);
+  const type = normType(evt.type != null ? evt.type : (evt.defect_type != null ? evt.defect_type : evt.t));
+  const rawO = normStr(evt.outcome != null ? evt.outcome : evt.o).toUpperCase();
+  const outcome = rawO === 'U' || rawO === 'ADOPT' || rawO === 'ADOPTED' ? 'U'
+    : (rawO === 'R' || rawO === 'REJECT' || rawO === 'REJECTED' ? 'R' : '');
+  if (!seat || !type || !outcome) return null;
+  const out = { seat, type, outcome };
+  const fid = normStr(evt.finding_id != null ? evt.finding_id : evt.f);
+  if (fid) out.finding_id = fid;
+  if (evt.cycle != null && isFinite(Number(evt.cycle))) out.cycle = Number(evt.cycle);
+  const at = normStr(evt.at != null ? evt.at : evt.ts);
+  if (at) out.at = at;
+  return out;
+}
+
+/** 이력 사건 배열 → 좌석-유형 셀 원장 { 'A1|sum_mismatch': {seat, type, U, R} } */
+function buildLedger(events) {
+  const ledger = {};
+  const list = Array.isArray(events) ? events : [];
+  for (const raw of list) {
+    const e = normalizeOutcomeEvent(raw);
+    if (!e) continue;
+    const k = outcomeKey(e.seat, e.type);
+    if (!ledger[k]) ledger[k] = { seat: e.seat, type: e.type, U: 0, R: 0 };
+    if (e.outcome === 'U') ledger[k].U += 1;
+    else ledger[k].R += 1;
+  }
+  return ledger;
+}
+
+/** 순수 함수 — 원본 배열을 건드리지 않고 사건 1건을 더한 새 배열을 돌려준다. */
+function recordOutcome(events, evt) {
+  const base = Array.isArray(events) ? events.slice() : [];
+  const e = normalizeOutcomeEvent(evt);
+  if (!e) return base;
+  base.push(e);
+  return base;
+}
+
+function recordOutcomes(events, evts) {
+  let out = Array.isArray(events) ? events.slice() : [];
+  for (const evt of (Array.isArray(evts) ? evts : [])) out = recordOutcome(out, evt);
+  return out;
+}
+
+/** 원장 → 가중치 표 { 'seat|type': {seat, type, U, R, n, rate, w, cold} } */
+function weightsFromLedger(ledger) {
+  const src = (ledger && typeof ledger === 'object' && !Array.isArray(ledger)) ? ledger : {};
+  const table = {};
+  const keys = Object.keys(src).sort();
+  for (const k of keys) {
+    const c = src[k];
+    if (!c || typeof c !== 'object') continue;
+    const seat = normSeat(c.seat) || String(k).split('|')[0];
+    const type = normType(c.type) || String(k).split('|').slice(1).join('|');
+    const U = Math.max(0, Math.round(Number(c.U) || 0));
+    const R = Math.max(0, Math.round(Number(c.R) || 0));
+    const rate = adoptionRate(U, R);
+    table[outcomeKey(seat, type)] = {
+      seat, type, U, R, n: U + R, rate: r6(rate), w: seatWeight(U, R), cold: (U + R) === 0,
+    };
+  }
+  return table;
+}
+
+function weightsFromEvents(events) {
+  return weightsFromLedger(buildLedger(events));
+}
+
+/** 이력이 없는 셀은 콜드스타트 1.0 (현행 단순 득표와 동일). */
+function cellOf(table, seat, type) {
+  const k = outcomeKey(seat, type);
+  const c = table && table[k];
+  if (c) return c;
+  return { seat: normSeat(seat), type: normType(type), U: 0, R: 0, n: 0, rate: 0.5, w: COLD_START_WEIGHT, cold: true };
+}
+
+function weightOf(table, seat, type) {
+  return cellOf(table, seat, type).w;
+}
+
+function samplesOf(table, seat, type) {
+  return cellOf(table, seat, type).n;
+}
+
+/* ───────────────────────────── 가중득표·등급 상한 ───────────────────────────── */
+
+/**
+ * 클러스터(병합 항목) 1건의 가중득표.
+ *   W(f) = Σ_{s ∈ 지지좌석} w[s, t(f)] + (코드 후보에서 온 클러스터면 code=1 앵커)
+ * @param {object} entry  S3 병합 항목 모양: {type, seats[], severity, code_backed, ...}
+ * @param {object} table  weightsFromEvents() 결과 (없으면 전부 콜드스타트 1.0)
+ */
+function weightedVotes(entry, table) {
+  const e = entry || {};
+  const type = normType(e.type || e.kind || e.defect_type);
+  const rawSeats = Array.isArray(e.seats) ? e.seats : [];
+  const seats = uniq(rawSeats.map((s) => normSeat(s)).filter(Boolean));
+  const contributions = seats.map((seat) => {
+    const cell = cellOf(table, seat, type);
+    return { seat, w: cell.w, U: cell.U, R: cell.R, n: cell.n, cold: cell.cold };
+  });
+  const seatSum = r6(contributions.reduce((a, c) => a + c.w, 0));
+  const code = e.code_backed === true || e.code_backed === 1 || e.code_backed === 'true';
+  const codeAnchor = code ? CODE_ANCHOR_WEIGHT : 0;
+  const W = r6(seatSum + codeAnchor);
+  const criticalEligible = W >= CRITICAL_W || (code && W >= CRITICAL_W_WITH_CODE);
+  const minorDemote = W < MINOR_DEMOTE_W;
+  const lowTrustSeats = contributions.filter((c) => c.w < LOW_TRUST_W && c.n >= LOW_TRUST_MIN_SAMPLES).map((c) => c.seat);
+  return {
+    W,
+    seat_sum: seatSum,
+    code_anchor: codeAnchor,
+    code_backed: code,
+    votes: seats.length,
+    seats,
+    contributions,
+    critical_eligible: criticalEligible,
+    minor_demote: minorDemote,
+    low_trust_seats: lowTrustSeats,
+    low_trust_cap: lowTrustSeats.length > 0,
+  };
+}
+
+/**
+ * 가중득표 게이트 — S3 병합 항목 배열에 등급 상한·강등·정렬·상한 12건을 적용한다.
+ * 원본 배열·항목은 건드리지 않는다(새 객체 반환).
+ *
+ * 적용 순서(기존 S3 의 critical 6건 상한 로직 자리를 대체):
+ *   ① 좌석-유형 셀 저신뢰 상한: w<0.6 && U+R≥10 인 지지좌석이 있으면 치명 불가(상한 major)
+ *   ② W < 1.0 → 최하 등급(minor) 강등
+ *   ③ 치명 자격: W ≥ 2.0 또는 (code_backed && W ≥ 1.3) 이 아니면 critical → major
+ *   ④ 치명 6건 상한: (a) !code_backed && W < 2.0 부터 강등 (b) 남으면 W 최약체부터 강등
+ *   ⑤ 정렬: severity ↓ → W ↓ → code_backed ↓ → 입력 순서
+ *   ⑥ 상위 12건 상한(초과분 overflow)
+ */
+function applyTrustGate(entries, table, opts = {}) {
+  const list = Array.isArray(entries) ? entries : [];
+  const maxCritical = opts.maxCritical != null ? opts.maxCritical : MAX_CRITICAL;
+  const maxMerged = opts.maxMerged != null ? opts.maxMerged : MAX_MERGED;
+  const adjustments = [];
+
+  const out = list.map((raw, i) => {
+    const e = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    const entry = Object.assign({}, e);
+    entry.adjustments = Array.isArray(e.adjustments) ? e.adjustments.slice() : [];
+    const trust = weightedVotes(e, table);
+    entry.trust = trust;
+    entry.weighted_votes = trust.W;
+    let sev = normSeverity(entry.severity);
+
+    /* ① 저신뢰 좌석-유형 셀 → 치명 불가(상한 major) */
+    if (trust.low_trust_cap && sev === 'critical') {
+      sev = 'major';
+      entry.adjustments.push('trust_low_seat_cap');
+      adjustments.push({ index: i, id: e.id != null ? e.id : null, key: e.key != null ? e.key : null, type: e.type || null, from: 'critical', to: 'major', reason: 'trust_low_seat_cap' });
+    }
+    /* ② W < 1.0 → 최하 등급(minor) */
+    if (trust.minor_demote && sev !== 'minor') {
+      if (sev !== 'minor') adjustments.push({ index: i, id: e.id != null ? e.id : null, key: e.key != null ? e.key : null, type: e.type || null, from: sev, to: 'minor', reason: 'weighted_votes_minor_demote' });
+      sev = 'minor';
+      entry.adjustments.push('weighted_votes_minor_demote');
+    } else if (sev === 'critical' && !trust.critical_eligible) {
+      /* ③ 치명 자격 미달 → major */
+      sev = 'major';
+      entry.adjustments.push('weighted_votes_critical_cap');
+      adjustments.push({ index: i, id: e.id != null ? e.id : null, key: e.key != null ? e.key : null, type: e.type || null, from: 'critical', to: 'major', reason: 'weighted_votes_critical_cap' });
+    }
+    entry.severity = sev;
+    entry._order = i;
+    return entry;
+  });
+
+  /* ④ 치명 6건 상한 — 기존 S3 와 같은 2단 감축을 가중득표 기준으로 */
+  let crit = out.filter((e) => e.severity === 'critical');
+  if (crit.length > maxCritical) {
+    for (const e of crit) {
+      if (!e.trust.code_backed && e.trust.W < CRITICAL_W) {
+        e.severity = 'major';
+        e.adjustments.push('weighted_critical_cap_no_backing');
+        adjustments.push({ index: e._order, id: e.id != null ? e.id : null, key: e.key != null ? e.key : null, type: e.type || null, from: 'critical', to: 'major', reason: 'weighted_critical_cap_no_backing' });
+      }
+    }
+    crit = out.filter((e) => e.severity === 'critical');
+    if (crit.length > maxCritical) {
+      /* 강한 순(가중득표 ↓ · 코드 근거 ↓ · 먼저 들어온 순)으로 정렬해 상위 maxCritical 건만 유지, 약한 쪽부터 강등 */
+      const ranked = crit.slice().sort((a, b) => {
+        const w = b.trust.W - a.trust.W; if (w) return w;
+        const c = Number(b.trust.code_backed) - Number(a.trust.code_backed); if (c) return c;
+        return a._order - b._order;
+      });
+      for (const e of ranked.slice(maxCritical)) {
+        e.severity = 'major';
+        e.adjustments.push('weighted_critical_cap_overflow');
+        adjustments.push({ index: e._order, id: e.id != null ? e.id : null, key: e.key != null ? e.key : null, type: e.type || null, from: 'critical', to: 'major', reason: 'weighted_critical_cap_overflow' });
+      }
+    }
+  }
+
+  /* ⑤ 정렬 — severity ↓ · 가중득표 W ↓ · 코드 근거 ↓ · 입력 순서 */
+  out.sort((a, b) => {
+    const s = (SEVERITY_RANK[b.severity] || 0) - (SEVERITY_RANK[a.severity] || 0);
+    if (s) return s;
+    const w = b.trust.W - a.trust.W; if (w) return w;
+    const c = Number(b.trust.code_backed) - Number(a.trust.code_backed); if (c) return c;
+    return a._order - b._order;
+  });
+
+  /* ⑥ 상위 12건 상한 */
+  const overflow = [];
+  let kept = out;
+  if (out.length > maxMerged) {
+    for (const e of out.slice(maxMerged)) {
+      overflow.push({ id: e.id != null ? e.id : null, key: e.key != null ? e.key : null, type: e.type || null, severity: e.severity, weighted_votes: e.trust.W, votes: e.trust.votes, claim: (e.claim != null ? String(e.claim).slice(0, 200) : ''), reason: 'cap_overflow' });
+    }
+    kept = out.slice(0, maxMerged);
+  }
+
+  for (const e of kept) delete e._order;
+
+  const counts = {
+    critical: kept.filter((e) => e.severity === 'critical').length,
+    major: kept.filter((e) => e.severity === 'major').length,
+    minor: kept.filter((e) => e.severity === 'minor').length,
+    total: kept.length,
+    overflow: overflow.length,
+  };
+
+  return {
+    merged_findings: kept,
+    overflow,
+    adjustments,
+    counts,
+    stats: {
+      input: list.length,
+      adjusted: adjustments.length,
+      critical_adjusted: adjustments.filter((a) => a.from === 'critical').length,
+      weighted_votes_total: r6(kept.reduce((a, e) => a + e.trust.W, 0)),
+      cold_seats: kept.reduce((a, e) => a + e.trust.contributions.filter((c) => c.cold).length, 0),
+    },
+  };
+}
+
+/* ───────────────────────────── D1 무수정 직렬화 / 복원 ───────────────────────────── */
+
+function clipStr(s, n) {
+  const t = String(s == null ? '' : s);
+  return t.length <= n ? t : t.slice(0, n);
+}
+
+/**
+ * 이력 사건 1건 → jarvis_audit 행 1개(기존 열 그대로 · 새 열 0).
+ *  · kind = 'seat_outcome'
+ *  · prompt_excerpt = 짧은 JSON {"v":1,"s":seat,"t":type,"o":"U|R", ...} (≤200자)
+ *  · provider='local', model='seat-trust-v1', status='ok', tokens=0, ms=0
+ */
+function auditRowFromEvent(evt, opts = {}) {
+  const e = normalizeOutcomeEvent(evt);
+  if (!e) return null;
+  const payload = { v: 1, s: e.seat, t: e.type, o: e.outcome };
+  if (e.finding_id) payload.f = clipStr(e.finding_id, 24);
+  if (e.cycle != null) payload.c = e.cycle;
+  let excerpt = JSON.stringify(payload);
+  if (excerpt.length > AUDIT_EXCERPT_MAX) {
+    /* finding_id 를 줄여 200자 안에 맞춘다 — 자르면 JSON 이 깨지므로 필드를 떨어뜨린다 */
+    delete payload.f;
+    excerpt = JSON.stringify(payload);
+    if (excerpt.length > AUDIT_EXCERPT_MAX) excerpt = excerpt.slice(0, AUDIT_EXCERPT_MAX);
+  }
+  const ts = normStr(opts.ts) || e.at || normStr(opts.now) || new Date().toISOString();
+  const agenda = clipStr((opts.agenda != null ? opts.agenda : ('seat_outcome' + (e.finding_id ? ':' + e.finding_id : ''))), 300);
+  const row = {
+    ts,
+    user_id: normStr(opts.userId) || 'owner',
+    user_kind: normStr(opts.userKind) || 'owner',
+    session_id: opts.sessionId != null ? String(opts.sessionId) : null,
+    kind: AUDIT_KIND_SEAT_OUTCOME,
+    provider: 'local',
+    model: 'seat-trust-v1',
+    agenda,
+    prompt_excerpt: excerpt,
+    status: 'ok',
+    chars: excerpt.length,
+    reply_chars: 0,
+    tokens: 0,
+    ms: 0,
+  };
+  return row;
+}
+
+function auditRowsFromEvents(events, opts = {}) {
+  const rows = [];
+  const list = Array.isArray(events) ? events : [];
+  list.forEach((evt, i) => {
+    const row = auditRowFromEvent(evt, opts);
+    if (row) rows.push(row);
+  });
+  return rows;
+}
+
+/** jarvis_audit 행들 → 이력 사건 배열 (kind='seat_outcome' 행만 · 깨진 JSON 은 건너뜀) */
+function eventsFromAuditRows(rows) {
+  const out = [];
+  const list = Array.isArray(rows) ? rows : [];
+  for (const row of list) {
+    if (!row || typeof row !== 'object') continue;
+    if (row.kind !== AUDIT_KIND_SEAT_OUTCOME) continue;
+    let p;
+    try { p = JSON.parse(String(row.prompt_excerpt == null ? '' : row.prompt_excerpt)); } catch (e) { continue; }
+    if (!p || typeof p !== 'object') continue;
+    const evt = normalizeOutcomeEvent({
+      seat: p.s, type: p.t, outcome: p.o,
+      finding_id: p.f, cycle: p.c, at: row.ts,
+    });
+    if (evt) out.push(evt);
+  }
+  return out;
+}
+
+function ledgerFromAuditRows(rows) {
+  return buildLedger(eventsFromAuditRows(rows));
+}
+
+/** 행 객체가 jarvis_audit 기존 열만 쓰는지(새 열 0) 확인 */
+function isAuditSchemaCompatible(row) {
+  if (!row || typeof row !== 'object') return false;
+  return Object.keys(row).every((k) => AUDIT_ROW_COLUMNS.indexOf(k) >= 0);
+}
+
+    /* ══════════════════════════════════════════════════════════════════════
+       v3.10.1 A-1 원장 어댑터 — localStorage 'jarvisSeatOutcomes' (C-06 기본안)
+       · worker·D1 스키마 무수정(새 열·새 테이블 0) · 0원 · LLM 0 · 최대 500건
+       · 이력이 없으면 {} → 전 좌석 콜드스타트 w=1.0 (현행과 동일)
+       ══════════════════════════════════════════════════════════════════════ */
+    const TRUST_LEDGER_KEY = 'jarvisSeatOutcomes';
+    const TRUST_EVENTS_MAX = 500;
+    const _trustAuditStash = {};
+
+    function readLedgerEvents() {
+      try {
+        const raw = localStorage.getItem(TRUST_LEDGER_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function writeLedgerEvents(events) {
+      try {
+        const arr = Array.isArray(events) ? events : [];
+        const cut = arr.length > TRUST_EVENTS_MAX ? arr.slice(arr.length - TRUST_EVENTS_MAX) : arr;
+        localStorage.setItem(TRUST_LEDGER_KEY, JSON.stringify(cut));
+        return cut.length;
+      } catch (e) { return -1; }
+    }
+    function appendOutcomes(evts) {
+      const list = Array.isArray(evts) ? evts : [];
+      if (!list.length) return 0;
+      let cur = readLedgerEvents();
+      cur = recordOutcomes(cur, list);
+      return writeLedgerEvents(cur);
+    }
+    /* S3 병합 호출(D-2)용 — 이력 없으면 {} (전 좌석 w=1.0) */
+    function seatTrustWeights() {
+      try {
+        const evs = readLedgerEvents();
+        if (!evs.length) return {};
+        return weightsFromEvents(evs);
+      } catch (e) { return {}; }
+    }
+    /* D-3 — S5 판정 뒤 병합 항목별 채택(U)/미채택·기각(R) 사건 기록 */
+    function recordAuditOutcomes(x) {
+      try {
+        const merged = Array.isArray(x && x.merged) ? x.merged : [];
+        const dropped = Array.isArray(x && x.dropped) ? x.dropped : [];
+        const verdict = x && x.verdict;
+        const mtgId = (x && x.mtgId != null) ? String(x.mtgId) : '';
+        if (mtgId) {
+          _trustAuditStash[mtgId] = merged.slice();
+          const keys = Object.keys(_trustAuditStash);
+          if (keys.length > 10) { try { delete _trustAuditStash[keys[0]]; } catch (e) {} }
+        }
+        const evts = [];
+        const hasVerdict = !!(verdict && typeof verdict === 'object' && (Array.isArray(verdict.critical) || Array.isArray(verdict.major)));
+        if (hasVerdict) {
+          const total = (Array.isArray(verdict.critical) ? verdict.critical.length : 0) + (Array.isArray(verdict.major) ? verdict.major.length : 0);
+          if (total > 0) {
+            const at = new Date().toISOString();
+            const adoption = (typeof verdictAdoptionMap === 'function') ? verdictAdoptionMap(merged, verdict) : {};
+            for (const e of merged) {
+              if (!e || !Array.isArray(e.seats) || !e.seats.length) continue;
+              const adopted = !!(adoption && adoption[e.id]);
+              for (const s of e.seats) evts.push({ seat: s, type: e.type, outcome: adopted ? 'U' : 'R', finding_id: e.id != null ? String(e.id) : null, at: at });
+            }
+            for (const d of dropped) {
+              if (!d || d.scope !== 'rebut' || !d.seat) continue;
+              const t = String(d.key || '').split('|')[0] || '';
+              if (!t) continue;
+              evts.push({ seat: d.seat, type: t, outcome: 'R', finding_id: d.id != null ? String(d.id) : null, at: at });
+            }
+          }
+        }
+        return appendOutcomes(evts);
+      } catch (e) { return 0; }
+    }
+    /* A-2 해소 확인 → U 사건 (병합 항목의 code_ids/인용으로 좌석 연결 · 같은 세션의 직전 S3 병합 사용) */
+    function recordLoopResolved(x) {
+      try {
+        const resolved = Array.isArray(x && x.resolved) ? x.resolved : [];
+        const mtgId = (x && x.mtgId != null) ? String(x.mtgId) : '';
+        const merged = Array.isArray(x && x.merged) ? x.merged : (_trustAuditStash[mtgId] || []);
+        if (!resolved.length || !merged.length) return 0;
+        const at = new Date().toISOString();
+        const evts = [];
+        for (const it of resolved) {
+          const fid = String((it && it.finding_id) || '');
+          const q = String((it && it.quote) || '').replace(/\s+/g, ' ').trim();
+          let hit = null;
+          for (const e of merged) {
+            if (!e) continue;
+            const ids = Array.isArray(e.code_ids) ? e.code_ids : (e.code_id ? [e.code_id] : []);
+            if (fid && ids.indexOf(fid) >= 0) { hit = e; break; }
+          }
+          if (!hit && q) {
+            for (const e of merged) {
+              const eq = String(e.quote || '').replace(/\s+/g, ' ').trim();
+              if (eq && (eq === q || eq.indexOf(q) >= 0 || q.indexOf(eq) >= 0)) { hit = e; break; }
+            }
+          }
+          if (!hit || !Array.isArray(hit.seats)) continue;
+          for (const s of hit.seats) evts.push({ seat: s, type: hit.type, outcome: 'U', finding_id: fid || hit.id || null, at: at });
+        }
+        return appendOutcomes(evts);
+      } catch (e) { return 0; }
+    }
+
+    return { SEAT_TRUST_VERSION: SEAT_TRUST_VERSION, WEIGHT_MIN: WEIGHT_MIN, WEIGHT_MAX: WEIGHT_MAX, COLD_START_WEIGHT: COLD_START_WEIGHT,
+             CRITICAL_W: CRITICAL_W, CRITICAL_W_WITH_CODE: CRITICAL_W_WITH_CODE, MINOR_DEMOTE_W: MINOR_DEMOTE_W,
+             LOW_TRUST_W: LOW_TRUST_W, LOW_TRUST_MIN_SAMPLES: LOW_TRUST_MIN_SAMPLES, MAX_CRITICAL: MAX_CRITICAL, MAX_MERGED: MAX_MERGED,
+             clip: clip, adoptionRate: adoptionRate, seatWeight: seatWeight, outcomeKey: outcomeKey,
+             normalizeOutcomeEvent: normalizeOutcomeEvent, buildLedger: buildLedger, recordOutcome: recordOutcome, recordOutcomes: recordOutcomes,
+             weightsFromLedger: weightsFromLedger, weightsFromEvents: weightsFromEvents, cellOf: cellOf, weightOf: weightOf, samplesOf: samplesOf,
+             weightedVotes: weightedVotes, applyTrustGate: applyTrustGate, normSeverity: normSeverity,
+             auditRowFromEvent: auditRowFromEvent, auditRowsFromEvents: auditRowsFromEvents, eventsFromAuditRows: eventsFromAuditRows,
+             ledgerFromAuditRows: ledgerFromAuditRows, isAuditSchemaCompatible: isAuditSchemaCompatible,
+             TRUST_LEDGER_KEY: TRUST_LEDGER_KEY, readLedgerEvents: readLedgerEvents, writeLedgerEvents: writeLedgerEvents,
+             seatTrustWeights: seatTrustWeights, recordAuditOutcomes: recordAuditOutcomes, recordLoopResolved: recordLoopResolved };
+  })();
+  /* ==== JARVIS_V351_LOOP_END ==== */
   function saveMtgNow(m){
     if(!m || !m.id) return;
     try{
