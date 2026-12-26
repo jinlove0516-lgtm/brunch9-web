@@ -24,7 +24,7 @@
 <meta property="og:title" content="브런치나인 사진 퍼즐맞추기 · 조각 맞추면 복권">
 <meta property="og:description" content="우리 매장 사진을 9조각부터 16조각까지 맞춰 보세요. 완성하면 즉시 할인 복권이 열립니다.">
 <meta property="og:url" content="https://brunch9.kr/game3/">
-<meta property="og:image" content="https://brunch9.kr/game3/img/lv1.jpg">
+<meta property="og:image" content="https://brunch9.kr/assets/characters/family-group.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../assets/icon-512.png" sizes="512x512">
@@ -589,7 +589,7 @@
   <!-- ══ 시작 ══ -->
   <section class="intro" id="screenIntro">
     <div class="intro-strip">
-      <div class="mini-shot"><span class="pin"></span><span class="pz" style="--pz-img:url('img/lv1.jpg')"></span><i>3×3 · 9조각</i></div>
+      <div class="mini-shot"><span class="pin"></span><span class="pz" id="lv1Mini" style="--pz-img:url('img/lv1-basic.jpg')"></span><i>3×3 · 9조각</i></div>
       <div class="mini-shot"><span class="pin"></span><span class="pz pz4" style="--pz-img2:url('img/lv3.jpg')"></span><i>4×4 · 16조각</i></div>
     </div>
     <h2>우리 매장 사진,<br>조각조각 맞추면 복권이 열려요</h2>
@@ -609,7 +609,7 @@
     <div class="topbar">
       <div class="lvlbar">
         <div class="dots" id="dots"><i class="on now"></i><i></i><i></i><i></i><i></i></div>
-        <span class="lvlname" id="lvlName">LV.1 크리스마스 패밀리<em>9조각</em></span>
+        <span class="lvlname" id="lvlName">LV.1 브런치 패밀리<em>9조각</em></span>
         <span class="multchip" id="multChip">🎁 비밀 복권</span>
       </div>
       <div class="stats">
@@ -627,7 +627,7 @@
     <p class="riskline" id="riskLine">⏳ <b>제한 시간</b>을 넘기면 지금까지 모은 복권도 사라져요</p>
 
     <div class="peek" id="peek" hidden>
-      <img id="peekImg" src="img/lv1.jpg" alt="완성 사진 미리보기">
+      <img id="peekImg" src="img/lv1-basic.jpg" alt="완성 사진 미리보기">
       <span class="pk-txt"><b>완성 이미지</b>이 사진이 되도록 조각을 맞춰 보세요. 조각 두 개를 차례로 누르면 자리가 바뀌어요.</span>
     </div>
 
@@ -753,9 +753,21 @@
 (function(){
   'use strict';
 
+  /* ══════════ 시즌(연말 전환 · game/index.html 9256960 과 같은 KST 날짜 규칙) ══════════
+     12/26~12/31 연말·2027-01-01~02-07 신년·그 외 기본 → LV.1 은 '브런치 패밀리'
+     12/1~12/25 크리스마스 기간에만 '크리스마스 패밀리' */
+  var _kst = new Date(Date.now() + 9 * 3600 * 1000);
+  var IS_XMAS = (_kst.getUTCMonth() === 11 && _kst.getUTCDate() <= 25);
+  var LV1_NAME  = IS_XMAS ? 'LV.1 크리스마스 패밀리' : 'LV.1 브런치 패밀리';
+  var LV1_SHORT = IS_XMAS ? '크리스마스 패밀리' : '브런치 패밀리';
+  /* 연말·신년·평시 LV.1 그림은 기존 기본 단체샷(game/img/lv1-basic.jpg = assets/characters/family-group.jpg) 재사용 · 12/1~12/25 만 lv1.jpg */
+  var LV1_IMG   = IS_XMAS ? 'lv1' : 'lv1-basic';
+  var _mini = document.getElementById('lv1Mini');
+  if(_mini) _mini.style.setProperty('--pz-img', "url('img/" + LV1_IMG + ".jpg')");
+
   /* ══════════ 데이터 ══════════ */
   var LEVELS = {
-    1:{cols:3, rows:3, limit:0,   img:'lv1', name:'LV.1 크리스마스 패밀리', short:'크리스마스 패밀리', tag:'비밀 복권'},
+    1:{cols:3, rows:3, limit:0,   img:LV1_IMG, name:LV1_NAME, short:LV1_SHORT, tag:'비밀 복권'},
     2:{cols:3, rows:4, limit:120, img:'lv2', name:'LV.2 매장 내부',            short:'매장 내부',        tag:'비밀 복권'},
     3:{cols:4, rows:4, limit:180, img:'lv3', name:'LV.3 시그니처 플래터',    short:'시그니처 플래터',  tag:'비밀 복권'},
     4:{cols:4, rows:4, limit:170, img:'lv4', name:'LV.4 라떼아트',             short:'라떼아트',         tag:'비밀 복권'},
