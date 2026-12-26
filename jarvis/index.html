@@ -999,6 +999,33 @@
     .topbar,.res-lines,.res-meta,.res-badge,.more-acts,.res-more,.af-appr,.af-hist{display:none !important}
     .res-summary{border:0 !important;padding:0 !important;background:#fff !important;box-shadow:none !important}
   }
+  /* ══ v3.10.0 — 실물(REAL-1/2) 바: 계산기·수정본 diff를 결과 카드에서 바로 연다 (C-04 모바일 1행 압축) ══ */
+  .af-real{margin:8px 0 2px;border:1px solid color-mix(in srgb,var(--brass) 42%,transparent);border-radius:12px;
+    background:color-mix(in srgb,var(--brass) 5%,var(--surface-2));padding:7px 9px 8px}
+  .af-real[hidden]{display:none !important}
+  .af-real-h{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0;line-height:1.25}
+  .af-real-k{font-family:var(--f-display);font-weight:800;font-size:13px;color:var(--brass);white-space:nowrap}
+  .af-real-sub{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .af-real-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+  .af-real-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:1 1 auto;min-width:0;
+    font-family:var(--f-body);font-size:12.5px;font-weight:700;line-height:1.2;padding:7px 9px;border-radius:9px;cursor:pointer;
+    border:1px solid color-mix(in srgb,var(--brass) 50%,transparent);background:var(--paper);color:var(--text);white-space:nowrap}
+  .af-real-btn.pri{background:color-mix(in srgb,var(--brass) 16%,var(--paper))}
+  .af-real-btn:hover{border-color:var(--brass)}
+  .af-real-more{flex:0 0 auto}
+  .af-real-more>summary{cursor:pointer;list-style:none;font-size:12.5px;color:var(--brass);padding:7px 4px;white-space:nowrap}
+  .af-real-more>summary::-webkit-details-marker{display:none}
+  .af-real-more>summary::before{content:'▸ '}
+  .af-real-more[open]>summary::before{content:'▾ '}
+  .af-real-more .af-real-list{margin-top:4px}
+  #afPrev .af-prev-links .af-close[hidden]{display:none !important}
+  @media (max-width:640px){
+    .af-real{margin:7px 0 1px;padding:6px 8px 7px}
+    .af-real-sub{display:none}
+    .af-real-list{gap:6px;margin-top:5px}
+    .af-real-btn{padding:7px 6px}
+  }
+  @media print{ .af-real{display:none !important} }
 </style>
 </head>
 <body data-view="input" data-rtab="doc">
@@ -1161,7 +1188,7 @@
               <input id="guardInput" type="text" placeholder="이번 회의에서 하지 말 것 (선택) — 예: 가격 인하 표현 금지" aria-label="프로젝트 가드레일">
             </div>
 
-            <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.9.2 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
+            <div class="alt"><a id="relock" href="#">PIN 다시 입력</a><span id="installWrap"> · <a id="installLink" href="#">홈 화면에 추가</a></span><span> · </span><span class="ver">대표님 전용 · v3.10.0 · 6인 체제 + 팩트체커 + Grill Me (L1→L3)</span></div>
           </div>
         </details>
       </div>
@@ -1186,6 +1213,10 @@
             </div>
             <div class="af-title" id="afTitle"></div>
             <div class="af-q" id="afV39" hidden></div>
+            <div class="af-real" id="afReal" hidden>
+              <div class="af-real-h"><span class="af-real-k">📦 실물</span><span class="af-real-sub" id="afRealSub"></span></div>
+              <div class="af-real-list" id="afRealList"></div>
+            </div>
             <div class="res-meta" id="resMeta"></div>
             <ul class="res-lines" id="resultLines"></ul>
             <div class="af-acts af-acts-main">
@@ -1223,7 +1254,7 @@
           </div>
           <div class="af-body mdf" id="afBody"></div>
           <div class="af-prev" id="afPrev" hidden>
-            <div class="af-prev-h"><span id="afPrevK">완성품 미리보기</span><span class="af-prev-links"><a id="afOpen" href="#" target="_blank" rel="noopener">새 창으로 열기 ↗</a><button type="button" class="af-close" id="afClose">닫기 ✕</button></span></div>
+            <div class="af-prev-h"><span id="afPrevK">완성품 미리보기</span><span class="af-prev-links"><button type="button" class="af-close" id="afRealDl" hidden>⬇ 저장</button><a id="afOpen" href="#" target="_blank" rel="noopener">새 창으로 열기 ↗</a><button type="button" class="af-close" id="afClose">닫기 ✕</button></span></div>
             <iframe id="afFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups" title="완성품 미리보기"></iframe>
           </div>
         </div>
@@ -1265,7 +1296,7 @@
       <details class="rules">
         <summary>결과물 공장 규칙 — 6인 체제, 4단계, 불변 원칙 잠금</summary>
         <div class="body">
-          <b>검수형 v3.9.2 — S1 범용 코드 검산기 v3 머지: 3자리 일수·B2B 수량·단가·인증 적합성평가·중복지원 검산(v3.9.2)</b> \n          v3.9.2 — 12/26 S1 v3(문서 A 한상푸드·B 배움노트·C 클린센서 3종 모두 5/5·오탐 0·단위 테스트 291/291)를 worker 인라인 S1 에 머지했습니다. ① <b>3자리 일수</b> — 181일·153일·365일 같은 반기·분기·연간 일수까지 기간 검산합니다. ② <b>B2B 수량·단가</b> — 수량 단위 건 추가 · 무상/유상 판정 · 곳당 N원 단가 · 매출 0원 실적을 인식합니다. ③ <b>인증 규정 검산</b> — 적합성평가·전파법·KC·CE·FCC 취득 전 판매·출하·통관 일정과 인증 예산 0원을 대조합니다. ④ <b>중복지원 검산</b> — 기존 지원 과제와 동일 과제명·동일 개발 항목 중복 계상과 기간 겹침을 대조합니다. ⑤ <b>선집행 오탐 가드</b> — 금액 0원·부정 문맥(미체결·없음 등)은 선집행 결함에서 제외합니다. \n          <b>검수형 v3.9.1 로컬 패치 — 잘림 상한 확대·참여 0/6 버그·팩트체커 배선·기계 검산 채택/미채택 분리(v3.9.1)</b> \n          v3.9.1 — 12/26 v3.9.0 블라인드 A 재시험에서 실측된 결함 4건을 로컬에서 고쳤습니다. ① <b>Claude 잘림 상한 확대</b> — A2 반박 1400→2600 · S4 교차검증 1800→3200 · 의장 마감 750→1400 토큰. ② <b>참여 표시 0/6 버그</b> — 검수형(audit) 경로에서도 S2 반박 5좌석(A1~A5)·S5 최종 판정의 성공 좌석으로 SEAT_OK 를 갱신해 실제 참여 수(6/6 등)를 표시합니다. ③ <b>검수형 팩트체커 배선</b> — S3 병합 뒤 /api/factcheck 를 호출해 fact_status 를 채우고, 웹 검증 불가 시 ⚠ 외부 사실검증 불가(unverified_no_search) 배너를 띄웁니다. ④ <b>기계 검산 카드 채택/미채택 분리</b> — S5 최종 판정이 채택한 critical·major 와 연결된 후보만 '✓ 최종 판정 채택'으로 보이고, 미채택 후보(F7·F9·F10 등)는 '미채택 참고'로 접어 둡니다. \n          <b>검수형 서류 검수 체제 — 0원 코드 검산·독립 반박 5인·강한 최종 판정·팩트체커 폴백(v3.9.0)</b> \n          v3.9.0 — 12/26 v3.8.30 실라이브 2회전(지원사업 심사위원 검수 · 공모전 탈락 복기)에서 실측된 뿌리 원인 4건(같은 안건을 6번 읽는 확인 편향 · 숫자 검산을 LLM에 맡김 · 근거 없는 인용 · 팩트체커 단일 공급자)을 구조로 고쳤습니다. ① <b>S0/S1 입력 4슬롯·0원 코드 검산기</b> — POST /api/precheck(PIN 인증 · LLM 0콜)가 매출·고객·예산·법규 슬롯과 기간·%·합계·산식·규칙 충돌 후보(CV-xx)를 0원으로 먼저 계산합니다. ② <b>S2 독립 반박 5인</b> — A1 숫자·산수 / A2 자격·법규 / A3 고객·시장 / A4 예산 / A5 일정. 각 좌석은 <b>원문·슬롯·코드후보 3개만</b> 받고 다른 좌석 산출·초안을 한 글자도 보지 않습니다(격리). ③ <b>S3 증거 게이트·병합</b> — 원문과 다르거나 인용이 없는 지적은 자동 탈락, 중복은 votes 로 병합(상한 12). ④ <b>S4 교차검증(클로드 1회)</b> — 초안 없이 병합 결과만 확인/반박/불명으로 판정하고 refuted 는 제외. ⑤ <b>S5 최종 판정(고정 모델 claude-sonnet-5-5 1회)</b> — quote·calc 재검사 가드 뒤 <b>치명/보완 필요/통과</b> 판정. ⑥ <b>팩트체커 폴백 체인</b> — OpenAI web_search → Gemini grounding(플래그 무관 시도) → <b>offline(검증 불가 배너)</b>. ⑦ <b>결과 카드</b> — 기계 검산 결과(접지 않음) · 최종 판정 카드 · <b>⚠ 외부 사실검증 불가 — 문서 내 대조만 수행</b> 배너. 회전 원가 상한 <b>500원</b> 유지(추정 221원). \n          <b>문서형 안건 script 오분류 방어 · 이어붙음 잔재 헤딩 정리 · 제목 어절 절단 방지(v3.8.31)</b> \n          v3.8.31 — 12/26 20:56~21:06 v3.8.30 실라이브 2회전(지원사업 심사위원 혹독 검수 · 유튜버학과 수상작 분석)에서 실측된 3건을 로컬에서 고쳤습니다. ① <b>문서형 안건 script 오분류 방어</b> — 2027 지원사업 계획서 심사 안건이 제외어 목록의 '릴스' 한 낱말 때문에 영상 대본(script)으로 분류돼 '컷·자막·클리프행어·번인본·클린본·SRT…' 누락 11건 오탐이 났습니다. 이제 문서형 키워드(사업계획서·서류평가·심사위원·지원사업·탈락 사유·공모전·복기·전략회의…)만 있고 실제 대본 지표(큐·타임코드·컷당·내레이션·대본…)가 없으면 script 대신 audit(검수·심사 보고서)로 판별합니다. ② <b>이어붙음·잔재 헤딩 정리</b> — 2단계 대형 초안 분할(part1+part2)이 합쳐질 때 제목이 '(1/2)' + '(완결)'로 이어 붙고 결론·①·②표가 두 번 반복되며 템플릿 자리표시자 '## 11) 항목 제목' 절이 남던 결함을 '헤딩 분할 표식 제거 · 이어붙은 중복 H1 제거 · 중복 섹션 합침 · 잔재 헤딩 절 제거' 가드로 정리합니다. ③ <b>제목 어절 중간 절단 방지</b> — 제목을 40자에서 잘라 '…10년 차 심사위원'이 '…10년 차 심'으로 끊기던 것을 공백(어절) 경계에서 자르도록 보강하고, H1 없는 수정본 응답이 제목을 안건 40자 컷으로 덮어쓰지 않게 했습니다.<br>\n          <b>final 차선 예산 보장 · 최종 조립 섹션 패치 실패 계측(v3.8.30)</b> \n          v3.8.30 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>final 비동기 예산 재배분</b> — 4단계 최종 조립 전체 재생성(task final)에서 1차 gpt-4.1-mini 가 25초 하드 abort 로 timeout 되면 남은 시간이 2초뿐이라 차선 모델(gemini·gpt-4o-mini)을 시도조차 못 하고 2단계 초안으로 떨어졌습니다. 이제 final 만 1차 상한을 18초로 자르고 차선 몫 7.5초를 예약해(gemini-3.5-flash-lite) 차선 1회를 실제로 시도합니다(최악 18+7.5=25.5초 · 27초 예산 안). repair·item_repair·copy 예산은 그대로입니다. ② <b>최종 조립 섹션 패치 실패 계측</b> — 섹션별 @@PATCH 조립이 실패(unapplied·no_patch·table_worse·error)해도 요약에 실패 코드와 후보 길이(ap.body.length) / 60% 기준(초안 길이 × 0.6)이 없어 원인을 추정으로만 남겼습니다. 이제 summary.json(quality)에 finalPatchCode·finalPatchReplyChars·finalPatchCandChars·finalPatchGateChars·finalPatchMergedChars·finalPatchShortChars 를 기록하고, 회의록과 안내 문구에도 실패 코드·후보/기준 길이를 남깁니다.<br>\n          <b>copy 비한국어 글리치 확장 · 따옴표 인용 추상어 가드(v3.8.29)</b> \n          v3.8.29 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>copy 비한국어 글리치 확장</b> — 뮤즈 카피 '우리가 chờ야 하는 시간이…'의 베트남어 성조 글자(ờ)가 가나·한자 정규식 밖이라 글리치 0건으로 통과해 gpt-4o-mini 폴백이 발동하지 않았습니다. 이제 한국어 안건의 카피에 섞인 베트남어 등 라틴 확장 성조 문자·태국·키릴·아랍·히브리·그리스·인도계 문자도 글리치로 보고 곧바로 gpt-4o-mini 폴백으로 넘어갑니다(결정론 정리는 라틴 확장 문자를 ASCII 로 접고 ờ→o, 그 밖의 외국 문자 토큰은 지웁니다). ② <b>따옴표 안 인용 훅 보호</b> — 안건이 지정한 첫 훅 "완벽한 별점은, 오히려 의심받기 때문입니다."의 '완벽한'이 추상어 결정론 치환에 걸려 '검수표를 통과한'으로 훼손됐습니다. 이제 따옴표("…" · “…” · ‘…’ · 「…」 · 『…』 · `…` · '…') 안의 제목·훅·대사 인용구는 추상어 치환과 품질 검사에서 뺍니다.<br>\n          <b>최종 조립 표 중복 제거 오탐 · 번호 섹션 누락 방어(v3.8.28)</b> \n          v3.8.28 — 12/26 17:13 r48(v3.8.27 실라이브)에서 초안에 있던 EP.22·EP.23 검수 섹션(## 5) · ## 6))이 최종 조립 뒤 문서에서 통째로 사라졌습니다. 원인은 4단계 최종 조립이 섹션 교체 패치(@@PATCH)를 적용한 뒤 부르는 중복 제거 가드(dedupSections)였습니다 — 표 중복을 '머리행만 같으면 중복'으로 보던 규칙 때문에, 열 이름이 같은 EP별 검수 표 4)·5)·6) 중 5)·6) 표를 지우고, 빈 껍데기가 된 5)·6) 제목까지 삭제했습니다. 이제 ① <b>표 중복은 머리행 + 모든 행이 같은 진짜 사본만 지웁니다</b>(머리행이 같아도 내용이 다른 표는 보존) ② <b>번호 섹션의 유일한 내용인 표는 지우지 않습니다</b> ③ <b>내용이 있던 번호 섹션이 ②·③ 에서 사라지면 그 변경을 버리고 직전 결과를 그대로 돌려줍니다</b>.<br>\n          <b>copy 글리치 즉시 gpt-4o-mini 폴백·한자 혼종 매핑 확장(v3.8.27)</b> \n          v3.8.27 — 12/26 16:49 v3.8.26 스모크에서 llama-3.3-70b 카피(774자)에 '현象' ×2 가 나와 결정론 정리가 '현 입니다' 로 끊긴 한계를 로컬에서 고쳤습니다. ① <b>글리치 시 즉시 gpt-4o-mini 폴백</b> — 1차 llama-3.3-70b 응답에 CJK 글리치가 보이면 같은 모델로 2회 다시 뽑지 않고 첫 재시도에서 곧바로 gpt-4o-mini 를 부릅니다(더 빠르고 저렴하며 한국어 글리치 확률이 압도적으로 낮음). ② <b>한자-한글 혼종 매핑 확장·공백 붕괴 방지</b> — '현象→현상'·'象→상'·'人們→사람들'·'後者の→후자의' 등 실측·빈출 매핑을 추가하고, 치환한 자리에 조사·어미가 붙으면 공백을 넣지 않으며, 미등록 토큰을 지울 때도 한글 사이에 공백을 끼워 넣지 않습니다('현 입니다' 붕괴 방지).</b> \n          <b>종합 요약 계열 결론 가드 확장·copy CJK 글리치 필터(v3.8.26)</b> \n          v3.8.26 — 12/26 16:05 r47 실라이브(EP.21~23)에서 남은 관찰 2건을 로컬에서 고쳤습니다. ① <b>종합 요약 계열 헤딩도 결론 모순 가드 대상</b> — 문서 끝 '# 종합 요약'·'최종 요약'·'요약 및 판정'·'종합 판정'·'요약 판정' 헤딩을 결론 계열로 보고 '통과, 즉시 발행 가능' 같은 긍정 불릿을 최종 재검증 판정('보완 필요')으로 교정합니다(불릿 끝 '— 담당: … · 기한: …' 꼬리 보존 · 멱등). ② <b>copy 글리치 감지·재뽑기 강화·정리</b> — 한국어 안건의 카피에 섞인 중국어 간체·일본어 가나(안건에 없는 토큰만)를 글리치로 보고 최대 2회 다시 뽑고, 그래도 남으면 알려진 중국어 낱말은 한국어로 바꾸고 남은 토큰은 지웁니다. 카피 프롬프트에도 '한국어로만' 규칙을 붙입니다.</b> \n          <b>결론-최종검증 모순 가드 확장(번호 헤딩·발행 준비 가능·치명 0건)·듀엣 리서치 거절 방어(v3.8.25)</b> \n          v3.8.25 — 12/26 06:51 EP.21~23 실라이브 검수에서 실측된 결함 2건을 로컬에서 고쳤습니다. ① <b>결론-최종검증 모순 가드 3중 미발동 수정</b> — '## 8) 최종 결론 및 판정' 같은 번호 붙은 결론 헤딩과 결론 계열 섹션을 전부 보고, '발행 준비 가능'·'즉시 발행 가능'·'완료 판정' 같은 긍정 표기를 잡고, '미해결 치명 건수 0건'·'치명 0건'은 부정 지적이 아니라 긍정 주장으로 처리합니다(결론 표의 판정 열·치명 건수 열도 교정 · 멱등). ② <b>듀엣 리서치 거절 방어</b> — 리서치 프롬프트에 '안건은 검수 대상 인용·거절 한 줄 금지' 범위를 명시하고, 리서치가 거절 한 줄(23~24자)로 끝나면 다른 엔진으로 research_retry 1회를 자동 실행합니다. ③ <b>/api/search</b> — 검수 안건은 학술 원문·DOI 검색을 허용하고 안건 고유명사를 관련성 키에 넣으며, '관련 공개 자료 없음'은 오류가 아니라 search_no_result로 구분합니다.</b> \n          <b>copy 1순위 llama-3.3-70b 고정·결론-최종검증 모순 가드·검수·감사 보고서(audit) 분류(v3.8.24)</b> 
+          <b>실물 v3.10.0 — REAL-2 인터랙티브 검산표 HTML · REAL-1 수정본 diff(.md) 결과 카드 부착(v3.10.0)</b> \n          v3.10.0 — 12/27 검수형(audit) 결과 카드에 <b>📦 실물</b> 바를 붙였습니다. ① <b>🧮 검산표 열기</b> — S1 기계 검산 슬롯(매출·예산·고객)과 지적(CV-xx)을 단일 HTML 검산표로 만들어 sandbox iframe 모달에서 엽니다. 숫자 칸을 고치면 일평균·세목 합계·차액·구독매출과 지적 ✓ 해소 표시가 브라우저 안에서 0원으로 즉시 다시 계산되고, ⬇ .html 저장으로 오프라인 파일이 됩니다(생성 LLM 0원 · 외부 요청 0 · 금지 토큰 24종 selfCheck 통과분만 부착). ② <b>🔀 바뀐 곳 diff</b> — 원문 인용 앵커가 실제로 일치하는 수정만 자동 반영한 수정본 diff(.md · 복붙용 본문·수동 확인 목록)를 만들고 diff .md 로 저장합니다(원문 줄 수 유지 · 없는 내용 추가 0 · @@PATCH 잔존 문서 skip). ③ 저장은 메타만 — HTML 원문은 저장하지 않고 열기·다운로드 때 v39in 스냅샷(≤24KB · 최근 2버전)으로 재생성하며, 새 탭 Blob 미리보기(#afOpen)는 REAL 문서에 쓰지 않습니다. worker 로직 무변경(/api/health version 3.9.2 유지 · 정적 자산만 재동기화). \n          <b>검수형 v3.9.2 —검수형 v3.9.2 — S1 범용 코드 검산기 v3 머지: 3자리 일수·B2B 수량·단가·인증 적합성평가·중복지원 검산(v3.9.2)</b> \n          v3.9.2 — 12/26 S1 v3(문서 A 한상푸드·B 배움노트·C 클린센서 3종 모두 5/5·오탐 0·단위 테스트 291/291)를 worker 인라인 S1 에 머지했습니다. ① <b>3자리 일수</b> — 181일·153일·365일 같은 반기·분기·연간 일수까지 기간 검산합니다. ② <b>B2B 수량·단가</b> — 수량 단위 건 추가 · 무상/유상 판정 · 곳당 N원 단가 · 매출 0원 실적을 인식합니다. ③ <b>인증 규정 검산</b> — 적합성평가·전파법·KC·CE·FCC 취득 전 판매·출하·통관 일정과 인증 예산 0원을 대조합니다. ④ <b>중복지원 검산</b> — 기존 지원 과제와 동일 과제명·동일 개발 항목 중복 계상과 기간 겹침을 대조합니다. ⑤ <b>선집행 오탐 가드</b> — 금액 0원·부정 문맥(미체결·없음 등)은 선집행 결함에서 제외합니다. \n          <b>검수형 v3.9.1 로컬 패치 — 잘림 상한 확대·참여 0/6 버그·팩트체커 배선·기계 검산 채택/미채택 분리(v3.9.1)</b> \n          v3.9.1 — 12/26 v3.9.0 블라인드 A 재시험에서 실측된 결함 4건을 로컬에서 고쳤습니다. ① <b>Claude 잘림 상한 확대</b> — A2 반박 1400→2600 · S4 교차검증 1800→3200 · 의장 마감 750→1400 토큰. ② <b>참여 표시 0/6 버그</b> — 검수형(audit) 경로에서도 S2 반박 5좌석(A1~A5)·S5 최종 판정의 성공 좌석으로 SEAT_OK 를 갱신해 실제 참여 수(6/6 등)를 표시합니다. ③ <b>검수형 팩트체커 배선</b> — S3 병합 뒤 /api/factcheck 를 호출해 fact_status 를 채우고, 웹 검증 불가 시 ⚠ 외부 사실검증 불가(unverified_no_search) 배너를 띄웁니다. ④ <b>기계 검산 카드 채택/미채택 분리</b> — S5 최종 판정이 채택한 critical·major 와 연결된 후보만 '✓ 최종 판정 채택'으로 보이고, 미채택 후보(F7·F9·F10 등)는 '미채택 참고'로 접어 둡니다. \n          <b>검수형 서류 검수 체제 — 0원 코드 검산·독립 반박 5인·강한 최종 판정·팩트체커 폴백(v3.9.0)</b> \n          v3.9.0 — 12/26 v3.8.30 실라이브 2회전(지원사업 심사위원 검수 · 공모전 탈락 복기)에서 실측된 뿌리 원인 4건(같은 안건을 6번 읽는 확인 편향 · 숫자 검산을 LLM에 맡김 · 근거 없는 인용 · 팩트체커 단일 공급자)을 구조로 고쳤습니다. ① <b>S0/S1 입력 4슬롯·0원 코드 검산기</b> — POST /api/precheck(PIN 인증 · LLM 0콜)가 매출·고객·예산·법규 슬롯과 기간·%·합계·산식·규칙 충돌 후보(CV-xx)를 0원으로 먼저 계산합니다. ② <b>S2 독립 반박 5인</b> — A1 숫자·산수 / A2 자격·법규 / A3 고객·시장 / A4 예산 / A5 일정. 각 좌석은 <b>원문·슬롯·코드후보 3개만</b> 받고 다른 좌석 산출·초안을 한 글자도 보지 않습니다(격리). ③ <b>S3 증거 게이트·병합</b> — 원문과 다르거나 인용이 없는 지적은 자동 탈락, 중복은 votes 로 병합(상한 12). ④ <b>S4 교차검증(클로드 1회)</b> — 초안 없이 병합 결과만 확인/반박/불명으로 판정하고 refuted 는 제외. ⑤ <b>S5 최종 판정(고정 모델 claude-sonnet-5-5 1회)</b> — quote·calc 재검사 가드 뒤 <b>치명/보완 필요/통과</b> 판정. ⑥ <b>팩트체커 폴백 체인</b> — OpenAI web_search → Gemini grounding(플래그 무관 시도) → <b>offline(검증 불가 배너)</b>. ⑦ <b>결과 카드</b> — 기계 검산 결과(접지 않음) · 최종 판정 카드 · <b>⚠ 외부 사실검증 불가 — 문서 내 대조만 수행</b> 배너. 회전 원가 상한 <b>500원</b> 유지(추정 221원). \n          <b>문서형 안건 script 오분류 방어 · 이어붙음 잔재 헤딩 정리 · 제목 어절 절단 방지(v3.8.31)</b> \n          v3.8.31 — 12/26 20:56~21:06 v3.8.30 실라이브 2회전(지원사업 심사위원 혹독 검수 · 유튜버학과 수상작 분석)에서 실측된 3건을 로컬에서 고쳤습니다. ① <b>문서형 안건 script 오분류 방어</b> — 2027 지원사업 계획서 심사 안건이 제외어 목록의 '릴스' 한 낱말 때문에 영상 대본(script)으로 분류돼 '컷·자막·클리프행어·번인본·클린본·SRT…' 누락 11건 오탐이 났습니다. 이제 문서형 키워드(사업계획서·서류평가·심사위원·지원사업·탈락 사유·공모전·복기·전략회의…)만 있고 실제 대본 지표(큐·타임코드·컷당·내레이션·대본…)가 없으면 script 대신 audit(검수·심사 보고서)로 판별합니다. ② <b>이어붙음·잔재 헤딩 정리</b> — 2단계 대형 초안 분할(part1+part2)이 합쳐질 때 제목이 '(1/2)' + '(완결)'로 이어 붙고 결론·①·②표가 두 번 반복되며 템플릿 자리표시자 '## 11) 항목 제목' 절이 남던 결함을 '헤딩 분할 표식 제거 · 이어붙은 중복 H1 제거 · 중복 섹션 합침 · 잔재 헤딩 절 제거' 가드로 정리합니다. ③ <b>제목 어절 중간 절단 방지</b> — 제목을 40자에서 잘라 '…10년 차 심사위원'이 '…10년 차 심'으로 끊기던 것을 공백(어절) 경계에서 자르도록 보강하고, H1 없는 수정본 응답이 제목을 안건 40자 컷으로 덮어쓰지 않게 했습니다.<br>\n          <b>final 차선 예산 보장 · 최종 조립 섹션 패치 실패 계측(v3.8.30)</b> \n          v3.8.30 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>final 비동기 예산 재배분</b> — 4단계 최종 조립 전체 재생성(task final)에서 1차 gpt-4.1-mini 가 25초 하드 abort 로 timeout 되면 남은 시간이 2초뿐이라 차선 모델(gemini·gpt-4o-mini)을 시도조차 못 하고 2단계 초안으로 떨어졌습니다. 이제 final 만 1차 상한을 18초로 자르고 차선 몫 7.5초를 예약해(gemini-3.5-flash-lite) 차선 1회를 실제로 시도합니다(최악 18+7.5=25.5초 · 27초 예산 안). repair·item_repair·copy 예산은 그대로입니다. ② <b>최종 조립 섹션 패치 실패 계측</b> — 섹션별 @@PATCH 조립이 실패(unapplied·no_patch·table_worse·error)해도 요약에 실패 코드와 후보 길이(ap.body.length) / 60% 기준(초안 길이 × 0.6)이 없어 원인을 추정으로만 남겼습니다. 이제 summary.json(quality)에 finalPatchCode·finalPatchReplyChars·finalPatchCandChars·finalPatchGateChars·finalPatchMergedChars·finalPatchShortChars 를 기록하고, 회의록과 안내 문구에도 실패 코드·후보/기준 길이를 남깁니다.<br>\n          <b>copy 비한국어 글리치 확장 · 따옴표 인용 추상어 가드(v3.8.29)</b> \n          v3.8.29 — 12/26 18:02 lf1227-L1 실라이브에서 실측된 2건을 로컬에서 고쳤습니다. ① <b>copy 비한국어 글리치 확장</b> — 뮤즈 카피 '우리가 chờ야 하는 시간이…'의 베트남어 성조 글자(ờ)가 가나·한자 정규식 밖이라 글리치 0건으로 통과해 gpt-4o-mini 폴백이 발동하지 않았습니다. 이제 한국어 안건의 카피에 섞인 베트남어 등 라틴 확장 성조 문자·태국·키릴·아랍·히브리·그리스·인도계 문자도 글리치로 보고 곧바로 gpt-4o-mini 폴백으로 넘어갑니다(결정론 정리는 라틴 확장 문자를 ASCII 로 접고 ờ→o, 그 밖의 외국 문자 토큰은 지웁니다). ② <b>따옴표 안 인용 훅 보호</b> — 안건이 지정한 첫 훅 "완벽한 별점은, 오히려 의심받기 때문입니다."의 '완벽한'이 추상어 결정론 치환에 걸려 '검수표를 통과한'으로 훼손됐습니다. 이제 따옴표("…" · “…” · ‘…’ · 「…」 · 『…』 · `…` · '…') 안의 제목·훅·대사 인용구는 추상어 치환과 품질 검사에서 뺍니다.<br>\n          <b>최종 조립 표 중복 제거 오탐 · 번호 섹션 누락 방어(v3.8.28)</b> \n          v3.8.28 — 12/26 17:13 r48(v3.8.27 실라이브)에서 초안에 있던 EP.22·EP.23 검수 섹션(## 5) · ## 6))이 최종 조립 뒤 문서에서 통째로 사라졌습니다. 원인은 4단계 최종 조립이 섹션 교체 패치(@@PATCH)를 적용한 뒤 부르는 중복 제거 가드(dedupSections)였습니다 — 표 중복을 '머리행만 같으면 중복'으로 보던 규칙 때문에, 열 이름이 같은 EP별 검수 표 4)·5)·6) 중 5)·6) 표를 지우고, 빈 껍데기가 된 5)·6) 제목까지 삭제했습니다. 이제 ① <b>표 중복은 머리행 + 모든 행이 같은 진짜 사본만 지웁니다</b>(머리행이 같아도 내용이 다른 표는 보존) ② <b>번호 섹션의 유일한 내용인 표는 지우지 않습니다</b> ③ <b>내용이 있던 번호 섹션이 ②·③ 에서 사라지면 그 변경을 버리고 직전 결과를 그대로 돌려줍니다</b>.<br>\n          <b>copy 글리치 즉시 gpt-4o-mini 폴백·한자 혼종 매핑 확장(v3.8.27)</b> \n          v3.8.27 — 12/26 16:49 v3.8.26 스모크에서 llama-3.3-70b 카피(774자)에 '현象' ×2 가 나와 결정론 정리가 '현 입니다' 로 끊긴 한계를 로컬에서 고쳤습니다. ① <b>글리치 시 즉시 gpt-4o-mini 폴백</b> — 1차 llama-3.3-70b 응답에 CJK 글리치가 보이면 같은 모델로 2회 다시 뽑지 않고 첫 재시도에서 곧바로 gpt-4o-mini 를 부릅니다(더 빠르고 저렴하며 한국어 글리치 확률이 압도적으로 낮음). ② <b>한자-한글 혼종 매핑 확장·공백 붕괴 방지</b> — '현象→현상'·'象→상'·'人們→사람들'·'後者の→후자의' 등 실측·빈출 매핑을 추가하고, 치환한 자리에 조사·어미가 붙으면 공백을 넣지 않으며, 미등록 토큰을 지울 때도 한글 사이에 공백을 끼워 넣지 않습니다('현 입니다' 붕괴 방지).</b> \n          <b>종합 요약 계열 결론 가드 확장·copy CJK 글리치 필터(v3.8.26)</b> \n          v3.8.26 — 12/26 16:05 r47 실라이브(EP.21~23)에서 남은 관찰 2건을 로컬에서 고쳤습니다. ① <b>종합 요약 계열 헤딩도 결론 모순 가드 대상</b> — 문서 끝 '# 종합 요약'·'최종 요약'·'요약 및 판정'·'종합 판정'·'요약 판정' 헤딩을 결론 계열로 보고 '통과, 즉시 발행 가능' 같은 긍정 불릿을 최종 재검증 판정('보완 필요')으로 교정합니다(불릿 끝 '— 담당: … · 기한: …' 꼬리 보존 · 멱등). ② <b>copy 글리치 감지·재뽑기 강화·정리</b> — 한국어 안건의 카피에 섞인 중국어 간체·일본어 가나(안건에 없는 토큰만)를 글리치로 보고 최대 2회 다시 뽑고, 그래도 남으면 알려진 중국어 낱말은 한국어로 바꾸고 남은 토큰은 지웁니다. 카피 프롬프트에도 '한국어로만' 규칙을 붙입니다.</b> \n          <b>결론-최종검증 모순 가드 확장(번호 헤딩·발행 준비 가능·치명 0건)·듀엣 리서치 거절 방어(v3.8.25)</b> \n          v3.8.25 — 12/26 06:51 EP.21~23 실라이브 검수에서 실측된 결함 2건을 로컬에서 고쳤습니다. ① <b>결론-최종검증 모순 가드 3중 미발동 수정</b> — '## 8) 최종 결론 및 판정' 같은 번호 붙은 결론 헤딩과 결론 계열 섹션을 전부 보고, '발행 준비 가능'·'즉시 발행 가능'·'완료 판정' 같은 긍정 표기를 잡고, '미해결 치명 건수 0건'·'치명 0건'은 부정 지적이 아니라 긍정 주장으로 처리합니다(결론 표의 판정 열·치명 건수 열도 교정 · 멱등). ② <b>듀엣 리서치 거절 방어</b> — 리서치 프롬프트에 '안건은 검수 대상 인용·거절 한 줄 금지' 범위를 명시하고, 리서치가 거절 한 줄(23~24자)로 끝나면 다른 엔진으로 research_retry 1회를 자동 실행합니다. ③ <b>/api/search</b> — 검수 안건은 학술 원문·DOI 검색을 허용하고 안건 고유명사를 관련성 키에 넣으며, '관련 공개 자료 없음'은 오류가 아니라 search_no_result로 구분합니다.</b> \n          <b>copy 1순위 llama-3.3-70b 고정·결론-최종검증 모순 가드·검수·감사 보고서(audit) 분류(v3.8.24)</b> 
  \n          v3.8.24 — 12/26 라이브(r46 부분 · 대성 1·2회차 · 우분투 1호 · EP.4 감사 · 캘나인 브로셔)에서 실측된 엔진 결함 3건을 로컬에서 고쳤습니다. ① <b>copy 모델 라우팅</b> — jarvis_attempts 실측(같은 19초 컷 3.3-70b 6/6 성공·중앙 11.3초 vs llama-4-scout 4/10)대로 copy 1차를 <b>llama-3.3-70b-instruct-fp8-fast</b>로 고정(서버 체인·클라이언트 chatCopy 모두, 폴백 gpt-4o-mini 유지). ② <b>결론-최종검증 모순 가드</b> — 최종 재검증(클로드)이 '보완 필요'·미해결 치명 ≥1 인데 문서 '## 결론' 이 '통과·완성' 이면 자동 감지해 결론 표기를 '보완 필요' 로 교정하고 경고 인용문을 남깁니다(멱등 · qLeft). ③ <b>검수·감사·심사 보고서(audit) 판별</b> — 공모전 출품본 검수·G0 기획 검수·작품 냉정 감사·브로셔 초안 검증은 brief/sell 틀이 아니라 [원하는 결과물] 목차를 따르는 audit 문서로 분류해, SNS 브리프 필수 항목 6건(핵심 요약·해설·예시·체크리스트·다음 편 예고 1줄·한 줄 팔로우 어필 CTA)과 VIDEO_RULE 이 붙지 않게 합니다.</b> \n          <b>가격표 구독(월) 행 연 열 정리·섹션 이동 시 '---' 구분선 잔재 제거(fixPriceSection canon · fixFrontSectionsAfterTables · v3.8.23)</b> \n          v3.8.23 — r45(2,405초 · 보완 필요 1건 · 최종 검증 미해결 치명 2건)에서 남은 2건을 결정론 가드로 잡았습니다. ① <b>가격표 구독(월) 행의 연 결제 열 정리</b> — '## 가격표' canon 10행(일회성 4 + 구독 월 3 + 구독 연 3)에서 구독(월) 3행의 <b>연 결제 월 환산·연 총액·연 할인율</b>을 '—'로 두고 연 값은 구독(연) 행에만 표기합니다. priceSectionCanonIssues 가 연 열까지 canon 과 대조하므로 v3.8.22 이하 산출 문서도 자동 normalize 됩니다. ② <b>섹션 이동 '---' 구분선 잔재 제거</b> — fixFrontSectionsAfterTables 가 '## 근거'·'## 마진·BEP' 블록을 표 뒤로 옮길 때 블록 끝에 딸려온 수평선('---')을 떼고 삽입 지점 앞에 남은 '---'도 지웁니다. placement 검사가 '## 마진·BEP' 바로 뒤에 남은 '---'를 적발합니다(멱등 · 표 내용 무변경).</b> \n          <b>섹션 순서 사각지대 확장·'## 가격표' 덮어쓰기 근본 수정·가격표 표 헤딩 직후 삽입(fixFrontSectionsAfterTables 확장·fixPriceSection · v3.8.22)</b> \n          v3.8.22 — r44(1,614초 · 보완 필요 3건)에서 적발된 결함 2건을 결정론 가드로 잡았습니다. ① <b>fixFrontSectionsAfterTables 사각지대 확장</b> — 첫 표(1)) 앞뿐 아니라 1)~6) 필수 표 '사이'에 끼어든 '## 마진·BEP'·'## 근거', '## 출시 원칙' 뒤로 밀려난 경우, '### 마진·BEP' 같은 레벨 3 혼용 헤딩까지 전부 탐지해 표 뒤 정규 위치(## 근거 → ## 마진·BEP → ## 출시 원칙)로 옮기고 헤딩 레벨을 '##'로 통일합니다(멱등 · 표 내용 무변경). ② <b>fixPriceSection 덮어쓰기 근본 수정</b> — _priceSectionRange 가 가격표 섹션 경계를 다음 '##'(레벨 2)에서만 끊어, '## 가격표' 제목 아래 표가 없을 때 뒤따르는 '### 1) 29기능 배분표'의 매트릭스 표를 가격표 표로 오인해 통째로 치환(매트릭스 소실)했습니다. 이제 가격표 섹션은 다음 헤딩(레벨 1~6)에서 끝나고, 제목 아래 표가 없으면 '## 가격표' 제목 바로 다음 줄에만 가격표 10행을 삽입하며 ### 1)~6) 본문·매트릭스는 건드리지 않습니다(ensurePriceTable 경계도 동일 기준). ③ <b>29기능 확정 매트릭스 구분선 열 수 수정</b> — _agendaMatrixCanonRows 가 8열 머리행에 구분선을 7열(new Array(head.length - 1))로 만들어 재치환 때마다 '구분선 7열 ≠ 머리행 8열' 치명을 다시 심었습니다 → 머리행과 같은 8열로 고칩니다.<br>\n          <b>섹션 순서 정규화·보안표 적용 티어 '전 상품 공통' 통일·바로 실행 완료형 교정(fixFrontSectionsAfterTables·fixSecurityTierAllCommon·fixActionCompletionWording · v3.8.21)</b> \n          v3.8.21 — r43(424.5초 · 보완 필요 1건 · 구조 감사 46/49) 최종 클로드 재검증에 남은 결정론 결함 3건을 잡았습니다. ① <b>'## 근거'·'## 마진·BEP' 섹션 순서 정규화 fixFrontSectionsAfterTables</b> — r42·r43 반복 지적: '## 마진·BEP'가 1)~6) 표 제목 앞에 와서 표들이 그 h2 아래로 들어가 보였다. 두 섹션(제목+본문)이 첫 필수 표 제목 앞에 있으면 마지막 필수 표 섹션 뒤('## 출시 원칙' 앞)로 결정론 이동합니다(표 내용 무변경 · 멱등). ② <b>6) 보안표 '적용 티어' 열 전 행 '전 상품 공통' 통일 fixSecurityTierAllCommon</b> — 안건 원칙('티어 배분과 무관하게 0순위·전 상품 공통')대로 ⑨ 공유 캘린더 권한 분리 등 '팀·풀커스텀' 오기재를 포함해 전 행을 '전 상품 공통'으로 통일합니다(멱등). ③ <b>'## 바로 실행' 완료형·출시 원칙 충돌 문구 교정 fixActionCompletionWording</b> — "즉시 판매 개시 준비 완료" 같은 출시 원칙('미완성 판매 금지'·'전 기능 완성 후 정식 출시'·2027-02-21 전후) 충돌 표현을 확정 일정 기준으로 바꾸고, '삽입 완료'·'검증 완료'·'충족 확인' 같은 완료형을 실행형('~ 예정'·'충족 여부 점검')으로 교정합니다(꼬리 '— 담당: … · 기한: …' 보존 · 멱등). 세 가드 모두 0차(품질 잠금 전)·1차(최종 검증 전)·재검증 전 재보강·2차(최종 검증 뒤)·3차(마감 직전)에 배선.<br>\n          <b>잘린 퍼센트 URL 크래시 차단·바로 실행 기한: 라벨 보존 가드(safeDecodeURIComponent·_actionWhenOk · v3.8.20)</b> \n          v3.8.20 — r42(보완 필요 0건 · 품질 검사 통과 · 6인 전원 참여 · 305.1초)에서 남은 결함 2건을 잡았습니다. ① <b>URI malformed 크래시 원천 차단 safeDecodeURIComponent</b> — 듀엣 리서치 응답에 섞인 잘린 퍼센트 인코딩 URL(...%EC%8B%A0...)을 sourceRelevance()의 decodeURIComponent가 try/catch 없이 디코드하다 예외를 던져 4단계 출처 필터가 파이프라인 밖으로 이탈했습니다(r42 1차 시도 중단 원인). index.html·worker.js의 모든 URL 디코드 호출을 try/catch 안전 헬퍼 safeDecodeURIComponent(s)로 교체해 잘린 URL도 예외 없이 원문 그대로 씁니다. ② <b>## 바로 실행 기한: 라벨 보존 actionPlanIssues / fixActionWhoWhen</b> — 문장 속 날짜('2026-12-24 내 …')만 있고 '기한:' 라벨이 없는 줄을 기한 누락으로 인정하도록 _actionWhenOk를 신설('기한: 날짜' 라벨 또는 날짜+까지/에 마감 표현만 기한으로 인정). 보강할 때는 문장 속 그 날짜를 '기한: YYYY-MM-DD'로 보존해 붙입니다(없으면 기존대로 base+seq · 멱등). r42 3번 줄 '… — 담당: 담당자' → '… — 담당: 담당자 · 기한: 2026-12-24'.<br>\n          <b>표 고아 꼬리 제거·바로 실행 임의 퍼센트·5) 녹음 표 막연 지적 가드(fixMatrixOrphanTail·fixActionPlanPercents · v3.8.19)</b> \n          v3.8.19 — r41(보완 필요 3건 · 418.4초 · 450원 · 완성품 26,477자 15/15 PASS)에서 남은 원인 3건을 결정론으로 잡았습니다. ① <b>1) 29기능표 고아 중복 꼬리 제거 matrixOrphanTailIssues / fixMatrixOrphanTail</b> — 확정 매트릭스 치환 뒤 표 밖에 머리행·구분선 없이 달라붙은 옛 모델 표 조각(예: r41 7~16+합계 10행)을 지웁니다(멱등). ② <b>## 바로 실행 임의 퍼센트 목표 가드 actionPlanPercentIssues / fixActionPlanPercents</b> — 안건·표에 없는 '20% 증가'·'15% 상승'·'% 향상' 같은 퍼센트 목표 절을 지웁니다(담당·기한 꼬리 보존 · 멱등). ③ <b>최종 검증 오탐 필터 보강</b> — 금액만 보던 오탐 필터가 퍼센트 목표 지적까지 실물 대조하고, 5) 녹음 표가 24행 + 별도 '#### C) … 소표' 3행으로 정상이면 '점검 필요·위험' 막연 [치명]을 오탐으로 제외합니다. 품질 잠금 전 0차 + 최종 검증 전 1차 + 최종 검증 뒤 2차 + 마감 직전 3차 배선(멱등).<br>\n          <b>표 구분선 열 수·바로 실행 안건 충돌 결정론 가드(fixTableSeparatorCols·fixActionPlanConflicts · v3.8.18)</b> \n          v3.8.18 — r40(보완 필요 1건 · 269.4초 · 586원 · 구조 감사 40/40 PASS · 완성품 15/15 PASS)에서 남은 치명 2건을 결정론으로 잡았습니다. ① <b>표 구분선 열 수 정규화 tableSeparatorColIssues / fixTableSeparatorCols</b> — 마크다운 표의 구분선(| --- | …) 열 수가 머리행 열 수와 다르면(예: 1) 29기능 배분표 머리행 8열 · 구분선 7열) 머리행 열 수에 맞춰 | --- | 를 그 수만큼 다시 적습니다(멱등). ② <b>## 바로 실행 안건 충돌 문구 가드 actionPlanConflictIssues / fixActionPlanConflicts</b> — 안건이 D(단가 할인) 비권장인데 D 할인 즉시 적용·안내를 지시하거나, 확정 일정(2027-02-21 전후)이 있는데 "2주 내" 같은 안건에 없는 임의 기간을 쓰면 → 권장안 B+C · 2027-02-21 전후 확정 일정 기준으로 결정론 정규화합니다. 출시 원칙 패처 뒤 1·2차 + 마감 직전 3차 배선(멱등).<br>\n          <b>안건에 없는 '무료 체험' 혜택 표현 결정론 가드(fixLooseBenefitClaims · v3.8.17)</b> \n          v3.8.17 — r39(보완 필요 1건 · 333.1초 · 339원 · 구조 감사 39/40 PASS · 완성품 15/15 PASS)에서 보완 0건을 막은 마지막 1구절을 결정론으로 잡았습니다. ① <b>안건에 없는 '무료 체험' 혜택 표현 가드 looseBenefitClaimIssues / fixLooseBenefitClaims</b> — 안건에 '무료 체험'·'무료체험' 이 없는데 본문에 그 표현(예: 출시 원칙 1번 "잠금 배지와 무료 체험 기능으로")이 남으면 looseClaims '근거 없음: 무료 체험' 1건으로 보완 필요가 됩니다 → 안건 확정 표현('월 60분 무료') 또는 일반 표현('미리보기')으로 결정론 치환합니다. 출시 원칙 패처 뒤 1·2차 + 마감 직전 3차 배선(멱등), 안건 자체에 해당 표현이 있으면 유지합니다.<br>\n          <b>최종 검증 개수 오산 오탐 필터 · ## 바로 실행 미검증 금액·산술 가드 · 해지 행 자동 단독 정리(v3.8.16)</b> \n          v3.8.16 — r38(보완 필요 1건 · 434.2초 · 95/95 PASS · 완성품 15/15 PASS)에서 보완 0건을 막은 마지막 2건을 결정론으로 잡았습니다. ① <b>최종 검증 개수 세기 오산 오탐 필터 verifyCriticalFalsePositives 보강</b> — 가격표 기능 수와 매트릭스 열별 ✅(LIVE/신규)·합계 행을 실측하고 매트릭스 canon(featureMatrixCanonIssues)·가격표 canon(priceSectionCanonIssues)이 통과한 상태에서 모두 일치하면 '가격표 기능 수 모순'·'합계 행 불일치' 지적을 오탐으로 제외합니다(클로드 개수 오산 2건). ② <b>'## 바로 실행' 미검증 금액·산술 가드 actionPlanNumberIssues / fixActionPlanNumbers</b> — 안건·표(바로 실행 제외)에 없는 '원' 금액·'×…=' 산술 절(예: '순마진 5,100원 × 50명 = 255,000원 예상')을 검출해 제거하고 산술 검산 게이트 재확인 경고를 없앱니다(최종 검증 전 · 검증 뒤 · 의장 마감 뒤 3회). ③ 전치형 2) 표 '해지' 행 구독 칸 '자동' 단독 표기를 '해지 시 다음 결제일까지 이용'으로 정리합니다.<br>\n          <b>환불 행형 변형 교정 · ## 가격표 7열 canon 형식 검증 · 탭·인터랙션 누락 시 로컬 완성품 즉시 폴백(v3.8.15)</b> \n          v3.8.15 — r37(보완 필요 1건 · 458.7초 · 6/6 실표)에서 남은 3건을 결정론으로 잡았습니다. ① <b>환불 칸 행형 변형 교정 fixRefundWording 확장</b> — 행형(구독 행+환불 열)에서 '자동 환불·해지 (해지 시 다음 결제일까지 이용)'·'자동(…)' 변형도 '환불·해지 자동'으로 교정합니다(행형·전치형 공통). ② <b>'## 가격표' 7열 canon 형식 검증 priceSectionCanonIssues</b> — 행 수(10)만 보고 통과시키지 않고 7열 canon 헤더·정규 행 이름('프로(연)' 등)·기능 수 표기('기능 N개 (LIVE L종 + 신규 A종 예정)')까지 일치하는지 검사하고, 불일치하면(4열 표·'라이트(월)' 행 등) 7열 10행 canon 표로 정규화합니다. ③ <b>탭 전환 구조·핵심 인터랙션 기준 강화 buildInteractionInfo</b> — protoFloor(버튼≥3·입력≥1·script)를 넘어도 탭 전환 구조(data-tab/role="tab" ≥2)와 핵심 인터랙션(#tab-doc·#chkList·#q·#copyBtn·#toast·localStorage)이 없으면 localBuildHtml(15/15 PASS)로 즉시 폴백합니다.<br>\n          <b>29기능 확정 매트릭스 치환 · ## 가격표 10행 정규화 · 환불 자동(…) 변형 교정 · 동작 실패 시 로컬 완성품 폴백(v3.8.14)</b> \n          v3.8.14 — r36(보완 필요 1건 · 482.6초 · 6/6 실표)에서 남은 4건을 결정론으로 잡았습니다. ① <b>1) 29기능 배분표 확정 매트릭스 치환 fixFeatureMatrixCanon</b> — 신규 11~16 기능 이름이 임의 생성되거나 '합계 ✅' 행이 빠지고 칸에 '✅ 3개'가 뭉치면, 안건 확정 29기능 매트릭스(합계 ✅ 행 포함)로 결정론 치환합니다. ② <b>'## 가격표' 7행 → 10행 정규화 fixPriceSection</b> — 구독 월·연을 한 행에 병기한 7행 표를 일회성 4 + 구독 월 3 + 구독 연 3 = 10행 canon 표로 정규화합니다. ③ <b>환불 '자동(해지…)' 변형 교정 fixRefundWording</b> — '자동(해지 시 다음 결제일까지 이용)' 같은 자동(…) 변형도 '환불·해지 자동'으로 교정합니다. ④ <b>동작 검사 실패 시 로컬 완성품 폴백 buildLocalFallbackHtml</b> — 완성품 HTML이 입력 0·floor 미충족이면 셸 보수가 성공을 주장해도 경량 로컬 완성품(localBuildHtml · 15/15 PASS)으로 즉시 폴백합니다.<br>\n          <b>'## 가격표' 섹션 누락 복구 · 6) 보안표 위반 시 조치 문구 통일 · 2) 표 환불 전치형 인식(v3.8.13)</b> \n          v3.8.13 — r35(보완 필요 2건 · 424.2초 · 6/6 실표)에서 남은 2건을 결정론으로 잡았습니다. ① <b>'## 가격표' 섹션 누락 복구 fixPriceSection</b> — 최종 조립 응답 없이 초안이 올라오며 '## 가격표' 섹션 자체가 사라졌을 때, 안건 확정 가격(일회성 미끼·베이직·프로·풀커스텀 + 구독 월 3 + 구독 연 3 = 10행 · v3.8.9 canon '기능 N개 (LIVE L종 + 신규 A종 예정)')으로 섹션을 결정론 삽입합니다. ② <b>6) 보안표 '0순위 위반 시 조치' 문구 통일 fixSecurityActionColumn</b> — 행마다 '즉시 경고 및 차단'·'법적 제재' 등으로 제각각인 조치 칸을 안건 기준 '해당 티어 배치 지연·보류 (판매 중단)' 하나로 통일합니다. ③ <b>2) UI·잠금 구조 비교표 전치형 환불 칸 인식 refundCellCanonInfo</b> — '구분 | 일회성 4단 | 구독 3단' 전치형에서 '환불 정책' 행 구독 칸 '환불·해지 자동' 도 정상(canon)으로 인식합니다.<br>\n          <b>추상어 결정론 치환 · 6) 보안표 표 안 키워드 · 재검증 전 재보강(v3.8.12)</b> \n          v3.8.12 — r34(보완 필요 2건 · 340.7초)에서 남은 2건을 결정론으로 잡았습니다. ① <b>추상어 결정론 치환 fixAbstractPhrases</b> — r34 출시 원칙 문단의 '체계적으로 관리' 같은 추상어·구호를 구체 문구(역할·기한 기준 관리 · 월 1회 점검 · 단계별 기능 확장 등)로 바꿔 qualityScan []를 보장합니다. ② <b>6) 보안표 표 안 필수 키워드 fixSecurityTableKeywords</b> — 표 아래 문단과 별도로 표 안 '현재 상태' 칸에 'Part 1 53/53 PASS · S07 해시 체인 14/14 PASS'를 함께 적어 표 자체만으로도 53/53 · 14/14 · S07 이 충족되게 합니다. ③ <b>재검증 전 재보강</b> — @@PATCH 가 6) 보안표 섹션을 다시 쓰며 표 아래 문단을 덮어쓰지 않도록, 재검증(클로드) 직전에 fixSecurityRowPass · fixSecurityTableKeywords · fixSecurityBodyPhrases 를 다시 돌립니다.<br>\n          <b>3) PG 순마진·BEP 표 결정론 복구 · ## 마진·BEP 레벨 교정 · jv-floor 섹션 밖 배치 · &lt;pre&gt; 표 → &lt;table&gt; 변환(v3.8.11)</b> \n          v3.8.11 — r33(보완 필요 3건 · 468.6초 · final 미호출 → 초안 승격)에서 남은 3건을 결정론으로 잡았습니다. ① <b>3) PG 순마진·BEP 표 결정론 복구 fixPgMarginTable</b> — 안건 [3) PG 순마진·BEP 확정 계산 결과]의 확정값 20행을 그대로 옮겨, 표가 통째로 빠졌으면 ### 3) PG 순마진·BEP 표로 삽입하고 미달이면 안건 확정값 20행 표로 치환합니다. ② <b>'## 마진·BEP' 레벨 교정 fixMarginBepHeading</b> — '###/#### 마진·BEP' 제목을 정확한 '## 마진·BEP'로 고칩니다. ③ <b>동작 보완 폴백 jv-floor 배치 수정 ensureProtoFloorHtml</b> — 닫히지 않은 &lt;section&gt;을 먼저 닫아 탭·검색 도구가 숨은 섹션 밖(항상 보이는 영역)에 붙게 합니다. ④ <b>완성품 HTML &lt;pre&gt; 표 → &lt;table&gt; 변환 fixBuildPreTables</b> — &lt;pre&gt; 텍스트 덩어리로 찍힌 마크다운 표를 이스케이프한 안전한 &lt;table class="tbl"&gt;로 바꿉니다.<br>\n          <b>보안표 행별 S모듈 정확 대응·PASS 수·본문 문구 보강, 출시 원칙 제목 병합(v3.8.10)</b> \n          v3.8.10 — r32(6/6 실표 · 467.2초 · final 2연속 timeout → 초안 폴백)에서 폴백 때문에 남은 3건을 결정론으로 잡았습니다. ① <b>6) 0순위 보안 조건 표 행별 S모듈 정확 매핑·PASS 수 보강 fixSecurityRowPass</b> — 안건 12행↔S모듈 대응(④ S05, S12 · ⑧ S04, S05, S09 · ⑨ S09 · ⑫ S11, S12 등)으로 '필수 게이트' 열을 바로잡고, '현재 상태' 열을 '실증 PASS · S01 16/16 PASS · 133/133 PASS (로컬 프로토타입)' 형식으로 채웁니다. ② <b>본문 필수 보안 문구 보강 fixSecurityBodyPhrases</b> — '12/12 항목 · 133/133 PASS (로컬 프로토타입)'·'53/53 PASS'·'S07 해시 체인 14/14 PASS'가 본문에 없으면 6) 표 아래 문단으로 결정론 보강합니다. ③ <b>'## 7) 출시 원칙' 번호 제거·중복 '## 출시 원칙' 병합 mergeLaunchPrincipleSections</b> — 번호 접두를 떼고 중복 제목 섹션을 하나의 '## 출시 원칙'으로 합칩니다.<br>\n          <b>가격표 N개 기능+·끝 등 교정, 바로 실행 담당 라벨 한정, 환불 자동 단독 교정(v3.8.9)</b> \n          v3.8.9 — r31(6/6 실표 · 537.0초 · 보완 필요 1건)에서 남은 치명 2건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 'N개 기능 + …'·끝 '등' 교정 fixPriceVagueNotation</b> — '10개 기능 + 음성 60분 무료'·'16개 기능 + 자연어 입력 등'·'22개 기능 + 실시간 연동 등' 같은 표기를 끝 '등' 없이 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정) — 포함: 음성 60분 무료' 형식으로 교정합니다. ② <b>'## 바로 실행' 담당 라벨 한정 fixActionWhoWhen</b> — 담당은 명시적 '담당: …' 라벨만 인정하고 '전 직원'·'해외 마케팅팀' 같은 문장 속 일반 명사는 담당으로 보지 않아 누락 줄에 '담당: …'을 보강합니다. ③ <b>2) 표 환불 '자동' 단독 표기 교정 fixRefundWording</b> — 구독 환불 칸의 '자동' 단독 표기도 '환불·해지 자동'으로 교정·감지합니다.<br>\n          <b>가격표 구독 3행 모호 표기 교정·바로 실행 담당·기한 보강·완성품 최소 동작 폴백(v3.8.8)</b> \n          v3.8.8 — r30(6/6 실표 · 557.4초 · 보완 필요 1건)에서 남은 내용 2건과 완성품 축소 1건을 결정론으로 잡았습니다. ① <b>가격표 구독 3행 모호 표기 교정 fixPriceVagueNotation</b> — '미끼 8개 + 음성 60분 무료 + 자동 동기화'·'베이직 14개 + 신규 1, 11 기능'·'프로 20개 + 신규 8, 14 기능' 같은 플랜명 N개+ 가산·'신규 a, b 기능' 표기를 플랜 확정값 '기능 10개 (LIVE 9종 + 신규 1종 예정)'·'기능 16개 (LIVE 13종 + 신규 3종 예정)'·'기능 22개 (LIVE 13종 + 신규 9종 예정)' 로 교정합니다. ② <b>'## 바로 실행' 담당·기한 보강 fixActionWhoWhen</b> — 각 줄에 누가(담당)와 2026-12-23 이후 구체 날짜(YYYY-MM-DD)가 없으면 '— 담당: 대표 · 기한: YYYY-MM-DD' 로 보강합니다. ③ <b>완성품 최소 동작 요소 폴백 ensureProtoFloorHtml</b> — 동작 보수(shellRepair)가 실패해 버튼 0·입력 0 정적 화면이 남으면 탭 버튼·검색 입력·동작 스크립트를 결정론으로 덧붙이고, 그래도 최저선 미달이면 경량 HTML(localBuildHtml)로 폴백합니다.<br>\n          <b>참고 출처 검색 잔재·무관 URL 필터·가격표 모호 표기 교정·표 제목 레벨 통일(v3.8.7)</b> \n          v3.8.7 — r29(6/6 실표 · 440.3초 · 보완 필요 1건)에서 남은 내용·형식 5건을 결정론으로 잡았습니다. ① <b>'## 참고 출처' 검색 잔재·무관 URL 필터 fixReferenceSources</b> — utm_source=openai 가 붙은 검색 잔재 URL과 일반 단어('안건'·'발표')만 겹친 무관한 정책 뉴스 URL을 거르고, 남은 출처가 없으면 안건 지정 문구 '확인된 출처 없음'으로 정리합니다. ② <b>가격표 기능 수 모호 표기·괄호형 + 가산 교정 fixPriceVagueNotation</b> — '8개 기능 (LIVE 13 중 일부 포함)'·'일부 신규 예정' 같은 모호 표기와 '(베이직 + 자연어 입력 + 회고)' 괄호형 '+' 가산을 확정 구성 '기능 N개 (LIVE L종 + 신규 A종 예정)' 로 교정합니다. ③ <b>필수 표 제목 레벨 통일 normalizeTableHeadingLevels</b> — '## 5)' vs '### 6)' 혼용을 ### 레벨로 통일합니다. ④ <b>'## 참고 출처' 문서 끝 배치 fixReferencesPlacement</b> — '## 출시 원칙' 앞에 끼어 있던 참고 출처 섹션을 문서 끝('## 바로 실행' 앞)으로 옮깁니다. ⑤ <b>2) 표 환불 문구 통일 fixRefundWording</b> — '자동 환불'을 안건 확정 문구 '환불·해지 자동'으로 바꿉니다.<br>\n          <b>보안 게이트 열 S모듈 매핑·29기능표 행 순서 정렬·가격표 중복 가산 표기 교정(v3.8.6)</b> 
           v3.8.6 — r28(6/6 실표 · 436.0초 · 보완 필요 3건)에서 남은 내용·매핑 3건을 결정론으로 잡았습니다. ① <b>6) 보안표 '필수 게이트' 열 S모듈 매핑 fixSecurityGateColumn</b> — '16/16'·'133/133' 같은 PASS 수로 채워진 필수 게이트 열을 그 행 '현재 상태' 열(없으면 안건 12행↔S모듈 대응)의 S모듈 식별자(S01, S10, S12 …)로 교체하고, S모듈이 빠진 행은 incomplete_table 로 올립니다. ② <b>1) 29기능 배분표 행 순서 정규 정렬 sortFeatureMatrixRows</b> — 14·15·16번이 1~13번 앞에 오는 등 뒤섞인 행을 안건 확정 매트릭스 순서(①~⑬ → 신규 1~16)로 정렬하고, 순서 위반은 incomplete_table 로 올립니다. ③ <b>가격표 '기능 N개 + …' 중복 가산 표기 교정 fixPriceAdditiveNotation</b> — '프로 (월) 기능 16개 + 자연어 입력 + 회고·주간 리포트'처럼 총계 뒤에 '+' 로 기능을 더 붙여 이중 가산으로 읽히는 셀을 확정 기능 수 canon '기능 16개 (LIVE 13종 + 신규 3종 예정) — 포함: …' 으로 바꾸고, 구독 월/연 행은 같은 이름 일회성 플랜이 아니라 '(구독)' 플랜 확정값으로 매핑합니다.<br>
           <b>참고 출처 섹션 보장·표 제목 번호 접두 정규화·가격표 최소 1표·출시 원칙 확정 일정 보장(v3.8.5)</b> 
@@ -10411,7 +10442,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       const failV = q.v39.verdict_failed || !(v39v.verdict && v39v.verdict.available);
       qEl.innerHTML = '<span class="' + (failV ? 'q-bad' : 'q-ok') + '">' + esc(v39v.qualityLine || ('판정: ' + ((v39v.verdict && v39v.verdict.label) || '판정 전'))) + '</span>';
       const useElV = document.getElementById('afUse');
-      if(useElV) useElV.innerHTML = '<span class="q-copy">' + esc('검수형 v3.9.2 · S1 코드 후보 ' + ((q.v39.precheck && q.v39.precheck.code_count) || 0) + '건 · S2 반박 ' + ((q.v39.rebut && q.v39.rebut.ok_count) || 0) + '/5 · 병합 ' + (q.v39.merged || 0) + '건 · 조립 ' + (q.v39.final_mode || '') + ' · 의장 ' + (q.v39.chair || '') + ' · 팩트 ' + (q.v39.fact_status || '미호출')) + '</span>';
+      if(useElV) useElV.innerHTML = '<span class="q-copy">' + esc('검수형 v3.10.0 · S1 코드 후보 ' + ((q.v39.precheck && q.v39.precheck.code_count) || 0) + '건 · S2 반박 ' + ((q.v39.rebut && q.v39.rebut.ok_count) || 0) + '/5 · 병합 ' + (q.v39.merged || 0) + '건 · 조립 ' + (q.v39.final_mode || '') + ' · 의장 ' + (q.v39.chair || '') + ' · 팩트 ' + (q.v39.fact_status || '미호출')) + '</span>';
       return;
     }
     if(!q){ qEl.innerHTML = ''; return; }
@@ -10671,6 +10702,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     closePreview();
     document.getElementById('afFrame').srcdoc = '';
     previewVer = null;
+    try{ JV310.renderRealBar(m, a); }catch(e){}
   }
 
   /* 미리보기 iframe은 sandbox(allow-same-origin 없음)라 localStorage를 직접 만지면 SecurityError로
@@ -10699,6 +10731,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     box.hidden = false;
     box.classList.add('af-modal');
     try{ document.body.classList.add('modal-open'); }catch(e){}
+    try{ const _op = document.getElementById('afOpen'); if(_op) _op.hidden = false; const _dlb = document.getElementById('afRealDl'); if(_dlb) _dlb.hidden = true; }catch(e){}
     try{
       if(previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = URL.createObjectURL(new Blob([a.build.html], {type: 'text/html;charset=utf-8'}));
@@ -14016,6 +14049,9 @@ function renderOrchestratorView(plan, state) {
     const qMissing = missingParts(body, 'audit', agenda, note);
     const art = { ver: ver, level: lv, levelName: levelName(ver), title: title, body: body, at: TODAY, note: note || '',
                   approvals: [], changes: [], build: null, buildFail: false, buildCode: 'skipped', buildTries: 0 };
+    let v39in = null;
+    try{ v39in = JV310.v310Snapshot({ slots: ctx.slots, codeFindings: ctx.codeFindings, verdict: view.verdict, factStatus: state.factStatus || null, precheckOk: state.slotData.precheckOk === true }); }catch(e){ v39in = null; }
+    art.v39in = v39in; art.real = null;
     mtg.artifacts = (mtg.artifacts || []).concat([art]).slice(-8);
     mtg.quality = {
       kind: kind,
@@ -14033,7 +14069,7 @@ function renderOrchestratorView(plan, state) {
       crossBlind: state.crossResult ? state.crossResult.new_blindspots.length : 0,
       docFinish: s6finish, docTruncated: s6truncated,
       v39: {
-        mode: 'audit', model: 'v3.9.2', stepIds: plan.stepIds, steps: state.outcomes,
+        mode: 'audit', model: 'v3.10.0', stepIds: plan.stepIds, steps: state.outcomes,
         precheck: { ok: state.slotData.precheckOk, slots: ctx.slots ? Object.keys(ctx.slots).length : 0, code_count: ctx.codeFindings.length, ms: state.slotData.precheckMs },
         rebut: { ok_count: okSeats, failed: state.seatResults ? state.seatResults.failed_count : 0 },
         merged: mg.merged_findings.length, dropped: (mg.dropped || []).length,
@@ -14057,15 +14093,21 @@ function renderOrchestratorView(plan, state) {
     mtg.decisions = chair.decisions || [];
     mtg.risks = chair.risks || [];
     mtg.actions = chair.actions || [];
-    mtg.tag = 'v3.9.2 검수형(서류 검수)';
+    mtg.tag = 'v3.10.0 검수형(서류 검수)';
     mtg.model = modelLabel();
     mtg.tokens = Object.keys(mtg.acc || {}).reduce(function(a, k){ return a + ((mtg.acc[k] && mtg.acc[k].in) || 0) + ((mtg.acc[k] && mtg.acc[k].out) || 0); }, 0);
     mtg.cost = '약 ' + wonOf(mtg.acc) + '원';
     mtg.stages = stageMs;
     mtg.level = lv;
     mtg.participation = participation();
-    line('artifact', 'v3.9.2 · 최종 완제품 v' + ver + ' · ' + levelName(ver), '📦 ' + title, '검수');
+    line('artifact', 'v3.10.0 · 최종 완제품 v' + ver + ' · ' + levelName(ver), '📦 ' + title, '검수');
     line('lead', '노바 의장 마감', '· 승부처: ' + (chair.winning_point || '(없음)') + '\n· ' + chair.conclusion + '\n· 대표님 결정 ' + (chair.decisions || []).length + '건 · 액션 ' + (chair.actions || []).length + '개 · 리스크 ' + (chair.risks || []).length + '건', '의장');
+    try{
+      JV310.attachReal(mtg, art, kind);
+      mtg.quality.v310 = JV310.v310Meta(art);
+      /* C-05 — v39in 은 최근 2버전만 유지(이전 버전 스냅샷은 지워 localStorage quota 보호) */
+      for(let i = 0; i < (mtg.artifacts || []).length - 2; i++){ const oa = mtg.artifacts[i]; if(oa && oa.v39in){ delete oa.v39in; } }
+    }catch(e){ art.real = null; }
     saveMtgNow(mtg);
 
     setSeats(null);
@@ -16533,6 +16575,7 @@ function renderOrchestratorView(plan, state) {
                    approvals: approvalList(chair.actions),
                    changes: changes, build: build ? {html: build, level: lv, at: TODAY} : null,
                    buildFail: !!(buildOn && !build), buildCode: build ? '' : (buildCode || ''), buildTries: buildTries};
+      art.real = null; art.v39in = null;   /* v3.10.0 — 생성형 경로 실물 없음(C-21 · v3.10.1 ensureV39in) */
       mtg.buildDbg = {tries: buildTries, cont: buildCont, script: buildScript, local: buildLocal, floorFix: protoFloorFix.changed, floorFixMode: protoFloorFix.mode || '', floorFixAdded: protoFloorFix.added || 0, code: build ? '' : (buildCode || (buildOn ? 'error' : 'skipped')), chars: build ? build.length : 0, salvaged: salvaged, ms: buildMs,
                       tokens: (bRes && bRes.usage && bRes.usage.completion_tokens) || null};
       const finalAudit = tableAudit(body, agenda);
@@ -16694,6 +16737,1652 @@ function renderOrchestratorView(plan, state) {
       document.querySelectorAll('.seat').forEach(s => s.classList.remove('live'));
     }
   }
+  /* ==== JARVIS_V310_REAL_START ==== */
+  const JV310 = (function(){
+    'use strict';
+/**
+ * 자비스 v3.10 「실물을 뱉는 공장」 — REAL-1 / REAL-2 로컬 생성기 (독립 모듈)
+ * ---------------------------------------------------------------------------
+ * · LLM 호출 0 · 네트워크 0 · 0원 — 입력은 v3.9 출력 JSON(slots · code_findings · verdict) 뿐
+ * · 브라우저(향후 index.html 인라인)와 Node(테스트) 양쪽에서 그대로 동작하는 순수 ES 모듈
+ *   (import 없음 · process/Buffer/fs 사용 없음)
+ *
+ * 공개 API
+ *   buildReal2Html(v39Result, opts?)  → 단일 HTML 문자열 (인터랙티브 검산표 · 외부 요청 0)
+ *   buildReal1DiffMd(sourceText, verdict, opts?) → 마크다운 (앵커 기반 수정 전→후 diff + 복붙용 본문)
+ *   buildReal1Fixed(sourceText, verdict, opts?)  → { fixedText, changes, manual, stats } (REAL-1 본체)
+ *   normalizeV39Result(v39Result)     → REAL-2 템플릿 데이터 (meta/revenue/budget/customers/targets/findings)
+ *   escapeJsonForScript(obj)          → <script> 블록에 안전한 JSON (\u003c · \u2028 · \u2029 이스케이프)
+ *   selfCheckReal2Html(html)          → { ok, issues[], checks{} } 0원 게이트
+ *   selfCheckReal1DiffMd(md)          → { ok, issues[], checks{} } 0원 게이트
+ *
+ * 보안 원칙(v3.10 §8 · 0순위)
+ *   S-1 XSS : 주입 데이터는 JSON 블록 1곳뿐 — '<' 를 \u003c 로 이스케이프해 <\/script> 탈출 불가.
+ *             템플릿 스크립트는 textContent / setAttribute 만 사용(innerHTML 0).
+ *             생성 HTML에 <script src> · <link> · @import · fetch( · XMLHttpRequest · eval · new Function 0.
+ *   S-2 개인정보 : 입력 밖으로 아무것도 내보내지 않는다(네트워크 0). 마스킹 토큰은 그대로 통과.
+ *   S-4 파일 안전 : 결과 문자열만 반환(파일 쓰기 없음). 크기 상한은 selfCheck 가 잰다.
+ *   S-6 회로/오염 : LLM·chat 경로를 호출하지 않는다. 잘못된 입력이 와도 throw 없이 빈 검산표/0곳 diff.
+ */
+
+const V310_GEN_VERSION = '3.10.0-gen.1';
+
+const LIMITS = {
+  REAL2_HTML_MAX: 80 * 1024,     // §4-2 selfCheck: 파일 ≤ 80KB
+  REAL1_MD_MAX: 150 * 1024,      // §4-1 selfCheck: 파일 ≤ 150KB
+  FINDINGS_MAX: 80,
+  REVENUE_MAX: 40,
+  CUSTOMERS_MAX: 40,
+  BUDGET_ITEMS_MAX: 60,
+  QUOTE_MAX: 800,
+  MESSAGE_MAX: 600,
+};
+
+/* ───────────────────────────── 공용 유틸 ───────────────────────────── */
+
+function toText(v, d = '') {
+  if (v == null) return d;
+  if (typeof v === 'string') return v;
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  return d;
+}
+
+function numOrNull(v) {
+  if (v == null) return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  if (typeof v === 'boolean') return null;
+  const s = String(v).replace(/[,\s]/g, '').replace(/[−–—]/g, '-');
+  if (s === '' || s === '-' || s === '.') return null;
+  const n = Number(s);
+  return isFinite(n) ? n : null;
+}
+
+function clip(s, n) {
+  const t = String(s == null ? '' : s);
+  if (t.length <= n) return t;
+  return t.slice(0, n - 1) + '…';
+}
+
+function v310NormSpace(s) {
+  return String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+}
+
+function fmtAmt(n) {
+  const v = Number(n);
+  if (!isFinite(v)) return '';
+  return Math.round(v).toLocaleString('en-US');
+}
+
+function fmtPctAbs(v) {
+  const x = Math.abs(Number(v));
+  if (!isFinite(x)) return '';
+  return String(Math.round(x * 100) / 100);
+}
+
+function escapeRe(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function byteLen(s) {
+  const t = String(s == null ? '' : s);
+  try {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(t).length;
+  } catch (e) { /* ignore */ }
+  return t.length;
+}
+
+function numPattern(absVal) {
+  let s = String(Math.abs(Number(absVal)));
+  if (s.includes('e') || s.includes('E')) s = Math.abs(Number(absVal)).toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+  if (!s.includes('.')) return escapeRe(s) + '(?:\\.0+)?';
+  return escapeRe(s) + '0*';
+}
+
+/* ───────────────────────────── REAL-2 데이터 정규화 ───────────────────────────── */
+
+function normalizeVerdict(v) {
+  if (!v) return null;
+  if (typeof v === 'string') {
+    const s = v.trim();
+    return s ? { label: clip(s, 80), critical: null, major: null } : null;
+  }
+  if (typeof v !== 'object' || Array.isArray(v)) return null;
+  const crit = Array.isArray(v.critical) ? v.critical.length : numOrNull(v.critical);
+  const maj = Array.isArray(v.major) ? v.major.length : numOrNull(v.major);
+  const failed = v.failed === true || v.verdict_failed === true;
+  let label = '';
+  if (failed) label = toText(v.failed_label, '판정 미완');
+  else label = toText(v.label, '') || toText(v.grade, '') || (typeof v.verdict === 'string' ? v.verdict : '');
+  label = label.trim();
+  if (!label && (crit != null || maj != null)) label = '치명 ' + (crit || 0) + ' · 보완 ' + (maj || 0);
+  if (!label) return null;
+  return { label: clip(label, 80), critical: crit, major: maj };
+}
+
+function cleanFinding(f, i) {
+  const type = clip(toText(f.type, toText(f.kind, 's1')), 40) || 's1';
+  const out = {
+    id: clip(toText(f.id, toText(f.code_id, 'S1-' + String(i + 1).padStart(2, '0'))), 24),
+    type,
+    subtype: clip(toText(f.subtype), 40),
+    message: clip(toText(f.message, toText(f.claim)), LIMITS.MESSAGE_MAX),
+    quote: clip(toText(f.quote), LIMITS.QUOTE_MAX),
+    line: numOrNull(f.line),
+  };
+  const calc = (f.calc && typeof f.calc === 'object' && !Array.isArray(f.calc)) ? f.calc : null;
+  if (type === 'period_mismatch' && calc) {
+    out.calc = { days_a: numOrNull(calc.days_a), days_b: numOrNull(calc.days_b) };
+  }
+  if (typeof f.resolved === 'boolean') out.resolved = f.resolved;
+  return out;
+}
+
+/**
+ * v3.9 출력 JSON 여러 모양을 REAL-2 템플릿 데이터 1개로 통일한다.
+ *  - { slots, code_findings, verdict, factStatus }   (art.v39in 스냅샷 · /api/precheck + 판정)
+ *  - { slots, codeFindings, verdict }                (스냅샷 camelCase)
+ *  - { meta, revenue, budget, customers, targets, findings }  (이미 정규화된 데이터)
+ * 새 숫자를 만들지 않는다 — 입력의 숫자를 그대로 옮기고, 계산 가능한 값(합계·일평균·차액)만 산술로 채운다.
+ */
+function normalizeV39Result(input, opts = {}) {
+  const r = (input && typeof input === 'object' && !Array.isArray(input)) ? input : {};
+  const metaIn = (r.meta && typeof r.meta === 'object' && !Array.isArray(r.meta)) ? r.meta : {};
+
+  let slots = (r.slots && typeof r.slots === 'object' && !Array.isArray(r.slots)) ? r.slots : null;
+  if (!slots && (r.revenue || r.budget || r.customers)) {
+    slots = { revenue: r.revenue, budget: r.budget, customers: r.customers, rules: r.rules };
+  }
+  if (!slots) slots = {};
+
+  const rawFindings = Array.isArray(r.code_findings) ? r.code_findings
+    : Array.isArray(r.codeFindings) ? r.codeFindings
+    : Array.isArray(r.findings) ? r.findings
+    : [];
+
+  /* ① 매출·일평균 */
+  const revenue = [];
+  for (const row of (Array.isArray(slots.revenue) ? slots.revenue : [])) {
+    if (!row || typeof row !== 'object') continue;
+    const amount = numOrNull(row.amount);
+    const days = numOrNull(row.days);
+    let daily = numOrNull(row.daily);
+    if (days != null && days > 0 && amount != null) daily = Math.round(amount / days);
+    revenue.push({
+      period: clip(toText(row.period), 120),
+      days: (days != null && days > 0) ? days : null,
+      amount,
+      daily,
+      daily_stated: numOrNull(row.daily_stated),
+      quote: clip(toText(row.quote), LIMITS.QUOTE_MAX),
+      line: numOrNull(row.line),
+      source: clip(toText(row.source), 40),
+    });
+    if (revenue.length >= LIMITS.REVENUE_MAX) break;
+  }
+
+  /* ② 예산 */
+  let budget = null;
+  const b = (slots.budget && typeof slots.budget === 'object' && !Array.isArray(slots.budget)) ? slots.budget : null;
+  if (b) {
+    const items = [];
+    for (const it of (Array.isArray(b.items) ? b.items : [])) {
+      if (!it || typeof it !== 'object') continue;
+      const cell = numOrNull(it.cell);
+      const name = clip(toText(it.name), 80);
+      if (!name && cell == null) continue;
+      items.push({
+        name,
+        expr: clip(toText(it.expr), 300),
+        cell,
+        quote: clip(toText(it.quote), LIMITS.QUOTE_MAX),
+        line: numOrNull(it.line),
+        source: clip(toText(it.source), 40),
+      });
+      if (items.length >= LIMITS.BUDGET_ITEMS_MAX) break;
+    }
+    const stated = numOrNull(b.stated_total);
+    let sum = numOrNull(b.item_sum);
+    if (sum == null) sum = items.reduce((a, it) => a + (it.cell != null ? it.cell : 0), 0);
+    if (items.length || stated != null) {
+      budget = {
+        items,
+        stated_total: stated,
+        item_sum: sum,
+        gap: stated == null ? null : sum - stated,
+        quote: clip(toText(b.quote), LIMITS.QUOTE_MAX),
+      };
+    }
+  }
+
+  /* ③ 고객 — 목표(target) 고객은 현재 매출 계산에서 빼고 targets 로 따로 보여 준다 */
+  const customers = [];
+  const targets = [];
+  for (const c of (Array.isArray(slots.customers) ? slots.customers : [])) {
+    if (!c || typeof c !== 'object') continue;
+    const label = clip(toText(c.label), 120);
+    const count = numOrNull(c.count);
+    const price = numOrNull(c.price);
+    if (c.target === true) {
+      targets.push({
+        label,
+        count,
+        price,
+        unit: clip(toText(c.unit), 8),
+        monthly_revenue: numOrNull(c.monthly_revenue),
+      });
+      continue;
+    }
+    customers.push({
+      label,
+      count,
+      paid: !!c.paid,
+      price,
+      note: clip(toText(c.note), 200),
+      quote: clip(toText(c.quote), LIMITS.QUOTE_MAX),
+      unit: clip(toText(c.unit), 8),
+    });
+    if (customers.length >= LIMITS.CUSTOMERS_MAX) break;
+  }
+
+  /* ④ 기계 검산 지적 (S1) */
+  const findings = [];
+  for (let i = 0; i < rawFindings.length && findings.length < LIMITS.FINDINGS_MAX; i++) {
+    const f = rawFindings[i];
+    if (!f || typeof f !== 'object') continue;
+    findings.push(cleanFinding(f, i));
+  }
+
+  /* ⑤ 머리말 */
+  const vRaw = (r.verdict !== undefined && r.verdict !== null) ? r.verdict : (metaIn.verdict || null);
+  const vd = normalizeVerdict(vRaw);
+  const title = clip(
+    opts.title
+      ? String(opts.title)
+      : (toText(r.title) || toText(metaIn.title) || toText(r.agendaTitle) || toText(r.agenda_title) || ''),
+    160
+  ) || '자비스 검산표';
+  const ver = opts.ver != null ? numOrNull(opts.ver) : (numOrNull(r.ver) != null ? numOrNull(r.ver) : (numOrNull(metaIn.ver) != null ? numOrNull(metaIn.ver) : 1));
+  const at = clip(
+    opts.at ? String(opts.at) : (toText(r.at) || toText(metaIn.at) || toText(r.date) || toText(r.created_at) || ''),
+    40
+  );
+  const factStatus = toText(r.factStatus, toText(r.fact_status, toText(metaIn.factStatus, ''))) || null;
+  const precheckOk = (r.precheckOk === false || r.precheck_ok === false) ? false : true;
+
+  const srcSet = [];
+  const addSrc = (s) => { const t = toText(s).trim(); if (t && srcSet.indexOf(t) < 0) srcSet.push(clip(t, 40)); };
+  revenue.forEach((x) => addSrc(x.source));
+  if (budget) budget.items.forEach((x) => addSrc(x.source));
+  (Array.isArray(slots.rules) ? slots.rules : []).forEach((x) => { if (x && typeof x === 'object') addSrc(x.source); });
+  if (Array.isArray(metaIn.sources)) metaIn.sources.forEach(addSrc);
+
+  return {
+    meta: { title, ver, at, verdict: vd, factStatus, precheckOk, sources: srcSet.slice(0, 10) },
+    revenue,
+    budget,
+    customers,
+    targets,
+    findings,
+    empty: revenue.length === 0 && !(budget && budget.items.length) && customers.length === 0 && findings.length === 0,
+  };
+}
+
+function escapeJsonForScript(obj) {
+  return JSON.stringify(obj)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+/* ───────────────────────────── REAL-2 템플릿 ───────────────────────────── */
+/* 생성기가 치환하는 곳은 단 한 곳: __REAL2_DATA__ (JSON 블록). 나머지 HTML/CSS/JS 는 상수. */
+
+const REAL2_TEMPLATE = String.raw`<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>🧮 자비스 검산표</title>
+<style>
+  :root{--bg:#faf8f4;--card:#fff;--ink:#1d1b18;--sub:#6b645c;--line:#e4ddd3;--brass:#9a7b3f;--brass2:#c9a86a;--bad:#b3261e;--badbg:#fdecea;--ok:#1f6b3a;--okbg:#e8f3ec;--warn:#8a5a00;--warnbg:#fff4d6}
+  @media (prefers-color-scheme:dark){:root{--bg:#171512;--card:#211e1a;--ink:#f1ece4;--sub:#b4aa9c;--line:#3a342c;--brass:#d9b877;--brass2:#8f7440;--badbg:#3b1d1a;--okbg:#1a2f22;--warnbg:#332a14}}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo",Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px 44px}
+  header.top{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .k{font-size:12px;letter-spacing:.02em;color:var(--brass);font-weight:700}
+  h1{font-size:20px;line-height:1.3;margin:0;overflow-wrap:anywhere}
+  .meta{font-size:12.5px;color:var(--sub)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .badge{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+  .badge.bad{color:var(--bad);background:var(--badbg);border-color:transparent}
+  .badge.ok{color:var(--ok);background:var(--okbg);border-color:transparent}
+  .badge.warn{color:var(--warn);background:var(--warnbg);border-color:transparent}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+  h2{font-size:16px;margin:0 0 4px}
+  .hint{font-size:12.5px;color:var(--sub);margin:0 0 10px}
+  .tbl{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+  th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;white-space:normal;min-width:120px}
+  thead th{font-size:12px;color:var(--sub);font-weight:700}
+  input[type=number],input[type=text]{width:100%;max-width:132px;padding:6px 7px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums}
+  input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=text]{text-align:left}
+  input[type=number]:focus,input[type=text]:focus{outline:2px solid var(--brass2);outline-offset:1px}
+  td.calc{font-weight:700;font-variant-numeric:tabular-nums}
+  .chk{width:18px;height:18px;accent-color:var(--brass)}
+  .totrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-top:10px;font-size:14px}
+  .totrow .lbl{color:var(--sub)}
+  .totrow .val{font-weight:800;font-variant-numeric:tabular-nums}
+  .val.bad{color:var(--bad)}
+  .val.ok{color:var(--ok)}
+  .note{margin-top:8px;font-size:12.5px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--sub)}
+  .note.bad{color:var(--bad);background:var(--badbg);border-color:transparent}
+  .note.ok{color:var(--ok);background:var(--okbg);border-color:transparent}
+  ul.find{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  ul.find li{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13px}
+  ul.find .fhead{display:flex;align-items:flex-start;gap:8px}
+  ul.find .fhead .chk{flex:0 0 auto;margin:1px 0 0 0}
+  ul.find .id{font-weight:800;color:var(--brass);overflow-wrap:anywhere}
+  ul.find .fmsg{margin-top:4px;overflow-wrap:anywhere}
+  ul.find .q{display:block;margin-top:4px;font-size:12px;color:var(--sub);word-break:break-word;white-space:pre-wrap}
+  .bar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 0;background:linear-gradient(transparent,var(--bg) 35%)}
+  button{flex:1;padding:11px 10px;border-radius:12px;border:1px solid var(--brass2);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  button.primary{background:var(--brass);color:#fff;border-color:var(--brass)}
+  footer{margin-top:12px;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+  @media (max-width:560px){h1{font-size:18px} .wrap{padding:12px 10px 34px} section.card{padding:12px 10px}
+    table{min-width:0;font-size:12.5px} th,td{padding:6px 3px}
+    .col-hide-sm{display:none}
+    input[type=number],input[type=text]{max-width:104px;padding:6px 4px;font-size:12.5px}
+    th:first-child,td:first-child{min-width:64px}
+    #revBody input[type=number]{width:82px;max-width:none}
+    #budBody input[type=number]{width:96px;max-width:none}
+    #cusBody input[type=number]{width:76px;max-width:none}
+    #cusBody .chk{width:18px}}
+  @media print{body{background:#fff} .bar,button{display:none} section.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="k">🧮 자비스 검산표 · 살아 있는 계산기 (REAL-2)</span>
+    <h1 id="docTitle">—</h1>
+    <div class="meta" id="docMeta"></div>
+    <div class="badges" id="docBadges"></div>
+  </header>
+
+  <section class="card" id="secEmpty" hidden>
+    <h2>검산할 숫자·지적이 없습니다</h2>
+    <p class="hint">이 결과에는 기계 검산(S1)이 뽑은 숫자 슬롯과 지적이 없어 검산표에 담을 내용이 없습니다.</p>
+  </section>
+
+  <section class="card" id="secRevenue" hidden>
+    <h2>① 매출 · 일평균 검산</h2>
+    <p class="hint">일수나 금액을 고치면 일평균과 증감률(월 합계 기준·일평균 기준)이 바로 다시 계산됩니다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>기간</th><th>일수</th><th>금액(원)</th><th>일평균(계산)</th><th class="col-hide-sm">기재 일평균</th></tr></thead>
+      <tbody id="revBody"></tbody>
+    </table></div>
+    <div class="totrow" id="revCmp"></div>
+    <div class="note" id="revNote"></div>
+  </section>
+
+  <section class="card" id="secBudget" hidden>
+    <h2>② 예산 합계 · 부족액 검산</h2>
+    <p class="hint">세목 금액을 고치면 세목 합계와 기재 총액의 차이(부족액·과다액)가 바로 다시 계산됩니다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>비목</th><th class="col-hide-sm">산식·내역(원문)</th><th>금액(원)</th></tr></thead>
+      <tbody id="budBody"></tbody>
+    </table></div>
+    <div class="totrow">
+      <span class="lbl">세목 합계(계산)</span><span class="val" id="budSum">—</span>
+      <span class="lbl">기재 총액 <input type="number" id="budStated" inputmode="numeric" step="1" aria-label="기재 총액"></span><span></span>
+      <span class="lbl">차이 (세목 합계 − 기재 총액)</span><span class="val" id="budGap">—</span>
+    </div>
+    <div class="note" id="budNote"></div>
+  </section>
+
+  <section class="card" id="secCust" hidden>
+    <h2>③ 고객 · 구독매출 검산</h2>
+    <p class="hint">고객 수·단가·유료 여부를 고치면 월 구독매출이 바로 다시 계산됩니다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>유료</th><th>수(곳·명)</th><th>단가(원/월)</th><th>월 매출(계산)</th></tr></thead>
+      <tbody id="cusBody"></tbody>
+    </table></div>
+    <div class="totrow"><span class="lbl">월 구독매출(계산)</span><span class="val" id="cusTotal">—</span></div>
+    <div class="note" id="cusNote"></div>
+    <div class="note" id="cusTargets" hidden></div>
+  </section>
+
+  <section class="card" id="secFind" hidden>
+    <h2>④ 기계 검산에서 나온 지적 (S1 · LLM 0원)</h2>
+    <p class="hint">원문 인용 앵커가 붙은 항목만 표시합니다. 위 표의 숫자를 고치면 자동으로 ✓로 바뀌고, 표로 풀 수 없는 지적은 체크박스로 해소를 표시합니다.<span id="findStat"></span></p>
+    <ul class="find" id="findList"></ul>
+  </section>
+
+  <div class="bar">
+    <button type="button" id="btnReset">↺ 초기값으로</button>
+    <button type="button" class="primary" id="btnCopy">📋 고친 숫자 요약 복사</button>
+  </div>
+  <footer id="docFoot"></footer>
+</div>
+
+<script>
+/* __REAL2_DATA_START__ */
+const REAL2_DATA = __REAL2_DATA__;
+/* __REAL2_DATA_END__ */
+
+const $ = id => document.getElementById(id);
+const fmt = n => (n == null || !isFinite(n)) ? '—' : Math.round(n).toLocaleString('ko-KR');
+const pct = v => (v == null || !isFinite(v)) ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+const num = el => { const v = Number(String(el.value).replace(/[^0-9.-]/g, '')); return isFinite(v) ? v : 0; };
+const toNum = v => { const n = Number(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : 0; };
+const norm = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+
+let S = null;
+
+function init() {
+  S = JSON.parse(JSON.stringify(REAL2_DATA));
+  if (!Array.isArray(S.revenue)) S.revenue = [];
+  if (!Array.isArray(S.customers)) S.customers = [];
+  if (!Array.isArray(S.targets)) S.targets = [];
+  if (!Array.isArray(S.findings)) S.findings = [];
+  S.revenue.forEach(r => { r._days = (r.days == null || r.days === '') ? null : Math.max(1, toNum(r.days)); r._amount = toNum(r.amount); });
+  if (S.budget && Array.isArray(S.budget.items)) { S.budget.items.forEach(it => { it._amt = toNum(it.cell); }); S._hasBudget = S.budget.items.length > 0; }
+  else { S.budget = null; S._hasBudget = false; }
+  S.customers.forEach(c => { c._count = toNum(c.count); c._paid = !!c.paid; c._price = toNum(c.price); });
+  S._stated = (S.budget && S.budget.stated_total != null) ? toNum(S.budget.stated_total) : null;
+  S.findings.forEach(f => { f._manual = (typeof f.resolved === 'boolean') ? f.resolved : null; });
+  renderAll();
+}
+
+function renderHeader() {
+  const m = S.meta || {};
+  $('docTitle').textContent = m.title || '검산표';
+  const parts = [];
+  if (m.ver != null) parts.push('v' + m.ver);
+  if (m.at) parts.push(String(m.at));
+  parts.push('자비스 기계 검산(S1) 결과를 그대로 옮김');
+  $('docMeta').textContent = parts.join(' · ');
+  document.title = (m.title ? m.title + ' — ' : '') + '🧮 자비스 검산표';
+  const b = $('docBadges'); b.textContent = '';
+  const mk = (txt, cls) => { const s = document.createElement('span'); s.className = 'badge ' + (cls || ''); s.textContent = txt; b.appendChild(s); };
+  if (m.verdict && m.verdict.label) mk('최종 판정: ' + m.verdict.label, (m.verdict.critical > 0) ? 'bad' : 'ok');
+  if (m.factStatus === 'unverified_no_search') mk('⚠ 외부 사실검증 불가 — 문서 내 대조만 수행', 'warn');
+  if (m.precheckOk === false) mk('⚠ 기계 검산(precheck) 결과 없음', 'warn');
+  mk('LLM 추가 호출 0원 · 오프라인 동작', '');
+}
+
+function renderRevenue() {
+  const sec = $('secRevenue');
+  if (!S.revenue.length) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const tb = $('revBody'); tb.textContent = '';
+  S.revenue.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    const td0 = document.createElement('td'); td0.textContent = r.period || ''; tr.appendChild(td0);
+    const tdD = document.createElement('td'); const inD = document.createElement('input'); inD.type = 'number'; inD.min = '1'; inD.step = '1'; if (r._days != null) inD.value = r._days; inD.setAttribute('aria-label', '일수 ' + (r.period || '')); inD.addEventListener('input', () => { r._days = Math.max(1, num(inD)); recalc(); }); tdD.appendChild(inD); tr.appendChild(tdD);
+    const tdA = document.createElement('td'); const inA = document.createElement('input'); inA.type = 'number'; inA.step = '1'; inA.value = r._amount; inA.setAttribute('aria-label', '금액 ' + (r.period || '')); inA.addEventListener('input', () => { r._amount = num(inA); recalc(); }); tdA.appendChild(inA); tr.appendChild(tdA);
+    const tdC = document.createElement('td'); tdC.className = 'calc'; tdC.id = 'revDaily' + i; tr.appendChild(tdC);
+    const tdS = document.createElement('td'); tdS.className = 'col-hide-sm'; tdS.id = 'revStated' + i; tdS.textContent = r.daily_stated != null ? fmt(r.daily_stated) : '—'; tr.appendChild(tdS);
+    tb.appendChild(tr);
+  });
+}
+
+function renderBudget() {
+  const sec = $('secBudget');
+  if (!S._hasBudget) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const tb = $('budBody'); tb.textContent = '';
+  S.budget.items.forEach((it, i) => {
+    const tr = document.createElement('tr');
+    const td0 = document.createElement('td'); td0.textContent = it.name || ''; tr.appendChild(td0);
+    const td1 = document.createElement('td'); td1.className = 'col-hide-sm'; td1.style.textAlign = 'left'; td1.style.whiteSpace = 'normal'; td1.style.fontSize = '12px'; td1.style.color = 'var(--sub)'; td1.textContent = it.expr || ''; tr.appendChild(td1);
+    const td2 = document.createElement('td'); const inp = document.createElement('input'); inp.type = 'number'; inp.step = '1'; inp.value = (it._amt == null ? '' : it._amt); inp.setAttribute('aria-label', '금액 ' + (it.name || '')); inp.addEventListener('input', () => { it._amt = num(inp); recalc(); }); td2.appendChild(inp); tr.appendChild(td2);
+    tb.appendChild(tr);
+  });
+  const st = $('budStated');
+  st.value = (S._stated == null) ? '' : S._stated;
+  st.oninput = () => { S._stated = (String(st.value).trim() === '') ? null : num(st); recalc(); };
+}
+
+function renderCustomers() {
+  const sec = $('secCust');
+  if (!S.customers.length) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const tb = $('cusBody'); tb.textContent = '';
+  S.customers.forEach((c, i) => {
+    const tr = document.createElement('tr');
+    const td0 = document.createElement('td'); td0.textContent = c.label || ''; tr.appendChild(td0);
+    const td1 = document.createElement('td'); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'chk'; cb.checked = c._paid; cb.setAttribute('aria-label', '유료 ' + (c.label || '')); cb.addEventListener('change', () => { c._paid = cb.checked; recalc(); }); td1.appendChild(cb); tr.appendChild(td1);
+    const td2 = document.createElement('td'); const inN = document.createElement('input'); inN.type = 'number'; inN.min = '0'; inN.step = '1'; inN.value = c._count; inN.setAttribute('aria-label', '수 ' + (c.label || '')); inN.addEventListener('input', () => { c._count = num(inN); recalc(); }); td2.appendChild(inN); tr.appendChild(td2);
+    const td3 = document.createElement('td'); const inP = document.createElement('input'); inP.type = 'number'; inP.step = '1'; inP.value = c._price; inP.setAttribute('aria-label', '단가 ' + (c.label || '')); inP.addEventListener('input', () => { c._price = num(inP); recalc(); }); td3.appendChild(inP); tr.appendChild(td3);
+    const td4 = document.createElement('td'); td4.className = 'calc'; td4.id = 'cusRev' + i; tr.appendChild(td4);
+    tb.appendChild(tr);
+  });
+}
+
+function renderTargets() {
+  const el = $('cusTargets');
+  const list = S.targets || [];
+  if (!el) return;
+  if (!list.length) { el.hidden = true; return; }
+  el.hidden = false; el.textContent = '';
+  list.forEach(t => {
+    const div = document.createElement('div');
+    div.textContent = '🎯 목표: ' + (t.label || '') + ' ' + fmt(t.count) + (t.unit || '') + ' × ' + fmt(t.price) + '원' + (t.monthly_revenue != null ? ' = ' + fmt(t.monthly_revenue) + '원/월' : '') + ' — 목표치(현재 매출 아님)';
+    el.appendChild(div);
+  });
+}
+
+function compute() {
+  const rev = S.revenue.map(r => ({ days: r._days, amount: r._amount, daily: (r._days && r._days > 0) ? r._amount / r._days : null }));
+  let itemsSum = 0, gap = null;
+  if (S._hasBudget) {
+    itemsSum = S.budget.items.reduce((a, it) => a + (it._amt || 0), 0);
+    gap = (S._stated == null) ? null : itemsSum - S._stated;
+  }
+  const custTotal = S.customers.reduce((a, c) => a + (c._paid ? (c._count || 0) * (c._price || 0) : 0), 0);
+  return { rev, itemsSum, gap, custTotal };
+}
+
+function pickPair(rev) {
+  if (!rev || rev.length < 2) return null;
+  const withd = [];
+  for (let i = 0; i < rev.length; i++) if (rev[i]._days != null && rev[i]._days > 0) withd.push(i);
+  if (withd.length >= 2) return [withd[withd.length - 2], withd[withd.length - 1]];
+  return [0, rev.length - 1];
+}
+
+function revRowIndexByQuote(q) {
+  const qn = norm(q); if (!qn) return -1;
+  for (let i = 0; i < S.revenue.length; i++) {
+    const rq = norm(S.revenue[i].quote || '');
+    if (rq && (rq === qn || rq.includes(qn) || qn.includes(rq))) return i;
+  }
+  return -1;
+}
+
+function findingAutoResolved(f, c) {
+  if (f.type === 'sum_mismatch') return !!(S._hasBudget && c.gap === 0);
+  if (f.type === 'period_mismatch') {
+    if (f.subtype === 'daily_stated_mismatch') return false;
+    const idx = revRowIndexByQuote(f.quote);
+    if (idx > 0) {
+      const dA = (f.calc && f.calc.days_a != null) ? Number(f.calc.days_a) : null;
+      let p = -1;
+      for (let i = idx - 1; i >= 0; i--) {
+        if (S.revenue[i]._days != null && S.revenue[i]._days > 0) { p = i; if (dA == null || S.revenue[i]._days === dA) break; }
+      }
+      if (p >= 0 && S.revenue[idx]._days != null) return S.revenue[p]._days === S.revenue[idx]._days;
+    }
+    const dd = S.revenue.filter(r => r._days != null && r._days > 0).map(r => r._days);
+    return dd.length <= 1;
+  }
+  if (f.type === 'zero_paid_customer') return c.custTotal > 0;
+  return false;
+}
+
+function recalc() {
+  const c = compute();
+  /* ① 매출 */
+  c.rev.forEach((r, i) => { const el = $('revDaily' + i); if (el) el.textContent = r.daily == null ? '—' : fmt(r.daily); });
+  const cmp = $('revCmp'); cmp.textContent = '';
+  const rn = $('revNote'); rn.className = 'note'; rn.textContent = '';
+  const pair = pickPair(S.revenue);
+  if (pair) {
+    const A = c.rev[pair[0]], B = c.rev[pair[1]];
+    const totalPct = A.amount ? ((B.amount - A.amount) / A.amount) * 100 : null;
+    const dailyPct = (A.daily && B.daily) ? ((B.daily - A.daily) / A.daily) * 100 : null;
+    const row = (lbl, val, cls) => { const l = document.createElement('span'); l.className = 'lbl'; l.textContent = lbl; const v = document.createElement('span'); v.className = 'val ' + (cls || ''); v.textContent = val; cmp.appendChild(l); cmp.appendChild(v); };
+    row('증감률 — 월 합계 기준', pct(totalPct), '');
+    row('증감률 — 일평균 기준 (' + (A.days == null ? '—' : A.days) + '일 → ' + (B.days == null ? '—' : B.days) + '일)', pct(dailyPct), '');
+    if (A.days != null && B.days != null) {
+      if (A.days !== B.days) { rn.className = 'note bad'; rn.textContent = '⚠ 두 기간의 일수가 다릅니다(' + A.days + '일 vs ' + B.days + '일) — 월 합계 기준 증감률(' + pct(totalPct) + ')은 기간을 보정한 값이 아닙니다. 일평균 기준 ' + pct(dailyPct) + '로 비교해야 합니다.'; }
+      else { rn.className = 'note ok'; rn.textContent = '✓ 두 기간의 일수가 같아 월 합계 기준 증감률을 그대로 쓸 수 있습니다.'; }
+    } else if (A.days != null || B.days != null) {
+      rn.textContent = '일평균 증감률은 두 기간 모두 일수가 있어야 계산됩니다 — 일수 칸을 채우면 바로 계산됩니다.';
+    }
+  } else if (S.revenue.length === 1) {
+    rn.textContent = '기간이 하나뿐이라 증감률은 계산하지 않습니다.';
+  }
+  /* ② 예산 */
+  const bs = $('budSum'), bg = $('budGap'), bn = $('budNote');
+  if (!S._hasBudget) { bs.textContent = '—'; bg.textContent = '—'; bg.className = 'val'; bn.className = 'note'; bn.textContent = ''; }
+  else {
+    bs.textContent = fmt(c.itemsSum) + '원';
+    if (c.gap == null) {
+      bg.textContent = '—'; bg.className = 'val'; bn.className = 'note';
+      bn.textContent = '기재 총액이 원문에 없습니다 — 총액 칸에 입력하면 차이를 계산합니다.';
+    } else {
+      bg.textContent = (c.gap > 0 ? '+' : '') + fmt(c.gap) + '원';
+      bg.className = 'val ' + (c.gap === 0 ? 'ok' : 'bad');
+      bn.textContent = ''; bn.className = 'note';
+      if (c.gap === 0) { bn.className = 'note ok'; bn.textContent = '✓ 세목 합계와 기재 총액이 일치합니다(' + fmt(c.itemsSum) + '원).'; }
+      else if (c.gap < 0) { bn.className = 'note bad'; bn.textContent = '✗ 부족액 ' + fmt(-c.gap) + '원 — 기재 총액 ' + fmt(S._stated) + '원인데 세목을 다 더하면 ' + fmt(c.itemsSum) + '원입니다. 총액을 ' + fmt(c.itemsSum) + '원으로 고치거나, 비목 하나를 ' + fmt(-c.gap) + '원 늘려야 합니다.'; }
+      else { bn.className = 'note bad'; bn.textContent = '✗ 과다액 ' + fmt(c.gap) + '원 — 세목 합계가 기재 총액(' + fmt(S._stated) + '원)보다 큽니다.'; }
+    }
+  }
+  /* ③ 고객 */
+  if (S.customers.length) {
+    S.customers.forEach((cu, i) => { const el = $('cusRev' + i); if (el) el.textContent = cu._paid ? fmt((cu._count || 0) * (cu._price || 0)) + '원' : '0원 (무료)'; });
+    $('cusTotal').textContent = fmt(c.custTotal) + '원';
+    const cn = $('cusNote'); cn.className = 'note';
+    if (c.custTotal === 0 && S.customers.some(cu => !cu._paid || !cu._count)) { cn.className = 'note bad'; cn.textContent = '✗ 유료 고객 매출이 0원입니다 — 무료 체험·미전환 상태로 계획서에 쓰지 않았는지 확인하세요.'; }
+    else { cn.className = 'note ok'; cn.textContent = '✓ 유료 고객 월 구독매출 ' + fmt(c.custTotal) + '원 (연 환산 ' + fmt(c.custTotal * 12) + '원).'; }
+  }
+  /* ④ 지적: 자동 해소 + 수동 체크박스 */
+  renderFindings(c);
+}
+
+function renderFindings(c) {
+  const sec = $('secFind'); const ul = $('findList');
+  if (!S.findings.length) { sec.hidden = true; return; }
+  sec.hidden = false; ul.textContent = '';
+  let doneN = 0;
+  S.findings.forEach(f => {
+    const auto = findingAutoResolved(f, c);
+    const done = (f._manual === true) || (f._manual !== false && auto);
+    if (done) doneN++;
+    const li = document.createElement('li');
+    const head = document.createElement('label'); head.className = 'fhead';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'chk'; cb.checked = done;
+    cb.setAttribute('aria-label', '해소 확인 ' + (f.id || ''));
+    cb.addEventListener('change', () => { f._manual = cb.checked ? true : false; recalc(); });
+    head.appendChild(cb);
+    const id = document.createElement('span'); id.className = 'id';
+    id.textContent = (done ? '✓ ' : '') + (f.id || '') + ' · ' + (f.type || '') + (f.subtype ? ' / ' + f.subtype : '');
+    head.appendChild(id);
+    li.appendChild(head);
+    const t = document.createElement('div'); t.className = 'fmsg';
+    t.textContent = (f.message || '') + (done ? (f._manual === true && !auto ? ' — 수동 해소 확인' : ' — 현재 표에서는 해소됨') : '');
+    li.appendChild(t);
+    if (f.quote) { const q = document.createElement('span'); q.className = 'q'; q.textContent = '원문: ' + f.quote; li.appendChild(q); }
+    ul.appendChild(li);
+  });
+  const st = $('findStat'); if (st) st.textContent = ' · 해소 ' + doneN + ' / ' + S.findings.length + '건';
+}
+
+function renderAll() {
+  renderHeader(); renderRevenue(); renderBudget(); renderCustomers(); renderTargets();
+  const any = S.revenue.length || S._hasBudget || S.customers.length || S.findings.length;
+  $('secEmpty').hidden = !!any;
+  recalc();
+}
+
+function summaryText() {
+  const c = compute();
+  const L = [];
+  L.push('[자비스 검산표 — 고친 숫자 요약]');
+  L.push((S.meta && S.meta.title) || '');
+  S.revenue.forEach(r => L.push('· 매출 ' + r.period + ': ' + (r._days == null ? '일수 미기재' : r._days + '일') + ' · ' + fmt(r._amount) + '원' + (r._days ? ' → 일평균 ' + fmt(r._amount / r._days) + '원' : '')));
+  if (S._hasBudget) L.push('· 예산 세목 합계: ' + fmt(c.itemsSum) + '원 / 기재 총액: ' + (S._stated == null ? '미기재' : fmt(S._stated) + '원') + ' / 차이: ' + (c.gap == null ? '—' : (c.gap > 0 ? '+' : '') + fmt(c.gap) + '원'));
+  S.customers.forEach(cu => L.push('· ' + cu.label + ': ' + (cu._paid ? '유료 ' : '무료 ') + cu._count + ' × ' + fmt(cu._price) + '원 → ' + fmt(cu._paid ? cu._count * cu._price : 0) + '원'));
+  if (S.findings.length) {
+    let d = 0;
+    S.findings.forEach(f => { if ((f._manual === true) || (f._manual !== false && findingAutoResolved(f, c))) d++; });
+    L.push('· 지적 해소: ' + d + ' / ' + S.findings.length + '건');
+  }
+  return L.join('\n');
+}
+
+$('btnReset').addEventListener('click', init);
+$('btnCopy').addEventListener('click', async () => {
+  const txt = summaryText();
+  const btn = $('btnCopy');
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(txt); }
+    else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    btn.textContent = '✓ 복사됨'; setTimeout(() => { btn.textContent = '📋 고친 숫자 요약 복사'; }, 1600);
+  } catch (e) { btn.textContent = '복사 실패 — 길게 눌러 선택'; }
+});
+
+init();
+(function () {
+  const m = S.meta || {};
+  const srcs = (m.sources && m.sources.length) ? ' · 출처: ' + m.sources.join(', ') : '';
+  $('docFoot').textContent = '자비스 v3.10 REAL-2 검산표 · 생성 LLM 0원 · 외부 요청 0 · 숫자 칸을 고치면 바로 다시 계산됩니다.' + srcs;
+})();
+${'<'}/script>
+</body>
+</html>
+`;
+
+/* ───────────────────────────── REAL-2 생성기 ───────────────────────────── */
+
+function buildReal2Html(v39Result, opts = {}) {
+  const data = normalizeV39Result(v39Result, opts);
+  const json = escapeJsonForScript(data);
+  return REAL2_TEMPLATE.replace('__REAL2_DATA__', () => json);
+}
+
+function selfCheckReal2Html(html) {
+  const s = String(html == null ? '' : html);
+  const issues = [];
+  const checks = { bytes: byteLen(s) };
+
+  /* ① <title> 정확히 1개 */
+  const titleCount = (s.match(/<title[\s>]/gi) || []).length;
+  checks.titleCount = titleCount;
+  if (titleCount !== 1) issues.push('title_count=' + titleCount);
+
+  /* ② 데이터 블록 분리 + JSON 유효성 + 원시 '<' 0 (스크립트 탈출 차단) */
+  const a = s.indexOf('/* __REAL2_DATA_START__ */');
+  const b = s.indexOf('/* __REAL2_DATA_END__ */');
+  checks.dataBlock = (a >= 0 && b > a);
+  if (!checks.dataBlock) issues.push('data_block_missing');
+  let dataObj = null;
+  if (checks.dataBlock) {
+    const block = s.slice(a, b);
+    const m = /const REAL2_DATA = ([\s\S]*?);\s*$/.exec(block.trim());
+    if (!m) issues.push('data_block_parse');
+    else {
+      const raw = m[1];
+      checks.rawDataHasLt = /</.test(raw);
+      if (checks.rawDataHasLt) issues.push('raw_lt_in_data_block');
+      try { dataObj = JSON.parse(raw); checks.dataJsonOk = true; }
+      catch (e) { checks.dataJsonOk = false; issues.push('data_json_invalid'); }
+    }
+  }
+  checks.dataOk = !!dataObj;
+
+  /* ③ 데이터 블록을 뺀 '코드' 부분만 정적 검사 (인용문 안의 단어는 오탐하지 않는다) */
+  const code = (checks.dataBlock ? (s.slice(0, a) + s.slice(b)) : s);
+  const forbid = [
+    ['script_src', /<script\b[^>]*\bsrc\s*=/i],
+    ['link_tag', /<link\b/i],
+    ['at_import', /@import\b/i],
+    ['iframe', /<iframe\b/i],
+    ['img_tag', /<img\b/i],
+    ['svg_tag', /<svg\b/i],
+    ['object_embed', /<(object|embed)\b/i],
+    ['form_tag', /<form\b/i],
+    ['fetch_call', /\bfetch\s*\(/],
+    ['xhr', /XMLHttpRequest/],
+    ['sendBeacon', /sendBeacon\s*\(/],
+    ['websocket', /new\s+WebSocket/],
+    ['eventsource', /new\s+EventSource/],
+    ['new_image', /new\s+Image\s*\(/],
+    ['innerHTML', /\.innerHTML\b/],
+    ['outerHTML', /\.outerHTML\b/],
+    ['insertAdjacentHTML', /insertAdjacentHTML/],
+    ['document_write', /document\.write\s*\(/],
+    ['eval', /\beval\s*\(/],
+    ['new_function', /new\s+Function\s*\(/],
+    ['http_url', /https?:\/\//i],
+    ['import_src', /\bimport\s*\(/],
+    ['window_open', /window\.open\s*\(/],
+    ['location_assign', /location\.(href|assign|replace)\s*[=(]/],
+  ];
+  const hits = [];
+  for (const [name, re] of forbid) if (re.test(code)) hits.push(name);
+  checks.forbiddenHits = hits;
+  if (hits.length) issues.push('forbidden:' + hits.join(','));
+
+  /* ④ 크기 상한 */
+  checks.sizeOk = checks.bytes <= LIMITS.REAL2_HTML_MAX;
+  if (!checks.sizeOk) issues.push('size>' + LIMITS.REAL2_HTML_MAX);
+
+  /* ⑤ 템플릿 필수 앵커 */
+  const needIds = ['docTitle', 'docMeta', 'docBadges', 'revBody', 'budBody', 'cusBody', 'findList', 'btnReset', 'btnCopy', 'budSum', 'budGap', 'cusTotal', 'secEmpty'];
+  const missing = needIds.filter((id) => code.indexOf('id="' + id + '"') < 0);
+  checks.missingIds = missing;
+  if (missing.length) issues.push('missing_ids:' + missing.join(','));
+
+  return { ok: issues.length === 0, issues, checks };
+}
+
+/* ───────────────────────────── REAL-1 : 앵커 기반 수정본 + diff ───────────────────────────── */
+
+const RE_CLAIM = /([0-9A-Za-z가-힣]+(?:\s*일평균)?)\s*(?:대비|비해|보다)\s*(?:약\s*)?([+\-]?[0-9]+(?:\.[0-9]+)?)\s*%\s*(증가|감소|상승|하락|확대|축소|늘|줄)/g;
+
+function pickStr(...vals) {
+  for (const v of vals) if (typeof v === 'string' && v.trim()) return v;
+  return '';
+}
+
+function replaceAmountInLine(line, fromVal, toVal) {
+  const toStr = fmtAmt(Math.abs(Math.round(Number(toVal))));
+  const a = Math.abs(Math.round(Number(fromVal)));
+  const variants = [fmtAmt(a)];
+  if (a >= 1000) variants.push(String(a));
+  for (const v of variants) {
+    const re = new RegExp('(^|[^0-9.,])' + escapeRe(v) + '(?![0-9])', 'g');
+    let m, last = null;
+    while ((m = re.exec(line))) last = m;
+    if (last) {
+      const start = last.index + last[1].length;
+      return { line: line.slice(0, start) + toStr + line.slice(start + v.length), from: v, to: toStr };
+    }
+  }
+  return null;
+}
+
+function replacePctInLine(line, statedAbs, newVal) {
+  const re = new RegExp('(^|[^0-9.,])([+\\-−]?)' + numPattern(statedAbs) + '(?![0-9.])' + '(\\s*)%');
+  const m = re.exec(line);
+  if (!m) return null;
+  const sign = m[2] || '';
+  const next = sign + fmtPctAbs(newVal) + '%';
+  const start = m.index + m[1].length;
+  const out = line.slice(0, start) + next + line.slice(m.index + m[0].length);
+  return { line: out, from: m[0].slice(m[1].length), to: next };
+}
+
+function replaceClaimPeriodPct(line, calc) {
+  const statedAbs = Math.abs(Number(calc.stated_pct));
+  const exp = Number(calc.expected_daily_pct);
+  if (!isFinite(statedAbs) || !isFinite(exp)) return null;
+  RE_CLAIM.lastIndex = 0;
+  let m;
+  while ((m = RE_CLAIM.exec(line))) {
+    const pctVal = Math.abs(parseFloat(m[2]));
+    if (Math.abs(pctVal - statedAbs) > 0.05) continue;
+    if (/일평균/.test(m[1])) continue; /* 이미 일평균 기준 표기 */
+    const base = v310NormSpace(m[1].replace(/\s*일평균/g, ''));
+    const dir = m[3] || (exp < 0 ? '감소' : '증가');
+    const rep = base + ' 일평균 대비 ' + fmtPctAbs(exp) + '% ' + dir;
+    const out = line.slice(0, m.index) + rep + line.slice(m.index + m[0].length);
+    return { line: out, from: m[0], to: rep };
+  }
+  const r = replacePctInLine(line, statedAbs, exp);
+  if (!r) return null;
+  return { line: r.line, from: r.from, to: r.to };
+}
+
+function findAnchorLine(lines, quote, lineHint) {
+  const q = v310NormSpace(quote);
+  if (!q) return -1;
+  const hit = (L) => {
+    const t = v310NormSpace(L);
+    if (!t) return false;
+    if (t === q) return true;
+    if (t.includes(q)) return true;
+    if (t.length >= 6 && q.includes(t)) return true;
+    return false;
+  };
+  if (lineHint != null && lineHint >= 1 && lineHint <= lines.length && hit(lines[lineHint - 1])) return lineHint - 1;
+  for (let i = 0; i < lines.length; i++) { if (v310NormSpace(lines[i]) === q) return i; }
+  for (let i = 0; i < lines.length; i++) { const t = v310NormSpace(lines[i]); if (t && t.includes(q)) return i; }
+  for (let i = 0; i < lines.length; i++) { const t = v310NormSpace(lines[i]); if (t.length >= 6 && q.includes(t)) return i; }
+  return -1;
+}
+
+/** S1 기계 검산 finding → 결정적 본문 수정안. 규칙이 없으면 null(→ 수동 확인). */
+function codeRuleFix(f, line) {
+  const type = toText(f.type, '');
+  const st = toText(f.subtype, '');
+  const calc = (f.calc && typeof f.calc === 'object' && !Array.isArray(f.calc)) ? f.calc : null;
+  if (!calc) return null;
+
+  if (type === 'sum_mismatch') {
+    const stated = numOrNull(calc.stated_total);
+    const sum = numOrNull(calc.item_sum);
+    if (stated == null || sum == null || Math.round(stated) === Math.round(sum)) return null;
+    const r = replaceAmountInLine(line, stated, sum);
+    if (!r) return null;
+    return { after: r.line, note: '표기 합계 ' + fmtAmt(stated) + '원 → 세목 합계 ' + fmtAmt(sum) + '원' };
+  }
+  if (type === 'pct_mismatch') {
+    const stated = numOrNull(calc.stated_pct);
+    const exp = numOrNull(calc.expected_pct);
+    if (stated == null || exp == null) return null;
+    const r = replacePctInLine(line, Math.abs(stated), exp);
+    if (!r) return null;
+    return { after: r.line, note: '기재 ' + fmtPctAbs(stated) + '% → 계산 ' + fmtPctAbs(exp) + '%' };
+  }
+  if (type === 'period_mismatch') {
+    if (st === 'daily_stated_mismatch') {
+      const stated = numOrNull(calc.stated_daily);
+      const exp = numOrNull(calc.expected_daily);
+      if (stated == null || exp == null) return null;
+      const r = replaceAmountInLine(line, stated, exp);
+      if (!r) return null;
+      return { after: r.line, note: '기재 일평균 ' + fmtAmt(stated) + '원 → 계산 ' + fmtAmt(exp) + '원' };
+    }
+    if (st === 'day_count_mismatch') {
+      const r = replaceClaimPeriodPct(line, calc);
+      if (!r) return null;
+      return { after: r.line, note: '월 합계 기준 증감률 → 일평균 기준 ' + fmtPctAbs(calc.expected_daily_pct) + '% (' + toText(calc.days_a) + '일→' + toText(calc.days_b) + '일 보정)' };
+    }
+    return null;
+  }
+  if (type === 'formula_cell_mismatch') {
+    if (st === 'formula_rhs_mismatch' || st === 'inline_multiply') {
+      const expected = numOrNull(calc.expected);
+      const stated = numOrNull(calc.stated_rhs);
+      if (expected == null || stated == null) return null;
+      const r = replaceAmountInLine(line, stated, expected);
+      if (!r) return null;
+      return { after: r.line, note: '산식 계산값 ' + fmtAmt(expected) + '원에 맞춰 기재 ' + fmtAmt(stated) + '원 → ' + fmtAmt(expected) + '원' };
+    }
+    if (st === 'inline_sum') {
+      const lhs = numOrNull(calc.lhs);
+      const sum = numOrNull(calc.rhs_sum);
+      if (lhs == null || sum == null) return null;
+      const r = replaceAmountInLine(line, lhs, sum);
+      if (!r) return null;
+      return { after: r.line, note: '좌변 ' + fmtAmt(lhs) + '원 → 우변 구성 합 ' + fmtAmt(sum) + '원' };
+    }
+    return null; /* 금액 칸 vs 산식 — 어느 쪽이 맞는지 사람이 정해야 함 */
+  }
+  return null;
+}
+
+function manualReason(f) {
+  const type = toText(f.type, '');
+  if (type === 'formula_cell_mismatch') return '산식과 금액 칸 중 어느 쪽이 맞는지 정해야 하고 총액에 연쇄 영향이 있어 자동 수정하지 않았습니다.';
+  if (type === 'zero_paid_customer') return '서술 문장의 문제(유료 고객 0·구독 수입 0)라 본문 문구를 직접 고쳐야 합니다.';
+  if (type === 'rule_conflict') return '규정 충돌이라 계획·일정 중 무엇을 바꿀지 사람이 결정해야 합니다.';
+  if (type === 'unit_count_mismatch') return '단가·수·기재 금액 중 어느 값이 맞는지 확인이 필요해 자동 수정하지 않았습니다.';
+  if (type === 'pct_mismatch' || type === 'period_mismatch') return '원문에서 해당 백분율·일평균 숫자를 찾지 못해 자동으로 고치지 못했습니다.';
+  return '자동 수정 규칙이 없는 지적 유형입니다.';
+}
+
+function collectReal1Items(verdict) {
+  const out = [];
+  const push = (arr, origin) => {
+    if (!Array.isArray(arr)) return;
+    arr.forEach((it, i) => {
+      if (it && typeof it === 'object') out.push(Object.assign({}, it, { _origin: origin, _i: i }));
+      else if (typeof it === 'string' && it.trim()) out.push({ _origin: origin, _i: i, message: it, quote: '' });
+    });
+  };
+  if (Array.isArray(verdict)) { push(verdict, 'patch'); return out; }
+  const v = (verdict && typeof verdict === 'object') ? verdict : {};
+  push(v.patches, 'patch');
+  push(v.fixes, 'patch');
+  push(v.code_findings, 'code');
+  push(v.codeFindings, 'code');
+  const nested = (v.verdict && typeof v.verdict === 'object' && !Array.isArray(v.verdict)) ? v.verdict : null;
+  if (nested) {
+    push(nested.code_findings, 'code');
+    push(nested.codeFindings, 'code');
+    push(nested.critical, 'verdict');
+    push(nested.major, 'verdict');
+  } else {
+    push(v.critical, 'verdict');
+    push(v.major, 'verdict');
+  }
+  return out;
+}
+
+function lcsLineDiff(a, b) {
+  const n = a.length, m = b.length;
+  if (n * m > 12000000) return null;
+  const w = m + 1;
+  const dp = new Int32Array((n + 1) * (m + 1));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      dp[i * w + j] = (a[i] === b[j]) ? dp[(i + 1) * w + j + 1] + 1 : Math.max(dp[(i + 1) * w + j], dp[i * w + j + 1]);
+    }
+  }
+  const ops = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j]) { ops.push({ op: 'eq', i, j }); i++; j++; }
+    else if (dp[(i + 1) * w + j] >= dp[i * w + j + 1]) { ops.push({ op: 'del', i, j }); i++; }
+    else { ops.push({ op: 'add', i, j }); j++; }
+  }
+  while (i < n) { ops.push({ op: 'del', i, j }); i++; }
+  while (j < m) { ops.push({ op: 'add', i, j }); j++; }
+  return ops;
+}
+
+function blocksFromOps(ops) {
+  const out = [];
+  let cur = null;
+  for (const o of ops) {
+    if (o.op === 'eq') { if (cur) { out.push(cur); cur = null; } continue; }
+    if (!cur) cur = { aStart: o.i, del: [], add: [] };
+    if (o.op === 'del') cur.del.push(o.i); else cur.add.push(o.j);
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+/**
+ * REAL-1 본체 — 원문(sourceText)에 원문 인용 앵커가 맞는 수정만 결정적으로 적용한다.
+ *  verdict 인자에 올 수 있는 것:
+ *    · v3.9 결과 JSON { slots, code_findings, verdict }   → code_findings 로 계산 규칙 적용
+ *    · { patches:[{quote, after} | {quote, find, replace} | {quote, before, after}] } → 명시 치환
+ *    · S5 판정 { critical:[{quote, fix, after?}], major:[...] } → after/replacement 있으면 적용, fix 산문은 '수정안'으로 수동 목록
+ *    · 배열 [{...}] → patch 로 취급
+ *  opts.revisedText 가 있으면 원문↔수정본 줄 diff(LCS) 모드로 동작한다(지적 quote 로 hunk 배지).
+ */
+function buildReal1Fixed(sourceText, verdict, opts = {}) {
+  const srcRaw = typeof sourceText === 'string' ? sourceText : '';
+  const src = srcRaw.replace(/\r\n?/g, '\n');
+  const lines = src.split('\n');
+  const items = collectReal1Items(verdict);
+  const changes = [];
+  const manual = [];
+  const usedIds = new Set();
+
+  /* ── revisedText 모드: 주어진 수정본과 원문을 줄 단위 LCS 로 비교 ── */
+  if (opts && typeof opts.revisedText === 'string' && opts.revisedText.trim()) {
+    const fixedText = opts.revisedText.replace(/\r\n?/g, '\n');
+    const fixedLines = fixedText.split('\n');
+    const ops = lcsLineDiff(lines, fixedLines);
+    if (ops) {
+      const blocks = blocksFromOps(ops);
+      for (const blk of blocks) {
+        const before = blk.del.map((k) => lines[k]).join('\n');
+        const after = blk.add.map((k) => fixedLines[k]).join('\n');
+        const reasons = [];
+        for (const it of items) {
+          const q = v310NormSpace(toText(it.quote, toText(it.anchor, '')));
+          if (!q) continue;
+          if (blk.del.some((k) => v310NormSpace(lines[k]).includes(q) || q.includes(v310NormSpace(lines[k])))) {
+            reasons.push({ id: toText(it.id, ''), type: toText(it.type, ''), subtype: toText(it.subtype, ''), message: clip(toText(it.message, toText(it.defect, toText(it.fix, ''))), LIMITS.MESSAGE_MAX), quote: clip(toText(it.quote, ''), LIMITS.QUOTE_MAX) });
+          }
+        }
+        changes.push({ line: blk.aStart + 1, before, after, delCount: blk.del.length, addCount: blk.add.length, reasons, note: '수정본 대조(LCS 줄 diff)', origin: 'revised' });
+      }
+    }
+    return {
+      sourceText: src, fixedText, changes, manual,
+      stats: { total: items.length, applied: changes.length, manual: manual.length, unmatched: 0, revisedMode: true, chars: fixedText.length, lines: fixedLines.length },
+    };
+  }
+
+  /* ── 앵커 치환 모드 ── */
+  const seenManualKeys = new Set();
+  for (const it of items) {
+    const id = clip(toText(it.id, toText(it.code_id, '')), 24);
+    const type = clip(toText(it.type, ''), 40);
+    const subtype = clip(toText(it.subtype, ''), 40);
+    const origin = it._origin || 'code';
+    const quote = toText(it.quote, toText(it.anchor, ''));
+    const message = clip(toText(it.message, toText(it.defect, toText(it.claim, ''))), LIMITS.MESSAGE_MAX);
+    const ruleQuote = clip(pickStr(it.rule_quote, Array.isArray(it.rule_quotes) ? it.rule_quotes[0] : ''), LIMITS.QUOTE_MAX);
+    const lineHint = numOrNull(it.line);
+    const fixText = typeof it.fix === 'string' ? clip(it.fix, 600) : '';
+
+    /* 명시 치환: patches 우선 */
+    const findStr = typeof it.find === 'string' && it.find ? it.find : '';
+    const replaceStr = pickStr(it.replace, it.replacement, it.new_text, it.corrected, it.corrected_line, it.after);
+    const hasExplicit = !!(findStr || pickStr(it.after, it.replacement, it.new_text, it.corrected, it.corrected_line));
+
+    if (!quote && !findStr) {
+      /* 인용 앵커가 없는 항목(산문 지적 등) → 수동 */
+      const key = 'na|' + (id || '') + '|' + message;
+      if (!seenManualKeys.has(key)) {
+        seenManualKeys.add(key);
+        manual.push({ id, type, subtype, message, quote: '', ruleQuote, fixText, line: null, anchorOk: false, status: 'unmatched', reason: '원문 인용 앵커가 없습니다.' });
+      }
+      continue;
+    }
+
+    const idx = findAnchorLine(lines, quote || findStr, lineHint);
+    if (idx < 0) {
+      const key = 'un|' + quote;
+      if (!seenManualKeys.has(key)) {
+        seenManualKeys.add(key);
+        manual.push({ id, type, subtype, message, quote, ruleQuote, fixText, line: null, anchorOk: false, status: 'unmatched', reason: '원문에서 인용 앵커를 찾지 못했습니다 — 원문을 바꾸지 않았습니다.' });
+      }
+      continue;
+    }
+    const beforeLine = lines[idx];
+    let afterLine = null;
+    let note = '';
+
+    if (findStr) {
+      if (beforeLine.includes(findStr)) {
+        afterLine = beforeLine.split(findStr).join(replaceStr || '');
+        note = '명시 치환: ' + clip(findStr, 80) + ' → ' + clip(replaceStr || '(삭제)', 80);
+      }
+    } else if (hasExplicit) {
+      afterLine = replaceStr;
+      note = '명시 수정안으로 줄 교체';
+    } else if (origin === 'code' || type) {
+      const fx = codeRuleFix(it, beforeLine);
+      if (fx) { afterLine = fx.after; note = fx.note; }
+    }
+
+    if (afterLine != null && afterLine !== beforeLine) {
+      lines[idx] = afterLine;
+      const cid = id || ('FIX-' + String(changes.length + 1).padStart(2, '0'));
+      changes.push({
+        line: idx + 1, before: beforeLine, after: afterLine,
+        id: cid, type, subtype, message, quote: clip(quote, LIMITS.QUOTE_MAX), note, origin: origin || 'code',
+      });
+      usedIds.add(cid);
+    } else {
+      const dupKey = 'man|' + (id || '') + '|' + quote;
+      if (seenManualKeys.has(dupKey)) continue;
+      seenManualKeys.add(dupKey);
+      const reason = afterLine === beforeLine ? '적용해도 원문과 같아 바뀌는 곳이 없습니다.' : manualReason(it);
+      manual.push({
+        id, type, subtype, message, quote: clip(quote, LIMITS.QUOTE_MAX), ruleQuote,
+        fixText, line: idx + 1, anchorOk: true, status: 'manual', reason,
+      });
+    }
+  }
+
+  const fixedText = lines.join('\n');
+  return {
+    sourceText: src, fixedText, changes, manual,
+    stats: {
+      total: items.length,
+      applied: changes.length,
+      manual: manual.length,
+      unmatched: manual.filter((m) => m.status === 'unmatched').length,
+      revisedMode: false,
+      chars: fixedText.length,
+      lines: lines.length,
+    },
+  };
+}
+
+function fenceFor(text) {
+  const runs = String(text).match(/`{3,}/g) || [];
+  let n = 3;
+  for (const r of runs) n = Math.max(n, r.length + 1);
+  return '`'.repeat(n);
+}
+
+function verdictDisplay(v) {
+  if (!v) return '';
+  const nested = (v.verdict && typeof v.verdict === 'object' && !Array.isArray(v.verdict)) ? v.verdict : v;
+  const nv = normalizeVerdict(nested);
+  if (!nv) return '';
+  let label = nv.label;
+  if ((nv.critical != null || nv.major != null) && !/[0-9]/.test(label)) {
+    label = label + ' · 치명 ' + (nv.critical || 0) + ' · 보완 ' + (nv.major || 0);
+  }
+  return clip(label, 120);
+}
+
+function deriveTitle(sourceText, verdict, opts) {
+  if (opts && typeof opts.title === 'string' && opts.title.trim()) return clip(opts.title.trim(), 140);
+  const v = (verdict && typeof verdict === 'object' && !Array.isArray(verdict)) ? verdict : {};
+  const m = (v.meta && typeof v.meta === 'object') ? v.meta : {};
+  const t = toText(v.title) || toText(m.title);
+  if (t) return clip(t, 140);
+  const lines = String(sourceText || '').replace(/\r\n?/g, '\n').split('\n');
+  for (const ln of lines) {
+    const s = ln.trim();
+    if (!s) continue;
+    if (s.startsWith('#')) {
+      const h = s.replace(/^#+\s*/, '').trim();
+      if (h) return clip(h, 140);
+    }
+    break;
+  }
+  return '수정본';
+}
+
+function diffBlockFor(change, sourceLines) {
+  const out = [];
+  const startIdx = change.line - 1;
+  const beforeCount = change.before.split('\n').length;
+  const endIdx = startIdx + beforeCount - 1;
+  const ctxA = startIdx > 0 ? sourceLines[startIdx - 1] : null;
+  const ctxB = endIdx + 1 < sourceLines.length ? sourceLines[endIdx + 1] : null;
+  if (ctxA != null && ctxA.trim() !== '') out.push('  ' + ctxA);
+  change.before.split('\n').forEach((l) => out.push('- ' + l));
+  change.after.split('\n').forEach((l) => out.push('+ ' + l));
+  if (ctxB != null && ctxB.trim() !== '') out.push('  ' + ctxB);
+  return out.join('\n');
+}
+
+function buildReal1DiffMd(sourceText, verdict, opts = {}) {
+  const res = buildReal1Fixed(sourceText, verdict, opts);
+  const srcLines = res.sourceText.split('\n');
+  const title = deriveTitle(res.sourceText, verdict, opts);
+  const vd = verdictDisplay(verdict);
+  const st = res.stats;
+
+  const md = [];
+  md.push('# ✏️ 자비스 수정본 — ' + title);
+  md.push('');
+  md.push('- 원본: ' + srcLines.length + '줄 · ' + res.sourceText.length + '자');
+  md.push('- 최종 판정: ' + (vd || '—'));
+  md.push('- 바뀐 곳: ' + st.applied + '곳 · 수동 확인: ' + st.manual + '건' + (st.unmatched ? ' (그중 앵커 불일치 ' + st.unmatched + '건)' : ''));
+  md.push('- 생성: 결정적 코드(LLM 추가 호출 0) · 원문 인용 앵커에만 적용 · 원문에 없는 내용 추가 0');
+  const patchCount = (res.fixedText.match(/@@PATCH/g) || []).length;
+  if (patchCount > 0) md.push('- ⚠ 본문에 @@PATCH 토큰 ' + patchCount + '개 — 미닫힘 패치가 있는지 확인하세요');
+  md.push('');
+
+  /* 1. 바뀐 곳 */
+  md.push('## 1. 바뀐 곳 (수정 전 → 수정 후)');
+  md.push('');
+  if (!res.changes.length) {
+    md.push('_자동 반영 가능한 수정이 없습니다._ — 아래 3번 수동 확인 항목을 참고하세요.');
+    md.push('');
+  } else {
+    res.changes.forEach((c, i) => {
+      const head = [];
+      head.push((i + 1) + '.');
+      head.push('원문 L' + c.line);
+      if (c.id) head.push(c.id);
+      if (c.type) head.push(c.type + (c.subtype ? ' / ' + c.subtype : ''));
+      md.push('### ' + head.join(' '));
+      if (c.reasons && c.reasons.length) {
+        for (const r of c.reasons) {
+          md.push('- 지적: ' + (r.id ? r.id + ' ' : '') + (r.message || r.type || ''));
+        }
+      } else {
+        if (c.quote) md.push('- 원문 인용: `' + String(c.quote).replace(/`/g, "'").replace(/\n/g, ' ') + '`');
+        if (c.message) md.push('- 사유: ' + c.message);
+        if (c.note) md.push('- 적용: ' + c.note);
+      }
+      md.push('');
+      const fb = fenceFor(diffBlockFor(c, srcLines));
+      md.push(fb + 'diff');
+      md.push(diffBlockFor(c, srcLines));
+      md.push(fb);
+      md.push('');
+    });
+  }
+
+  /* 2. 복붙용 본문 */
+  md.push('## 2. 복붙용 수정본 본문');
+  md.push('');
+  md.push('아래 블록 전체를 복사해 원문 문서와 교체하세요.');
+  md.push('');
+  const f2 = fenceFor(res.fixedText);
+  md.push(f2 + 'text');
+  md.push(res.fixedText);
+  md.push(f2);
+  md.push('');
+
+  /* 3. 수동 확인 */
+  md.push('## 3. 수동 확인 필요 — 자동 반영 안 함 (' + res.manual.length + '건)');
+  md.push('');
+  if (!res.manual.length) {
+    md.push('_없음._');
+  } else {
+    res.manual.forEach((m) => {
+      const head = [];
+      if (m.id) head.push('**' + m.id + (m.type ? ' · ' + m.type + (m.subtype ? ' / ' + m.subtype : '') : '') + '**');
+      else head.push('**지적**' + (m.type ? ' · ' + m.type : ''));
+      const anchor = m.anchorOk ? ('원문 L' + m.line + ' 앵커 일치') : (m.quote ? '앵커 불일치' : '인용 없음');
+      md.push('- ' + head.join(' ') + ' — ' + anchor);
+      if (m.message) md.push('  - 지적: ' + m.message);
+      if (m.quote) md.push('  - 원문 인용: `' + String(m.quote).replace(/`/g, "'").replace(/\n/g, ' ') + '`');
+      if (m.ruleQuote) md.push('  - 규정 근거: `' + String(m.ruleQuote).replace(/`/g, "'").replace(/\n/g, ' ') + '`');
+      if (m.fixText) md.push('  - 수정안: ' + m.fixText);
+      if (m.reason) md.push('  - 자동 반영 안 한 이유: ' + m.reason);
+    });
+  }
+  md.push('');
+  md.push('---');
+  md.push('자비스 v3.10 REAL-1 수정본 · 원문 인용 앵커 기반 · 원문에 없는 숫자·문장 추가 0');
+  md.push('');
+  return md.join('\n');
+}
+
+function selfCheckReal1DiffMd(md) {
+  const s = String(md == null ? '' : md);
+  const issues = [];
+  const checks = { bytes: byteLen(s) };
+  checks.hasHeader = s.startsWith('# ✏️ 자비스 수정본');
+  if (!checks.hasHeader) issues.push('header_missing');
+  checks.hasDiffSection = s.includes('## 1. 바뀐 곳 (수정 전 → 수정 후)');
+  if (!checks.hasDiffSection) issues.push('diff_section_missing');
+  checks.hasBodySection = s.includes('## 2. 복붙용 수정본 본문');
+  if (!checks.hasBodySection) issues.push('body_section_missing');
+  checks.hasManualSection = s.includes('## 3. 수동 확인 필요');
+  if (!checks.hasManualSection) issues.push('manual_section_missing');
+  const m = /^- 바뀐 곳: (\d+)곳 · 수동 확인: (\d+)건/m.exec(s);
+  checks.applied = m ? parseInt(m[1], 10) : null;
+  checks.manual = m ? parseInt(m[2], 10) : null;
+  if (!m) issues.push('counts_missing');
+  /* 울타리(백틱 3개 이상) 짝 검사 */
+  const fenceLines = s.split('\n').filter((l) => /^`{3,}/.test(l));
+  checks.fenceLines = fenceLines.length;
+  const opens = [];
+  let fenceOk = true;
+  for (const fl of fenceLines) {
+    const fm = /^(`{3,})(.*)$/.exec(fl);
+    const run = fm[1].length;
+    const rest = fm[2].trim();
+    if (opens.length === 0) opens.push(run);
+    else if (run >= opens[opens.length - 1] && rest === '') opens.pop();
+    /* 열린 울타리보다 짧거나 정보 문자열이 붙은 줄은 울타리 내용으로 취급 */
+  }
+  checks.fencesOk = fenceOk && opens.length === 0;
+  if (!checks.fencesOk) issues.push('fences_unbalanced');
+  checks.sizeOk = checks.bytes <= LIMITS.REAL1_MD_MAX;
+  if (!checks.sizeOk) issues.push('size>' + LIMITS.REAL1_MD_MAX);
+  return { ok: issues.length === 0, issues, checks };
+}
+
+    /* ════════════════════════════════════════════════════════════════════════
+       v3.10.0 어댑터 — REAL-2 검산표 · REAL-1 수정본 diff 를 결과 카드에 붙인다
+       · 모든 함수는 이 IIFE 안에만 있다 (최상위 const/function 0 → C-01/C-03)
+       · HTML 원문은 저장하지 않는다 — 렌더·다운로드 때 art.v39in 으로 재생성 (C-05)
+       · 새 UI(#afReal/#afRealList)는 createElement + textContent 만 사용 (S-4)
+       · REAL 문서 미리보기는 sandbox iframe 모달만 — #afOpen(Blob 새 탭) 금지 (C-09)
+       ════════════════════════════════════════════════════════════════════════ */
+    const V310_SNAP_MAX = 24576;
+    let v310DocKey = null;
+
+    function v310SnapBytes(o) {
+      try { return byteLen(JSON.stringify(o)); } catch (e) { return 1e9; }
+    }
+
+    /* audit ctx → art.v39in 스냅샷(직렬화 가능한 작은 객체, ≤24KB) */
+    function v310Snapshot(x) {
+      try {
+        const pre = !!(x && x.precheckOk);
+        const v = (x && x.verdict && typeof x.verdict === 'object') ? x.verdict : null;
+        let vf = false, vcrit = null, vmaj = null, vlabel = '판정 전';
+        if (v) {
+          vf = (v.failed === true);
+          const cc = (v.criticalCount == null) ? null : (Number(v.criticalCount) || 0);
+          const mc = (v.majorCount == null) ? null : (Number(v.majorCount) || 0);
+          if (vf) { vlabel = '판정 미완'; vcrit = null; vmaj = null; }
+          else if (cc != null || mc != null) { vcrit = cc; vmaj = mc; vlabel = '치명 ' + (cc || 0) + ' · 보완 ' + (mc || 0); }
+          else { vlabel = String(v.label || '판정 전').slice(0, 40); }
+        }
+        const verdict = { label: vlabel, critical: vcrit, major: vmaj, failed: vf, failed_label: '판정 미완' };
+        if (!pre) return { slots: null, codeFindings: [], verdict: verdict, precheckOk: false };
+        let slots = null;
+        try { slots = (x.slots && typeof x.slots === 'object') ? JSON.parse(JSON.stringify(x.slots)) : null; } catch (e) { slots = null; }
+        let cf = [];
+        try { cf = Array.isArray(x.codeFindings) ? JSON.parse(JSON.stringify(x.codeFindings)) : []; } catch (e) { cf = []; }
+        const snap = { slots: slots, codeFindings: cf, verdict: verdict, precheckOk: true, truncated: false };
+        if (v310SnapBytes(snap) > V310_SNAP_MAX) {
+          snap.truncated = true;
+          if (cf.length > 30) snap.codeFindings = cf.slice(0, 30);
+          if (v310SnapBytes(snap) > V310_SNAP_MAX && slots && slots.budget && Array.isArray(slots.budget.items) && slots.budget.items.length > 12) slots.budget.items = slots.budget.items.slice(0, 12);
+          if (v310SnapBytes(snap) > V310_SNAP_MAX && slots && Array.isArray(slots.customers) && slots.customers.length > 6) slots.customers = slots.customers.slice(0, 6);
+          if (v310SnapBytes(snap) > V310_SNAP_MAX && slots && Array.isArray(slots.revenue) && slots.revenue.length > 12) slots.revenue = slots.revenue.slice(0, 12);
+        }
+        if (v310SnapBytes(snap) > V310_SNAP_MAX) {
+          snap.truncated = true;
+          const cfs = snap.codeFindings || [];
+          for (let i = 0; i < cfs.length; i++) {
+            const f = cfs[i];
+            if (f && typeof f === 'object') {
+              if (typeof f.message === 'string' && f.message.length > 300) f.message = f.message.slice(0, 299) + '…';
+              if (typeof f.quote === 'string' && f.quote.length > 400) f.quote = f.quote.slice(0, 399) + '…';
+            }
+          }
+        }
+        if (v310SnapBytes(snap) > V310_SNAP_MAX) { snap.slots = null; snap.codeFindings = []; snap.truncated = true; }
+        return snap;
+      } catch (e) { return null; }
+    }
+
+    function v310Meta(art) {
+      const r = (art && art.real) || null;
+      if (!r) return { kinds: [], files: [], checks: {}, ms: 0, fail: [] };
+      return {
+        kinds: (r.kinds || []).slice(),
+        files: (r.files || []).map(function (f) { return { id: f.id, name: f.name, bytes: f.bytes }; }),
+        checks: r.checks || {},
+        ms: r.ms || 0,
+        fail: (r.fail || []).slice()
+      };
+    }
+
+    function realFileName(m, a, suffix) {
+      const base = ('자비스_' + ((a && a.title) || agendaHead((m && m.agenda) || '') || '결과물'))
+        .replace(/[\\/:*?"<>|\n\r\t]/g, ' ').replace(/\s+/g, '_').slice(0, 56);
+      return base + '_v' + ((a && a.ver) || 1) + '_' + suffix;
+    }
+
+    /* audit 종료 직후 — REAL-2/REAL-1 생성 + selfCheck 통과분만 파일 메타로 부착(원문 미저장) */
+    function attachReal(mtg, art, kind) {
+      const t0 = (typeof performance !== 'undefined' && performance && performance.now) ? performance.now() : Date.now();
+      const meta = { kinds: [], files: [], checks: {}, fail: [], ms: 0, at: (art && art.at) || '' };
+      try {
+        if (kind !== 'audit' || !art || !art.v39in || art.v39in.precheckOk === false) { if (art) art.real = meta; return meta; }
+        const snap = art.v39in;
+        const s = snap.slots || null;
+        const cf = Array.isArray(snap.codeFindings) ? snap.codeFindings : [];
+        const sRev = s && Array.isArray(s.revenue) ? s.revenue.length : 0;
+        const sBud = s && s.budget && Array.isArray(s.budget.items) ? s.budget.items.length : 0;
+        const sCus = s && Array.isArray(s.customers) ? s.customers.length : 0;
+        const hasRev2 = !!(s ? (s.empty !== true && (sRev >= 1 || sBud >= 2 || sCus >= 1 || cf.length >= 1)) : (cf.length >= 1));
+        if (hasRev2) {
+          try {
+            const html = buildReal2Html(snap, { title: art.title, ver: art.ver, at: art.at });
+            const sc = selfCheckReal2Html(html);
+            meta.checks.real2 = { ok: !!sc.ok, bytes: (sc.checks && sc.checks.bytes) || 0, issues: (sc.issues || []).slice(0, 6) };
+            if (sc.ok) {
+              meta.files.push({ id: 'real2', name: realFileName(mtg, art, '검산표.html'), mime: 'text/html', bytes: (sc.checks && sc.checks.bytes) || byteLen(html) });
+              meta.kinds.push('REAL2');
+            } else { meta.fail.push('real2_selfcheck'); }
+          } catch (e) { meta.fail.push('real2_error'); }
+        }
+        try {
+          const body = String(art.body || '');
+          const orig = String((mtg && mtg.agenda) || '');
+          const lines = orig ? orig.split('\n').length : 0;
+          if (body.length >= 2000 && lines >= 2 && (body.match(/@@PATCH/g) || []).length === 0) {
+            const md = buildReal1DiffMd(orig, snap, { title: art.title });
+            const sc = selfCheckReal1DiffMd(md);
+            meta.checks.real1 = { ok: !!sc.ok, bytes: (sc.checks && sc.checks.bytes) || 0, issues: (sc.issues || []).slice(0, 6) };
+            if (sc.ok) {
+              meta.files.push({ id: 'real1', name: realFileName(mtg, art, '수정전후.md'), mime: 'text/markdown', bytes: (sc.checks && sc.checks.bytes) || byteLen(md) });
+              meta.kinds.push('REAL1');
+            } else { meta.fail.push('real1_selfcheck'); }
+          }
+        } catch (e) { meta.fail.push('real1_error'); }
+      } catch (e) { meta.fail.push('attach_error'); }
+      meta.ms = Math.round(((typeof performance !== 'undefined' && performance && performance.now) ? performance.now() : Date.now()) - t0);
+      try { if (art) art.real = meta; } catch (e) {}
+      return meta;
+    }
+
+    function _mkEl(tag, cls, txt) {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (txt != null) el.textContent = txt;
+      return el;
+    }
+
+    /* 결과 카드 실물 바 — DOM 은 createElement + textContent 만 (S-4) */
+    function renderRealBar(m, a) {
+      const box = document.getElementById('afReal');
+      const list = document.getElementById('afRealList');
+      const sub = document.getElementById('afRealSub');
+      if (!box || !list) return;
+      list.textContent = '';
+      if (sub) sub.textContent = '';
+      v310DocKey = null;
+      try { const op = document.getElementById('afOpen'); if (op) op.hidden = false; } catch (e) {}
+      const r = (a && a.real) || null;
+      const files = (r && Array.isArray(r.files)) ? r.files : [];
+      const f2 = files.filter(function (f) { return f && f.id === 'real2'; })[0] || null;
+      const f1 = files.filter(function (f) { return f && f.id === 'real1'; })[0] || null;
+      const hasIn = !!(a && a.v39in && a.v39in.precheckOk !== false);
+      if (!r || !files.length || !hasIn || (!f2 && !f1)) { box.hidden = true; return; }
+      box.hidden = false;
+      if (sub) sub.textContent = (f2 && f1) ? '검산표 · 수정본 diff' : (f2 ? '검산표(살아 있는 계산기)' : '수정본 diff');
+      const mkBtn = function (act, label, pri, title) {
+        const b = _mkEl('button', 'af-real-btn' + (pri ? ' pri' : ''), label);
+        b.type = 'button';
+        b.setAttribute('data-real-act', act);
+        if (title) b.setAttribute('title', title);
+        return b;
+      };
+      if (f2) list.appendChild(mkBtn('open', '🧮 검산표 열기', true, '브라우저에서 다시 계산되는 검산표를 엽니다'));
+      if (f1) list.appendChild(mkBtn('open-diff', '🔀 바뀐 곳 diff', !f2, '원문에서 바뀐 곳만 보여 줍니다'));
+      if (f2 && !f1) list.appendChild(mkBtn('dl-html', '⬇ .html 저장', false, f2.name));
+      if (f1 && !f2) list.appendChild(mkBtn('dl-diff', '⬇ .md 저장', false, f1.name));
+      if (f2 && f1) {
+        const det = _mkEl('details', 'af-real-more');
+        det.appendChild(_mkEl('summary', '', '⬇ 저장'));
+        const inner = _mkEl('div', 'af-real-list');
+        inner.appendChild(mkBtn('dl-html', '⬇ 검산표 .html', false, f2.name));
+        inner.appendChild(mkBtn('dl-diff', '⬇ diff .md', false, f1.name));
+        det.appendChild(inner);
+        list.appendChild(det);
+      }
+    }
+
+    /* 클릭 시점에 v39in 으로 다시 생성(결정적 · 2~30ms) — 저장본 HTML 없음 (C-05) */
+    function _docFromArt(m, a, id) {
+      if (!a || !a.v39in || a.v39in.precheckOk === false) return null;
+      if (id === 'real2') {
+        const html = buildReal2Html(a.v39in, { title: a.title, ver: a.ver, at: a.at });
+        const sc = selfCheckReal2Html(html);
+        if (!sc.ok) return null;
+        return { text: html, mime: 'text/html', name: realFileName(m, a, '검산표.html'), key: 'real2:v' + a.ver + '|' + (a.at || '') };
+      }
+      if (id === 'real1') {
+        const orig = String((m && m.agenda) || '');
+        if (!orig) return null;
+        const md = buildReal1DiffMd(orig, a.v39in, { title: a.title });
+        const sc = selfCheckReal1DiffMd(md);
+        if (!sc.ok) return null;
+        return { text: md, mime: 'text/markdown', name: realFileName(m, a, '수정전후.md'), key: 'real1:v' + a.ver + '|' + (a.at || '') };
+      }
+      return null;
+    }
+
+    function _v310Esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    /* REAL-1 diff md → sandbox iframe 용 HTML 셸 (mdToHtml + diff 울타리 색상 · 스크립트 0) */
+    function mdShell(md, title) {
+      const lines = String(md || '').replace(/\r/g, '').split('\n');
+      const out = [];
+      let buf = [], inFence = false, fence = [];
+      const flushBuf = function () { if (buf.length) { out.push(mdToHtml(buf.join('\n'))); buf = []; } };
+      const flushFence = function () {
+        if (!fence.length) return;
+        let h = '<pre class="diffblk">';
+        for (let i = 0; i < fence.length; i++) {
+          const ln = fence[i];
+          let cls = 'dctx';
+          if (ln.indexOf('+ ') === 0) cls = 'dadd';
+          else if (ln.indexOf('- ') === 0) cls = 'ddel';
+          else if (ln.indexOf('@@') === 0) cls = 'dhunk';
+          h += '<span class="' + cls + '">' + _v310Esc(ln || ' ') + '</span>\n';
+        }
+        h += '</pre>';
+        out.push(h);
+        fence = [];
+      };
+      for (let i = 0; i < lines.length; i++) {
+        const ln = lines[i];
+        if (/^\s*```/.test(ln)) {
+          if (inFence) { flushFence(); inFence = false; } else { flushBuf(); inFence = true; }
+          continue;
+        }
+        if (inFence) fence.push(ln); else buf.push(ln);
+      }
+      if (inFence) flushFence();
+      flushBuf();
+      const inner = out.join('\n');
+      const t = _v310Esc(title || '바뀐 곳 diff');
+      return '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="referrer" content="no-referrer">\n<title>' + t + '</title>\n<style>\n'
+        + 'html,body{margin:0;background:#faf8f4;color:#1d1b18;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo",sans-serif}\n'
+        + '.wrap{max-width:820px;margin:0 auto;padding:16px 16px 48px}\n'
+        + '.md-h{margin:18px 0 6px;font-size:17px;line-height:1.35}\nh2.md-h{font-size:19px}\n'
+        + '.md-p{margin:6px 0}\n.md-ul,.md-ol{margin:6px 0;padding-left:20px}\n'
+        + '.md-hr{border:0;border-top:1px dashed #d8d0c4;margin:12px 0}\n'
+        + '.md-bq{margin:6px 0;padding:6px 10px;border-left:3px solid #9a7b3f;background:#f3eee5}\n'
+        + 'code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#efe9df;border:1px solid #e0d8cb;border-radius:4px;padding:0 4px}\n'
+        + '.diffblk{margin:8px 0;padding:8px 10px;background:#fff;border:1px solid #e0d8cb;border-radius:10px;overflow-x:auto;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre}\n'
+        + '.diffblk span{display:block;padding:0 4px;border-radius:4px}\n'
+        + '.ddel{background:#fdecea;color:#8c1d18}\n.dadd{background:#e8f3ec;color:#17532c}\n.dhunk{color:#9a7b3f;font-weight:700}\n.dctx{color:#6b645c}\n'
+        + '.md-tbl{overflow-x:auto;margin:8px 0}\n.md-tbl table{border-collapse:collapse;width:100%;font-size:13px}\n.md-tbl th,.md-tbl td{border:1px solid #ddd5c8;padding:5px 7px;text-align:left;vertical-align:top}\n.md-tbl th{background:#f1ece2;font-size:12px}\n'
+        + '</style>\n</head>\n<body>\n<div class="wrap">\n' + inner + '\n</div>\n</body>\n</html>';
+    }
+
+    /* REAL 문서는 sandbox iframe 모달(#afPrev)만 — 새 탭 Blob(#afOpen) 금지 (C-09) */
+    function previewRealDoc(html, label, key, act) {
+      const box = document.getElementById('afPrev');
+      const frame = document.getElementById('afFrame');
+      if (!box || !frame) return;
+      try {
+        if (v310DocKey !== key || !frame.getAttribute('srcdoc')) { frame.srcdoc = previewHtml(html); v310DocKey = key; }
+      } catch (e) { try { frame.srcdoc = previewHtml(html); v310DocKey = key; } catch (e2) {} }
+      const openEl = document.getElementById('afOpen');
+      if (openEl) { openEl.hidden = true; try { openEl.setAttribute('href', '#'); } catch (e) {} }
+      const dlEl = document.getElementById('afRealDl');
+      if (dlEl) { dlEl.hidden = false; dlEl.setAttribute('data-real-act', act || ''); }
+      const kEl = document.getElementById('afPrevK');
+      if (kEl) kEl.textContent = label || '실물 미리보기';
+      box.hidden = false;
+      box.classList.add('af-modal');
+      try { document.body.classList.add('modal-open'); } catch (e) {}
+    }
+
+    function downloadRealFile(name, text, mime) {
+      try {
+        const blob = new Blob([text], { type: mime + ';charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const el = document.createElement('a');
+        el.href = url; el.download = name;
+        document.body.appendChild(el); el.click();
+        setTimeout(function () { URL.revokeObjectURL(url); el.remove(); }, 1500);
+        return name;
+      } catch (e) { return false; }
+    }
+
+    function _curRealArt() {
+      const m = currentMtg;
+      if (!m) return null;
+      const arts = m.artifacts || [];
+      let a = null;
+      for (let i = 0; i < arts.length; i++) if (String(arts[i].ver) === String(shownArtVer)) a = arts[i];
+      if (!a) a = arts[arts.length - 1] || null;
+      return a ? { m: m, a: a } : null;
+    }
+
+    function _runRealAct(act) {
+      const cur = _curRealArt();
+      if (!cur) return false;
+      const m = cur.m, a = cur.a;
+      if (act === 'open') {
+        const d = _docFromArt(m, a, 'real2');
+        if (!d) return false;
+        previewRealDoc(d.text, '검산표 미리보기 · v' + a.ver, d.key, 'dl-html');
+        return true;
+      }
+      if (act === 'dl-html') {
+        const d = _docFromArt(m, a, 'real2');
+        if (!d) return false;
+        return !!downloadRealFile(d.name, d.text, d.mime);
+      }
+      if (act === 'open-diff') {
+        const d = _docFromArt(m, a, 'real1');
+        if (!d) return false;
+        previewRealDoc(mdShell(d.text, '바뀐 곳 diff — ' + (a.title || '')), '바뀐 곳 diff · v' + a.ver, d.key, 'dl-diff');
+        return true;
+      }
+      if (act === 'dl-diff') {
+        const d = _docFromArt(m, a, 'real1');
+        if (!d) return false;
+        return !!downloadRealFile(d.name, d.text, d.mime);
+      }
+      return false;
+    }
+
+    try {
+      const _rl = document.getElementById('afRealList');
+      if (_rl) _rl.addEventListener('click', function (ev) {
+        const t = ev.target;
+        const btn = (t && t.closest) ? t.closest('[data-real-act]') : null;
+        if (!btn) return;
+        try { _runRealAct(btn.getAttribute('data-real-act')); } catch (e) {}
+      });
+      const _dl = document.getElementById('afRealDl');
+      if (_dl) _dl.addEventListener('click', function () {
+        try { _runRealAct(_dl.getAttribute('data-real-act')); } catch (e) {}
+      });
+    } catch (e) {}
+
+    return { V310_GEN_VERSION: V310_GEN_VERSION, normalizeV39Result: normalizeV39Result, escapeJsonForScript: escapeJsonForScript,
+             buildReal2Html: buildReal2Html, selfCheckReal2Html: selfCheckReal2Html, buildReal1Fixed: buildReal1Fixed,
+             buildReal1DiffMd: buildReal1DiffMd, selfCheckReal1DiffMd: selfCheckReal1DiffMd,
+             v310Snapshot: v310Snapshot, v310Meta: v310Meta, attachReal: attachReal, renderRealBar: renderRealBar,
+             previewRealDoc: previewRealDoc, downloadRealFile: downloadRealFile, realFileName: realFileName, mdShell: mdShell };
+  })();
+  /* ==== JARVIS_V310_REAL_END ==== */
   function saveMtgNow(m){
     if(!m || !m.id) return;
     try{
