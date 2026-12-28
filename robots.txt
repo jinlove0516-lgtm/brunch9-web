@@ -1,29 +1,38 @@
 User-agent: *
 Allow: /
+# 미사용 경로 — brunch9.kr/api/* 는 실제 API가 아니다(API는 workers.dev 호출). GSC 404 정리
+Disallow: /api/
 # 대표님 전용 앱 — 검색·AI 크롤러에 올리지 않는다
 Disallow: /jarvis/
 
-# AI 검색·크롤러 (RFC 9309: named 그룹은 * 그룹을 대체하므로 각 그룹에도 /jarvis/ 차단을 명시한다)
+# AI 검색·크롤러 (RFC 9309: named 그룹은 * 그룹을 대체하므로 각 그룹에도 /jarvis/·/api/ 차단을 명시한다)
 User-agent: GPTBot
 Allow: /
 Disallow: /jarvis/
+Disallow: /api/
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /jarvis/
+Disallow: /api/
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /jarvis/
+Disallow: /api/
 User-agent: Google-Extended
 Allow: /
 Disallow: /jarvis/
+Disallow: /api/
 User-agent: PerplexityBot
 Allow: /
 Disallow: /jarvis/
+Disallow: /api/
 User-agent: ClaudeBot
 Allow: /
 Disallow: /jarvis/
+Disallow: /api/
 User-agent: Yeti
 Allow: /
 Disallow: /jarvis/
+Disallow: /api/
 
 Sitemap: https://brunch9.kr/sitemap.xml
