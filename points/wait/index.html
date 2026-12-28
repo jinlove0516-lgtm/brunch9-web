@@ -157,12 +157,10 @@ input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178
       <div class="bar" id="tBar"><i></i></div>
       <p class="note">3초마다 자동으로 순서를 확인합니다.</p>
     </div>
-    <!-- v1.2.4 — 기다리는 동안 즐기기 3종(새 창 열기 target=_blank rel=noopener → 이 화면의 3초 폴링이 끊기지 않음) -->
+    <!-- v1.2.4 — 기다리는 동안 즐기기 4종(순서 고정 · FUN_LINKS 상수에서 렌더 · 새 창 열기 target=_blank rel=noopener → 3초 폴링 유지) -->
     <div class="funcard" id="tFun">
       <div class="funtitle">기다리는 동안 즐기기</div>
-      <a class="funbtn" href="https://brunch9.kr/menu-3d/" target="_blank" rel="noopener">🍽️ 메뉴판 미리보기</a>
-      <a class="funbtn" href="https://brunch9.kr/game/" target="_blank" rel="noopener">🎮 기다리며 미니게임</a>
-      <a class="funbtn" href="https://brunch9.kr/cinema/" target="_blank" rel="noopener">🎬 AI 시네마</a>
+      <div id="tFunList"></div>
     </div>
     <div style="height:10px"></div>
     <button type="button" class="btn danger" id="wCancel">대기 취소</button>
@@ -182,6 +180,24 @@ input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178
   var cfg = { waitEnabled: false, waitPartyMax: 8, shop: '브런치나인' };
   var party = 2, busy = false, phone = '', pollTimer = null;
   var state = 'form';
+  /* v1.2.4 — 기다리는 동안 즐기기 4종(순서 고정). 매장별 교체가 쉽도록 링크를 한 곳에 모은 상수로 분리.
+     · menu   : 향후 각 계약 매장의 메뉴 URL(매장 설정값)로 바꿔 끼우는 자리
+     · home   : 매장 홈페이지
+     · game   : 향후 매장별 당첨 쿠폰 보상 연결 자리(지금은 brunch9.kr/game/ 럭키 매치 게임 · 즉시 할인 복권 — 실제 페이지 그대로, 과장 % 문구 없음)
+     · cinema : AI 시네마 */
+  var FUN_LINKS = [
+    { key: 'menu',   icon: '🍽️', label: '메뉴판 미리보기',         href: 'https://brunch9.kr/menu-3d/' },
+    { key: 'home',   icon: '🏠', label: '브런치나인 홈페이지',       href: 'https://brunch9.kr/' },
+    { key: 'game',   icon: '🎮', label: '미니게임 · 할인 복권 받기', href: 'https://brunch9.kr/game/' },
+    { key: 'cinema', icon: '🎬', label: 'AI 시네마',               href: 'https://brunch9.kr/cinema/' }
+  ];
+  function renderFunLinks(){
+    var host = $('#tFunList');
+    if(!host) return;
+    host.innerHTML = FUN_LINKS.map(function(it){
+      return '<a class="funbtn" data-fun="' + esc(it.key) + '" href="' + esc(it.href) + '" target="_blank" rel="noopener">' + it.icon + ' ' + esc(it.label) + '</a>';
+    }).join('');
+  }
 
   function fmtPhone(v){
     var d = String(v||'').replace(/[^0-9]/g,'').slice(0,11);
@@ -354,6 +370,7 @@ input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178
 
   $('#wPhone').addEventListener('input', function(){ this.value = fmtPhone(this.value); });
   $('#wPhone').addEventListener('keydown', function(e){ if(e.key === 'Enter') join(); });
+  renderFunLinks();
   $('#pMinus').addEventListener('click', function(){ if(party > 1){ party--; paintParty(); } });
   $('#pPlus').addEventListener('click', function(){ if(party < cfg.waitPartyMax){ party++; paintParty(); } });
   $('#wJoin').addEventListener('click', join);
