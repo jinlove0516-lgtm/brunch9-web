@@ -1,0 +1,29 @@
+{
+  "id": "/points/me/",
+  "name": "브런치나인 알림",
+  "short_name": "브런치나인 알림",
+  "description": "브런치나인 방문 감사·포인트 안내를 무료로 받는 내 알림 설정 · 내 포인트 확인",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/points/me/",
+  "scope": "/points/me/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#07110e",
+  "theme_color": "#07110e",
+  "icons": [
+    {
+      "src": "/points/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/points/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
