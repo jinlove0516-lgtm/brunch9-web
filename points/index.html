@@ -842,13 +842,19 @@ body.is-pad .padok .bar i{background:#235d6b}
 .prov a{font-size:10.5px;color:var(--gold);text-decoration:none;border-bottom:1px dotted rgba(216,178,106,.5)}
 
 /* ---------- toast / modal ---------- */
+/* v1.2.1 — 토스트는 화면 상단(헤더 바로 아래·숫자패드 밖)에 띄워 포스 숫자패드를 절대 가리지 않는다 */
 .toast{
-  position:fixed;left:50%;bottom:calc(22px + var(--safe));transform:translate(-50%,20px);z-index:60;
+  position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-18px);z-index:60;
   background:#12332a;border:1px solid rgba(216,178,106,.45);color:var(--cream);border-radius:14px;
   padding:13px 18px;font-size:14px;box-shadow:0 20px 50px -18px #000;opacity:0;transition:.22s;pointer-events:none;max-width:88vw;text-align:center;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.err{border-color:rgba(212,115,106,.5);background:#2a1614}
+/* v1.2.1 — 태블릿 원탭 자동 적립 대기 배너 */
+.autoarm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;
+  border:1px solid rgba(216,178,106,.45);background:rgba(216,178,106,.12);color:var(--cream);font-size:12.5px;line-height:1.45}
+.autoarm b{color:var(--gold)}
+.autoarm .btn{flex:none}
 .overlay{position:fixed;inset:0;background:rgba(4,10,8,.74);backdrop-filter:blur(6px);z-index:70;display:none;place-items:center;padding:24px}
 .overlay.on{display:grid}
 .sheet{width:100%;max-width:360px;background:linear-gradient(160deg,#12332a,#0b211a);border:1px solid rgba(216,178,106,.4);border-radius:22px;padding:24px;text-align:center;box-shadow:0 30px 80px -30px #000;max-height:calc(100dvh - 40px);overflow:auto}
@@ -1017,6 +1023,55 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
 .promo-title{font-size:13.5px;font-weight:700;color:var(--gold);margin:2px 0 6px}
 .promo-safe{font-size:11.5px;color:#8fe0b7;border:1px dashed rgba(63,174,122,.4);border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.55}
 @media(max-width:600px){.tabs{flex-wrap:wrap}.tabs button{flex:1 1 calc(25% - 4px)}}
+
+/* ---------- v1.2.0 QR 웨이팅 · 자동 쿠폰 ---------- */
+.stbtn{border:none;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.stbtn:hover b,.stbtn:focus-visible b{color:var(--gold)}
+.waitbar{border-color:rgba(63,174,122,.32)}
+.wlist{margin-top:8px}
+.witem{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2px;border-top:1px dashed rgba(255,255,255,.08);animation:qin .3s ease}
+.witem:first-child{border-top:none}
+.witem.called{background:rgba(63,174,122,.10);border:1px solid rgba(63,174,122,.42);border-radius:13px;padding:10px 10px;margin:4px 0}
+.wtkt{flex:0 0 auto;min-width:46px;height:46px;border-radius:14px;background:rgba(216,178,106,.14);border:1px solid rgba(216,178,106,.36);display:flex;align-items:baseline;justify-content:center;gap:1px;padding:0 8px;font-variant-numeric:tabular-nums}
+.wtkt b{font-family:'DM Serif Display',serif;font-size:22px;line-height:46px;color:var(--gold)}
+.wtkt s{text-decoration:none;font-size:10px;color:var(--muted)}
+.winfo{flex:1 1 130px;min-width:0;line-height:1.35}
+.winfo b{display:block;font-size:13.5px;color:var(--cream)}
+.winfo s{display:block;text-decoration:none;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wacts{display:flex;gap:5px;flex:0 0 auto;flex-wrap:wrap}
+.wacts .btn.sm{padding:0 10px;height:34px;font-size:12px}
+/* v1.2.3 — 웨이팅 3회 호출 정책(1·2차 화면 호출 → 3차 마지막 카톡 1회 하드 캡 · 3회 미입장 시 패스)
+   ※ 이 패널은 홀담당(COUNTER) 화면 — 금액·비용 문구 없이 운영 절차만 표시한다. */
+.wlegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
+.wlegend b{color:var(--cream);font-weight:700}
+.wlegend em{font-style:normal;color:var(--gold);font-weight:600}
+.wlegend .wlg-main{flex:1 0 100%;color:var(--cream);font-size:11.5px;font-weight:600}
+.ktbadge{display:inline-block;font-size:10px;font-weight:700;line-height:1.45;color:#241a08;background:#e6c88a;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle}
+.stepbadge{display:inline-block;font-size:10px;font-weight:800;line-height:1.5;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle;white-space:nowrap;background:rgba(216,178,106,.14);border:1px solid rgba(216,178,106,.42);color:#e7c88c}
+.stepbadge.s2{background:rgba(216,178,106,.2);border-color:rgba(216,178,106,.55)}
+.stepbadge.final{background:rgba(63,174,122,.16);border-color:rgba(63,174,122,.5);color:#bdf2d4}
+.stepbadge.done{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:var(--cream)}
+.btn.sm.talk{background:rgba(216,178,106,.16);border:1px solid rgba(216,178,106,.45);color:#e7c88c;box-shadow:none}
+.btn.sm.talk.armed{background:rgba(212,115,106,.22);border-color:rgba(212,115,106,.6);color:#f1b3ac}
+.btn.sm.talk.off,.btn.sm.talk:disabled,.btn.sm.lock:disabled,.btn.sm.lock{background:transparent;border:1px dashed rgba(255,255,255,.16);color:var(--muted);box-shadow:none;opacity:.75}
+.btn.sm.pass{background:linear-gradient(180deg,#e7c88c,#c9a25c);border:1px solid #f0d59b;color:#07110e;font-weight:800;box-shadow:0 0 0 2px rgba(216,178,106,.28)}
+.wsub{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:1px}
+.cost-note{margin:8px 0 0;padding:9px 12px;border-radius:11px;border:1px solid rgba(216,178,106,.38);background:rgba(216,178,106,.09);color:#e7c88c;font-size:12px;font-weight:700;line-height:1.5}
+.cost-note small{display:block;font-weight:500;color:var(--muted);font-size:10.5px;margin-top:2px}
+.cpn-list{display:flex;flex-direction:column;gap:8px}
+.cpn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(216,178,106,.06)}
+.cpn .ct{flex:1;min-width:0}
+.cpn .ct b{display:block;font-size:13.5px;color:var(--cream)}
+.cpn .ct span{display:block;font-size:12px;color:var(--gold);margin-top:2px}
+.cpn .ct s{display:block;text-decoration:none;font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+.cpn .cc{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--bg);background:var(--gold);border-radius:8px;padding:3px 8px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.ucpn{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed rgba(255,255,255,.08)}
+.ucpn:first-of-type{border-top:none}
+.ucpn .uc-t{flex:1;min-width:0}
+.ucpn .uc-t b{display:block;font-size:13px;color:var(--cream)}
+.ucpn .uc-t span{display:block;font-size:11.5px;color:var(--gold);margin-top:2px}
+.ucpn .uc-t s{display:block;text-decoration:none;font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+@media(max-width:520px){.wacts{width:100%}.wacts .btn.sm{flex:1}}
 </style>
 </head>
 <body>
@@ -1201,6 +1256,24 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
         <div class="qlist" id="qlist"><div class="qempty">대기 중인 손님이 없습니다 · 2초마다 자동 확인</div></div>
       </div>
 
+      <!-- v1.2.0 QR 웨이팅 패널 (상단 '대기' 칸을 누르면 열림 · [호출]·[입장 완료]·[취소] 1탭) -->
+      <div class="qbar waitbar hidden" id="waitbar">
+        <div class="qhead">
+          <b>QR 웨이팅 <span class="note" style="font-weight:400">· 오늘 · 자체 내장</span></b>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qcount" id="waitCount">0</span>
+            <button class="qclear" id="waitClose" type="button">닫기</button>
+          </div>
+        </div>
+        <!-- v1.2.3 — 3회 호출 정책: 1·2차 화면 호출 → 3차 마지막 카톡 1회 · 3회 후 미입장 시 자동 취소 (홀담당 화면 — 금액·비용 문구 없음) -->
+        <div class="wlegend" id="waitLegend">
+          <span class="wlg-main"><b>호출 안내</b> 1·2차 화면 호출 → 3차 마지막 카톡 1회 · 3회 후 미입장 시 자동 취소</span>
+          <span><b>호출</b> 손님 폰 화면만 갱신</span>
+          <span><b>카톡 호출</b> 3차 최종 1회만 · <span id="waitTalkState">꺼짐</span></span>
+        </div>
+        <div class="wlist" id="waitList"><div class="qempty">대기 중인 팀이 없습니다 · 2초마다 자동 확인</div></div>
+      </div>
+
       <div class="tabs" id="tabs">
         <button data-tab="earn" class="on">적립</button>
         <button data-tab="use">사용</button>
@@ -1239,6 +1312,8 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
               </button>
             </div>
             <p class="note" id="earnHint" style="margin:8px 0 0">금액을 넣으면 버튼에 받으실 포인트가 바로 표시됩니다.<br>결제 방식(<b style="color:var(--gold)">카드 1%</b> 또는 <b style="color:var(--gold)">현금 2%</b>)을 누르면 그 자리에서 적립 완료됩니다.</p>
+            <!-- v1.2.1 — 원탭 자동 적립 대기 배너 (설정 켰을 때만 표시) -->
+            <div id="autoArmBar" class="autoarm hidden" role="status"></div>
 
             <div class="section">
               <h2>최근 처리</h2>
@@ -1258,6 +1333,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
               <div class="row"><input id="uPhone" class="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13"><button class="btn sm ghost" id="uFind" style="flex:0 0 92px">조회</button></div>
             </div>
             <div id="uInfo" class="card hidden" style="margin-bottom:14px"></div>
+            <div id="uCoupons" class="card hidden" style="margin-bottom:14px"></div>
             <div class="field">
               <label class="lbl lbl-use-points">사용할 포인트</label>
               <input id="uPoints" type="text" inputmode="numeric" autocomplete="off" placeholder="3000">
@@ -1352,8 +1428,9 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
             <div class="seg" id="setEarnMode">
               <button type="button" data-v="point">포인트 적립</button>
               <button type="button" data-v="stamp">스탬프(도장) 적립</button>
+              <button type="button" data-v="both">포인트 + 스탬프 병행</button>
             </div>
-            <p class="note" style="margin:6px 0 0">매장 단위로 포인트와 스탬프 중 하나를 고릅니다. 바꿔도 쌓인 포인트 잔액은 그대로 보존됩니다.</p>
+            <p class="note" style="margin:6px 0 0">매장 단위로 포인트·스탬프(도장)·병행 중 하나를 고릅니다. 바꿔도 쌓인 포인트 잔액과 도장은 그대로 보존됩니다.</p>
           </div>
           <div id="setStampBox" class="hidden">
             <div class="row">
@@ -1361,6 +1438,29 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
               <div class="field"><label class="lbl">완성 보상 문구</label><input id="setStampReward" type="text" maxlength="40" value="무료 음료 1잔"></div>
             </div>
             <p class="note" style="margin:-4px 0 10px">결제 1회당 도장 1개가 쌓이고, 도장이 다 모이면 완성 쿠폰 1장이 생깁니다.</p>
+          </div>
+          <!-- v1.2.0 QR 웨이팅 (자체 내장 · 캘나인 미연동 · 추가 비용 0원) -->
+          <div class="field">
+            <label class="lbl">QR 웨이팅 <span style="color:var(--gold)">· 자체 내장 · 추가 비용 0원</span></label>
+            <div class="seg" id="setWaitOn">
+              <button type="button" data-v="1">웨이팅 받기</button>
+              <button type="button" data-v="0">사용 안 함</button>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <div class="field" style="flex:0 0 130px"><label class="lbl">1팀 최대 인원</label><input id="setWaitPartyMax" type="number" min="1" max="20" step="1" value="8"></div>
+              <div class="field"><label class="lbl">손님용 웨이팅 주소 (QR)</label><input id="setWaitUrl" type="text" readonly value="https://brunch9.kr/points/wait/" style="font-size:13px"></div>
+            </div>
+            <p class="note" style="margin:6px 0 0">켜면 손님이 QR(웨이팅 화면)로 인원·번호·동의를 넣고 대기 번호를 받습니다. 포스 상단 <b>대기</b> 칸을 누르면 대기열 패널이 열리고 <b>1·2차 화면 호출 → 3차 마지막 카톡 1회</b> · 3회 호출 후 미입장 시 자동 취소(패스)로 처리합니다. 알림톡을 켜야 [카톡 호출]이 활성화됩니다.</p>
+            <p class="cost-note" id="waitCostNote">알림톡 발송 건당 13원 (VAT 별도 · 기본료 0원)<small>[호출](1·2차 화면 호출)은 알림톡을 보내지 않아 무료 · [카톡 호출]은 3차 최종 1회만 발송됩니다.</small></p>
+          </div>
+          <!-- v1.2.1 태블릿 원탭 자동 적립 모드 (태블릿 보유 매장용 · 기본 OFF) -->
+          <div class="field" id="setAutoPadField">
+            <label class="lbl">태블릿 원탭 자동 적립 <span style="color:var(--gold)">· 태블릿 보유 매장 · 기본 꺼짐</span></label>
+            <div class="seg" id="setAutoPad">
+              <button type="button" data-v="0">사용 안 함 (직원 확인)</button>
+              <button type="button" data-v="1">켜기 (원탭 자동 적립)</button>
+            </div>
+            <p class="note" style="margin:6px 0 0">켜면 포스에서 금액을 넣고 <b style="color:var(--gold)">카드</b>·<b style="color:var(--gold)">현금</b> 버튼만 눌러도, 손님이 태블릿에서 번호 확인([네, 맞습니다])을 누르는 순간 직원 확인 없이 바로 적립됩니다. 손님이 먼저 번호를 입력해 둔 경우에는 포스 버튼 탭 즉시 적립됩니다. 적립 후 10초 안에 [취소 ×]로 되돌릴 수 있고, 결제 금액 0원은 적립되지 않습니다.</p>
           </div>
           <div class="row">
             <div class="field"><label class="lbl">카드 적립률 (%)</label><input id="setRateCard" type="number" step="0.5" min="0" max="30"></div>
@@ -1381,6 +1481,81 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
           <div class="field"><label class="lbl">지점명 (선택)</label><input id="setBranch" type="text" placeholder="예: 강남" maxlength="12"></div>          <p class="note" style="margin:-4px 0 12px">비우면 태블릿 화면에 <b>POINT</b>만 표시됩니다. 입력하면 <b>강남점 · POINT</b>처럼 표시됩니다. (기본 브런치나인은 비움)</p>
           <div class="field"><label class="lbl">손님 화면에 보이는 안내 문구</label><textarea id="setNotice" rows="2" maxlength="200"></textarea></div>
           <button class="btn" id="setSave">저장</button>
+        </div>
+
+        <!-- v1.2.0 자동 쿠폰 엔진 (원가 0원 · 첫 방문·재방문 N회·N일 미방문) -->
+        <div class="card" id="couponCard" style="margin-top:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <label class="lbl" style="margin:0">자동 쿠폰 <span style="color:var(--gold)">· 첫 방문 · 재방문 N회 · N일 미방문</span></label>
+            <span class="sms-byte" id="cpCounts">사용 가능 — · 사용 —</span>
+          </div>
+          <p class="note" style="margin:6px 0 8px">적립이 끝나면 조건에 맞는 쿠폰을 <b>자동으로 발급</b>합니다(문자 발송 비용 0원 · 손님 조회 화면에 바로 보입니다). 포스 <b>사용</b> 탭에서 쿠폰을 1탭으로 사용 처리하면 다시 쓸 수 없습니다.</p>
+
+          <div class="switchrow">
+            <div class="sw-t"><b>① 첫 방문 감사 쿠폰</b><span>첫 적립이 끝난 순간 자동 발급 · 회원당 1번</span></div>
+            <button type="button" class="sw" id="cpFirstOn" role="switch" aria-checked="false" aria-label="첫 방문 감사 쿠폰"></button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div class="field"><label class="lbl">혜택 문구</label><input id="cpFirstBenefit" type="text" maxlength="40" value="무료 음료 1잔"></div>
+            <div class="field" style="flex:0 0 130px"><label class="lbl">유효기간 (일)</label><input id="cpFirstDays" type="number" min="0" max="365" step="1" value="30"></div>
+          </div>
+
+          <div class="switchrow">
+            <div class="sw-t"><b>② 재방문 N회 쿠폰</b><span>적립 방문이 N회(매 N회마다)에 닿을 때 자동 발급</span></div>
+            <button type="button" class="sw" id="cpRevisitOn" role="switch" aria-checked="false" aria-label="재방문 N회 쿠폰"></button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div class="field" style="flex:0 0 110px"><label class="lbl">기준 방문 (회)</label><input id="cpRevisitN" type="number" min="2" max="100" step="1" value="5"></div>
+            <div class="field"><label class="lbl">혜택 문구</label><input id="cpRevisitBenefit" type="text" maxlength="40" value="음료 1잔 무료"></div>
+            <div class="field" style="flex:0 0 130px"><label class="lbl">유효기간 (일)</label><input id="cpRevisitDays" type="number" min="0" max="365" step="1" value="30"></div>
+          </div>
+
+          <div class="switchrow">
+            <div class="sw-t"><b>③ N일 미방문 리마인드 쿠폰</b><span>마지막 방문 뒤 N일 넘게 안 오신 분께 배치로 발급 · 같은 회원·같은 방문일에는 1번</span></div>
+            <button type="button" class="sw" id="cpRemindOn" role="switch" aria-checked="false" aria-label="N일 미방문 리마인드 쿠폰"></button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div class="field" style="flex:0 0 130px"><label class="lbl">미방문 기준 (일)</label><input id="cpRemindAfter" type="number" min="1" max="365" step="1" value="30"></div>
+            <div class="field"><label class="lbl">혜택 문구</label><input id="cpRemindBenefit" type="text" maxlength="40" value="아메리카노 1잔 무료"></div>
+            <div class="field" style="flex:0 0 130px"><label class="lbl">유효기간 (일)</label><input id="cpRemindDays" type="number" min="0" max="365" step="1" value="14"></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn sm" id="cpSave" type="button">자동 쿠폰 규칙 저장</button>
+            <button class="btn sm dark" id="cpRun" type="button">미방문 쿠폰 지금 발급</button>
+          </div>
+          <div class="auto-box" style="margin-top:10px">
+            <h4>최근 발급 쿠폰</h4>
+            <ul class="auto-queued" id="cpRecent"><li style="border:none;color:#7f938a">불러오는 중…</li></ul>
+          </div>
+        </div>
+
+        <!-- v1.2.0 카카오 알림톡 선택 옵션 · 드라이런(실제 발송 0건) -->
+        <div class="card" id="alimtalkCard" style="margin-top:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <label class="lbl" style="margin:0">카카오 알림톡 <span style="color:var(--gold)">· 선택 옵션 · 드라이런</span></label>
+            <span class="sms-byte" id="alState">기본 OFF · 실제 발송 0건</span>
+          </div>
+          <div class="switchrow">
+            <div class="sw-t"><b>알림톡 드라이런 켜기</b><span>켜면 적립 완료·대기 호출·쿠폰 발급 때 '보낼 내용'을 <b>로그로만</b> 남깁니다. 실제 카카오 발송은 하지 않습니다(외부 발송 0건 · 추가 비용 0원). 켜면 웨이팅 패널의 <b>[카톡 호출]</b> 버튼이 활성화됩니다 — <b>[호출]</b>은 알림톡 없이 손님 폰 화면만 갱신(무료), 웨이팅은 3회 중 마지막 3차에서만 1회 발송됩니다.</span></div>
+            <button type="button" class="sw" id="alOn" role="switch" aria-checked="false" aria-label="알림톡 드라이런"></button>
+          </div>
+          <p class="cost-note" id="alCostNote">알림톡 발송 건당 13원 (VAT 별도 · 기본료 0원)<small>카카오 알림톡(정보성) 1건 발송 요금 · 적립 완료·3차 대기 호출·쿠폰 발급 때 발송 · 지금은 드라이런이라 실제 발송 0건</small></p>
+          <div class="row" style="margin-top:8px">
+            <div class="field"><label class="lbl">사장님 명의 비즈채널 이름</label><input id="alChannel" type="text" maxlength="40" placeholder="예) 브런치나인"></div>
+            <div class="field"><label class="lbl">발신 프로필 키 (PFID)</label><input id="alPfid" type="text" maxlength="60" placeholder="카카오 채널 발급값 (선택)"></div>
+          </div>
+          <p class="note" style="margin:6px 0 8px">정보성 템플릿 3종 — 광고성 문구·(광고) 표기는 넣을 수 없습니다. <b>{shop} {name} {points} {balance} {ticket} {party} {coupon} {expires}</b> 치환.</p>
+          <div class="field"><label class="lbl">① 적립 완료</label><textarea id="alTplEarn" rows="2" maxlength="300"></textarea></div>
+          <div class="field"><label class="lbl">② 대기 호출</label><textarea id="alTplCall" rows="2" maxlength="300"></textarea></div>
+          <div class="field"><label class="lbl">③ 쿠폰 발급</label><textarea id="alTplCoupon" rows="2" maxlength="300"></textarea></div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button class="btn sm" id="alSave" type="button">알림톡 설정 저장</button>
+            <button class="btn sm dark" id="alTest" type="button">드라이런 1건 기록해 보기</button>
+          </div>
+          <div class="auto-box" style="margin-top:10px">
+            <h4>드라이런 로그 (실제 발송 0건)</h4>
+            <ul class="auto-queued" id="alLog"><li style="border:none;color:#7f938a">불러오는 중…</li></ul>
+          </div>
         </div>
 
         <div class="card" style="margin-top:12px">
@@ -1486,6 +1661,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
           <div class="n"><b id="smsEligible">—</b><span>명 발송 가능</span></div>
           <div class="ex" id="smsExcluded">대상을 고르면 수신거부로 제외되는 인원까지 함께 계산합니다.</div>
         </div>
+        <p class="cost-note" id="smsCostNote">알림톡 발송 건당 13원 (VAT 별도 · 기본료 0원)<small>카카오 알림톡(정보성) 1건 요금 · 문자(SMS·LMS)는 공급사 요금 별도(사장님 계정 직접 충전)</small></p>
 
         <div class="card">
           <label class="lbl">받을 고객</label>
@@ -1640,6 +1816,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       <!-- AI 홍보글 초안 (안전 모드 — 복사만, 외부 게시 없음) -->
       <section id="tab-promo" class="hidden">
         <div class="promo-safe">🔒 <b>안전 모드</b> — 이 화면은 홍보글 <b>초안만</b> 만듭니다. 인스타·블로그·당근에 자동으로 올리지 않습니다. 복사한 뒤 사장님이 직접 올려 주세요.</div>
+        <p class="cost-note" id="promoCostNote">알림톡 발송 건당 13원 (VAT 별도 · 기본료 0원)<small>홍보글을 카카오 알림톡으로 보낼 때 1건 요금 · 문자는 공급사 요금 별도</small></p>
         <div class="card">
           <label class="lbl">매장 정보 (초안에 그대로 들어갑니다)</label>
           <div class="row">
@@ -1692,7 +1869,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   var API = /workers\.dev$/.test(location.hostname) ? '' : 'https://brunch9-points.0516jinlove.workers.dev';
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-  var cfg = {rateCard:1, rateCash:2, minRedeem:3000, queueTtlMin:10, notice:'', shop:'브런치나인', branch:'', useSameDay:true, ownerSeparate:false, pinLen:4, mustChangePin:false, earnMode:'point', stampGoal:10, stampReward:'무료 음료 1잔'};
+  var cfg = {rateCard:1, rateCash:2, minRedeem:3000, queueTtlMin:10, notice:'', shop:'브런치나인', branch:'', useSameDay:true, ownerSeparate:false, pinLen:4, mustChangePin:false, earnMode:'point', stampGoal:10, stampReward:'무료 음료 1잔', waitEnabled:false, waitPartyMax:8, alimtalkOn:false, autoEarnPad:false};
   function SS(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){} return null; }
   function SSdel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
   function LS(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; }
@@ -1711,7 +1888,10 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
   function digits(v){ return String(v||'').replace(/[^0-9]/g,''); }
   /* v1.1 — 적립 방식(포인트/스탬프) 공통 도우미 */
-  function isStampMode(){ return cfg.earnMode === 'stamp'; }
+  /* v1.2.0 — 적립 방식 3종: point · stamp · both(포인트+스탬프 병행) */
+  function earnModeNow(){ return cfg.earnMode === 'both' ? 'both' : (cfg.earnMode === 'stamp' ? 'stamp' : 'point'); }
+  function isStampMode(){ return earnModeNow() === 'stamp' || earnModeNow() === 'both'; }
+  function isPointMode(){ return earnModeNow() === 'point' || earnModeNow() === 'both'; }
   function stampGoalN(){ return Math.min(100, Math.max(1, Math.floor(Number(cfg.stampGoal) || 10))); }
   function maskNameKo(n){
     var s = String(n||'').trim();
@@ -1761,10 +1941,17 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     return f.format(d);
   }
   var toastTimer;
+  var TOAST_MS = 2000;   // v1.2.1 — 토스트는 화면 상단에 짧게(2초) 뜨고, 화면을 터치하면 즉시 닫힌다
+  function hideToast(){
+    if(toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
+    var t = $('#toast'); if(t) t.className = 'toast';
+  }
   function toast(msg, isErr){
     var t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (isErr?' err':'');
-    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.className = 'toast'; }, 2600);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastTimer = null; t.className = 'toast'; }, TOAST_MS);
   }
+  /* v1.2.1 — 키패드 조작을 방해하지 않게: 어디든 터치하면 떠 있는 토스트를 즉시 닫는다 */
+  document.addEventListener('pointerdown', function(){ if(toastTimer) hideToast(); }, true);
   function api(path, opts){
     opts = opts || {};
     var headers = {'Content-Type':'application/json'};
@@ -1842,6 +2029,14 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
         '도장 <b style="color:#e7c88c">' + goal + '개</b>를 모으면 <b>' + esc(cfg.stampReward || '무료 음료 1잔') + '</b> 완성 쿠폰 1장이 생깁니다.' +
         (cfg.notice ? '<br><span style="color:#7f938a">' + esc(cfg.notice) + '</span>' : '');
     }
+    if(cfg.earnMode === 'both'){
+      var gb = stampGoalN();
+      var cb0 = Number(cfg.rateCard)||0, hb0 = Number(cfg.rateCash)||0, minb0 = Number(cfg.minRedeem)||0;
+      return '카드 결제 <b style="color:#e7c88c">' + cb0 + '%</b> · 현금 결제 <b style="color:#e7c88c">' + hb0 + '%</b> 포인트 적립과 함께<br>' +
+        '결제 1회당 <b style="color:#e7c88c">도장 1개</b>가 쌓입니다. 도장 <b style="color:#e7c88c">' + gb + '개</b>를 모으면 <b>' + esc(cfg.stampReward || '무료 음료 1잔') + '</b> 완성 쿠폰 1장.' +
+        '<br>' + num(minb0) + 'P부터 포인트를 사용할 수 있고, 1P = 1원입니다.' +
+        (cfg.notice ? '<br><span style="color:#7f938a">' + esc(cfg.notice) + '</span>' : '');
+    }
     var c = Number(cfg.rateCard)||0, h = Number(cfg.rateCash)||0, min = Number(cfg.minRedeem)||0;
     return '카드 결제 <b style="color:#e7c88c">' + c + '%</b> · 현금 결제 <b style="color:#e7c88c">' + h + '%</b> 가 포인트로 적립됩니다.<br>' +
       num(min) + 'P부터 사용할 수 있고, 1P = 1원입니다. ' +
@@ -1860,9 +2055,13 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     if(j.ownerSeparate !== undefined) cfg.ownerSeparate = !!j.ownerSeparate;
     if(j.pinLen !== undefined) cfg.pinLen = Number(j.pinLen) || 4;
     if(j.mustChangePin !== undefined) cfg.mustChangePin = !!j.mustChangePin;
-    if(j.earnMode !== undefined) cfg.earnMode = (j.earnMode === 'stamp') ? 'stamp' : 'point';
+    if(j.earnMode !== undefined) cfg.earnMode = (j.earnMode === 'both') ? 'both' : ((j.earnMode === 'stamp') ? 'stamp' : 'point');
     if(j.stampGoal !== undefined) cfg.stampGoal = Math.min(100, Math.max(1, Math.floor(Number(j.stampGoal) || 10)));
     if(j.stampReward !== undefined) cfg.stampReward = j.stampReward || '무료 음료 1잔';
+    if(j.waitEnabled !== undefined) cfg.waitEnabled = !!j.waitEnabled;
+    if(j.waitPartyMax !== undefined) cfg.waitPartyMax = Math.min(20, Math.max(1, Math.floor(Number(j.waitPartyMax) || 8)));
+    if(j.alimtalkOn !== undefined) cfg.alimtalkOn = !!j.alimtalkOn;
+    if(j.autoEarnPad !== undefined) cfg.autoEarnPad = !!j.autoEarnPad;   // v1.2.1 — 태블릿 원탭 자동 적립 모드
     if(j.shop) cfg.shop = j.shop;
   }
   function loadCfg(){
@@ -1883,36 +2082,48 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
   function paintRuleTexts(){
     var r = $('#cRule'); if(r) r.innerHTML = ruleText();
-    var stamp = isStampMode(), goal = stampGoalN(), reward = esc(cfg.stampReward || '무료 음료 1잔');
+    var em = earnModeNow(), stamp = isStampMode(), both = em === 'both', goal = stampGoalN(), reward = esc(cfg.stampReward || '무료 음료 1잔');
     var sub = $('#custSub');
-    if(sub) sub.innerHTML = stamp
-      ? ('결제 1회당 <b>도장 1개</b> 적립.<br>도장 <b>' + goal + '개</b>를 모으면 ' + reward + '.')
-      : ('카드 결제 <b>' + cfg.rateCard + '%</b> · 현금 결제 <b>' + cfg.rateCash + '%</b> 적립.<br>결제하실 때 휴대폰 번호를 남기시면 다음 방문부터 쌓입니다.');
+    if(sub) sub.innerHTML = both
+      ? ('카드 <b>' + cfg.rateCard + '%</b> · 현금 <b>' + cfg.rateCash + '%</b> 포인트 적립 + 결제 1회당 <b>도장 1개</b>.<br>도장 <b>' + goal + '개</b>를 모으면 ' + reward + '.')
+      : (em === 'stamp'
+        ? ('결제 1회당 <b>도장 1개</b> 적립.<br>도장 <b>' + goal + '개</b>를 모으면 ' + reward + '.')
+        : ('카드 결제 <b>' + cfg.rateCard + '%</b> · 현금 결제 <b>' + cfg.rateCash + '%</b> 적립.<br>결제하실 때 휴대폰 번호를 남기시면 다음 방문부터 쌓입니다.'));
     var pb = $('#padBenefits');
     if(pb){
-      pb.innerHTML = stamp
+      pb.innerHTML = both
+        ? ('<li><span class="bi">CARD</span><span class="bt"><b>카드 결제</b><span>' + cfg.rateCard + '% 적립</span></span><span class="bv">' + cfg.rateCard + '%</span></li>' +
+           '<li><span class="bi">CASH</span><span class="bt"><b>현금 결제</b><span>' + cfg.rateCash + '% 적립</span></span><span class="bv">' + cfg.rateCash + '%</span></li>' +
+           '<li><span class="bi">STAMP</span><span class="bt"><b>결제 1회당</b><span>도장 1개</span></span><span class="bv">+1</span></li>')
+        : (stamp
         ? ('<li><span class="bi">STAMP</span><span class="bt"><b>결제 1회당</b><span>도장 1개</span></span><span class="bv">+1</span></li>' +
            '<li><span class="bi">GOAL</span><span class="bt"><b>완성 도장</b><span>' + reward + '</span></span><span class="bv">' + goal + '개</span></li>')
         : ('<li><span class="bi">CARD</span><span class="bt"><b>카드 결제</b><span>' + cfg.rateCard + '% 적립</span></span><span class="bv">' + cfg.rateCard + '%</span></li>' +
            '<li><span class="bi">CASH</span><span class="bt"><b>현금 결제</b><span>' + cfg.rateCash + '% 적립</span></span><span class="bv">' + cfg.rateCash + '%</span></li>' +
-           '<li><span class="bi">MIN</span><span class="bt"><b>최소 사용</b><span>적립금 사용 기준</span></span><span class="bv">' + num(cfg.minRedeem) + 'P</span></li>');
+           '<li><span class="bi">MIN</span><span class="bt"><b>최소 사용</b><span>적립금 사용 기준</span></span><span class="bv">' + num(cfg.minRedeem) + 'P</span></li>'));
     }
     var pf = $('#padBenefitFoot');
-    if(pf) pf.innerHTML = stamp
+    if(pf) pf.innerHTML = both
+      ? ('결제 1회당 도장 1개 · 카드 ' + cfg.rateCard + '% · 현금 ' + cfg.rateCash + '% 포인트<br>도장 ' + goal + '개 완성 시 ' + reward + (cfg.notice ? '<br><b class="padnotice">' + esc(cfg.notice) + '</b>' : ''))
+      : (stamp
       ? ('결제 1회당 도장 1개<br>도장 ' + goal + '개 완성 시 ' + reward + (cfg.notice ? '<br><b class="padnotice">' + esc(cfg.notice) + '</b>' : ''))
       : ('카드 ' + cfg.rateCard + '% · 현금 ' + cfg.rateCash + '% · 최소 사용 ' + num(cfg.minRedeem) + 'P<br>1P = 1원 · 적립금은 ' + (cfg.useSameDay ? '당일부터 바로' : '다음 방문부터') + ' 사용하실 수 있습니다.' +
-      (cfg.notice ? '<br><b class="padnotice">' + esc(cfg.notice) + '</b>' : ''));
+      (cfg.notice ? '<br><b class="padnotice">' + esc(cfg.notice) + '</b>' : '')));
     paintBranch();
     var c1 = $('#earnCard .m1'), c2 = $('#earnCash .m1');
     if(c1) c1.textContent = '카드 결제';
     if(c2) c2.textContent = '현금 결제';
     var b1 = $('#earnCard b'), b2 = $('#earnCash b');
-    if(b1) b1.textContent = stamp ? '도장 +1' : (cfg.rateCard + '% 적립');
-    if(b2) b2.textContent = stamp ? '도장 +1' : (cfg.rateCash + '% 적립');
+    if(b1) b1.textContent = em === 'stamp' ? '도장 +1' : (both ? (cfg.rateCard + '% + 도장 +1') : (cfg.rateCard + '% 적립'));
+    if(b2) b2.textContent = em === 'stamp' ? '도장 +1' : (both ? (cfg.rateCash + '% + 도장 +1') : (cfg.rateCash + '% 적립'));
     var eh = $('#earnHint');
-    if(eh) eh.innerHTML = stamp
+    if(eh) eh.innerHTML = cfg.autoEarnPad
+      ? ('<b style="color:var(--gold)">원탭 자동 적립 모드 ON</b> — 결제 금액을 넣고 <b style="color:var(--gold)">카드</b>·<b style="color:var(--gold)">현금</b> 버튼을 누르면, 손님이 태블릿에서 번호 확인([네, 맞습니다])을 누르는 순간 바로 적립됩니다.<br>손님이 먼저 번호를 입력해 둔 경우에는 버튼 탭 즉시 적립됩니다. 적립 후 10초 안에 [취소 ×]로 되돌릴 수 있습니다.')
+      : (both
+      ? '결제 금액을 넣으면 <b style="color:var(--gold)">포인트 적립 + 도장 1개</b>가 함께 쌓입니다.<br>금액을 비워도 도장은 적립됩니다(매출 통계에는 금액만 반영).'
+      : (stamp
       ? '결제 1회당 도장 1개가 쌓입니다.<br>결제 금액을 넣으면 매출 통계에 함께 반영됩니다(비워도 도장은 적립됩니다).'
-      : '금액을 넣으면 버튼에 받으실 포인트가 바로 표시됩니다.<br>결제 방식(<b style="color:var(--gold)">카드 1%</b> 또는 <b style="color:var(--gold)">현금 2%</b>)을 누르면 그 자리에서 적립 완료됩니다.';
+      : '금액을 넣으면 버튼에 받으실 포인트가 바로 표시됩니다.<br>결제 방식(<b style="color:var(--gold)">카드 1%</b> 또는 <b style="color:var(--gold)">현금 2%</b>)을 누르면 그 자리에서 적립 완료됩니다.'));
     earnPreview();
   }
 
@@ -1923,7 +2134,9 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       el.innerHTML = '<div class="empty">이 번호로 적립된 내역이 없습니다.<br><span style="color:#7f938a;font-size:12px">결제 후 <b>적립 요청하기</b>를 누르시면 카운터에서 바로 적립해 드립니다.</span></div>';
       return;
     }
-    var stampMode = (j.earnMode || cfg.earnMode) === 'stamp';
+    var emC = j.earnMode || cfg.earnMode;
+    emC = emC === 'both' ? 'both' : (emC === 'stamp' ? 'stamp' : 'point');
+    var stampMode = emC === 'stamp' || emC === 'both';
     var goal = Math.min(100, Math.max(1, Math.floor(Number(j.stampGoal || cfg.stampGoal) || 10)));
     var stamps = Math.max(0, Number(j.stamps || 0));
     var rewards = Math.max(0, Number(j.stampRewards || 0));
@@ -1944,7 +2157,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     }).join('');
 
     var passHtml;
-    if(stampMode){
+    if(emC === 'stamp'){
       var dots = '';
       for(var di = 0; di < goal; di++) dots += '<i class="' + (di < stamps ? 'on' : '') + '"></i>';
       passHtml =
@@ -1958,6 +2171,21 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
           '<div class="rule">완성 보상: ' + esc(stampReward) + ' · 방문 ' + (j.visits||0) + '회' +
             (j.balance > 0 ? ' · 이전 포인트 ' + num(j.balance) + 'P 보관 중' : '') + '</div>' +
         '</div>';
+    } else if(emC === 'both'){
+      /* v1.2.0 — 병행(both): 포인트 잔액과 10칸 도장판을 한 화면에 통합 조회 */
+      var dotsB = '';
+      for(var db2 = 0; db2 < goal; db2++) dotsB += '<i class="' + (db2 < stamps ? 'on' : '') + '"></i>';
+      passHtml =
+        '<div class="pass">' +
+          '<div class="row1"><div class="name">' + esc(j.name || '고객') + ' 님<b>' + fmtPhone(phone) + '</b></div><div class="whose">Point + Stamp</div></div>' +
+          '<div class="bal"><span class="num">' + num(j.balance) + '</span><span class="p">P</span><span class="p" style="margin:0 8px;opacity:.5">·</span><span class="num">' + num(stamps) + '</span><span class="p">/ ' + goal + ' 도장</span></div>' +
+          '<div class="stampdots" aria-hidden="true">' + dotsB + '</div>' +
+          '<div class="hint">' + (rewards > 0
+            ? '<span class="pill ok">완성 쿠폰 ' + num(rewards) + '장</span><span>매장에서 받으실 수 있습니다</span>'
+            : '<span class="pill">' + num(goal - stamps) + '개 더 모으면 사용</span><span>도장 ' + goal + '개 완성</span>') +
+            '<span>카드 ' + cfg.rateCard + '% · 현금 ' + cfg.rateCash + '% 포인트 적립</span></div>' +
+          '<div class="rule">완성 보상: ' + esc(stampReward) + ' · 방문 ' + (j.visits||0) + '회 · 누적 적립 ' + num(j.totalEarned) + 'P</div>' +
+        '</div>';
     } else {
       passHtml =
         '<div class="pass">' +
@@ -1969,8 +2197,23 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
         '</div>';
     }
 
+    /* v1.2.0 — 보유 쿠폰(자동 쿠폰 엔진 + 스탬프 완성 쿠폰) 통합 조회 */
+    var cps = j.coupons || [];
+    var couponHtml = '<div class="section" id="cCoupons"><h2>보유 쿠폰</h2>' +
+      ((rewards > 0 || cps.length)
+        ? ('<div class="cpn-list">' +
+            (rewards > 0 ? '<div class="cpn"><div class="ct"><b>스탬프 완성 쿠폰</b><span>' + esc(stampReward) + '</span><s>매장에서 도장 카드를 보여 주세요</s></div><span class="cc">×' + num(rewards) + '</span></div>' : '') +
+            cps.map(function(c){
+              var exp = c.expiresAt ? (' · ' + String(c.expiresAt).slice(0,10) + '까지') : '';
+              return '<div class="cpn"><div class="ct"><b>' + esc(c.title) + '</b><span>' + esc(c.benefit || '') + '</span><s>쿠폰 코드 ' + esc(c.code) + exp + '</s></div><span class="cc">쿠폰</span></div>';
+            }).join('') +
+          '</div>')
+        : '<div class="empty">사용 가능한 쿠폰이 없습니다.</div>') +
+      '</div>';
+
     el.innerHTML =
       passHtml +
+      couponHtml +
       '<div class="section"><h2>이용 내역</h2>' +
       (hist ? '<ul class="ledger">' + hist + '</ul>' : '<div class="empty">아직 내역이 없습니다.</div>') +
       '</div>' +
@@ -2162,8 +2405,8 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   var qTimer = null, qFail = 0, queueGone = {};   // 방금 취소한 대기 요청 id
   function startQueue(){
     stopQueue();
-    pollQueue();
-    qTimer = setInterval(function(){ if(!document.hidden) pollQueue(); }, 2000);
+    pollQueue(); pollWait();
+    qTimer = setInterval(function(){ if(!document.hidden){ pollQueue(); pollWait(); } }, 2000);
   }
   function stopQueue(){ if(qTimer){ clearInterval(qTimer); qTimer = null; } }
   function pollQueue(){
@@ -2171,6 +2414,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       if(!j.ok){ if(j._status === 401){ lock(); } return; }
       qFail = 0;
       renderQueue(j.items || []);
+      if(j.auto) paintAutoState(j.auto);   // v1.2.1 — 원탭 자동 적립 대기·완료 상태
     }).catch(function(){ qFail++; });
   }
   function renderQueue(items){
@@ -2221,6 +2465,136 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       if(btn) btn.disabled = false;
       toast('연결이 원활하지 않습니다.', true);
     });
+  }
+
+  /* ---------- v1.2.0 admin: QR 웨이팅 대기열 (상단 '대기' 칸 ↔ 실시간 연동 · [호출]·[입장 완료]·[취소]) ---------- */
+  var waitData = null, waitOpen = false;
+  function pollWait(){
+    api('/api/admin/wait', {admin:true}).then(function(j){
+      if(!j.ok){ if(j._status === 401) lock(); return; }
+      waitData = { items: j.items || [], counts: j.counts || {waiting:0, called:0, total:(j.items || []).length} };
+      renderWait();
+      paintWaitChip();
+    }).catch(function(){});
+  }
+  function paintWaitChip(){
+    var val = $('#waitStatVal');
+    if(!val) return;
+    var w = (waitData && waitData.counts) ? waitData.counts : {waiting:0, called:0, total:0};
+    var earnWait = (lastDash && lastDash.stats) ? Number(lastDash.stats.waiting || 0) : 0;
+    var total = earnWait + Number(w.waiting || 0) + Number(w.called || 0);
+    val.textContent = num(total);
+    var btn = $('#waitStatBtn');
+    if(btn){
+      btn.title = 'QR 웨이팅 ' + (w.waiting||0) + '팀 대기' + ((w.called||0) ? ' · 호출 ' + w.called + '팀' : '') + ' · 적립 요청 ' + earnWait + '건 — 눌러서 대기열 열기';
+    }
+  }
+  function openWaitPanel(show){
+    var bar = $('#waitbar'); if(!bar) return;
+    waitOpen = show === undefined ? !waitOpen : !!show;
+    bar.classList.toggle('hidden', !waitOpen);
+    if(waitOpen){ renderWait(); pollWait(); try { bar.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){} }
+  }
+  /* v1.2.3 — 3회 호출 정책(1·2차 화면 호출 → 3차 마지막 카톡 1회 하드 캡 · 3회 미입장 시 패스)
+     calledCount 0 → 다음 `1/3 호출` · 1 → `2/3 호출` · 2 → `3/3 최종(카톡 1회)` · 3 → 호출 완료 + [패스(취소)] 강조 */
+  function waitStepBadge(it){
+    var cc = Number(it.calledCount || 0);
+    if(cc <= 0) return '<span class="stepbadge" data-step="1">1/3 호출</span>';
+    if(cc === 1) return '<span class="stepbadge s2" data-step="2">2/3 호출</span>';
+    if(cc === 2) return '<span class="stepbadge final" data-step="3">3/3 최종(카톡 1회)</span>';
+    return '<span class="stepbadge done" data-step="3" data-done="1">3/3 최종(카톡 1회) · 완료</span>';
+  }
+  function renderWait(){
+    var box = $('#waitList'), cnt = $('#waitCount'), bar = $('#waitbar');
+    if(!box) return;
+    var items = (waitData && waitData.items) || [];
+    var c = (waitData && waitData.counts) || {waiting:0, called:0, total:0};
+    if(cnt){
+      cnt.textContent = items.length ? ((c.waiting || 0) + '팀 대기' + ((c.called||0) ? ' · ' + c.called + ' 호출' : '')) : '0';
+      cnt.className = 'qcount' + (items.length ? ' on' : '');
+    }
+    var wts = $('#waitTalkState');
+    if(wts) wts.textContent = cfg.alimtalkOn ? '사용 가능' : '꺼짐 — 사장님 설정 › 카카오 알림톡';
+    if(bar) bar.className = 'qbar waitbar' + (items.length ? ' hot' : '') + (waitOpen ? '' : ' hidden');
+    if(!items.length){
+      box.innerHTML = '<div class="qempty">대기 중인 팀이 없습니다 · 2초마다 자동 확인</div>';
+      return;
+    }
+    box.innerHTML = items.map(function(it){
+      var isCalled = it.status === 'called';
+      var calledCnt = Number(it.calledCount || 0);
+      var talkCnt = Number(it.alimtalkCount || 0);
+      var doneAll = calledCnt >= 3;          // 3회 호출 완료 = 1·2차 화면 + 3차 최종 카톡 1회
+      var finalStep = calledCnt === 2;       // 다음이 3차(최종) 자리
+      // 1·2차 [호출/재호출] — 손님 폰 화면만 갱신. 3차 자리는 카톡 최종 1회(알림톡 OFF 매장은 3차도 화면 호출로 마무리)
+      var webBtn;
+      if(doneAll){
+        webBtn = '<button type="button" class="btn sm dark lock" data-waitcall="' + esc(it.id) + '" disabled title="3회 호출이 끝났습니다. 미입장이면 [패스(취소)]로 정리해 주세요.">3회 완료</button>';
+      } else if(finalStep){
+        if(cfg.alimtalkOn){
+          webBtn = '<button type="button" class="btn sm dark lock" data-waitcall="' + esc(it.id) + '" disabled title="3차는 마지막 [카톡 호출] 1회만 보낼 수 있습니다.">2/3 완료</button>';
+        } else {
+          webBtn = '<button type="button" class="btn sm dark" data-waitcall="' + esc(it.id) + '" title="알림톡이 꺼져 있어 3차도 손님 폰 화면으로 호출합니다">3/3 호출</button>';
+        }
+      } else {
+        webBtn = '<button type="button" class="btn sm' + (isCalled ? ' dark' : '') + '" data-waitcall="' + esc(it.id) + '" title="손님 폰 웨이팅 화면을 갱신합니다 (알림톡 없음)">' + (isCalled ? '재호출' : '호출') + '</button>';
+      }
+      // [카톡 호출] — 팀당 최종 1회 하드 캡. 이미 보냈으면 잠금(`카톡 완료 · 1/1`), 3차 자리에서만 열린다.
+      var talkBtn;
+      if(talkCnt >= 1){
+        talkBtn = '<button type="button" class="btn sm talk off lock" data-waittalk="' + esc(it.id) + '" data-locked="done" disabled title="카톡 알림톡 호출은 팀당 최종 1회만 가능합니다.">카톡 완료 · 1/1</button>';
+      } else if(calledCnt < 2){
+        talkBtn = '<button type="button" class="btn sm talk off lock" data-waittalk="' + esc(it.id) + '" data-locked="wait" disabled title="1·2차 화면 호출 후 3차 최종에만 카톡 1회를 보낼 수 있습니다.">3차 최종에만</button>';
+      } else if(doneAll){
+        talkBtn = '<button type="button" class="btn sm talk off lock" data-waittalk="' + esc(it.id) + '" data-locked="off" disabled title="알림톡이 꺼져 있어 3차도 화면 호출로 마쳤습니다.">카톡 미발송</button>';
+      } else if(!cfg.alimtalkOn){
+        talkBtn = '<button type="button" class="btn sm talk off" data-waittalk="' + esc(it.id) + '" disabled title="카카오 알림톡이 꺼져 있습니다 — 사장님 설정 › 카카오 알림톡에서 켜면 사용할 수 있습니다">카톡 호출 꺼짐</button>';
+      } else {
+        talkBtn = '<button type="button" class="btn sm talk" data-waittalk="' + esc(it.id) + '" title="3차 최종 카톡 알림톡 1회 — 손님 폰으로 카톡 발송">카톡 호출</button>';
+      }
+      // 3회 완료 행은 [패스(취소)] 강조(미입장 정리) · 그 전에는 [취소]
+      var endBtns = '<button type="button" class="btn sm dark" data-waitseat="' + esc(it.id) + '">입장 완료</button>' +
+        (doneAll
+          ? '<button type="button" class="btn sm pass" data-waitpass="' + esc(it.id) + '" title="3회 호출 후 미입장 — 웨이팅을 패스(취소) 처리합니다">패스(취소)</button>'
+          : '<button type="button" class="btn sm danger" data-waitcancel="' + esc(it.id) + '">취소</button>');
+      return '<div class="witem' + (isCalled ? ' called' : '') + '" data-wid="' + esc(it.id) + '" data-called="' + calledCnt + '" data-talk="' + talkCnt + '">' +
+        '<div class="wtkt"><b>' + esc(it.ticketNo) + '</b><s>번</s></div>' +
+        '<div class="winfo"><b>' + esc(it.partySize) + '명' + (it.name ? ' · ' + esc(it.name) : '') + (isCalled ? ' · <span style="color:#8fe0b7">호출됨</span>' : '') +
+          (doneAll ? ' · <span style="color:#8fe0b7">미입장 시 패스</span>' : '') + waitStepBadge(it) + '</b>' +
+          '<s>' + esc(it.phoneFmt) + ' · ' + agoText(it.ago) + (!isCalled && it.ahead ? ' · 앞 ' + esc(it.ahead) + '팀' : '') + '</s></div>' +
+        '<div class="wacts">' + webBtn + talkBtn + endBtns + '</div></div>';
+    }).join('');
+  }
+  function waitTalkGo(id, btn){
+    if(btn && btn.disabled) return;
+    if(!cfg.alimtalkOn){ toast('카카오 알림톡이 꺼져 있습니다. 사장님 설정 › 카카오 알림톡에서 켜면 사용할 수 있습니다.', true); return; }
+    var it = null, items = (waitData && waitData.items) || [];
+    for(var i = 0; i < items.length; i++){ if(String(items[i].id) === String(id)){ it = items[i]; break; } }
+    // 팀당 최종 1회 하드 캡 — 이미 보낸 팀은 요청하지 않는다(서버도 400 으로 막는다)
+    if(it && Number(it.alimtalkCount || 0) >= 1){ toast('카톡 알림톡 호출은 팀당 최종 1회만 가능합니다.', true); return; }
+    if(it && Number(it.calledCount || 0) < 2){ toast('1·2차 화면 호출 후 마지막 3차에만 카톡 호출을 보낼 수 있습니다.', true); return; }
+    waitAction(id, 'call', btn, true);
+  }
+  function waitAction(id, act, btn, sendTalk){
+    if(btn && btn.disabled) return;
+    if(btn) btn.disabled = true;
+    var body = { id: Number(id) };
+    if(act === 'call') body.sendTalk = sendTalk === true;   // false: [호출] 손님 폰 화면만 · true: [카톡 호출] 3차 최종 1회
+    api('/api/admin/wait/' + act, {admin:true, body: body}).then(function(j){
+      if(!j.ok){ if(btn) btn.disabled = false; fail(j); return; }
+      if(act === 'call'){
+        if(sendTalk === true){
+          toast(j.ticketNo + '번 카톡 호출했습니다. (3/3차 최종 · 카톡 1/1)');
+        } else {
+          toast(j.ticketNo + '번 호출했습니다. (' + (j.stepLabel || ((Number(j.calledCount || 1)) + '/3차 화면 호출')) + ' · 손님 폰 화면 갱신)');
+        }
+      } else if(act === 'pass'){
+        toast(j.ticketNo + '번 패스(취소) — 3회 미입장으로 정리했습니다.');
+      } else {
+        toast(j.ticketNo + '번 ' + (act === 'seat' ? '입장 완료' : '취소') + ' 처리했습니다.');
+      }
+      pollWait(); loadDash();
+    }).catch(function(){ if(btn) btn.disabled = false; toast('연결이 원활하지 않습니다.', true); });
   }
 
   /* ---------- admin: keypad ---------- */
@@ -2304,20 +2678,23 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       {sel:'#uPoints', label:'사용 포인트', max:9, fmt:'comma'}
     ]);
   }
+  var lastDash = null;
   function loadDash(){
     api('/api/admin/dashboard', {admin:true}).then(function(j){
       if(!j.ok){ fail(j); return; }
       applyCfg(j);
+      lastDash = j;
       var s = j.stats || {};
       var dr = Number(s.deleteRequests || 0);
       $('#stats').innerHTML =
         '<span class="st"><em>전체 회원</em><b>' + num(s.members) + '</b></span>' +
         '<span class="st"><em>미사용 적립금</em><b>' + num(s.outstanding) + 'P</b></span>' +
         '<span class="st"><em>오늘 적립</em><b>' + num(s.todayEarnPoints) + 'P</b></span>' +
-        '<span class="st"><em>대기</em><b>' + num(s.waiting||0) + '</b></span>' +
+        '<button type="button" class="st stbtn" id="waitStatBtn" data-waitopen="1" title="QR 웨이팅 대기열 열기"><em>대기</em><b id="waitStatVal">' + num(s.waiting||0) + '</b></button>' +
         (dr ? '<span class="st"><em>삭제 요청</em><b>' + num(dr) + '</b></span>' : '');
       var dgb = $('#delReqBadge');
       if(dgb){ dgb.textContent = num(dr); dgb.classList.toggle('hidden', !dr); }
+      paintWaitChip();
       renderRecent(j.recent || []);
       earnPreview();
       if(ownerUnlocked) loadRegulars();
@@ -2349,25 +2726,32 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     if(!amtEl) return;
     var amt = Number(digits(amtEl.value)||0);
     var a = $('[data-preview="card"]'), b = $('[data-preview="cash"]');
-    if(isStampMode()){
+    var emP = earnModeNow();
+    if(emP === 'stamp'){
       if(a) a.textContent = '도장 +1';
       if(b) b.textContent = '도장 +1';
       return;
     }
     var pCard = Math.floor(amt * (Number(cfg.rateCard)||0) / 100);
     var pCash = Math.floor(amt * (Number(cfg.rateCash)||0) / 100);
+    if(emP === 'both'){
+      if(a) a.textContent = (amt > 0 ? '+' + num(pCard) + 'P' : '+0P') + ' + 도장';
+      if(b) b.textContent = (amt > 0 ? '+' + num(pCash) + 'P' : '+0P') + ' + 도장';
+      return;
+    }
     if(a) a.textContent = amt > 0 ? '+' + num(pCard) + 'P' : '금액 입력';
     if(b) b.textContent = amt > 0 ? '+' + num(pCash) + 'P' : '금액 입력';
   }
 
-  /* v1.1 P0-3 ① 번호 오입력 방지 — 적립 전에 마스킹 번호·성명을 1탭으로 확인 */
+  /* v1.1 P0-3 ① 번호 오입력 방지 — 적립 전에 전체 번호·성명(가림)을 1탭으로 확인 (v1.2.1: 인증된 포스 확인 팝업은 전체 번호 표시) */
   var earnPending = null, earnBusy = false;
   function earnGo(method){
+    if(cfg.autoEarnPad){ autoArmGo(method); return; }   // v1.2.1 — 원탭 자동 적립 모드(기본 OFF)
     var phone = digits($('#aPhone').value);
     var amount = Number(digits($('#aAmount').value)||0);
     var name = $('#aName').value.trim();
     if(phone.length < 10){ toast('손님 휴대폰 번호를 입력해 주세요.', true); $('#aPhone').focus(); return; }
-    if(!isStampMode() && !amount){ toast('결제 금액을 입력해 주세요.', true); $('#aAmount').focus(); return; }
+    if(earnModeNow() === 'point' && !amount){ toast('결제 금액을 입력해 주세요.', true); $('#aAmount').focus(); return; }
     if(earnBusy) return;
     var btn = method === 'cash' ? $('#earnCash') : $('#earnCard');
     btn.disabled = true;
@@ -2377,13 +2761,24 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       earnPending = { phone:phone, name:name, amount:amount, method:method,
         requestId: (pendingReq && pendingReq.phone === phone) ? pendingReq.id : undefined };
       var goal = stampGoalN();
-      var nmMask = j.found ? maskNameKo(j.name || '') : '';
+      /* v1.2.1 — 방문 0회/신규 회원일 때만 '처음 적립하는 번호' 안내, 방문 1회 이상이면 '기존 회원' 문구로 정확히 분기 */
+      var existing = !!(j.found && Number(j.visits) >= 1);
+      var nmMask = existing ? maskNameKo(j.name || '') : '';
       var detail;
-      if(isStampMode()){
+      var emG = earnModeNow();
+      if(emG === 'stamp'){
         var sNow = j.found ? Number(j.stamps || 0) : 0, rNow = j.found ? Number(j.stamp_rewards || 0) : 0;
         detail = '도장 ' + sNow + '/' + goal + ' → ' + ((sNow + 1 >= goal) ? ('<b>완성!</b> ' + esc(cfg.stampReward || '무료 음료 1잔')) : ((sNow + 1) + '/' + goal)) +
           (amount ? ' · 결제 ' + num(amount) + '원' : '') +
           (rNow > 0 ? ' · 완성 쿠폰 ' + num(rNow) + '장' : '');
+      } else if(emG === 'both'){
+        var sNowB = j.found ? Number(j.stamps || 0) : 0, rNowB = j.found ? Number(j.stamp_rewards || 0) : 0;
+        var ptsB0 = Math.floor(amount * (Number(method === 'cash' ? cfg.rateCash : cfg.rateCard)||0) / 100);
+        detail = (method === 'cash' ? '현금 ' : '카드 ') + (method === 'cash' ? cfg.rateCash : cfg.rateCard) + '% → <b>+' + num(ptsB0) + 'P</b>' +
+          (j.found ? ' (잔액 ' + num(j.balance) + 'P)' : '') +
+          ' + 도장 ' + sNowB + '/' + goal + ' → ' + ((sNowB + 1 >= goal) ? ('<b>완성!</b> ' + esc(cfg.stampReward || '무료 음료 1잔')) : ((sNowB + 1) + '/' + goal)) +
+          (rNowB > 0 ? ' · 완성 쿠폰 ' + num(rNowB) + '장' : '') +
+          (amount ? ' · 결제 ' + num(amount) + '원' : '');
       } else {
         var pts = Math.floor(amount * (Number(method === 'cash' ? cfg.rateCash : cfg.rateCard)||0) / 100);
         detail = (method === 'cash' ? '현금 ' : '카드 ') + (method === 'cash' ? cfg.rateCash : cfg.rateCard) + '% · 결제 ' + num(amount) + '원 → <b>+' + num(pts) + 'P</b>' +
@@ -2392,9 +2787,11 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       openSheet(
         '<div class="t1">적립 확인</div>' +
         '<div class="numconf">' +
-          '<span class="np">' + esc(maskPhoneMid(phone)) + '</span>' +
-          (nmMask ? '<span class="nn">' + esc(nmMask) + ' 님 맞나요?</span>' : '<span class="nm">처음 적립하는 번호입니다. 맞나요?</span>') +
-          (j.found && j.visits ? '<span class="nm">방문 ' + num(j.visits) + '회 · 현재 잔액 ' + num(j.balance) + 'P</span>' : '') +
+          '<span class="np">' + esc(fmtPhone(phone)) + '</span>' +
+          (existing
+            ? ((nmMask ? '<span class="nn">' + esc(nmMask) + ' 님 맞나요?</span>' : '<span class="nn">등록된 번호입니다. 맞나요?</span>') +
+               '<span class="nm">기존 회원입니다 (방문 ' + num(j.visits) + '회 · 현재 잔액 ' + num(j.balance) + 'P)</span>')
+            : '<span class="nm">처음 적립하는 번호입니다. 맞나요?</span>') +
         '</div>' +
         '<div class="t2" style="margin:8px 0 4px">' + detail + '</div>' +
         '<p class="delwarn">번호가 다르면 다른 손님에게 적립됩니다. 한 번 더 확인해 주세요.</p>' +
@@ -2430,9 +2827,19 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   function clearDoneTimers(){ if(doneTimer){ clearTimeout(doneTimer); doneTimer = null; } if(doneCount){ clearInterval(doneCount); doneCount = null; } }
   function showEarnDone(j, p){
     var nm = j.name ? esc(j.name) : fmtPhone(p.phone);
-    var stamp = j.mode === 'stamp' || isStampMode();
+    var doneMode = (j.mode === 'both') ? 'both' : ((j.mode === 'stamp' || (j.mode !== 'point' && earnModeNow() !== 'point')) ? 'stamp' : 'point');
+    if(j.mode === 'both' || (j.mode === undefined && earnModeNow() === 'both')) doneMode = 'both';
+    var stamp = doneMode === 'stamp' || doneMode === 'both';
     var title, big, sub;
-    if(stamp){
+    if(doneMode === 'both'){
+      var goalB = Number(j.stampGoal || cfg.stampGoal) || 10;
+      title = j.stampCompleted ? ('도장 ' + goalB + '개 완성!') : '포인트 + 도장 적립 완료';
+      big = (j.points || 0) > 0 ? ('+' + num(j.points || 0) + 'P') : ('도장 ' + num(j.stamps || 0) + '/' + goalB);
+      sub = nm + ' 님 · ' + (j.stampCompleted
+        ? (esc(j.stampReward || cfg.stampReward || '무료 음료 1잔') + ' 완성 쿠폰 1장 · 도장 0/' + goalB)
+        : ('도장 1개 적립 · ' + num(j.stamps || 0) + '/' + goalB)) +
+        ' · 잔액 ' + num(j.balance) + 'P' + (p.amount ? ' · 결제 ' + num(p.amount) + '원' : '');
+    } else if(stamp){
       var goal = Number(j.stampGoal || cfg.stampGoal) || 10;
       if(j.stampCompleted){
         title = '도장 ' + goal + '개 완성!';
@@ -2478,6 +2885,72 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     }).catch(function(){ if(btn){ btn.disabled = false; btn.textContent = '취소 ×'; } toast('취소에 실패했습니다.', true); });
   }
 
+  /* ---------- v1.2.1 — 태블릿 원탭 자동 적립 모드 (설정 autoEarnPad · 기본 OFF) ---------- */
+  var autoArmBusy = false, lastAutoDoneTxn = 0;
+  function autoArmPaint(d){
+    var bar = $('#autoArmBar'); if(!bar) return;
+    if(!d){ bar.classList.add('hidden'); bar.innerHTML = ''; return; }
+    var m = d.method === 'cash' ? '현금' : '카드';
+    var left = Math.max(0, Math.ceil(Number(d.left || 0)));
+    var mm = Math.floor(left / 60), ss = left % 60;
+    bar.innerHTML = '<span>⏳ <b>' + m + ' · ' + num(d.amount) + '원</b> 자동 적립 대기 중 — 손님이 태블릿에서 <b>[네, 맞습니다]</b>를 누르면 바로 적립됩니다 <span style="color:var(--gold)">(' + mm + ':' + (ss < 10 ? '0' : '') + ss + ')</span></span>' +
+      '<button type="button" class="btn sm ghost" id="autoArmCancel">대기 취소</button>';
+    bar.classList.remove('hidden');
+  }
+  function hideAutoArmBar(){ autoArmPaint(null); }
+  function autoArmCancel(btn){
+    if(btn) btn.disabled = true;
+    api('/api/admin/auto-arm', {admin:true, body:{cancel:true}}).then(function(j){
+      if(j && j.ok){ hideAutoArmBar(); toast('자동 적립 대기를 취소했습니다.'); }
+      else { if(btn) btn.disabled = false; toast((j && j.error) || '대기를 취소하지 못했습니다.', true); }
+    }).catch(function(){ if(btn) btn.disabled = false; toast('연결이 원활하지 않습니다.', true); });
+  }
+  /* 포스가 [카드]·[현금]을 누를 때 원탭 자동 적립 모드에서 호출된다:
+     번호가 이미 있으면 바로 적립, 없으면 대기 슬롯에 금액·결제방식을 적어 두고 손님 태블릿 확인을 기다린다. */
+  function autoArmGo(method){
+    if(autoArmBusy) return;
+    var phone = digits($('#aPhone').value);
+    var amount = Number(digits($('#aAmount').value)||0);
+    var name = $('#aName').value.trim();
+    if(!amount){ toast('결제 금액을 입력해 주세요. 0원은 자동 적립할 수 없습니다.', true); $('#aAmount').focus(); return; }
+    if(phone && phone.length < 10){ toast('휴대폰 번호를 정확히 입력해 주세요.', true); $('#aPhone').focus(); return; }
+    autoArmBusy = true;
+    var body = { amount: amount, method: method, name: name };
+    if(phone.length >= 10){ body.phone = phone; if(pendingReq && pendingReq.phone === phone) body.requestId = pendingReq.id; }
+    api('/api/admin/auto-arm', {admin:true, body:body}).then(function(j){
+      autoArmBusy = false;
+      if(!j.ok){ fail(j); return; }
+      if(j.completed){
+        pendingReq = null;
+        hideAutoArmBar();
+        showEarnDone(j, { phone: (j.phone || phone), amount: amount, method: method });
+        $('#aPhone').value=''; $('#aName').value=''; $('#aAmount').value=''; earnPreview();
+        loadDash(); pollQueue();
+        if(ownerUnlocked) loadRegulars();
+        return;
+      }
+      if(j.armed){
+        autoArmPaint({ amount: j.amount || amount, method: j.method || method, left: j.ttlSec || 120 });
+        toast((method === 'cash' ? '현금' : '카드') + ' 자동 적립 대기 — 손님이 태블릿에서 번호 확인을 누르면 적립됩니다.');
+      }
+    }).catch(function(){ autoArmBusy = false; toast('연결이 원활하지 않습니다.', true); });
+  }
+  /* /api/admin/queue 폴링에 실려 오는 자동 적립 상태: 대기 배너 표시 · 손님 태블릿 확인으로 끝난 적립은 10초 [취소 ×] 완료 카드로 */
+  function paintAutoState(auto){
+    if(!auto) return;
+    if(auto.armed) autoArmPaint(auto.armed); else autoArmPaint(null);
+    if(auto.done && auto.done.txnId && Number(auto.done.txnId) !== lastAutoDoneTxn){
+      var d = auto.done;
+      lastAutoDoneTxn = Number(d.txnId);
+      autoArmPaint(null);
+      pendingReq = null;
+      showEarnDone(d, { phone: d.phone || '', amount: d.amount || 0, method: d.method || 'card' });
+      $('#aPhone').value=''; $('#aName').value=''; $('#aAmount').value=''; earnPreview();
+      api('/api/admin/auto-ack', {admin:true, body:{txnId:d.txnId}}).catch(function(){});
+      loadDash();
+    }
+  }
+
   function useFind(){
     var phone = digits($('#uPhone').value);
     if(phone.length < 10){ toast('휴대폰 번호를 입력해 주세요.', true); return; }
@@ -2487,7 +2960,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       var box = $('#uInfo'); box.classList.remove('hidden');
       if(!j.found){
         box.innerHTML = '<b>등록된 고객이 없습니다.</b><div class="note" style="margin-top:6px">먼저 ‘적립’ 탭에서 적립하면 자동으로 등록됩니다.</div>';
-        $('#useGo').disabled = true; renderUseChips(0); return;
+        $('#useGo').disabled = true; renderUseChips(0); renderUseCoupons([], phone); return;
       }
       box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">' +
         '<div><b>' + esc(j.name||'고객') + '</b> <span class="note">' + esc(j.phoneFmt) + '</span></div>' +
@@ -2497,7 +2970,30 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
           ((j.stamp_rewards || 0) > 0 ? '<button class="btn sm dark" data-stampuse="' + esc(j.phone) + '" style="margin-left:auto">완성 쿠폰 사용</button>' : '') + '</div>') : '');
       $('#useGo').disabled = false;
       renderUseChips(j.balance);
+      renderUseCoupons(j.coupons || [], j.phone);   // v1.2.0 — 보유 자동 쿠폰 1탭 사용
     }).catch(function(){ toast('조회에 실패했습니다.', true); });
+  }
+  /* v1.2.0 — 사용 탭: 보유 쿠폰(자동 쿠폰 엔진) 1탭 사용 */
+  function renderUseCoupons(list, phone){
+    var box = $('#uCoupons'); if(!box) return;
+    list = list || [];
+    if(!list.length){ box.classList.add('hidden'); box.innerHTML = ''; return; }
+    box.classList.remove('hidden');
+    box.innerHTML = '<label class="lbl" style="margin:0 0 6px">보유 쿠폰 ' + list.length + '장 · 1탭 사용</label>' + list.map(function(c){
+      var exp = c.expiresAt ? (' · ' + String(c.expiresAt).slice(0,10) + '까지') : '';
+      return '<div class="ucpn"><div class="uc-t"><b>' + esc(c.title) + '</b><span>' + esc(c.benefit || '') + '</span><s>' + esc(c.code) + exp + '</s></div>' +
+        '<button type="button" class="btn sm" data-couponuse="' + esc(c.code) + '">사용</button></div>';
+    }).join('');
+  }
+  function couponUse(code, btn){
+    if(!code || (btn && btn.disabled)) return;
+    if(btn){ btn.disabled = true; btn.textContent = '처리 중…'; }
+    api('/api/admin/coupon/use', {admin:true, body:{code:code}}).then(function(j){
+      if(!j.ok){ if(btn){ btn.disabled = false; btn.textContent = '사용'; } fail(j); return; }
+      var c = j.coupon || {};
+      popup('쿠폰 사용 완료', c.title || '쿠폰 사용', (c.benefit || '') + ' · 사용한 쿠폰은 다시 사용할 수 없습니다');
+      loadDash(); useFind();
+    }).catch(function(){ if(btn){ btn.disabled = false; btn.textContent = '사용'; } toast('연결이 원활하지 않습니다.', true); });
   }
   /* v1.1 P1-1 — 스탬프 완성 쿠폰 1장 사용 */
   function stampUse(phone){
@@ -2548,6 +3044,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       var opted = !!Number(j.sms_opt_out || 0);
       var consented = !!Number(j.sms_consent || 0);
       var stampMode = isStampMode();
+      /* v1.2.0 — 병행(both)에서도 도장 줄을 보여 준다 */
       var rows = (j.history||[]).map(function(t){
         var stampT = t.type === 'stamp_earn' || t.type === 'stamp_use';
         var k = txnLabel(t.type);
@@ -2918,15 +3415,18 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     $('#setNotice').value = cfg.notice || '';
     $('#setBranch').value = cfg.branch || LS('b9branch') || '';
     $$('#setUseDay button').forEach(function(b){ b.classList.toggle('on', (b.dataset.v === '1') === !!cfg.useSameDay); });
-    $$('#setEarnMode button').forEach(function(b){ b.classList.toggle('on', (b.dataset.v === 'stamp') === isStampMode()); });
+    $$('#setEarnMode button').forEach(function(b){ b.classList.toggle('on', b.dataset.v === earnModeNow()); });
     var sg = $('#setStampGoal'), sr = $('#setStampReward'), sb = $('#setStampBox');
     if(sg) sg.value = stampGoalN();
     if(sr) sr.value = cfg.stampReward || '무료 음료 1잔';
     if(sb) sb.classList.toggle('hidden', !isStampMode());
+    $$('#setWaitOn button').forEach(function(b){ b.classList.toggle('on', (b.dataset.v === '1') === !!cfg.waitEnabled); });
+    $$('#setAutoPad button').forEach(function(b){ b.classList.toggle('on', (b.dataset.v === '1') === !!cfg.autoEarnPad); });
+    var wm = $('#setWaitPartyMax'); if(wm) wm.value = Number(cfg.waitPartyMax) || 8;
     paintOwnerState();
   }
   function syncStampBox(){
-    var on = !!($('#setEarnMode button.on') && $('#setEarnMode button.on').dataset.v === 'stamp');
+    var on = !!($('#setEarnMode button.on') && $('#setEarnMode button.on').dataset.v !== 'point');
     var sb = $('#setStampBox'); if(sb) sb.classList.toggle('hidden', !on);
   }
   /* 사장님 비밀번호 카드는 설정 본문에 펼치지 않는다 — 작은 버튼 하나만 두고,
@@ -3238,26 +3738,52 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     var cash = Number($('#setRateCash').value);
     var minP = Number($('#setMin').value);
     var ttl = Number($('#setTtl').value);
-    var mode = ($('#setEarnMode button.on') && $('#setEarnMode button.on').dataset.v === 'stamp') ? 'stamp' : 'point';
+    var modeBtn = $('#setEarnMode button.on') ? $('#setEarnMode button.on').dataset.v : 'point';
+    var mode = modeBtn === 'stamp' ? 'stamp' : (modeBtn === 'both' ? 'both' : 'point');
     var goal = Math.floor(Number($('#setStampGoal').value));
     var reward = ($('#setStampReward').value || '').trim() || '무료 음료 1잔';
     if(!isFinite(card) || card < 0 || card > 30){ toast('카드 적립률은 0~30 사이로 입력해 주세요.', true); $('#setRateCard').focus(); return; }
     if(!isFinite(cash) || cash < 0 || cash > 30){ toast('현금 적립률은 0~30 사이로 입력해 주세요.', true); $('#setRateCash').focus(); return; }
     if(!isFinite(minP) || minP < 0){ toast('최소 사용 포인트를 확인해 주세요.', true); $('#setMin').focus(); return; }
     if(!isFinite(ttl) || ttl < 1 || ttl > 60){ toast('적립 요청 유효시간은 1~60분으로 입력해 주세요.', true); $('#setTtl').focus(); return; }
-    if(mode === 'stamp' && (!isFinite(goal) || goal < 1 || goal > 100)){ toast('완성 도장 수는 1~100 사이로 입력해 주세요.', true); $('#setStampGoal').focus(); return; }
+    if((mode === 'stamp' || mode === 'both') && (!isFinite(goal) || goal < 1 || goal > 100)){ toast('완성 도장 수는 1~100 사이로 입력해 주세요.', true); $('#setStampGoal').focus(); return; }
     var chg = [];
     var useDay = !!($('#setUseDay button.on') && $('#setUseDay button.on').dataset.v === '1');
-    if(mode !== (cfg.earnMode === 'stamp' ? 'stamp' : 'point')) chg.push('적립 방식 ' + (isStampMode() ? '스탬프' : '포인트') + ' → ' + (mode === 'stamp' ? '스탬프' : '포인트'));
-    if(mode === 'stamp'){
+    var autoPad = !!($('#setAutoPad button.on') && $('#setAutoPad button.on').dataset.v === '1');
+    if(autoPad !== !!cfg.autoEarnPad) chg.push('태블릿 원탭 자동 적립 ' + (cfg.autoEarnPad ? '켜짐' : '꺼짐') + ' → ' + (autoPad ? '켜짐' : '꺼짐'));
+    var prevMode = cfg.earnMode === 'both' ? 'both' : (cfg.earnMode === 'stamp' ? 'stamp' : 'point');
+    var mLabel = function(m){ return m === 'stamp' ? '스탬프' : (m === 'both' ? '포인트+스탬프 병행' : '포인트'); };
+    if(mode !== prevMode) chg.push('적립 방식 ' + mLabel(prevMode) + ' → ' + mLabel(mode));
+    if(mode === 'stamp' || mode === 'both'){
       if(goal !== Number(cfg.stampGoal)) chg.push('완성 도장 ' + cfg.stampGoal + '개 → ' + goal + '개');
       if(reward !== (cfg.stampReward || '')) chg.push('보상 문구 → ' + reward);
-    } else {
+    }
+    if(mode !== 'stamp'){
       if(card !== Number(cfg.rateCard)) chg.push('카드 ' + cfg.rateCard + '% → ' + card + '%');
       if(cash !== Number(cfg.rateCash)) chg.push('현금 ' + cfg.rateCash + '% → ' + cash + '%');
       if(minP !== Number(cfg.minRedeem)) chg.push('최소 사용 ' + num(cfg.minRedeem) + 'P → ' + num(minP) + 'P');
     }
     if(useDay !== !!cfg.useSameDay) chg.push('사용 시점 ' + (cfg.useSameDay ? '당일' : '다음 방문') + ' → ' + (useDay ? '당일' : '다음 방문'));
+    if(mode === 'both'){
+      openSheet(
+        '<div class="t1">포인트 + 스탬프 병행 설정 확인</div>' +
+        '<div class="cfgrates" style="grid-template-columns:repeat(2,1fr)">' +
+          '<div><em>카드 / 현금</em><b>' + card + '% / ' + cash + '%</b></div>' +
+          '<div><em>완성 도장</em><b>' + goal + '개</b></div>' +
+          '<div><em>최소 사용</em><b>' + num(minP) + 'P</b></div>' +
+          '<div><em>완성 보상</em><b style="font-size:15px;line-height:1.3">' + esc(reward) + '</b></div>' +
+        '</div>' +
+        '<div class="t2" style="margin:4px 0 0">결제 1회당 포인트 적립 + 도장 1개가 함께 쌓입니다.<br>' + goal + '개 완성 시 ' + esc(reward) + ' · 이 설정으로 저장할까요?</div>' +
+        '<p class="cfgd" style="color:#b9a887">적립 방식: <b>포인트 + 스탬프 병행</b> · 기존 포인트·도장 모두 보존됩니다</p>' +
+        '<p class="cfgd">' + (chg.length ? '바뀌는 값: ' + chg.join(' · ') : '지금 쓰는 값과 같습니다.') + '</p>' +
+        '<p class="cfgnote">병행 모드에서는 결제 1회당 도장 1개가 쌓이고 동시에 결제 금액의 포인트가 적립됩니다. 금액을 비워도 도장은 적립됩니다.</p>' +
+        '<div style="display:flex;gap:8px;margin-top:14px">' +
+          '<button class="btn ghost" data-close="1" style="flex:1">취소</button>' +
+          '<button class="btn" data-saveset="1" style="flex:1.5">네, 저장합니다</button>' +
+        '</div>'
+      );
+      return;
+    }
     if(mode === 'stamp'){
       openSheet(
         '<div class="t1">스탬프 설정 확인</div>' +
@@ -3299,7 +3825,10 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     setSaveBusy = true;
     var branch = ($('#setBranch').value || '').trim();
     var useDay = !!($('#setUseDay button.on') && $('#setUseDay button.on').dataset.v === '1');
-    var mode = ($('#setEarnMode button.on') && $('#setEarnMode button.on').dataset.v === 'stamp') ? 'stamp' : 'point';
+    var modeBtn = $('#setEarnMode button.on') ? $('#setEarnMode button.on').dataset.v : 'point';
+    var mode = modeBtn === 'stamp' ? 'stamp' : (modeBtn === 'both' ? 'both' : 'point');
+    var waitBtn = $('#setWaitOn button.on') ? $('#setWaitOn button.on').dataset.v : '0';
+    var autoPadBtn = $('#setAutoPad button.on') ? $('#setAutoPad button.on').dataset.v : '0';
     var body = {
       rateCard: Number($('#setRateCard').value),
       rateCash: Number($('#setRateCash').value),
@@ -3310,7 +3839,10 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       branch: branch,
       earnMode: mode,
       stampGoal: Math.floor(Number($('#setStampGoal').value)) || 10,
-      stampReward: ($('#setStampReward').value || '').trim() || '무료 음료 1잔'
+      stampReward: ($('#setStampReward').value || '').trim() || '무료 음료 1잔',
+      waitEnabled: waitBtn === '1',
+      waitPartyMax: Math.floor(Number($('#setWaitPartyMax').value)) || 8,
+      autoEarnPad: autoPadBtn === '1'
     };
     api('/api/admin/settings', {admin:true, ownerPin:ownerPin, body:body}).then(function(j){
       setSaveBusy = false;
@@ -3478,9 +4010,9 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     openSheet(
       '<div class="t1">개인정보 수집·이용 안내</div>' +
       '<div class="privacy-box" style="margin:12px 0 4px">' +
-        '<div><b>수집 항목</b> 휴대폰 번호, 이름(선택)</div>' +
-        '<div><b>수집·이용 목적</b> 포인트 적립·사용·잔액 조회, 카운터 결제 확인(적립 요청), 동의한 경우 매장 소식·혜택 문자 발송</div>' +
-        '<div><b>보유 기간</b> 최종 거래일부터 2년. 기간이 지나거나 삭제를 요청하면 지체 없이 파기합니다.</div>' +
+        '<div><b>수집 항목</b> 휴대폰 번호, 이름(선택) · QR 웨이팅 이용 시 인원수·이름(선택) 포함</div>' +
+        '<div><b>수집·이용 목적</b> 포인트·스탬프 적립·사용·잔액 조회, 쿠폰 발급·사용, 카운터 결제 확인(적립 요청), QR 웨이팅 대기번호 발급·호출·입장 처리, 동의한 경우 매장 소식·혜택 문자 발송</div>' +
+        '<div><b>보유 기간</b> 최종 거래일부터 2년. 기간이 지나거나 삭제를 요청하면 지체 없이 파기합니다. QR 웨이팅 정보는 당일 영업이 끝나면(날짜가 바뀌면) 파기합니다.</div>' +
         '<div><b>파기 방법</b> 전자적 파일을 복원할 수 없는 방법으로 삭제합니다. 저장된 번호는 암호화해 보관합니다.</div>' +
         '<div><b>동의를 거부할 권리</b> 동의를 거부할 수 있으며, 이 경우 포인트 적립·조회는 이용할 수 없습니다. 광고성 문자는 적립 동의와 별도로 체크한 경우에만 보내고, 받지 않아도 적립에 불이익이 없으며 언제든 거부·철회할 수 있습니다.</div>' +
         '<div><b>광고성 문자 수신</b> 손님이 화면에서 직접 체크한 경우에만 동의로 기록합니다(동의 시각·출처 보관). 동의는 조회 화면의 [광고 문자 수신 안 함] 또는 매장 카운터에서 언제든 철회할 수 있습니다. 조회 화면 [내 동의 기록 보기]에서 동의 시각·출처를 확인할 수 있고, [내 번호·적립 기록 삭제 요청]으로 번호·적립 기록 삭제를 요청할 수 있습니다(매장 사장님 확인 후 처리, 처리일 기록).</div>' +
@@ -3538,7 +4070,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     var d = digits(phone);
     return d.length >= 8 ? '010-****-' + d.slice(-4) : '010-****';
   }
-  /* v1.1 P0-3 ① — 적립 요청을 보내기 전에 가린 번호로 한 번 더 확인한다 */
+  /* v1.1 P0-3 ① — 적립 요청을 보내기 전에 번호를 한 번 더 확인한다. v1.2.1: 본인이 방금 입력한 번호를 확인할 수 있게 전체 번호로 보여 준다(완료 화면은 가림 유지) */
   var padConfirmPhone = '';
   function padGo(){
     if(padBusy) return;
@@ -3549,7 +4081,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     padConfirmPhone = '010' + padDigits;
     openSheet(
       '<div class="t1">번호 확인</div>' +
-      '<div class="numconf center"><span class="np">' + esc(padMask(padConfirmPhone)) + '</span><span class="nm">이 번호가 맞나요?</span></div>' +
+      '<div class="numconf center"><span class="np">' + esc(fmtPhone(padConfirmPhone)) + '</span><span class="nm">이 번호가 맞나요?</span></div>' +
       '<p class="delwarn" style="text-align:center">다른 번호라면 [다시 입력]을 눌러 주세요.</p>' +
       '<div style="display:flex;gap:8px;margin-top:14px">' +
         '<button class="btn ghost" data-padback="1" style="flex:1">다시 입력</button>' +
@@ -3568,6 +4100,11 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       if(!j.ok){
         padBusy = false; paintPad();
         toast((j.error || '요청을 보내지 못했습니다.'), true);
+        return;
+      }
+      /* v1.2.1 — 태블릿 원탭 자동 적립 모드: 포스가 금액·결제방식을 대기시켜 둔 상태였으면 [네, 맞습니다] 순간 바로 적립 완료 */
+      if(j.auto && j.state === 'completed'){
+        showPadDone(j, { phone: phone });
         return;
       }
       $('#padOkTitle').textContent = '적립 요청 완료';
@@ -3639,6 +4176,14 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       $('#padOkMsg').innerHTML = padMask(req.phone) + ' 님 · ' + (row.stampCompleted
         ? (esc(row.stampReward || cfg.stampReward || '무료 음료 1잔') + ' 완성 쿠폰 1장')
         : ('현재 도장 ' + num(row.stampAfter || 0) + '/' + goal));
+    } else if(row.mode === 'both'){
+      var goalBp = Number(row.stampGoal || stampGoalN()) || 10;
+      $('#padOkTitle').textContent = row.stampCompleted ? ('도장 ' + goalBp + '개 완성!') : '포인트 + 도장 적립 완료!';
+      $('#padOkBig').textContent = (earned > 0 ? '+' + num(earned) + 'P · ' : '') + (row.stampCompleted ? '1장' : '도장 +1');
+      $('#padOkBig').hidden = false;
+      $('#padOkMsg').innerHTML = padMask(req.phone) + ' 님 · ' + (row.stampCompleted
+        ? (esc(row.stampReward || cfg.stampReward || '무료 음료 1잔') + ' 완성 쿠폰 1장')
+        : ('현재 도장 ' + num(row.stampAfter || 0) + '/' + goalBp)) + ' · 잔액 ' + (bal === null ? '—' : num(bal) + 'P');
     } else {
       $('#padOkTitle').textContent = '적립 완료!';
       $('#padOkBig').textContent = '+' + num(earned) + 'P';
@@ -4104,9 +4649,132 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
   function promoBoot(){ promoPaint(); if(!autoData && ownerUnlocked) autoLoad(); }
 
+  /* ---------- v1.2.0 자동 쿠폰 규칙 (사장님 전용) ---------- */
+  var cpData = null;
+  function cpSw(el, on){ if(!el) return; el.classList.toggle('on', !!on); el.setAttribute('aria-checked', on ? 'true' : 'false'); }
+  function cpPaint(j){
+    if(!j || !j.ok) return;
+    cpData = j;
+    var r = j.rules || {};
+    var f = r.first || {}, v = r.revisit || {}, m = r.remind || {};
+    cpSw($('#cpFirstOn'), f.on); cpSw($('#cpRevisitOn'), v.on); cpSw($('#cpRemindOn'), m.on);
+    function setv(sel, val){ var el = $(sel); if(el && document.activeElement !== el) el.value = val; }
+    setv('#cpFirstBenefit', f.benefit || '무료 음료 1잔'); setv('#cpFirstDays', f.days === undefined ? 30 : f.days);
+    setv('#cpRevisitN', v.n || 5); setv('#cpRevisitBenefit', v.benefit || '음료 1잔 무료'); setv('#cpRevisitDays', v.days === undefined ? 30 : v.days);
+    setv('#cpRemindAfter', m.afterDays || 30); setv('#cpRemindBenefit', m.benefit || '아메리카노 1잔 무료'); setv('#cpRemindDays', m.days === undefined ? 14 : m.days);
+    var c = j.counts || {};
+    var ce = $('#cpCounts'); if(ce) ce.textContent = '사용 가능 ' + num(c.active || 0) + ' · 사용 ' + num(c.used || 0) + ' · 만료 ' + num(c.expired || 0);
+    var list = j.recent || [];
+    var lst = $('#cpRecent');
+    if(lst){
+      lst.innerHTML = list.length ? list.map(function(x){
+        var st = x.status === 'used' ? '사용 완료' : (x.status === 'expired' ? '만료' : '사용 가능');
+        return '<li><span class="qk">' + (x.rule === 'first' ? '첫 방문' : (x.rule === 'revisit' ? '재방문' : '미방문')) + '</span>' +
+          '<span class="qb">' + regEsc(x.title || '') + ' · ' + regEsc(x.benefit || '') + ' <small style="color:#7f938a">' + regEsc(x.code || '') + '</small></span>' +
+          '<span class="qs' + (x.status === 'active' ? ' ok' : '') + '">' + st + '</span></li>';
+      }).join('') : '<li style="border:none;color:#7f938a">아직 발급된 쿠폰이 없습니다.</li>';
+    }
+  }
+  function cpLoad(){
+    if(!ownerUnlocked) return;
+    api('/api/admin/coupons', {admin:true, ownerPin:ownerKey()}).then(function(j){
+      if(!j.ok){ return; }
+      cpPaint(j);
+    }).catch(function(){});
+  }
+  function cpBody(){
+    return {
+      firstOn: $('#cpFirstOn').classList.contains('on'), firstBenefit: $('#cpFirstBenefit').value, firstDays: Number($('#cpFirstDays').value),
+      revisitOn: $('#cpRevisitOn').classList.contains('on'), revisitN: Number($('#cpRevisitN').value), revisitBenefit: $('#cpRevisitBenefit').value, revisitDays: Number($('#cpRevisitDays').value),
+      remindOn: $('#cpRemindOn').classList.contains('on'), remindAfter: Number($('#cpRemindAfter').value), remindBenefit: $('#cpRemindBenefit').value, remindDays: Number($('#cpRemindDays').value)
+    };
+  }
+  function cpSave(){
+    var btn = $('#cpSave'); if(btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+    api('/api/admin/coupons', {admin:true, ownerPin:ownerKey(), body:cpBody()}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      cpLoad(); toast('자동 쿠폰 규칙을 저장했습니다.');
+    }).catch(function(){ toast('저장에 실패했습니다.', true); })
+      .then(function(){ if(btn){ btn.disabled = false; btn.textContent = '자동 쿠폰 규칙 저장'; } });
+  }
+  function cpRun(){
+    var btn = $('#cpRun'); if(btn){ btn.disabled = true; btn.textContent = '발급 중…'; }
+    api('/api/admin/coupons/run', {admin:true, ownerPin:ownerKey(), body:{}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      var n = (j.result && j.result.issued) || 0;
+      toast(n ? ('미방문 리마인드 쿠폰 ' + n + '장을 발급했습니다.') : '지금 조건에 맞는 미방문 회원이 없습니다.');
+      cpLoad();
+    }).catch(function(){ toast('발급에 실패했습니다.', true); })
+      .then(function(){ if(btn){ btn.disabled = false; btn.textContent = '미방문 쿠폰 지금 발급'; } });
+  }
+
+  /* ---------- v1.2.0 카카오 알림톡 — 선택 옵션 · 드라이런(실제 발송 0건) ---------- */
+  var alData = null;
+  function alPaint(j){
+    if(!j || !j.ok) return;
+    alData = j;
+    cfg.alimtalkOn = !!j.on;   // v1.2.2 — 알림톡을 켜고 저장하면 웨이팅 패널 [카톡 호출] 버튼을 바로 활성화한다
+    renderWait();
+    cpSw($('#alOn'), j.on);
+    var ch = $('#alChannel'); if(ch && document.activeElement !== ch) ch.value = j.channel || '';
+    var pf = $('#alPfid'); if(pf){ pf.value = ''; pf.placeholder = j.pfidMasked ? ('저장됨 · ' + j.pfidMasked + ' (바꿀 때만 새로 입력)') : '카카오 채널 발급값 (선택)'; }
+    var t = j.templates || {};
+    [['#alTplEarn', t.earn], ['#alTplCall', t.call], ['#alTplCoupon', t.coupon]].forEach(function(kv){
+      var el = $(kv[0]); if(el && document.activeElement !== el && kv[1] !== undefined) el.value = kv[1];
+    });
+    var st = $('#alState'); if(st) st.textContent = (j.on ? '드라이런 ON' : '기본 OFF') + ' · 실제 발송 0건';
+    var log = j.log || [];
+    var lst = $('#alLog');
+    if(lst){
+      lst.innerHTML = log.length ? log.map(function(x){
+        return '<li><span class="qk">' + (x.kind === 'call' ? '대기 호출' : (x.kind === 'coupon' ? '쿠폰 발급' : '적립 완료')) + '</span>' +
+          '<span class="qb">' + regEsc(x.body || '') + ' <small style="color:#7f938a">' + regEsc(x.phone_masked || '') + '</small></span>' +
+          '<span class="qs ok">드라이런</span></li>';
+      }).join('') : '<li style="border:none;color:#7f938a">드라이런 로그가 아직 없습니다.</li>';
+    }
+  }
+  function alLoad(){
+    if(!ownerUnlocked) return;
+    api('/api/admin/alimtalk', {admin:true, ownerPin:ownerKey()}).then(function(j){ if(j.ok) alPaint(j); }).catch(function(){});
+  }
+  function alSave(){
+    var btn = $('#alSave'); if(btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+    var body = { on: $('#alOn').classList.contains('on'), channel: $('#alChannel').value, pfid: $('#alPfid').value,
+      tplEarn: $('#alTplEarn').value, tplCall: $('#alTplCall').value, tplCoupon: $('#alTplCoupon').value };
+    api('/api/admin/alimtalk', {admin:true, ownerPin:ownerKey(), body:body}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      alPaint(j); toast('알림톡 설정을 저장했습니다. (드라이런 · 실제 발송 0건)');
+    }).catch(function(){ toast('저장에 실패했습니다.', true); })
+      .then(function(){ if(btn){ btn.disabled = false; btn.textContent = '알림톡 설정 저장'; } });
+  }
+  function alTest(){
+    var btn = $('#alTest'); if(btn){ btn.disabled = true; btn.textContent = '기록 중…'; }
+    api('/api/admin/alimtalk/test', {admin:true, ownerPin:ownerKey(), body:{kind:'earn'}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      toast('드라이런 로그 1건을 기록했습니다. 실제 발송 0건.');
+      alLoad();
+    }).catch(function(){ toast('기록에 실패했습니다.', true); })
+      .then(function(){ if(btn){ btn.disabled = false; btn.textContent = '드라이런 1건 기록해 보기'; } });
+  }
+
   /* ---------- events ---------- */
   document.addEventListener('click', function(e){
     var t = e.target;
+    var wop = t && t.closest ? t.closest('[data-waitopen]') : null;
+    if(wop){ openWaitPanel(); return; }
+    if(t && t.id === 'waitClose'){ openWaitPanel(false); return; }
+    var wcl = t && t.closest ? t.closest('[data-waitcall]') : null;
+    if(wcl){ waitAction(wcl.getAttribute('data-waitcall'), 'call', wcl, false); return; }
+    var wtk = t && t.closest ? t.closest('[data-waittalk]') : null;
+    if(wtk){ waitTalkGo(wtk.getAttribute('data-waittalk'), wtk); return; }
+    var wst = t && t.closest ? t.closest('[data-waitseat]') : null;
+    if(wst){ waitAction(wst.getAttribute('data-waitseat'), 'seat', wst); return; }
+    var wcn = t && t.closest ? t.closest('[data-waitcancel]') : null;
+    if(wcn){ waitAction(wcn.getAttribute('data-waitcancel'), 'cancel', wcn); return; }
+    var wps = t && t.closest ? t.closest('[data-waitpass]') : null;
+    if(wps){ waitAction(wps.getAttribute('data-waitpass'), 'pass', wps); return; }
+    var cup = t && t.closest ? t.closest('[data-couponuse]') : null;
+    if(cup){ couponUse(cup.getAttribute('data-couponuse'), cup); return; }
     var eye = t && t.closest ? t.closest('[data-eye]') : null;
     if(eye){ togglePw(eye); return; }
     var pv = t && t.closest ? t.closest('[data-privacy]') : null;
@@ -4182,7 +4850,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       $('#tab-' + k).classList.toggle('hidden', k !== key);
     });
     if(key === 'cust') loadMembers('');
-    if(key === 'set') fillSettings();
+    if(key === 'set'){ fillSettings(); cpLoad(); alLoad(); }
     if(key === 'earn') loadDash();
     if(key === 'stats') stLoad();
     if(key === 'sms') smsBoot();
@@ -4355,6 +5023,27 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     $$('#setEarnMode button').forEach(function(x){ x.classList.toggle('on', x === b); });
     syncStampBox();
   });
+  /* v1.2.0 — QR 웨이팅 ON/OFF 세그 · 자동 쿠폰 · 알림톡 */
+  $('#setWaitOn').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    $$('#setWaitOn button').forEach(function(x){ x.classList.toggle('on', x === b); });
+  });
+  /* v1.2.1 — 태블릿 원탭 자동 적립 ON/OFF 세그 · 대기 배너 취소 */
+  $('#setAutoPad').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    $$('#setAutoPad button').forEach(function(x){ x.classList.toggle('on', x === b); });
+  });
+  $('#autoArmBar').addEventListener('click', function(e){
+    var b = e.target.closest('#autoArmCancel'); if(b) autoArmCancel(b);
+  });
+  ['#cpFirstOn','#cpRevisitOn','#cpRemindOn','#alOn'].forEach(function(sel){
+    var el = $(sel); if(!el) return;
+    el.addEventListener('click', function(){ var on = !this.classList.contains('on'); cpSw(this, on); });
+  });
+  $('#cpSave').addEventListener('click', cpSave);
+  $('#cpRun').addEventListener('click', cpRun);
+  $('#alSave').addEventListener('click', alSave);
+  $('#alTest').addEventListener('click', alTest);
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Enter' || !$('#overlay').classList.contains('on')) return;
     if($('#opPin')){ submitOwnerPin(); return; }

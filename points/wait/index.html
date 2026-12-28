@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>브런치나인 웨이팅 — 대기 번호 받기</title>
+<meta name="theme-color" content="#07110e">
+<meta name="description" content="브런치나인 QR 웨이팅 — 인원과 휴대폰 번호를 넣으면 대기 번호가 바로 발급됩니다.">
+<link rel="manifest" href="/points/manifest.webmanifest">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{
+  --bg:#07110e; --card:#0d241c; --card-2:#123027;
+  --gold:#d8b26a; --cream:#f5efe2; --muted:#93a89e; --line:rgba(216,178,106,.20);
+  --green:#3fae7a; --red:#d4736a; --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg); color:var(--cream); min-height:100vh;
+  background-image:radial-gradient(120% 60% at 50% -10%,rgba(216,178,106,.10),transparent 60%),radial-gradient(90% 50% at 100% 100%,rgba(35,110,80,.22),transparent 60%);
+  background-attachment:fixed; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:440px;margin:0 auto;padding:22px 18px 40px}
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:20px}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,#e7c88c,#a5844a);color:#07110e;font-family:Georgia,serif;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.brand .en{font-family:Georgia,serif;font-size:17px;letter-spacing:.04em;color:var(--cream);line-height:1.1}
+.brand .ko{font-size:11px;letter-spacing:.28em;color:var(--gold);margin-top:2px}
+h1{font-size:26px;line-height:1.25;margin:4px 0 8px;font-weight:800;letter-spacing:-.02em}
+.sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.field{margin-bottom:14px}
+.lbl{display:block;font-size:12px;color:var(--gold);letter-spacing:.04em;font-weight:600;margin-bottom:7px}
+input[type=tel],input[type=text]{width:100%;height:50px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--cream);font-family:inherit;font-size:18px;padding:0 14px;outline:none}
+input[type=text]{font-size:16px}
+input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178,106,.12)}
+.party{display:flex;align-items:center;gap:12px}
+.party button{width:48px;height:48px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--gold);font-size:24px;font-family:inherit;cursor:pointer}
+.party button:disabled{opacity:.35}
+.party .cnt{flex:1;text-align:center;font-family:Georgia,serif;font-size:30px;color:var(--cream);font-variant-numeric:tabular-nums}
+.party .cnt small{font-family:inherit;font-size:13px;color:var(--muted);margin-left:4px}
+.agree{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.5;margin:6px 0 14px;cursor:pointer}
+.agree input{width:18px;height:18px;margin-top:1px;accent-color:#d8b26a;flex:0 0 18px}
+.agree b{color:var(--cream)}
+.btn{display:block;width:100%;height:52px;border:none;border-radius:14px;background:linear-gradient(180deg,#e7c88c,#c9a25c);color:#07110e;font-family:inherit;font-size:16px;font-weight:800;letter-spacing:.01em;cursor:pointer}
+.btn:disabled{opacity:.55}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--cream);font-weight:600}
+.btn.danger{background:transparent;border:1px solid rgba(212,115,106,.5);color:#e8a49c;font-weight:600}
+.note{font-size:11.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.ticket{text-align:center;padding:26px 16px 22px}
+.ticket .eyebrow{font-size:11px;letter-spacing:.28em;color:var(--gold)}
+.ticket .no{font-family:Georgia,serif;font-size:92px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.ticket .no small{font-size:24px;color:var(--cream);margin-left:4px}
+.ticket .ahead{font-size:16px;font-weight:700;color:var(--cream);margin-top:8px}
+.ticket .ahead b{color:var(--gold);font-size:22px;font-variant-numeric:tabular-nums}
+.ticket .meta{font-size:12.5px;color:var(--muted);margin-top:8px}
+.ticket .state{margin-top:16px;border-radius:13px;padding:12px 10px;font-size:13.5px;line-height:1.55;background:rgba(255,255,255,.04);border:1px dashed var(--line)}
+.ticket .state.called{background:rgba(63,174,122,.16);border:1px solid rgba(63,174,122,.55);color:#bdf2d4;font-weight:700}
+.ticket .state.done{color:#93a89e}
+.ticket .bar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:16px;overflow:hidden}
+.ticket .bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#d8b26a,#3fae7a);border-radius:99px;animation:slide 1.6s linear infinite}
+/* v1.2.3 — 3회 호출 안내 박스 · 진행 단계(1/3차 → 2/3차 → 3/3차 최종) */
+.callnotice{margin-top:14px;border-radius:13px;padding:11px 12px;background:rgba(216,178,106,.10);border:1px solid rgba(216,178,106,.42);text-align:left;line-height:1.55}
+.callnotice b{display:block;font-size:12.5px;color:#f0d59b;font-weight:800;letter-spacing:-.01em}
+.callnotice span{display:block;font-size:11.5px;color:var(--cream);opacity:.9;margin-top:4px}
+.callprog{margin-top:10px;text-align:left}
+.steps{display:flex;gap:6px}
+.steps .stp{flex:1;min-width:0;border-radius:11px;border:1px dashed var(--line);padding:7px 3px 6px;text-align:center;font-size:10px;color:var(--muted);line-height:1.3}
+.steps .stp i{display:block;font-style:normal;font-family:Georgia,serif;font-size:15px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.steps .stp.done{border-style:solid;border-color:rgba(63,174,122,.55);background:rgba(63,174,122,.14);color:#bdf2d4}
+.steps .stp.done i{color:#8fe0b7}
+.steps .stp.done.last{border-color:rgba(216,178,106,.65);background:rgba(216,178,106,.16);color:#f0d59b}
+.steps .stp.done.last i{color:var(--gold)}
+.prog{margin-top:8px;font-size:12.5px;font-weight:700;color:#bdf2d4;text-align:center}
+.prog.zero{color:var(--muted);font-weight:600}
+@keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(320%)}}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1a2f27;color:var(--cream);border:1px solid var(--line);padding:11px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{border-color:rgba(212,115,106,.6);color:#f3c1bb}
+.closed{text-align:center;padding:30px 14px}
+.closed b{display:block;font-size:18px;margin-bottom:6px}
+.foot{text-align:center;font-size:11px;color:#6f8479;margin-top:20px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="mark">9</div>
+    <div>
+      <div class="en">Brunch Nine</div>
+      <div class="ko">WAIT</div>
+    </div>
+  </div>
+
+  <!-- 닫힘 -->
+  <div id="vClosed" class="card closed hidden">
+    <b>지금은 웨이팅 접수를 받지 않습니다</b>
+    <p class="sub" style="margin:0">매장 카운터로 문의해 주세요.</p>
+  </div>
+
+  <!-- 접수 -->
+  <div id="vForm" class="hidden">
+    <h1>웨이팅 접수</h1>
+    <p class="sub">인원과 휴대폰 번호를 넣으면 <b style="color:var(--gold)">대기 번호</b>가 바로 나옵니다.<br>차례가 되면 매장에서 호출해 드립니다.</p>
+    <div class="card">
+      <div class="field">
+        <label class="lbl">인원수</label>
+        <div class="party">
+          <button type="button" id="pMinus" aria-label="인원 줄이기">−</button>
+          <div class="cnt"><span id="pCnt">2</span><small>명</small></div>
+          <button type="button" id="pPlus" aria-label="인원 늘리기">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="wPhone">휴대폰 번호</label>
+        <input id="wPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">
+      </div>
+      <div class="field">
+        <label class="lbl" for="wName">이름 (선택)</label>
+        <input id="wName" type="text" maxlength="20" placeholder="호출할 때 부를 이름">
+      </div>
+      <label class="agree" for="wAgree">
+        <input type="checkbox" id="wAgree">
+        <span><b>(필수)</b> 웨이팅 접수를 위해 <b>휴대폰 번호·이름(선택)·인원수</b>를 수집·이용하는 데 동의합니다. 대기 번호 발급·호출 안내에만 쓰고, 당일 영업이 끝나면 파기합니다.</span>
+      </label>
+      <button type="button" class="btn" id="wJoin">대기 번호 받기</button>
+      <p class="note">번호는 암호화해 보관하며, 매장 밖으로 나가지 않습니다.</p>
+    </div>
+  </div>
+
+  <!-- 대기표 -->
+  <div id="vTicket" class="hidden">
+    <div class="card ticket">
+      <div class="eyebrow">MY WAIT NUMBER</div>
+      <div class="no"><span id="tNo">0</span><small>번</small></div>
+      <div class="ahead" id="tAhead">내 앞에 <b>0</b>팀</div>
+      <div class="meta" id="tMeta">2명 · 010-****-0000</div>
+      <div class="state" id="tState">차례가 되면 카운터에서 불러드립니다.</div>
+      <!-- v1.2.3 — 3회 호출 안내 박스(대기 중·호출 중 표시) -->
+      <div class="callnotice" id="tNotice">
+        <b>호출 안내: 총 3회 호출 (1·2차 화면 알림 → 3차 마지막 카톡 알림)</b>
+        <span>3회 호출 후에도 입장하지 않으시면 웨이팅이 자동 취소(패스)됩니다.</span>
+      </div>
+      <div class="callprog" id="tProgWrap">
+        <div class="steps" id="tSteps" data-done="0">
+          <div class="stp" data-s="1"><i>1</i><span>1차 화면 알림</span></div>
+          <div class="stp" data-s="2"><i>2</i><span>2차 화면 알림</span></div>
+          <div class="stp" data-s="3"><i>3</i><span>3차 최종 카톡 알림</span></div>
+        </div>
+        <div class="prog zero" id="tProg">아직 호출 전 (0/3)</div>
+      </div>
+      <div class="bar" id="tBar"><i></i></div>
+      <p class="note">3초마다 자동으로 순서를 확인합니다.</p>
+    </div>
+    <div style="height:10px"></div>
+    <button type="button" class="btn danger" id="wCancel">대기 취소</button>
+    <div style="height:8px"></div>
+    <button type="button" class="btn ghost hidden" id="wRejoin">다시 등록하기</button>
+  </div>
+
+  <p class="foot">BRUNCH9 브런치나인 · brunch9.kr/points/wait</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var API = /workers\.dev$/.test(location.hostname) ? '' : 'https://brunch9-points.0516jinlove.workers.dev';
+  var $ = function(s){ return document.querySelector(s); };
+  var cfg = { waitEnabled: false, waitPartyMax: 8, shop: '브런치나인' };
+  var party = 2, busy = false, phone = '', pollTimer = null;
+  var state = 'form';
+
+  function fmtPhone(v){
+    var d = String(v||'').replace(/[^0-9]/g,'').slice(0,11);
+    if(d.length<=3) return d;
+    if(d.length<=7) return d.slice(0,3)+'-'+d.slice(3);
+    if(d.length<=10) return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+    return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+  }
+  function digits(v){ return String(v||'').replace(/[^0-9]/g,''); }
+  function maskPhoneMid(p){
+    var d = digits(p);
+    if(d.length < 10) return fmtPhone(d);
+    if(d.length === 11) return d.slice(0,3) + '-****-' + d.slice(7);
+    return d.slice(0,3) + '-***-' + d.slice(6);
+  }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var tTimer;
+  function toast(msg, isErr){
+    var t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (isErr ? ' err' : '');
+    clearTimeout(tTimer); tTimer = setTimeout(function(){ t.className = 'toast'; }, 2600);
+  }
+  function api(path, opts){
+    opts = opts || {};
+    return fetch(API + path, {
+      method: opts.method || (opts.body ? 'POST' : 'GET'),
+      headers: {'Content-Type':'application/json'},
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function(r){
+      return r.json().catch(function(){ return {ok:false, error:'응답을 읽지 못했습니다.'}; })
+        .then(function(j){ j._status = r.status; return j; });
+    });
+  }
+  function ss(k, v, del){
+    try{
+      if(del){ sessionStorage.removeItem(k); return null; }
+      if(v === undefined) return sessionStorage.getItem(k);
+      sessionStorage.setItem(k, v); return v;
+    }catch(e){ return null; }
+  }
+  function show(which){
+    state = which;
+    $('#vClosed').classList.toggle('hidden', which !== 'closed');
+    $('#vForm').classList.toggle('hidden', which !== 'form');
+    $('#vTicket').classList.toggle('hidden', which !== 'ticket');
+    window.scrollTo(0, 0);
+  }
+  function paintParty(){
+    $('#pCnt').textContent = party;
+    $('#pMinus').disabled = party <= 1;
+    $('#pPlus').disabled = party >= cfg.waitPartyMax;
+  }
+  function stopPoll(){ if(pollTimer){ clearInterval(pollTimer); pollTimer = null; } }
+  function startPoll(){
+    stopPoll();
+    pollTimer = setInterval(function(){ if(!document.hidden) pollStatus(); }, 3000);
+  }
+  /* v1.2.3 — 진행 횟수: 1/3차 · 2/3차 · 3/3차 최종 호출됨 */
+  function callProgOf(cc){
+    if(cc <= 0) return '아직 호출 전 (0/3)';
+    if(cc === 1) return '1/3차 호출됨 · 손님 폰 화면 알림';
+    if(cc === 2) return '2/3차 호출됨 · 다음은 마지막 3차 카톡 알림';
+    return '3/3차 최종 호출됨 · 지금 입장해 주세요';
+  }
+  function paintCallProg(t, active){
+    var cc = Math.max(0, Math.min(3, Number(t.calledCount || 0)));
+    var wrap = $('#tProgWrap'), notice = $('#tNotice'), steps = $('#tSteps'), prog = $('#tProg');
+    if(wrap) wrap.classList.toggle('hidden', !active);
+    if(notice) notice.classList.toggle('hidden', !active);
+    if(steps){
+      steps.setAttribute('data-done', String(cc));
+      var stps = steps.querySelectorAll('.stp');
+      for(var i = 0; i < stps.length; i++){
+        var k = i + 1, on = cc >= k;
+        stps[i].className = 'stp' + (on ? ' done' : '') + (on && k === 3 ? ' last' : '');
+      }
+    }
+    if(prog){
+      prog.textContent = callProgOf(cc);
+      prog.className = 'prog' + (cc <= 0 ? ' zero' : '');
+    }
+  }
+  function paintTicket(t){
+    show('ticket');
+    $('#tNo').textContent = t.ticketNo || 0;
+    $('#tMeta').textContent = (t.partySize || party) + '명 · ' + maskPhoneMid(phone);
+    var st = $('#tState'), bar = $('#tBar'), ahead = $('#tAhead');
+    bar.classList.remove('hidden');
+    var active = (t.state === 'waiting' || t.state === 'called');
+    paintCallProg(t, active);
+    if(t.state === 'called'){
+      ahead.innerHTML = '<b style="color:#8fe0b7">차례가 되었습니다!</b>';
+      st.className = 'state called';
+      st.innerHTML = '지금 입장해 주세요.<br>카운터에서 ' + esc(t.ticketNo) + '번을 불러드립니다.';
+      bar.classList.add('hidden');
+    } else if(t.state === 'waiting'){
+      ahead.innerHTML = '내 앞에 <b>' + Number(t.ahead || 0) + '</b>팀';
+      st.className = 'state';
+      st.innerHTML = '차례가 되면 카운터에서 불러드립니다.<br>잠시만 기다려 주세요.';
+    } else if(t.state === 'seated'){
+      ahead.innerHTML = '입장 완료';
+      st.className = 'state done';
+      st.innerHTML = '입장이 끝났습니다. 즐거운 시간 되세요!';
+      bar.classList.add('hidden');
+    } else if(t.state === 'passed'){
+      ahead.innerHTML = '취소됨(3회 미입장)';
+      st.className = 'state done';
+      st.innerHTML = '3회 호출 후 미입장으로 웨이팅이 취소되었습니다. 다시 등록해 주세요.';
+      bar.classList.add('hidden');
+    } else {
+      ahead.innerHTML = (t.state === 'cancelled') ? '대기 취소됨' : '대기 종료됨';
+      st.className = 'state done';
+      st.innerHTML = (t.state === 'cancelled') ? '대기를 취소했습니다.' : '오늘 대기가 끝났습니다.';
+      bar.classList.add('hidden');
+    }
+    var cbtn = $('#wCancel');
+    cbtn.classList.toggle('hidden', !active);
+    var rj = $('#wRejoin');
+    if(rj) rj.classList.toggle('hidden', !(t.state === 'passed' || t.state === 'cancelled' || t.state === 'expired'));
+  }
+  function pollStatus(){
+    if(!phone) return;
+    api('/api/wait/status', {body:{phone: phone}}).then(function(j){
+      if(!j.ok){ return; }
+      if(j.state === 'none'){
+        stopPoll(); ss('b9waitphone', null, true);
+        return;
+      }
+      if(j.state === 'cancelled' || j.state === 'passed' || j.state === 'seated' || j.state === 'expired'){
+        stopPoll();
+        paintTicket(j);
+        return;
+      }
+      paintTicket(j);
+    }).catch(function(){});
+  }
+  function join(){
+    var ph = digits($('#wPhone').value);
+    if(ph.length < 10){ toast('휴대폰 번호를 정확히 입력해 주세요.', true); $('#wPhone').focus(); return; }
+    if(!$('#wAgree').checked){ toast('개인정보 수집·이용에 동의해 주세요.', true); return; }
+    if(busy) return;
+    busy = true;
+    var b = $('#wJoin'); b.disabled = true; b.textContent = '접수 중…';
+    api('/api/wait/join', {body:{phone: ph, name: $('#wName').value.trim(), partySize: party, agree: true, source: 'qr'}}).then(function(j){
+      if(!j.ok){ busy = false; b.disabled = false; b.textContent = '대기 번호 받기'; toast(j.error || '접수하지 못했습니다.', true); return; }
+      phone = ph;
+      ss('b9waitphone', ph);
+      busy = false; b.disabled = false; b.textContent = '대기 번호 받기';
+      paintTicket(j);
+      startPoll();
+    }).catch(function(){ busy = false; b.disabled = false; b.textContent = '대기 번호 받기'; toast('연결이 원활하지 않습니다. 잠시 뒤 다시 시도해 주세요.', true); });
+  }
+  function cancel(){
+    if(!phone) return;
+    if(!confirm('대기를 취소할까요?')) return;
+    var b = $('#wCancel'); b.disabled = true;
+    api('/api/wait/cancel', {body:{phone: phone}}).then(function(j){
+      b.disabled = false;
+      if(!j.ok){ toast(j.error || '취소하지 못했습니다.', true); return; }
+      stopPoll();
+      toast(j.cancelled ? '대기를 취소했습니다.' : '이미 처리된 대기입니다.');
+      ss('b9waitphone', null, true);
+      phone = '';
+      paintTicket({ticketNo: 0, partySize: party, state: j.cancelled ? 'cancelled' : 'none'});
+      setTimeout(function(){ if(state !== 'ticket') return; show('form'); }, 2600);
+    }).catch(function(){ b.disabled = false; toast('연결이 원활하지 않습니다.', true); });
+  }
+
+  $('#wPhone').addEventListener('input', function(){ this.value = fmtPhone(this.value); });
+  $('#wPhone').addEventListener('keydown', function(e){ if(e.key === 'Enter') join(); });
+  $('#pMinus').addEventListener('click', function(){ if(party > 1){ party--; paintParty(); } });
+  $('#pPlus').addEventListener('click', function(){ if(party < cfg.waitPartyMax){ party++; paintParty(); } });
+  $('#wJoin').addEventListener('click', join);
+  $('#wCancel').addEventListener('click', cancel);
+  var rjBtn = $('#wRejoin');
+  if(rjBtn) rjBtn.addEventListener('click', function(){ stopPoll(); ss('b9waitphone', null, true); phone = ''; show('form'); });
+
+  api('/api/config').then(function(j){
+    if(j && j.ok){
+      cfg.waitEnabled = !!j.waitEnabled;
+      cfg.waitPartyMax = Math.min(20, Math.max(1, Math.floor(Number(j.waitPartyMax) || 8)));
+      cfg.shop = j.shop || cfg.shop;
+    }
+    if(!cfg.waitEnabled){ show('closed'); return; }
+    party = Math.min(party, cfg.waitPartyMax);
+    paintParty();
+    var saved = ss('b9waitphone');
+    if(saved){ phone = saved; show('ticket'); pollStatus(); startPoll(); }
+    else show('form');
+  }).catch(function(){
+    cfg.waitEnabled = true; paintParty(); show('form');
+    toast('연결이 잠시 원활하지 않습니다.', true);
+  });
+})();
+</script>
+</body>
+</html>
