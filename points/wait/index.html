@@ -145,11 +145,11 @@ input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178
       <div class="no"><span id="tNo">0</span><small>번</small></div>
       <div class="ahead" id="tAhead">내 앞에 <b>0</b>팀</div>
       <div class="meta" id="tMeta">2명 · 010-****-0000</div>
-      <div class="state" id="tState">차례가 되면 이 화면에서 바로 알려 드려요.</div>
-      <!-- v1.2.3 — 3회 안내 박스(대기 중·호출 중 표시) / v1.2.4 — 손님 화면 친근한 문구(대표님 21:09 확정 원문 그대로) -->
+      <div class="state" id="tState">순서가 되시면 호출 안내를 해 드릴게요.<br>기다리시는 동안 가볍게 둘러보셔도 좋아요.</div>
+      <!-- v1.2.3 — 3회 안내 박스(대기 중·호출 중 표시) / v1.2.4d — 최종 확정 문구(대표님 22:06 지시) -->
       <div class="callnotice" id="tNotice">
-        <b>차례가 되면 총 3번 불러 드릴게요.</b>
-        <span>마지막 안내 후에도 오시지 않으면 다음 분께 순서가 넘어갈 수 있어요.</span>
+        <b>차례가 되면 총 3번 호출 알림을 드릴게요.</b>
+        <span>마지막 안내 후에도 미 방문 시 다음 분께 순서가 넘어갈 수 있습니다.</span>
       </div>
       <div class="callprog" id="tProgWrap">
         <div class="steps" id="tSteps" data-done="0">
@@ -300,12 +300,12 @@ input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178
     if(t.state === 'called'){
       ahead.innerHTML = '<b style="color:#8fe0b7">차례가 되었습니다!</b>';
       st.className = 'state called';
-      st.innerHTML = '지금 입장해 주세요.<br>카운터에서 ' + esc(t.ticketNo) + '번을 불러드립니다.';
+      st.innerHTML = '지금 입장해 주세요.<br>' + esc(t.ticketNo) + '번 고객님, 카운터로 와 주세요.';
       bar.classList.add('hidden');
     } else if(t.state === 'waiting'){
       ahead.innerHTML = '내 앞에 <b>' + Number(t.ahead || 0) + '</b>팀';
       st.className = 'state';
-      st.innerHTML = '차례가 되면 이 화면에서 바로 알려 드려요.<br>잠시만 기다려 주세요.';
+      st.innerHTML = '순서가 되시면 호출 안내를 해 드릴게요.<br>기다리시는 동안 가볍게 둘러보셔도 좋아요.';
     } else if(t.state === 'seated'){
       ahead.innerHTML = '입장 완료';
       st.className = 'state done';
