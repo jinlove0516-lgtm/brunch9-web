@@ -62,7 +62,8 @@ input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178
 .ticket .bar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:16px;overflow:hidden}
 .ticket .bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#d8b26a,#3fae7a);border-radius:99px;animation:slide 1.6s linear infinite}
 /* v1.2.3 — 3회 안내 박스·진행 단계 / v1.2.4 — 손님 화면 친근 문구(1회·2회·마지막 안내) + 기다리는 동안 즐기기 3종 */
-.callnotice{margin-top:14px;border-radius:13px;padding:11px 12px;background:rgba(216,178,106,.10);border:1px solid rgba(216,178,106,.42);text-align:left;line-height:1.55}
+/* v1.2.4c — 한국어 어절 단위 줄바꿈(keep-all): '넘어갈 수 있 / 어요.' 1글자 꼬리 줄바꿈 방지 */
+.callnotice{margin-top:14px;border-radius:13px;padding:11px 12px;background:rgba(216,178,106,.10);border:1px solid rgba(216,178,106,.42);text-align:left;line-height:1.55;word-break:keep-all}
 .callnotice b{display:block;font-size:12.5px;color:#f0d59b;font-weight:800;letter-spacing:-.01em}
 .callnotice span{display:block;font-size:11.5px;color:var(--cream);opacity:.9;margin-top:4px}
 .callprog{margin-top:10px;text-align:left}
@@ -144,7 +145,7 @@ input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178
       <div class="no"><span id="tNo">0</span><small>번</small></div>
       <div class="ahead" id="tAhead">내 앞에 <b>0</b>팀</div>
       <div class="meta" id="tMeta">2명 · 010-****-0000</div>
-      <div class="state" id="tState">차례가 되면 카운터에서 불러드립니다.</div>
+      <div class="state" id="tState">차례가 되면 이 화면에서 바로 알려 드려요.</div>
       <!-- v1.2.3 — 3회 안내 박스(대기 중·호출 중 표시) / v1.2.4 — 손님 화면 친근한 문구(대표님 21:09 확정 원문 그대로) -->
       <div class="callnotice" id="tNotice">
         <b>차례가 되면 총 3번 불러 드릴게요.</b>
@@ -304,7 +305,7 @@ input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178
     } else if(t.state === 'waiting'){
       ahead.innerHTML = '내 앞에 <b>' + Number(t.ahead || 0) + '</b>팀';
       st.className = 'state';
-      st.innerHTML = '차례가 되면 카운터에서 불러드립니다.<br>잠시만 기다려 주세요.';
+      st.innerHTML = '차례가 되면 이 화면에서 바로 알려 드려요.<br>잠시만 기다려 주세요.';
     } else if(t.state === 'seated'){
       ahead.innerHTML = '입장 완료';
       st.className = 'state done';
