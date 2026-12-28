@@ -1072,6 +1072,20 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
 .ucpn .uc-t span{display:block;font-size:11.5px;color:var(--gold);margin-top:2px}
 .ucpn .uc-t s{display:block;text-decoration:none;font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
 @media(max-width:520px){.wacts{width:100%}.wacts .btn.sm{flex:1}}
+/* v1.2.4 — 6개월 거래관계 광고성 문자 세그먼트 배지(사장님 전용 문자발송·홍보글 탭) */
+.mkt-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mkt-seg .seg{border:1px solid var(--line);border-radius:12px;padding:10px 6px 9px;text-align:center;background:rgba(255,255,255,.03);min-width:0}
+.mkt-seg .seg b{display:block;font-family:'DM Serif Display',Georgia,serif;font-size:26px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.mkt-seg .seg span{display:block;font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.35;word-break:keep-all}
+.mkt-seg .seg.ok b{color:#8fe0b7}
+.mkt-seg .seg.warn{border-color:rgba(216,178,106,.5);background:rgba(216,178,106,.06)}
+.mkt-seg .seg.warn b{color:#f0d59b}
+.mkt-seg .seg.off b{color:#c9a9a2}
+.mkt-rule{font-size:11.5px;color:#9fb6ab;line-height:1.6;margin:9px 0 0}
+.mkt-rule b{color:var(--cream);font-weight:600}
+#mktWarn:empty{display:none}
+#mktWarn{color:#f0d59b;font-size:11.5px;line-height:1.55}
+/* v1.2.4 — 170일째 수신동의 확인 1탭 연장 페이지(/points/renew) */
 </style>
 </head>
 <body>
@@ -1093,15 +1107,12 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     <div class="field">
       <input id="cPhone" class="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
     </div>
+    <p class="sub" style="margin:0 0 8px;font-size:12.5px;opacity:.72">번호를 입력한 뒤 <b>내 적립금 조회하기</b>로 적립금을 확인하거나, 결제 직후 <b>적립 요청하기</b>를 눌러 주세요.</p>
     <button id="cGo" class="btn">내 적립금 조회하기</button>
     <div style="height:8px"></div>
     <button id="cReq" class="btn ghost">적립 요청하기</button>
-    <p class="sub" style="margin-top:8px;font-size:13px;opacity:.72">번호를 입력한 뒤 <b>내 적립금 조회하기</b>로 적립금을 확인하세요.<br>적립 요청은 결제 직후 매장 카운터에 적립을 부탁할 때만 눌러 주세요.</p>
-    <label class="consent-check" for="cConsent" style="margin-top:12px">
-      <input type="checkbox" id="cConsent" autocomplete="off">
-      <span><b>(선택)</b> 매장 소식·할인 혜택 같은 <b>광고성 문자</b>를 받겠습니다</span>
-    </label>
-    <p class="consent-note">체크하지 않아도 적립·조회에는 아무런 불이익이 없습니다. 동의는 언제든 아래 [광고 문자 수신 안 함] 또는 매장 카운터에서 철회할 수 있습니다.</p>
+    <!-- v1.2.4 — 광고성 문자 동의 체크박스 제거: 적립은 아래 1줄(개인정보 동의)만으로 심플하게 -->
+    <p class="pad-foot-note">번호를 누르면 개인정보 수집·이용에 동의합니다 · <button type="button" class="privacy-link" data-privacy="1">내용 보기</button></p>
 
     <div id="cReqState" class="reqstate wait hidden"></div>
     <div id="cResult" class="section hidden"></div>
@@ -1158,13 +1169,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       <button data-k="clr" class="fn">CLEAR</button><button data-k="0">0</button><button data-k="del" class="fn">⌫</button>
     </div>
     <button id="padGo" class="btn pad-go">적립</button>
-    <div class="pad-consent">
-      <label class="consent-check" for="padConsent">
-        <input type="checkbox" id="padConsent" autocomplete="off">
-        <span><b>(선택)</b> 매장 소식·할인 혜택 같은 <b>광고성 문자</b>를 받겠습니다</span>
-      </label>
-      <p class="consent-note">체크하지 않아도 적립·조회에는 아무런 불이익이 없습니다. 동의는 언제든 매장 카운터에서 철회할 수 있습니다.</p>
-    </div>
+    <!-- v1.2.4 — 광고성 문자 동의 체크박스·부연 2줄 제거: 적립 버튼 아래 1줄(개인정보 동의)만 유지 -->
     <p class="pad-foot-note">번호를 누르면 개인정보 수집·이용에 동의합니다 · <button type="button" class="privacy-link" data-privacy="1">내용 보기</button></p>
     <p class="padfoot" id="padHint">뒤 8자리를 눌러 주세요</p>
   </section>
@@ -1450,7 +1455,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
               <div class="field" style="flex:0 0 130px"><label class="lbl">1팀 최대 인원</label><input id="setWaitPartyMax" type="number" min="1" max="20" step="1" value="8"></div>
               <div class="field"><label class="lbl">손님용 웨이팅 주소 (QR)</label><input id="setWaitUrl" type="text" readonly value="https://brunch9.kr/points/wait/" style="font-size:13px"></div>
             </div>
-            <p class="note" style="margin:6px 0 0">켜면 손님이 QR(웨이팅 화면)로 인원·번호·동의를 넣고 대기 번호를 받습니다. 포스 상단 <b>대기</b> 칸을 누르면 대기열 패널이 열리고 <b>1·2차 화면 호출 → 3차 마지막 카톡 1회</b> · 3회 호출 후 미입장 시 자동 취소(패스)로 처리합니다. 알림톡을 켜야 [카톡 호출]이 활성화됩니다.</p>
+            <p class="note" style="margin:6px 0 0"><b>기본 켜짐(항상 ON)</b> — 손님이 QR(웨이팅 화면)로 인원·번호·동의를 넣고 대기 번호를 받습니다. 끄고 싶은 매장만 <b>사용 안 함</b>을 누릅니다. 포스 상단 <b>대기</b> 칸을 누르면 대기열 패널이 열리고 <b>1·2차 화면 호출 → 3차 마지막 카톡 1회</b> · 3회 호출 후 미입장 시 자동 취소(패스)로 처리합니다. 알림톡을 켜야 [카톡 호출]이 활성화됩니다.</p>
             <p class="cost-note" id="waitCostNote">알림톡 발송 건당 13원 (VAT 별도 · 기본료 0원)<small>[호출](1·2차 화면 호출)은 알림톡을 보내지 않아 무료 · [카톡 호출]은 3차 최종 1회만 발송됩니다.</small></p>
           </div>
           <!-- v1.2.1 태블릿 원탭 자동 적립 모드 (태블릿 보유 매장용 · 기본 OFF) -->
@@ -1663,6 +1668,26 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
         </div>
         <p class="cost-note" id="smsCostNote">알림톡 발송 건당 13원 (VAT 별도 · 기본료 0원)<small>카카오 알림톡(정보성) 1건 요금 · 문자(SMS·LMS)는 공급사 요금 별도(사장님 계정 직접 충전)</small></p>
 
+        <!-- v1.2.4 — 6개월 거래관계 광고성 문자 안전 발송 (사장님 전용 · 드라이런) -->
+        <div class="card" id="mktCard">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <label class="lbl" style="margin:0">광고성 문자 안전 발송 <span style="color:var(--gold)">· 6개월 거래관계</span></label>
+            <span class="sms-byte" id="mktWindow">08:00~20:50 KST</span>
+          </div>
+          <div class="mkt-seg" id="mktSegs">
+            <div class="seg ok"><b id="segEligible">—</b><span>발송 가능<br>(6개월 이내)</span></div>
+            <div class="seg warn"><b id="segExpiring">—</b><span>170일째<br>확인 대상</span></div>
+            <div class="seg off"><b id="segExcluded">—</b><span>수신거부·만료</span></div>
+          </div>
+          <p class="mkt-rule">최근 <b>180일(6개월) 이내 방문</b>한 손님과 <b>수신동의 연장(1탭)</b> 손님에게만 보냅니다. 머리말 <b>(광고) 브런치나인</b> · 꼬리말 <b>무료수신거부 080</b> 자동 부착, <b>수신거부 손님은 어떤 경우에도 제외</b>, <b>08:00~20:50(KST)</b> 밖에는 서버가 차단합니다.</p>
+          <p class="note" id="mktWarn" style="margin:6px 0 0"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn dark sm" id="mktPromoSend" type="button">6개월 이내 광고성 문자 (드라이런)</button>
+            <button class="btn sm" id="mktRenewSend" type="button">170일째 수신동의 확인 보내기 (드라이런)</button>
+          </div>
+          <div class="sms-sample" id="mktLog" style="margin-top:10px">대상 인원을 불러오는 중…</div>
+        </div>
+
         <div class="card">
           <label class="lbl">받을 고객</label>
           <div class="chips" id="smsTarget">
@@ -1817,6 +1842,17 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       <section id="tab-promo" class="hidden">
         <div class="promo-safe">🔒 <b>안전 모드</b> — 이 화면은 홍보글 <b>초안만</b> 만듭니다. 인스타·블로그·당근에 자동으로 올리지 않습니다. 복사한 뒤 사장님이 직접 올려 주세요.</div>
         <p class="cost-note" id="promoCostNote">알림톡 발송 건당 13원 (VAT 별도 · 기본료 0원)<small>홍보글을 카카오 알림톡으로 보낼 때 1건 요금 · 문자는 공급사 요금 별도</small></p>
+        <!-- v1.2.4 — 홍보글 탭에서도 같은 3단 세그먼트·170일째 수신동의 확인 버튼 -->
+        <div class="card" id="promoMktCard" style="margin-bottom:12px">
+          <label class="lbl" style="margin:0">광고성 문자 발송 대상 <span style="color:var(--gold)">· 6개월 거래관계</span></label>
+          <div class="mkt-seg">
+            <div class="seg ok"><b data-mkt-count="eligible_6m">—</b><span>발송 가능<br>(6개월 이내)</span></div>
+            <div class="seg warn"><b data-mkt-count="expiring_170d">—</b><span>170일째<br>확인 대상</span></div>
+            <div class="seg off"><b data-mkt-count="excluded_optout">—</b><span>수신거부·만료</span></div>
+          </div>
+          <button class="btn sm" id="promoMktRenew" type="button" style="margin-top:10px">170일째 수신동의 확인 보내기 (드라이런)</button>
+          <p class="note" id="promoMktNote" style="margin:6px 0 0">문자발송 탭의 170일째 수신동의 확인 보내기와 같은 대상입니다. 실제 발송 0건 · 드라이런 미리보기만 합니다.</p>
+        </div>
         <div class="card">
           <label class="lbl">매장 정보 (초안에 그대로 들어갑니다)</label>
           <div class="row">
@@ -1869,7 +1905,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   var API = /workers\.dev$/.test(location.hostname) ? '' : 'https://brunch9-points.0516jinlove.workers.dev';
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-  var cfg = {rateCard:1, rateCash:2, minRedeem:3000, queueTtlMin:10, notice:'', shop:'브런치나인', branch:'', useSameDay:true, ownerSeparate:false, pinLen:4, mustChangePin:false, earnMode:'point', stampGoal:10, stampReward:'무료 음료 1잔', waitEnabled:false, waitPartyMax:8, alimtalkOn:false, autoEarnPad:false};
+  var cfg = {rateCard:1, rateCash:2, minRedeem:3000, queueTtlMin:10, notice:'', shop:'브런치나인', branch:'', useSameDay:true, ownerSeparate:false, pinLen:4, mustChangePin:false, earnMode:'point', stampGoal:10, stampReward:'무료 음료 1잔', waitEnabled:true, waitPartyMax:8, alimtalkOn:false, autoEarnPad:false, appVersion:''};
   function SS(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){} return null; }
   function SSdel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
   function LS(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; }
@@ -2062,6 +2098,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     if(j.waitPartyMax !== undefined) cfg.waitPartyMax = Math.min(20, Math.max(1, Math.floor(Number(j.waitPartyMax) || 8)));
     if(j.alimtalkOn !== undefined) cfg.alimtalkOn = !!j.alimtalkOn;
     if(j.autoEarnPad !== undefined) cfg.autoEarnPad = !!j.autoEarnPad;   // v1.2.1 — 태블릿 원탭 자동 적립 모드
+    if(j.appVersion !== undefined) cfg.appVersion = String(j.appVersion || '');   // v1.2.4 — 무인 자동 업데이트
     if(j.shop) cfg.shop = j.shop;
   }
   function loadCfg(){
@@ -2247,8 +2284,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     var phone = digits($('#cPhone').value);
     if(phone.length < 10){ toast('휴대폰 번호를 정확히 입력해 주세요.', true); return; }
     var b = $('#cReq'); b.disabled = true; b.textContent = '보내는 중…';
-    var consentEl = $('#cConsent');
-    api('/api/request', {body:{phone:phone, source:'web', smsConsent: !!(consentEl && consentEl.checked)}}).then(function(j){
+    api('/api/request', {body:{phone:phone, source:'web'}}).then(function(j){
       if(!j.ok){ fail(j); return; }
       LS('b9last', phone); custPhone = phone;
       showReqState('<div class="t"><i>✓</i> 적립 요청을 보냈습니다</div>' +
@@ -4062,7 +4098,6 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
   function resetPad(keepOk){
     padDigits = ''; padBusy = false; paintPad();
-    var pc = $('#padConsent'); if(pc) pc.checked = false;   // 다음 손님은 항상 미체크 기본값
     if(!keepOk) closePadOk();
   }
   /* 손님 확인용: 가운데를 가리고 끝 4자리만 */
@@ -4095,8 +4130,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     closeSheet();
     padBusy = true;
     $('#padGo').disabled = true;
-    var consentEl = $('#padConsent');
-    api('/api/request', {body:{phone:phone, source:'pad', smsConsent: !!(consentEl && consentEl.checked)}}).then(function(j){
+    api('/api/request', {body:{phone:phone, source:'pad'}}).then(function(j){
       if(!j.ok){
         padBusy = false; paintPad();
         toast((j.error || '요청을 보내지 못했습니다.'), true);
@@ -4422,7 +4456,75 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     smsPreview();
     smsLogs();
     autoLoad();
+    mktLoad();
   }
+
+  /* ---------- v1.2.4 — 6개월 거래관계 광고성 문자 세그먼트 · 170일째 수신동의 확인 (사장님 전용) ---------- */
+  var mktSeg = null;
+  function mktPaintSeg(j){
+    if(!j || !j.ok) return;
+    mktSeg = j;
+    var c = j.counts || {};
+    var e1 = $('#segEligible'), e2 = $('#segExpiring'), e3 = $('#segExcluded');
+    if(e1) e1.textContent = num(c.eligible_6m || 0);
+    if(e2) e2.textContent = num(c.expiring_170d || 0);
+    if(e3) e3.textContent = num(c.excluded_optout || 0);
+    $$('[data-mkt-count]').forEach(function(el){ el.textContent = num(c[el.getAttribute('data-mkt-count')] || 0); });
+    var w = j.window || {};
+    var wb = $('#mktWindow');
+    if(wb){
+      wb.textContent = (w.from || '08:00') + '~' + (w.to || '20:50') + ' KST · ' + (w.allowed ? '지금 발송 가능' : '지금 발송 차단 시간');
+      wb.classList.toggle('over', !w.allowed);
+    }
+    var warn = $('#mktWarn');
+    if(warn){
+      var bits = [];
+      if(!j.optOut080Set) bits.push('⚠ 080 무료수신거부 번호가 아직 없습니다 — 문자 발송 설정에서 080 번호를 저장해야 보낼 수 있습니다.');
+      if(w.allowed === false) bits.push('⚠ 지금은 08:00~20:50(KST) 밖이라 발송이 차단됩니다.');
+      if(c.expiring_170d) bits.push('170일째 확인 대상 ' + num(c.expiring_170d) + '명 — 보내면 1탭 수신동의 연장 링크(/points/renew?t=…)가 들어갑니다.');
+      warn.textContent = bits.join(' ');
+    }
+    var lg = $('#mktLog');
+    if(lg) lg.innerHTML = '발송 가능(6개월 이내) <b>' + num(c.eligible_6m || 0) + '명</b> · 170일째 확인 대상 <b>' + num(c.expiring_170d || 0) + '명</b> · 수신거부·만료 <b>' + num(c.excluded_optout || 0) + '명</b> (전체 ' + num(j.total || 0) + '명) · 080 ' + (j.optOut080Set ? smsEsc(j.optOut080 || '') : '미설정');
+  }
+  function mktLoad(){
+    if(!ownerUnlocked) return;
+    api('/api/admin/mkt/segments', {admin:true, ownerPin:ownerKey()}).then(function(j){
+      if(!j.ok){
+        if(j.code === 'owner_setup'){ askOwnerSetup('광고성 문자 대상을 보려면 사장님 비밀번호가 필요합니다.', function(){ mktLoad(); }); return; }
+        fail(j); return;
+      }
+      mktPaintSeg(j);
+    }).catch(function(){});
+  }
+  function mktSend(kind){
+    var segKey = kind === 'renew' ? 'expiring_170d' : 'eligible_6m';
+    if(!mktSeg){ toast('대상 인원을 먼저 불러와 주세요.', true); mktLoad(); return; }
+    var cnt = Number((mktSeg.counts || {})[segKey] || 0);
+    if(!cnt){ toast(kind === 'renew' ? '170일째 수신동의 확인 대상이 없습니다.' : '6개월 이내 발송 가능한 손님이 없습니다.', true); return; }
+    if(!mktSeg.optOut080Set){ toast('080 무료수신거부 번호를 먼저 저장해 주세요. (문자 발송 설정)', true); return; }
+    var btn = kind === 'renew' ? ($('#mktRenewSend') || $('#promoMktRenew')) : $('#mktPromoSend');
+    if(btn) btn.disabled = true;
+    api('/api/admin/sms/send-promo', {admin:true, ownerPin:ownerKey(), body:{segment:segKey, confirmCount:cnt, dryRun:true}}).then(function(j){
+      if(!j.ok){
+        if(j.code === 'owner_setup'){ askOwnerSetup('광고성 문자를 보내려면 사장님 비밀번호가 필요합니다.', function(){ mktSend(kind); }); return; }
+        if(j.code === 'count' || j.code === 'empty') mktLoad();
+        fail(j); return;
+      }
+      openSheet(
+        '<div class="t1">' + (kind === 'renew' ? '170일째 수신동의 확인 (드라이런)' : '광고성 문자 (드라이런)') + '</div>' +
+        '<div class="t2" style="margin:6px 0 10px">' + smsEsc(j.segmentLabel || segKey) + ' · 대상 <b>' + num(j.count) + '명</b> · 실제 발송 0건(미리보기)</div>' +
+        '<div class="sms-sample" style="text-align:left;max-height:160px;overflow:auto;white-space:pre-wrap;color:#e9e2d3">' + smsEsc(j.text || '') + '</div>' +
+        '<p class="note" style="text-align:left;margin:8px 0 0">' + smsEsc(j.type || '') + ' · ' + num(j.bytes || 0) + '바이트 · 머리말 ' + smsEsc(j.mandatoryPrefix || '') + ' · 꼬리말 ' + smsEsc(j.mandatoryFooter || '') + ' 자동 부착 · 수신거부 ' + num(j.optOut || 0) + '명 제외 · 08:00~20:50 KST</p>' +
+        '<button class="btn" data-close="1" style="margin-top:10px">확인</button>'
+      );
+      mktLoad();
+    }).catch(function(){ toast('연결이 원활하지 않습니다.', true); })
+      .then(function(){ if(btn) btn.disabled = false; });
+  }
+  if($('#mktPromoSend')) $('#mktPromoSend').addEventListener('click', function(){ mktSend('promo'); });
+  if($('#mktRenewSend')) $('#mktRenewSend').addEventListener('click', function(){ mktSend('renew'); });
+  if($('#promoMktRenew')) $('#promoMktRenew').addEventListener('click', function(){ mktSend('renew'); });
 
   /* ---------- 방문 단골 대시보드 (사장님 전용 · 일/월/년) ---------- */
   var regData = null, regPeriod = 'month', regSeq = 0, regCache = {};
@@ -4647,7 +4749,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     copyText(out.value).then(function(){ toast('초안을 복사했습니다. 인스타·블로그·당근에 붙여 넣어 주세요.'); })
       .catch(function(){ out.select(); toast('복사가 막혀 있습니다. 글을 길게 눌러 직접 복사해 주세요.'); });
   }
-  function promoBoot(){ promoPaint(); if(!autoData && ownerUnlocked) autoLoad(); }
+  function promoBoot(){ promoPaint(); if(!autoData && ownerUnlocked) autoLoad(); if(ownerUnlocked) mktLoad(); }
 
   /* ---------- v1.2.0 자동 쿠폰 규칙 (사장님 전용) ---------- */
   var cpData = null;
@@ -5156,6 +5258,72 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       if(taps.length >= 5) go();
     });
   }
+
+  /* ---------- v1.2.4 — 무인 자동 업데이트: 서버 appVersion 과 화면 버전(CLIENT_VERSION)이 다르면 한 번만 자동 새로고침 ---------- */
+  var CLIENT_VERSION = '1.2.4';
+  var updChecking = false;
+  function updInputBusy(){
+    // 입력 칸에 값이 있으면 보류 — 손님이 번호를 누르는 중(패드 키패드 포함), 포스가 금액·번호를 입력 중
+    var els = document.querySelectorAll('input, textarea');
+    for(var i = 0; i < els.length; i++){
+      var el = els[i];
+      if(el.type === 'checkbox' || el.type === 'radio' || el.disabled || el.readOnly) continue;
+      if(el.offsetParent === null) continue;          // 숨긴 탭·화면의 칸은 무시
+      if(String(el.value || '').trim() !== '') return true;
+    }
+    if(typeof padDigits !== 'undefined' && padDigits) return true;   // 패드 키패드 입력 중
+    return false;
+  }
+  function updEarnBusy(){
+    if(typeof padBusy !== 'undefined' && padBusy) return true;          // 패드 적립 요청 처리 중
+    if(typeof padQueue !== 'undefined' && padQueue.length) return true; // 손님 적립 확인 대기 중
+    if(typeof earnBusy !== 'undefined' && earnBusy) return true;        // 포스 적립 처리 중
+    if(typeof earnPending !== 'undefined' && earnPending) return true;  // 포스 손님 카드 열림(확인 대기)
+    if(typeof custPoll !== 'undefined' && custPoll) return true;        // 손님 적립 결과 기다리는 중
+    var ok = $('#padOk'); if(ok && ok.classList.contains('on')) return true;
+    var ov = $('#overlay'); if(ov && ov.classList.contains('on')) return true;   // 확인 시트가 열려 있는 중
+    return false;
+  }
+  function updClearCaches(){
+    try {
+      if(window.caches && caches.keys){
+        caches.keys().then(function(ks){
+          ks.filter(function(k){ return k.indexOf('b9-points-') === 0; }).forEach(function(k){ try { caches.delete(k); } catch(e){} });
+        }).catch(function(){});
+      }
+    } catch(e){}
+    try {
+      if('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations){
+        navigator.serviceWorker.getRegistrations().then(function(rs){
+          rs.forEach(function(r){ try { r.update(); } catch(e){} });   // 서비스워커도 새 버전으로 갱신
+        }).catch(function(){});
+      }
+    } catch(e){}
+  }
+  function updAutoReload(){
+    try {
+      if(sessionStorage.getItem('b9autoReload') === '1') return false;   // 무한 리로드 방지 — 한 번만
+      sessionStorage.setItem('b9autoReload', '1');
+    } catch(e){}
+    updClearCaches();
+    location.reload();
+    return true;
+  }
+  function updCheck(){
+    if(updChecking) return;
+    updChecking = true;
+    api('/api/config').then(function(j){
+      updChecking = false;
+      if(!j || !j.ok || !j.appVersion) return;
+      cfg.appVersion = String(j.appVersion);
+      if(String(j.appVersion) === String(CLIENT_VERSION)){ try { sessionStorage.removeItem('b9autoReload'); } catch(e){} return; }
+      if(updInputBusy() || updEarnBusy()) return;   // 입력 중·적립 처리 중이면 보류 — 다음 확인(화면 복귀·10분) 때 다시 본다
+      updAutoReload();
+    }).catch(function(){ updChecking = false; });
+  }
+  updCheck();                                                                   // 페이지 로드
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) updCheck(); });   // 화면으로 돌아올 때
+  setInterval(function(){ if(!document.hidden) updCheck(); }, 10 * 60 * 1000);  // 10분마다
 
   /* ---------- boot ---------- */
   var q = location.search.toLowerCase();
