@@ -23,11 +23,11 @@ body{
   background-image:radial-gradient(120% 60% at 50% -10%,rgba(216,178,106,.10),transparent 60%),radial-gradient(90% 50% at 100% 100%,rgba(35,110,80,.22),transparent 60%);
   background-attachment:fixed; -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:440px;margin:0 auto;padding:22px 18px 40px}
-/* v1.2.4 — 왼쪽 위 임시 숫자 9 → 정품 브런치나인 로고(패드 화면과 같은 /assets/logo-lockup-teal.png · 밝은 플레이트 위에 표시) */
+.wrap{max-width:440px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top,0px)) 18px 40px}
+/* v1.2.4b — 정품 브런치나인 로고를 투명 배경 + 샴페인 골드(#d8b26a = --gold) 단색으로 교체 · 밝은 플레이트 제거 */
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}
-.brand .logo{display:flex;align-items:center;background:#f5efe2;border-radius:13px;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.28)}
-.brand .logo img{display:block;height:38px;width:auto}
+.brand .logo{display:flex;align-items:center}
+.brand .logo img{display:block;height:32px;width:auto}
 .brand .tag{font-size:10.5px;letter-spacing:.24em;color:var(--gold);font-weight:700;border:1px solid var(--line);border-radius:99px;padding:5px 10px;line-height:1}
 h1{font-size:24px;line-height:1.3;margin:4px 0 8px;font-weight:800;letter-spacing:-.02em}
 .sub{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 16px}
@@ -61,7 +61,7 @@ h1{font-size:24px;line-height:1.3;margin:4px 0 8px;font-weight:800;letter-spacin
 <body>
 <div class="wrap">
   <div class="brand">
-    <div class="logo"><img src="/assets/logo-lockup-teal.png" alt="BRUNCH9 브런치나인" width="692" height="246"></div>
+    <div class="logo"><img src="/assets/logo-lockup-gold.png" alt="BRUNCH9 브런치나인" width="692" height="246"></div>
     <div class="tag">CONSENT</div>
   </div>
 
