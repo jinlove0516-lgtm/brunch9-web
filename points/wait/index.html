@@ -145,7 +145,7 @@ input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178
       <div class="no"><span id="tNo">0</span><small>번</small></div>
       <div class="ahead" id="tAhead">내 앞에 <b>0</b>팀</div>
       <div class="meta" id="tMeta">2명 · 010-****-0000</div>
-      <div class="state" id="tState">순서가 되시면 호출 안내를 해 드릴게요.<br>기다리시는 동안 가볍게 둘러보셔도 좋아요.</div>
+      <div class="state" id="tState">순서가 되시면 호출 안내를 해 드릴게요.</div>
       <!-- v1.2.3 — 3회 안내 박스(대기 중·호출 중 표시) / v1.2.4d — 최종 확정 문구(대표님 22:06 지시) -->
       <div class="callnotice" id="tNotice">
         <b>차례가 되면 총 3번 호출 알림을 드릴게요.</b>
@@ -305,7 +305,7 @@ input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178
     } else if(t.state === 'waiting'){
       ahead.innerHTML = '내 앞에 <b>' + Number(t.ahead || 0) + '</b>팀';
       st.className = 'state';
-      st.innerHTML = '순서가 되시면 호출 안내를 해 드릴게요.<br>기다리시는 동안 가볍게 둘러보셔도 좋아요.';
+      st.innerHTML = '순서가 되시면 호출 안내를 해 드릴게요.';
     } else if(t.state === 'seated'){
       ahead.innerHTML = '입장 완료';
       st.className = 'state done';
