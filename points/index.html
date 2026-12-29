@@ -1087,6 +1087,27 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
 #mktWarn:empty{display:none}
 #mktWarn{color:#f0d59b;font-size:11.5px;line-height:1.55}
 /* v1.2.4 — 170일째 수신동의 확인 1탭 연장 페이지(/points/renew) */
+
+/* ---------- v1.3.2 — QR 웨이팅 자동 펼침(대기 ≥ 1팀) · 0팀 1줄 접힘 · 탭 [웨이팅] · 상단 [대기] 칸 골드 버튼 ---------- */
+.waitbar .qhead{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.waitbar .wtoggle{flex:0 0 auto;border:1px solid rgba(216,178,106,.42);border-radius:999px;padding:2px 9px;color:var(--gold);background:rgba(216,178,106,.10);text-decoration:none;font-family:inherit;font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap;cursor:pointer}
+.waitbar .wtoggle:hover,.waitbar .wtoggle:focus-visible{background:rgba(216,178,106,.22);border-color:var(--gold);outline:none}
+.waitbar .wbody{margin-top:2px}
+.waitbar .wbody.hidden{display:none}
+.waitbar.open{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 1px rgba(216,178,106,.18),0 16px 34px -22px #000}
+.waitbar.open.hot{border-color:rgba(63,174,122,.6)}
+/* 상단 탭 [웨이팅] — 탭 전환 버튼이 아니라 웨이팅 패널 열기 버튼(대기 테마 초록으로 구분 · 활성 탭 골드와 안 겹침) */
+.tabs button.tab-wait{color:#8fe0b7;box-shadow:inset 0 0 0 1px rgba(63,174,122,.5);background:rgba(63,174,122,.10)}
+.tabs button.tab-wait.has{color:#bdf2d4;background:rgba(63,174,122,.22);box-shadow:inset 0 0 0 1px rgba(63,174,122,.78)}
+.tabs button.tab-wait .wn{display:inline-block;min-width:15px;margin-left:3px;padding:0 4px;border-radius:999px;background:#8fe0b7;color:#07110e;font-size:10px;font-weight:800;line-height:15px;text-align:center;vertical-align:1px;font-variant-numeric:tabular-nums}
+/* 상단 상태 요약 [대기] 칸 — 골드 테두리 + 클릭 가능한 버튼 느낌 */
+.statbar .st.stbtn{border:1px solid rgba(216,178,106,.58);border-radius:10px;background:rgba(216,178,106,.10);padding:2px 10px;margin:1px 3px;cursor:pointer;transition:.15s}
+.statbar .st.stbtn em{color:#e7c88c}
+.statbar .st.stbtn::after{content:'▾';align-self:center;font-size:10px;line-height:1;color:var(--gold);margin-left:2px;opacity:.9}
+.statbar .st.stbtn:hover,.statbar .st.stbtn:focus-visible{border-color:var(--gold);background:rgba(216,178,106,.2);outline:none}
+.statbar .st.stbtn.has{border-color:var(--gold);background:rgba(216,178,106,.26);box-shadow:0 0 0 2px rgba(216,178,106,.18)}
+.statbar .st.stbtn.has b{color:var(--gold)}
+@media(max-width:560px){.statbar .st.stbtn{flex:0 0 auto;margin:1px 2px 1px 6px;padding:2px 9px}}
 </style>
 </head>
 <body>
@@ -1262,27 +1283,30 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
         <div class="qlist" id="qlist"><div class="qempty">대기 중인 손님이 없습니다 · 2초마다 자동 확인</div></div>
       </div>
 
-      <!-- v1.2.0 QR 웨이팅 패널 (상단 '대기' 칸을 누르면 열림 · [호출]·[입장 완료]·[취소] 1탭) -->
-      <div class="qbar waitbar hidden" id="waitbar">
-        <div class="qhead">
+      <!-- v1.3.2 QR 웨이팅 카드 — 손님 적립 요청 바로 아래 · 대기 ≥ 1팀이면 자동 펼침(탭 안 눌러도 [호출]·[재호출]·[카톡 호출]·[입장 완료]·[패스(취소)] 1탭) · 0팀이면 1줄로 조용히 접힘 -->
+      <div class="qbar waitbar" id="waitbar">
+        <div class="qhead" data-waittoggle="1" role="button" tabindex="0" aria-controls="waitBody" aria-expanded="false">
           <b>QR 웨이팅 <span class="note" style="font-weight:400">· 오늘 · 자체 내장</span></b>
           <div style="display:flex;align-items:center;gap:8px">
             <span class="qcount" id="waitCount">0</span>
-            <button class="qclear" id="waitClose" type="button">닫기</button>
+            <button class="wtoggle" id="waitToggle" type="button" data-waittoggle="1" aria-controls="waitBody" aria-expanded="false">펼치기 ▾</button>
           </div>
         </div>
-        <!-- v1.2.3 — 3회 호출 정책: 1·2차 화면 호출 → 3차 마지막 카톡 1회 · 3회 후 미입장 시 자동 취소 (홀담당 화면 — 금액·비용 문구 없음) -->
-        <div class="wlegend" id="waitLegend">
-          <span class="wlg-main"><b>호출 안내</b> 1·2차 화면 호출 → 3차 마지막 카톡 1회 · 3회 후 미입장 시 자동 취소</span>
-          <span><b>호출</b> 손님 폰 화면만 갱신</span>
-          <span><b>카톡 호출</b> 3차 최종 1회만 · <span id="waitTalkState">꺼짐</span></span>
+        <div class="wbody" id="waitBody">
+          <!-- v1.2.3 — 3회 호출 정책: 1·2차 화면 호출 → 3차 마지막 카톡 1회 · 3회 후 미입장 시 자동 취소 (홀담당 화면 — 금액·비용 문구 없음) -->
+          <div class="wlegend" id="waitLegend">
+            <span class="wlg-main"><b>호출 안내</b> 1·2차 화면 호출 → 3차 마지막 카톡 1회 · 3회 후 미입장 시 자동 취소</span>
+            <span><b>호출</b> 손님 폰 화면만 갱신</span>
+            <span><b>카톡 호출</b> 3차 최종 1회만 · <span id="waitTalkState">꺼짐</span></span>
+          </div>
+          <div class="wlist" id="waitList"><div class="qempty">대기 중인 팀이 없습니다 · 2초마다 자동 확인</div></div>
         </div>
-        <div class="wlist" id="waitList"><div class="qempty">대기 중인 팀이 없습니다 · 2초마다 자동 확인</div></div>
       </div>
 
       <div class="tabs" id="tabs">
         <button data-tab="earn" class="on">적립</button>
         <button data-tab="use">사용</button>
+        <button data-tab="wait" class="tab-wait">웨이팅</button>
         <button data-tab="stats">통계</button>
         <button data-tab="cust">고객</button>
         <button data-tab="sms">문자발송</button>
@@ -2502,6 +2526,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   var qTimer = null, qFail = 0, queueGone = {};   // 방금 취소한 대기 요청 id
   function startQueue(){
     stopQueue();
+    waitManual = null; waitClosedSig = '';   // v1.3.2 — 로그인 때마다 웨이팅 패널 자동 모드로 시작
     pollQueue(); pollWait();
     qTimer = setInterval(function(){ if(!document.hidden){ pollQueue(); pollWait(); } }, 2000);
   }
@@ -2564,12 +2589,45 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     });
   }
 
-  /* ---------- v1.2.0 admin: QR 웨이팅 대기열 (상단 '대기' 칸 ↔ 실시간 연동 · [호출]·[입장 완료]·[취소]) ---------- */
-  var waitData = null, waitOpen = false;
+  /* ---------- v1.2.0 admin: QR 웨이팅 대기열 (v1.3.2 — 대기 ≥ 1팀 자동 펼침 · 0팀 1줄 접힘 · 탭 [웨이팅]·상단 [대기] 칸으로 열기) ---------- */
+  /* waitManual: null = 자동(대기 ≥ 1팀이면 펼침 · 0팀이면 1줄 접힘) / true = 펼쳐 둠 / false = 직원이 접음(목록이 바뀌면 다시 자동)
+     waitClosedSig: 직원이 접은 시점의 대기 id 목록 — 새 팀이 들어오면 자동으로 다시 펼친다. */
+  var waitData = null, waitManual = null, waitClosedSig = '';
+  function waitItems(){ return (waitData && waitData.items) || []; }
+  function waitSig(items){ return (items || []).map(function(it){ return it.id; }).join(','); }
+  function waitShouldShow(){
+    if(waitManual === true) return true;
+    if(waitManual === false) return false;
+    return waitItems().length > 0;
+  }
+  function paintWaitTabBadge(){
+    var b = document.querySelector('#tabs button[data-tab="wait"]');
+    if(!b) return;
+    var c = (waitData && waitData.counts) || {waiting:0, called:0};
+    var n = Number(c.waiting || 0) + Number(c.called || 0);
+    b.innerHTML = '웨이팅' + (n ? '<span class="wn">' + num(n) + '</span>' : '');
+    b.classList.toggle('has', n > 0);
+    b.title = n ? ('QR 웨이팅 ' + n + '팀 대기 — 눌러서 대기열 열기') : 'QR 웨이팅 대기열 열기';
+  }
+  function paintWaitBar(){
+    var bar = $('#waitbar'); if(!bar) return;
+    var items = waitItems();
+    var show = waitShouldShow();
+    bar.className = 'qbar waitbar' + (items.length ? ' hot' : '') + (show ? ' open' : '');
+    var body = $('#waitBody'); if(body) body.classList.toggle('hidden', !show);
+    var head = bar.querySelector('.qhead'), tg = $('#waitToggle');
+    if(head) head.setAttribute('aria-expanded', show ? 'true' : 'false');
+    if(tg){ tg.textContent = show ? '접기 ▴' : '펼치기 ▾'; tg.setAttribute('aria-expanded', show ? 'true' : 'false'); }
+    paintWaitTabBadge();
+  }
   function pollWait(){
     api('/api/admin/wait', {admin:true}).then(function(j){
       if(!j.ok){ if(j._status === 401) lock(); return; }
+      var prev = waitItems().length;
       waitData = { items: j.items || [], counts: j.counts || {waiting:0, called:0, total:(j.items || []).length} };
+      var items = waitData.items, n = items.length, sig = waitSig(items);
+      if(waitManual === false && sig !== waitClosedSig) waitManual = null;   // 새 팀이 들어오면 자동 펼침으로 복귀
+      if(waitManual === true && prev > 0 && n === 0) waitManual = null;     // 마지막 팀 처리 후엔 1줄로 조용히 접힘
       renderWait();
       paintWaitChip();
     }).catch(function(){});
@@ -2583,15 +2641,19 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     val.textContent = num(total);
     var btn = $('#waitStatBtn');
     if(btn){
+      btn.classList.toggle('has', total > 0);
       btn.title = 'QR 웨이팅 ' + (w.waiting||0) + '팀 대기' + ((w.called||0) ? ' · 호출 ' + w.called + '팀' : '') + ' · 적립 요청 ' + earnWait + '건 — 눌러서 대기열 열기';
     }
   }
   function openWaitPanel(show){
     var bar = $('#waitbar'); if(!bar) return;
-    waitOpen = show === undefined ? !waitOpen : !!show;
-    bar.classList.toggle('hidden', !waitOpen);
-    if(waitOpen){ renderWait(); pollWait(); try { bar.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){} }
+    var items = waitItems();
+    if(show === false){ waitManual = false; waitClosedSig = waitSig(items); }
+    else { waitManual = true; }
+    paintWaitBar();
+    if(waitManual){ renderWait(); pollWait(); try { bar.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){} }
   }
+  function toggleWaitPanel(){ openWaitPanel(!waitShouldShow()); }
   /* v1.2.3 — 3회 호출 정책(1·2차 화면 호출 → 3차 마지막 카톡 1회 하드 캡 · 3회 미입장 시 패스)
      calledCount 0 → 다음 `1/3 호출` · 1 → `2/3 호출` · 2 → `3/3 최종(카톡 1회)` · 3 → 호출 완료 + [패스(취소)] 강조 */
   function waitStepBadge(it){
@@ -2602,7 +2664,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     return '<span class="stepbadge done" data-step="3" data-done="1">3/3 최종(카톡 1회) · 완료</span>';
   }
   function renderWait(){
-    var box = $('#waitList'), cnt = $('#waitCount'), bar = $('#waitbar');
+    var box = $('#waitList'), cnt = $('#waitCount');
     if(!box) return;
     var items = (waitData && waitData.items) || [];
     var c = (waitData && waitData.counts) || {waiting:0, called:0, total:0};
@@ -2612,7 +2674,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     }
     var wts = $('#waitTalkState');
     if(wts) wts.textContent = cfg.alimtalkOn ? '사용 가능' : '꺼짐 — 사장님 설정 › 카카오 알림톡';
-    if(bar) bar.className = 'qbar waitbar' + (items.length ? ' hot' : '') + (waitOpen ? '' : ' hidden');
+    paintWaitBar();
     if(!items.length){
       box.innerHTML = '<div class="qempty">대기 중인 팀이 없습니다 · 2초마다 자동 확인</div>';
       return;
@@ -5029,8 +5091,9 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   document.addEventListener('click', function(e){
     var t = e.target;
     var wop = t && t.closest ? t.closest('[data-waitopen]') : null;
-    if(wop){ openWaitPanel(); return; }
-    if(t && t.id === 'waitClose'){ openWaitPanel(false); return; }
+    if(wop){ openWaitPanel(true); return; }
+    var wtg = t && t.closest ? t.closest('[data-waittoggle]') : null;
+    if(wtg){ toggleWaitPanel(); return; }
     var wcl = t && t.closest ? t.closest('[data-waitcall]') : null;
     if(wcl){ waitAction(wcl.getAttribute('data-waitcall'), 'call', wcl, false); return; }
     var wtk = t && t.closest ? t.closest('[data-waittalk]') : null;
@@ -5127,7 +5190,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
 
   /* 직원은 적립·사용만. 통계·고객·문자발송·설정은 사장님 비밀번호를 받고 열린다 */
   var currentTab = 'earn';
-  var TAB_LABEL = {earn:'적립', use:'사용', stats:'통계', cust:'고객', sms:'문자발송', promo:'홍보글', set:'설정'};
+  var TAB_LABEL = {earn:'적립', use:'사용', wait:'웨이팅', stats:'통계', cust:'고객', sms:'문자발송', promo:'홍보글', set:'설정'};
   var OWNER_TABS = {stats:1, cust:1, sms:1, promo:1, set:1};
 
   function paintTabs(){
@@ -5141,6 +5204,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     if(tag){ tag.textContent = ownerUnlocked ? 'OWNER' : 'COUNTER'; tag.classList.toggle('own', ownerUnlocked); }
     var ex = $('#ownerExit');
     if(ex) ex.classList.toggle('hidden', !ownerUnlocked);
+    paintWaitTabBadge();   // v1.3.2 — [웨이팅] 탭 대기 팀 수 배지
   }
 
   function openTab(key){
@@ -5154,7 +5218,14 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
 
   $$('#tabs button').forEach(function(b){
-    b.addEventListener('click', function(){ openTab(b.dataset.tab); });
+    b.addEventListener('click', function(){
+      if(b.dataset.tab === 'wait'){ openWaitPanel(true); return; }   // v1.3.2 — QR 웨이팅 패널로 이동/열림(탭 전환 아님)
+      openTab(b.dataset.tab);
+    });
+  });
+  var waitHeadEl = document.querySelector('#waitbar .qhead');
+  if(waitHeadEl) waitHeadEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleWaitPanel(); }
   });
 
   $('#qlist').addEventListener('click', function(e){
@@ -5430,6 +5501,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
 
   /* ---------- v1.2.4 — 무인 자동 업데이트: 서버 appVersion 과 화면 버전(CLIENT_VERSION)이 다르면 한 번만 자동 새로고침 ---------- */
+  /* v1.3.2 — 정적 UI(웨이팅 자동 펼침)만 갱신 · Worker/D1 무변경이라 서버 appVersion(1.3.0)을 그대로 두므로 CLIENT_VERSION 도 1.3.0 유지(올리면 전 화면 1회 자동 새로고침) */
   var CLIENT_VERSION = '1.3.0';
   var updChecking = false;
   function updInputBusy(){
