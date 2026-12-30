@@ -262,10 +262,11 @@ input:focus{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 3px rgba(216,178
     pollTimer = setInterval(function(){ if(!document.hidden) pollStatus(); }, 3000);
   }
   /* v1.2.4 — 손님 화면 친근한 진행 문구(대표님 21:09 확정 원문 그대로 · 내부 용어 제거) */
+  /* v1.3.5 — 1회 문구 최종 확정(대표님 12/30 20:51): `자리가 준비되었어요! 카운터로 오시면 자리를 안내해 드릴게요.` (2·3회는 그대로) */
   function callProgOf(cc, no){
     var n = (no === undefined || no === null) ? '' : String(no);
     if(cc <= 0) return '차례가 가까워지고 있어요.';
-    if(cc === 1) return n + '번 고객님! 자리가 준비되었습니다.';
+    if(cc === 1) return n + '번 고객님! 자리가 준비되었어요! 카운터로 오시면 자리를 안내해 드릴게요.';
     if(cc === 2) return n + '번 고객님! 자리가 준비되었습니다. 3회 호출 시에도 미 입장 시 웨이팅이 자동 취소됨을 안내드려요. 곧 마지막 안내를 드릴게요.';
     return n + '번 고객님! 기다리고 있어요. 미 입장 시 웨이팅이 자동 취소됩니다.';
   }
