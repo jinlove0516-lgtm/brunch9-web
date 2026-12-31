@@ -2341,7 +2341,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   var API = /workers\.dev$/.test(location.hostname) ? '' : 'https://brunch9-points.0516jinlove.workers.dev';
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-  var cfg = {rateCard:1, rateCash:2, minRedeem:5000, queueTtlMin:10, notice:'', shop:'브런치나인', branch:'', useSameDay:true, ownerSeparate:false, pinLen:4, mustChangePin:false, earnMode:'point', stampGoal:10, stampReward:'무료 음료 1잔', waitEnabled:true, waitPartyMax:8, alimtalkOn:false, autoEarnPad:false, appVersion:'', themeId:'modern_white', logoDataUrl:'', planTier:'A'};
+  var cfg = {rateCard:1, rateCash:2, minRedeem:5000, queueTtlMin:10, notice:'', shop:'브런치나인', branch:'', useSameDay:false, ownerSeparate:false, pinLen:4, mustChangePin:false, earnMode:'point', stampGoal:10, stampReward:'무료 음료 1잔', waitEnabled:true, waitPartyMax:8, alimtalkOn:false, autoEarnPad:false, appVersion:'', themeId:'modern_white', logoDataUrl:'', planTier:'A'};
   function SS(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){} return null; }
   function SSdel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
   function LS(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; }
