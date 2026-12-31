@@ -779,7 +779,7 @@ body{ background:var(--cream); color:var(--ink); letter-spacing:0; }
 
 
 /* ══════════════════════════════════════════════════════════════
-   2027 NEW YEAR (정미년 · 2027-01-01) — 딥그린 · 골드 신년 에디토리얼
+   2027 NEW YEAR (붉은 양의 해 · 2027-01-01) — 딥그린 · 골드 신년 에디토리얼
    범위: 상단 스트립 · 히어로(키커/메타바/씰/프레임) · 공지 배너
    =═════════════════════════════════════════════════════════════ */
 
@@ -890,11 +890,11 @@ body{ background:var(--cream); color:var(--ink); letter-spacing:0; }
 }
 
 /* 7) 히어로 캐러셀 (v2.1) — 크렘 브륄레 프렌치 토스트 ↔ 2027 정미년 한복 입은 브런치나인 캐릭터
-      14초 주기 자동 전환(딥그린으로 잠겨 넘어가는 페이드 스루) · 우상단 알약 인디케이터 클릭 시 수동 고정 */
+      7초 주기 자동 전환(딥그린으로 잠겨 넘어가는 페이드 스루) · 우상단 알약 인디케이터 클릭 시 수동 고정 */
 .hero .hero-photo--carousel{ background:radial-gradient(75% 65% at 50% 42%, #163A2C 0%, #0B2A20 58%, #07150F 100%); }
-.hero-photo--carousel img.hero-img--a{ opacity:1; animation:nyHeroImgA 14s ease-in-out infinite; }
-.hero-photo--carousel img.hero-img--b{ opacity:0; object-position:50% 72%; animation:nyHeroImgB 14s ease-in-out infinite; }
-.hero-photo--carousel .hero-cap--a{ animation:nyHeroCapA 14s ease-in-out infinite; }
+.hero-photo--carousel img.hero-img--a{ opacity:1; animation:nyHeroImgA 7s ease-in-out infinite; }
+.hero-photo--carousel img.hero-img--b{ opacity:0; object-position:50% 72%; animation:nyHeroImgB 7s ease-in-out infinite; }
+.hero-photo--carousel .hero-cap--a{ animation:nyHeroCapA 7s ease-in-out infinite; }
 .hero-photo--carousel .hero-cap--b{
   position:absolute; right:clamp(16px,2.6vw,32px); bottom:clamp(16px,2.6vw,32px); z-index:2; margin:0;
   display:flex; align-items:baseline; gap:10px;
@@ -902,11 +902,11 @@ body{ background:var(--cream); color:var(--ink); letter-spacing:0; }
   -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   border:1px solid rgba(233,194,135,.36); border-radius:2px;
   color:var(--cream); opacity:0; pointer-events:none;
-  animation:nyHeroCapB 14s ease-in-out infinite;
+  animation:nyHeroCapB 7s ease-in-out infinite;
 }
 .hero-photo--carousel .hero-cap--b span{ font-family:var(--display); font-size:.86rem; letter-spacing:.06em; }
 .hero-photo--carousel .hero-cap--b b{ font-family:var(--display); font-size:1.05rem; color:var(--champagne); }
-.hero-photo--carousel .ny-seal{ animation:nyHeroImgA 14s ease-in-out infinite; }
+.hero-photo--carousel .ny-seal{ animation:nyHeroImgA 7s ease-in-out infinite; }
 
 .ny-slide-dots{
   position:absolute; right:clamp(16px,2.6vw,32px); top:clamp(16px,2.6vw,32px); z-index:3;
@@ -923,8 +923,8 @@ body{ background:var(--cream); color:var(--ink); letter-spacing:0; }
   content:""; display:block; width:7px; height:7px; border-radius:999px; background:rgba(246,241,229,.45);
   transition:width .3s ease, background .3s ease;
 }
-.ny-slide-dots .ny-dot[data-ny-slide="a"]::before{ animation:nyHeroDotA 14s ease-in-out infinite; }
-.ny-slide-dots .ny-dot[data-ny-slide="b"]::before{ animation:nyHeroDotB 14s ease-in-out infinite; }
+.ny-slide-dots .ny-dot[data-ny-slide="a"]::before{ animation:nyHeroDotA 7s ease-in-out infinite; }
+.ny-slide-dots .ny-dot[data-ny-slide="b"]::before{ animation:nyHeroDotB 7s ease-in-out infinite; }
 .ny-slide-dots .ny-dot:hover::before{ background:rgba(246,241,229,.78); }
 .ny-slide-dots .ny-dot:focus-visible{ outline:2px solid #FFE9BF; outline-offset:2px; }
 
