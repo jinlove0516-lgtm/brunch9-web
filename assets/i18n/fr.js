@@ -176,7 +176,7 @@ window.B9_DICT.fr = {
   "pour.meter": "/ 03 · Faites défiler pour finir la tasse",
   "pour.link": "Voir les favoris de décembre",
   "menu.title": "La carte signature",
-  "menu.desc": "Les plats que nos clients demandent le plus.<br>Prix en vigueur en décembre 2026.",
+  "menu.desc": "Les plats que nos clients demandent le plus.<br>Prix en vigueur en janvier 2027.",
   "menu.feature.title": "Le french toast signature",
   "menu.feature.desc": "Pain épais grillé croustillant dehors et moelleux dedans, avec du beurre, du sirop d'érable et des fruits de saison — le visage de Brunch Nine. La plupart de nos clients l'ouvrent avec une tasse de café.",
   "menu.feature.price": "<span>₩18 900</span>",

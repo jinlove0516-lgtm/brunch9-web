@@ -198,7 +198,7 @@ window.B9_DICT.en = {
 
   /* menu */
   "menu.title": "Signature Menu",
-  "menu.desc": "The dishes our guests ask for most.<br>Prices as of December 2026.",
+  "menu.desc": "The dishes our guests ask for most.<br>Prices as of January 2027.",
   "menu.feature.title": "Signature French Toast",
   "menu.feature.desc": "Thick-cut bread grilled crisp outside and tender inside, with butter, maple syrup and seasonal fruit — the face of Brunch Nine. Most guests order it to open their morning with a cup of coffee.",
   "menu.feature.price": "<span>₩18,900</span>",

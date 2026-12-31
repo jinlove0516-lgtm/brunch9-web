@@ -185,7 +185,7 @@ window.B9_DICT.zh = {
   "pour.link": "查看12月人气菜单",
 
   "menu.title": "招牌菜单",
-  "menu.desc": "早午餐9 最受欢迎的人气菜单。<br>标示价格为2026年12月为准。",
+  "menu.desc": "早午餐9 最受欢迎的人气菜单。<br>标示价格为2027年1月为准。",
   "menu.feature.title": "招牌法式吐司",
   "menu.feature.desc": "厚切吐司外脆内软，搭配黄油、枫糖浆与当季水果，是早午餐9的门面。最多客人会配一杯咖啡，用它开启早晨。",
   "menu.feature.price": "<span>₩18,900</span>",
