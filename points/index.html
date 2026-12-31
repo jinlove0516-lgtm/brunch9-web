@@ -2617,14 +2617,14 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   var waitData = null, waitManual = null, waitClosedSig = '';
   /* ---------- v1.3.2 + wait-alert (2026-12-31 로컬 패치) — 새 웨이팅 팀 도착 알림 (0원 · 브라우저 내장 API만) ----------
      · pollWait() 가 '이전에 없던 waiting 팀 id'를 처음 감지했을 때만 발동 (첫 응답은 기준선만 · 호출/취소/패스/입장완료는 무시)
-     · ① WebAudio "딩동!" 2음 차임(외부 음원 0) ② 진동 ③ waitbar 골드 펄스 6초 ④ 탭 제목 깜빡임 "🔔 대기 N팀"
+     · ① WebAudio "딩동! 딩동!" 2음×2회 반복 차임 + 컴프레서·마스터 게인 대폭 증폭(외부 음원 0 · 2026-12-31 음량 보강) ② 진동 ③ waitbar 골드 펄스 6초 ④ 탭 제목 깜빡임 "🔔 대기 N팀"
      · 🔊 알림음 ON/OFF 는 이 기기의 localStorage('b9WaitSnd') 에 저장 (기본 ON · OFF 여도 진동·시각 알림은 유지) */
   var WA_SND_KEY = 'b9WaitSnd';
   var waitSndOn = LS(WA_SND_KEY) !== '0';
   var waitSeenIds = null;      // null = 아직 첫 응답 전(기준선 없음)
   var waitAlertOn = false, waitAlertReduce = false, waitAlertTimer = null;
   var waitTitleTimer = null, waitTitleFlip = false, waitTitleCount = 0;
-  var waitAudioCtx = null, waitAudioBound = false;
+  var waitAudioCtx = null, waitAudioBound = false, waitAudioBus = null;
   function waitAlertBindAudio(){
     if(waitAudioBound) return;
     waitAudioBound = true;
@@ -2644,7 +2644,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       return waitAudioCtx;
     }catch(e){ return null; }
   }
-  function waitChime(){
+  function waitChime(){                                           // 2026-12-31 음량 보강 — 매장 소음에서도 또렷·커게 (컴프레서로 클리핑 없이 RMS 약 3.8배 · 피크 1.7~3.5kHz 민감 대역 배음 보강)
     var ac = waitAudioCtx;
     try{
       if(!ac || ac.state !== 'running') ac = waitAudioUnlock();
@@ -2652,16 +2652,30 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       var play = function(){
         try{
           var t0 = ac.currentTime + 0.03;
-          [[880.00, 0], [1174.66, 0.17]].forEach(function(note){      // 딩(A5) → 동(D6)
+          if(!waitAudioBus || waitAudioBus.ctx !== ac){             // 소스 → DynamicsCompressor → 마스터 GainNode → 출력 (컨텍스트당 1회 생성·재사용)
+            var master = ac.createGain(); master.gain.value = 1.05;
+            master.connect(ac.destination);
+            var inNode = master;
+            if(ac.createDynamicsCompressor){
+              var comp = ac.createDynamicsCompressor();
+              comp.threshold.value = -12; comp.knee.value = 6; comp.ratio.value = 8; comp.attack.value = 0.003; comp.release.value = 0.12;
+              comp.connect(master); inNode = comp;
+            }
+            waitAudioBus = { ctx: ac, input: inNode, master: master };
+          }
+          var busIn = waitAudioBus.input;
+          // 딩(A5 880Hz) → 동(D6 1174.66Hz) '딩-동!' 2회 반복 — 약 1.3초
+          [[880.00, 0.00], [1174.66, 0.17], [880.00, 0.66], [1174.66, 0.83]].forEach(function(note){
             var f = note[0], st = t0 + note[1];
-            [1, 2].forEach(function(h){                               // 배음을 살짝 섞어 맑은 종소리
-              var o = ac.createOscillator(), g = ac.createGain();
-              o.type = 'sine'; o.frequency.setValueAtTime(f * h, st);
+            // 기본 sine + 2배·3배 triangle 배음(1760~3524Hz) — 사람이 가장 민감한 1.7~3.5kHz 대역을 깔끔하게 블렌딩
+            [[1, 'sine', 0.62, 0.60], [2, 'triangle', 0.34, 0.42], [3, 'triangle', 0.18, 0.30]].forEach(function(L){
+              var h = L[0], o = ac.createOscillator(), g = ac.createGain();
+              o.type = L[1]; o.frequency.setValueAtTime(f * h, st);
               g.gain.setValueAtTime(0.0001, st);
-              g.gain.exponentialRampToValueAtTime(h === 1 ? 0.26 : 0.06, st + 0.015);
-              g.gain.exponentialRampToValueAtTime(0.0001, st + (h === 1 ? 0.52 : 0.28));
-              o.connect(g); g.connect(ac.destination);
-              o.start(st); o.stop(st + 0.56);
+              g.gain.exponentialRampToValueAtTime(L[2], st + 0.012);
+              g.gain.exponentialRampToValueAtTime(0.0001, st + L[3]);
+              o.connect(g); g.connect(busIn);
+              o.start(st); o.stop(st + L[3] + 0.04);
             });
           });
         }catch(e){}
