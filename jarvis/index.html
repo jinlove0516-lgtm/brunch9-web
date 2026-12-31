@@ -8527,8 +8527,10 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
   }
 
   let v40qSearchZero = false;   /* v4.0.0-beta — 실시간 검색 최종 출처 0건 여부(문서 상단 정직 배너용) */
+  let v42rc6SearchSources = [];   /* v4.2-rc6-local — /api/search 가 실제로 받은 인용 URL(참고 출처·검증표 배선용) */
   async function doWebSearch(query, context){
     v40qSearchZero = true;
+    v42rc6SearchSources = [];
     const box = document.getElementById('liveSearch');
     box.hidden = false;
     box.innerHTML = `<div class="sk"><span>🔍 실시간 인터넷 검색 중…</span><span>웹 데이터 수집</span></div><div class="sbody">시장·경쟁사·최신 가격을 찾고 있습니다…</div>`;
@@ -8551,6 +8553,7 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       if(j && j.ok && j.summary){
         const srcs = Array.isArray(j.sources) ? j.sources : [];
         v40qSearchZero = (j.zero_result === true) || srcs.length === 0;   /* v4.0.0-beta — 출처 0건이면 정직 배너 */
+        v42rc6SearchSources = srcs.map(s => ({ title: String((s && s.title) || (s && s.url) || '').slice(0, 90), url: String((s && s.url) || '') })).filter(x => /^https?:\/\//i.test(x.url));   /* v4.2-rc6-local */
         const sm = String(j.summary).replace(/\s+/g, ' ').trim();
         const head = sm.slice(0, 200);
         box.innerHTML = `<div class="sk"><span>🔍 실시간 인터넷 검색 결과</span><span>${fmtSec(j.ms || 0)}</span></div>`
@@ -12129,6 +12132,7 @@ function sanitizeSourceSection(body, agenda){
       out.push({title: t, url: String(url)});
     };
     (fact && Array.isArray(fact.sources) ? fact.sources : []).forEach(x => { if(x && x.url) add(x.title || urlHost(x.url), x.url); });
+    (typeof v42rc6SearchSources !== 'undefined' && Array.isArray(v42rc6SearchSources) ? v42rc6SearchSources : []).forEach(x => { if(x && x.url && !seen[v40qStripTracking(String(x.url))]) { const u = v40qStripTracking(String(x.url)); seen[u] = 1; out.push({title: String(x.title || urlHost(u)).slice(0, 72), url: u}); } });
     String(research || '').split('\n').forEach(line => {
       urlListFromText(line).forEach(u => {
         let before = line.replace(u, '');
@@ -17629,6 +17633,7 @@ function renderOrchestratorView(plan, state) {
       /* ══ v4.0.0-beta — 최종 결정적(비LLM) 품질 게이트: <br>·자리표시자·직함 복원·FAQ 개수·모순·0건 배지·미해결 치명 헤더 ══ */
       let v40qGate = null;
       try{ if(typeof v42rc5SetGateContext === 'function') v42rc5SetGateContext(typeof attTxt === 'string' ? attTxt : ''); }catch(e){}
+      try{ if(typeof v42rc6SetGateSources === 'function') v42rc6SetGateSources({ search: (typeof v42rc6SearchSources !== 'undefined' ? v42rc6SearchSources : []), fact: (fact && fact.sources) || [] }); }catch(e){}
       try{
         if(typeof v40qRunQualityGate === 'function'){
           const _uc = (finalVerify && finalVerify.parsed && Array.isArray(finalVerify.critical)) ? finalVerify.critical : [];
@@ -25426,7 +25431,12 @@ function v40qPromptRule() {
     + '\n· 안건이 요구한 [한 줄 결론]과 [조건부 Go/No-Go]는 반드시 그 제목의 섹션으로 문서에 넣는다(배지·헤더에만 언급하고 본문 섹션을 빼지 않는다).'
     + '\n· [바로 실행]의 기한은 본문 표(다음 행동·일정표)의 같은 순번 기한과 같은 날짜로 쓴다. "담당: 담당자"·"담당자 확인 후" 같은 자리표시자를 남기지 않는다.'
     + '\n· 근거 없이 "외부 검증 진행 중"·"확인 중"처럼 진행 상태를 단정하지 않는다. 검색 결과 0건이면 "미확인(검색 결과 0건)"으로 쓴다.'
-    + '\n· 원문 수치를 인용·지적할 때 같은 문장에 붙은 라벨(가정·제안·미확정·실측·확정·실적 아님)을 함께 확인한다. 서로 다른 라벨(실측 vs 가정, 제안 vs 확정)이면 다른 항목이므로 "혼용"이라 지적하지 않는다.';
+    + '\n· 원문 수치를 인용·지적할 때 같은 문장에 붙은 라벨(가정·제안·미확정·실측·확정·실적 아님)을 함께 확인한다. 서로 다른 라벨(실측 vs 가정, 제안 vs 확정)이면 다른 항목이므로 "혼용"이라 지적하지 않는다.'
+    + '\n· [출처 배선] 실시간 검색·팩트체커가 실제로 준 URL이 있으면 "## 참고 출처"와 검증표에 그 URL·제목을 그대로 적는다 — URL을 받았는데 "확인된 출처 없음"으로 쓰지 않는다. URL이 없을 때만 "확인된 출처 없음"이다.'
+    + '\n· [동명 타사 금지] 검색은 고유명사(자비스·키핑·캘나인)만 단독으로 하지 말고 업종 단어(AI 회의실·POS·적립·웨이팅·요금·구독)를 함께 붙인다. 같은 이름의 다른 업종(예: X-ray 검사장비 회사·상장사 주가·사업보고서·공시) 자료는 쓰지 않는다.'
+    + '\n· [산술 재검산] 원문 수치를 재계산해 검산한다: 월↔하루 환산(÷30), 배수↔가격 비율, 출시 연월→개월 수, 기여이익=실수령−포함횟수×원가. 모순이 있으면 원문 표기와 재계산 값을 함께 지적한다.'
+    + '\n· [가격 범위] 가격 범위를 인용할 때는 원문의 최소~최대 전체를 적는다 — 일부 트림 가격으로 범위를 축소하지 않는다.'
+    + '\n· [결론 위치] [한 줄 결론]·[조건부 Go/No-Go] 섹션은 제목 바로 다음(첫 300자 안)에 둔다 — 경고 배지·미해결 치명 목록보다 앞이다.';
 }
 function v40qCriticalPatchRule(hits) {
   return '\n\n[v4.0.0-beta 최종 검증 치명 강제 재작성 — 명시적 Patch Prompt]\n'
@@ -26111,6 +26121,447 @@ function v42rc5ContextMisreadGuard(doc, context) {
   return out;
 }
 
+/* ══ v4.2-rc6-local — 12/31 라이브(v4.2-rc5) 실측 결함 3건 근본 패치 (결정적 · 비LLM · 0원) ══
+   ① /api/search 인용을 문서 참고 출처·검증표로 배선: 검색·팩트체커 출처 → 참고 출처 섹션 + 외부 1차 출처 대조표
+   ② 팩트체커 동명 타사 차단: 고유명사 단독 질의 금지(업종 토큰 강제 결합) + 무관 업종(X-ray·주가·공시) 출처 필터
+   ③ 기획서 산술 재검산(월↔하루·배수·개월·기여이익) + 한 줄 결론 첫 300자 안 끌어올림 + 가격 범위 컷오프 방지 */
+
+var V42RC6_GATE_SOURCES = { search: [], fact: [] };
+var V42RC6_DOMAIN_LEXICON = ['AI', '검수', 'SaaS', '회의', '회의실', '브런치', '카페', 'POS', '적립', '포인트', '웨이팅', '예약', '알림톡', '스탬프', '캘린더', '특허', '상표', '요금', '구독', '가격', '매출', '원가', '소상공인', '매장', '법령', '개인정보', '약관', '정보통신망법', '전자상거래', '창업', '피치덱', '리뷰', '배달', '제휴', '투자', '플랫폼', '서비스'];
+var V42RC6_BRAND_ONLY = ['자비스', '키핑', '캘나인'];
+var V42RC6_FOREIGN_WORDS = ['x-ray', 'xray', '엑스레이', '검사장비', '반도체', '2차전지', 'pcb', '이물질', '상장', '주가', '공시', '사업보고서', '분기보고서', '주식', '코스닥', '코스피', '영업이익', '시가총액', '증권사', '투자설명서'];
+var V42RC6_STOCK_URL_RE = /imgstock|\/disclosure\/|dart\.fss|kind\.krx|comp\.fnguide|finance\.naver|\/stock\/|stock\.|investor\.|securities/i;
+var V42RC6_SRC_HEADING = '### 외부 1차 출처 대조표 (실시간 검색·팩트체커 인용)';
+var V42RC6_ARITH_HEADING = '## 원문 산술 재검산 (결정론 재계산)';
+
+function v42rc6NormSources(list) {
+  var out = [], seen = {}, arr = Array.isArray(list) ? list : [];
+  for (var i = 0; i < arr.length && out.length < 10; i++) {
+    var x = arr[i];
+    if (!x) continue;
+    if (typeof x === 'string') x = { url: x };
+    var url = String(x.url || '').trim();
+    if (!/^https?:\/\//i.test(url)) continue;
+    if (typeof v40qStripTracking === 'function') url = v40qStripTracking(url);
+    var key = url.replace(/#.*$/, '').replace(/\/+$/, '').toLowerCase();
+    if (seen[key]) continue;
+    seen[key] = 1;
+    var title = String(x.title || '').replace(/\s+/g, ' ').trim().slice(0, 90) || url;
+    out.push({ title: title, url: url });
+  }
+  return out;
+}
+function v42rc6SetGateSources(o) {
+  var x = o || {};
+  V42RC6_GATE_SOURCES = { search: v42rc6NormSources(x.search), fact: v42rc6NormSources(x.fact) };
+  return V42RC6_GATE_SOURCES.search.length + V42RC6_GATE_SOURCES.fact.length;
+}
+function v42rc6SourceText(s) {
+  var t = String((s && s.title) || ''), u = String((s && s.url) || '');
+  try { u = decodeURIComponent(u); } catch (e) {}
+  return (t + ' ' + u).toLowerCase();
+}
+function v42rc6DomainTokens(context, agenda, draft) {
+  var text = (String(context || '') + '\n' + String(agenda || '') + '\n' + String(draft || '')).toLowerCase();
+  var out = [], seen = {}, i;
+  for (i = 0; i < V42RC6_DOMAIN_LEXICON.length; i++) {
+    var t = String(V42RC6_DOMAIN_LEXICON[i]).toLowerCase();
+    if (text.indexOf(t) >= 0 && !seen[t]) { seen[t] = 1; out.push(t); }
+  }
+  if (context && typeof v42rc5DocNames === 'function') {
+    var names = v42rc5DocNames(String(context));
+    for (i = 0; i < names.length && i < 40; i++) {
+      var nm = String(names[i] || '').toLowerCase();
+      if (nm.length < 2 || seen[nm]) continue;
+      var brand = false;
+      for (var b = 0; b < V42RC6_BRAND_ONLY.length; b++) if (nm.indexOf(V42RC6_BRAND_ONLY[b]) >= 0) brand = true;
+      if (brand) continue;
+      seen[nm] = 1; out.push(nm);
+    }
+  }
+  return out;
+}
+function v42rc6ForeignWord(srcText, ctxText) {
+  for (var i = 0; i < V42RC6_FOREIGN_WORDS.length; i++) {
+    var w = V42RC6_FOREIGN_WORDS[i];
+    if (srcText.indexOf(w) >= 0 && ctxText.indexOf(w) < 0) return w;
+  }
+  return '';
+}
+function v42rc6SourceVerdict(s, context, agenda, draft) {
+  var ctxText = (String(context || '') + '\n' + String(agenda || '') + '\n' + String(draft || '')).toLowerCase();
+  var srcText = v42rc6SourceText(s);
+  var url = String((s && s.url) || '').toLowerCase();
+  var fw = v42rc6ForeignWord(srcText, ctxText);
+  if (fw) return { ok: false, reason: 'foreign:' + fw };
+  if (V42RC6_STOCK_URL_RE.test(url) && !V42RC6_STOCK_URL_RE.test(ctxText)) return { ok: false, reason: 'foreign:stock-url' };
+  var tokens = v42rc6DomainTokens(context, agenda, draft);
+  if (context && tokens.length) {
+    var hasDom = false, i;
+    for (i = 0; i < tokens.length; i++) if (srcText.indexOf(tokens[i]) >= 0) { hasDom = true; break; }
+    var hasBrand = false;
+    for (i = 0; i < V42RC6_BRAND_ONLY.length; i++) if (srcText.indexOf(V42RC6_BRAND_ONLY[i].toLowerCase()) >= 0) { hasBrand = true; break; }
+    if (!hasDom && hasBrand) return { ok: false, reason: 'brand_only_no_domain' };
+  }
+  return { ok: true, reason: '' };
+}
+function v42rc6FilterSources(list, context, agenda, draft) {
+  var kept = [], dropped = [], arr = Array.isArray(list) ? list : [];
+  for (var i = 0; i < arr.length; i++) {
+    var s = arr[i];
+    var v = v42rc6SourceVerdict(s, context, agenda, draft);
+    if (v.ok) kept.push(s);
+    else dropped.push({ title: String((s && s.title) || '').slice(0, 90), url: String((s && s.url) || '').slice(0, 200), reason: v.reason });
+  }
+  return { kept: kept, dropped: dropped };
+}
+/* 팩트체커 검색어 — 고유명사 단독 질의를 막고 문서 업종·도메인 토큰을 강제 결합 */
+function v42rc6TokLabel(t) {
+  for (var i = 0; i < V42RC6_DOMAIN_LEXICON.length; i++) if (V42RC6_DOMAIN_LEXICON[i].toLowerCase() === t) return V42RC6_DOMAIN_LEXICON[i];
+  return t;
+}
+function v42rc6FactFocus(focus, context, draft, query) {
+  var f = String(focus || '').replace(/\s+/g, ' ').trim();
+  var toks = v42rc6DomainTokens(context, query, draft).slice(0, 8);
+  var fl = f.toLowerCase();
+  var generic = /^(?:ir|v?\d+(?:\.\d+)*(?:\.pdf)?|proposal_part\d+|md|faq|go|top|임원이|핵심|·)$/i;
+  var parts = f.split(/\s+/).filter(function (x) { return x.length >= 2 && !generic.test(x); });
+  var hasDomain = false;
+  for (var i = 0; i < toks.length; i++) if (fl.indexOf(toks[i]) >= 0) { hasDomain = true; break; }
+  var out = f;
+  if (parts.length <= 1 || !hasDomain) {
+    var pieces = [];
+    if (context && typeof v42rc5DocNames === 'function') {
+      var names = v42rc5DocNames(String(context)).slice(0, 3);
+      if (names.length) pieces.push(names.join(' '));
+    }
+    if (toks.length) pieces.push(toks.slice(0, 5).map(v42rc6TokLabel).join(' '));
+    if (parts.length === 1 && !/자비스|키핑|캘나인/.test(parts[0])) pieces.unshift(parts[0]);
+    out = pieces.join(' ').replace(/\s+/g, ' ').trim() || f;
+  }
+  var missing = [];
+  for (var j = 0; j < toks.length && missing.length < 4; j++) if (out.toLowerCase().indexOf(toks[j]) < 0) missing.push(v42rc6TokLabel(toks[j]));
+  if (missing.length) out = (out + ' ' + missing.join(' ')).trim();
+  return out.slice(0, 320);
+}
+/* ① 출처 배선 — 참고 출처 섹션 + 외부 1차 출처 대조표 */
+function v42rc6ApplySourceWiring(doc, opts) {
+  var o = opts || {};
+  var src = String(doc == null ? '' : doc);
+  var res = { text: src, changed: 0, kept: 0, dropped: 0, table: 0, items: [] };
+  var context = String(o.context == null ? (typeof V42RC5_GATE_CONTEXT === 'string' ? V42RC5_GATE_CONTEXT : '') : o.context);
+  var agenda = String(o.agenda || '');
+  var store = o.sources || V42RC6_GATE_SOURCES || {};
+  var rawSearch = Array.isArray(o.searchSources) ? o.searchSources : (store.search || []);
+  var rawFact = Array.isArray(o.factSources) ? o.factSources : (store.fact || []);
+  var all = [], seen = {}, i, k;
+  function push(list, kind) {
+    for (var q = 0; q < list.length; q++) {
+      var x = list[q]; if (!x) continue;
+      if (typeof x === 'string') x = { url: x };
+      var u = String(x.url || '').trim(); if (!/^https?:\/\//i.test(u)) continue;
+      if (typeof v40qStripTracking === 'function') u = v40qStripTracking(u);
+      var key = u.replace(/#.*$/, '').replace(/\/+$/, '').toLowerCase();
+      if (seen[key]) continue; seen[key] = 1;
+      all.push({ title: String(x.title || '').replace(/\s+/g, ' ').trim().slice(0, 90) || u, url: u, kind: kind });
+    }
+  }
+  push(rawSearch, '실시간 검색 인용');
+  push(rawFact, '팩트체커 인용');
+  var kept = [];
+  for (i = 0; i < all.length; i++) {
+    var v = v42rc6SourceVerdict(all[i], context, agenda, '');
+    if (v.ok) kept.push(all[i]); else res.dropped++;
+  }
+  if (!kept.length) return res;
+  res.kept = kept.length;
+  var lines = src.replace(/\r/g, '').split('\n');
+
+  /* ①-b 외부 1차 출처 대조표 — 핵심 주장 검증표 바로 뒤(없으면 참고 출처 앞) */
+  var tableAdded = 0;
+  if (src.indexOf(V42RC6_SRC_HEADING) < 0) {
+    var tbl = [V42RC6_SRC_HEADING, '| # | 출처 | URL | 유형 |', '|---|---|---|---|'];
+    for (i = 0; i < kept.length; i++) {
+      tbl.push('| ' + (i + 1) + ' | ' + String(kept[i].title).replace(/\|/g, '/') + ' | ' + String(kept[i].url).replace(/\|/g, '/') + ' | ' + kept[i].kind + ' |');
+    }
+    var at = -1, H = -1;
+    for (i = 0; i < lines.length; i++) if (/^#{2,4}\s*.*(?:핵심\s*주장\s*검증표|주장\s*검증표)/.test(lines[i])) { H = i; break; }
+    if (H >= 0) {
+      var j = H + 1;
+      while (j < lines.length && !/^\s*\|/.test(lines[j])) j++;
+      var tEnd = j;
+      while (tEnd < lines.length && /^\s*\|/.test(lines[tEnd])) tEnd++;
+      at = tEnd;
+    } else {
+      for (i = 0; i < lines.length; i++) if (/^##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(lines[i])) { at = i; break; }
+    }
+    if (at >= 0) {
+      var ins = [''].concat(tbl, ['']);
+      lines = lines.slice(0, at).concat(ins, lines.slice(at));
+      tableAdded = 1;
+    }
+  }
+  /* ①-a 참고 출처 섹션 본문 = 실제 인용 목록 */
+  var hi = -1;
+  for (i = 0; i < lines.length; i++) if (/^##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(lines[i])) { hi = i; break; }
+  var secBody = [];
+  for (i = 0; i < kept.length; i++) secBody.push((i + 1) + '. ' + String(kept[i].title).replace(/\|/g, '/') + ' — ' + String(kept[i].url).replace(/\|/g, '/'));
+  if (hi >= 0) {
+    var end = lines.length;
+    for (k = hi + 1; k < lines.length; k++) if (/^##\s+/.test(lines[k])) { end = k; break; }
+    var oldBody = lines.slice(hi + 1, end);
+    var nb = [''].concat(secBody, ['']);
+    if (oldBody.join('\n').trim() !== nb.join('\n').trim()) {
+      lines = lines.slice(0, hi + 1).concat(nb, lines.slice(end));
+    }
+  } else {
+    var ins2 = ['', '## 참고 출처', ''].concat(secBody, ['']);
+    var at2 = -1;
+    for (i = 0; i < lines.length; i++) if (/^##\s*(?:\d+[.)]\s*)?바로\s*실행/.test(lines[i])) { at2 = i; break; }
+    if (at2 < 0) lines = lines.concat(ins2);
+    else lines = lines.slice(0, at2).concat(ins2, lines.slice(at2));
+  }
+  var outText = lines.join('\n').replace(/\n{3,}/g, '\n\n');
+  res.text = outText;
+  res.table = tableAdded;
+  res.changed = (outText !== src) ? 1 : 0;
+  return res;
+}
+
+/* ③-a 원문 산술 재검산(결정론) */
+function v42rc6NumOf(s) { return Number(String(s == null ? '' : s).replace(/[^0-9.]/g, '')) || 0; }
+function v42rc6FmtNum(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function v42rc6ArithAudit(context) {
+  var ctx = String(context == null ? '' : context);
+  var out = [], keys = {};
+  if (!ctx) return out;
+  var lines = ctx.replace(/\r/g, '').split('\n'), i;
+  function snip(ln) { return String(ln || '').replace(/\s+/g, ' ').trim().slice(0, 90); }
+  var dates = [], dm, dre = /(20\d{2})\.(\d{1,2})/g;
+  while ((dm = dre.exec(ctx))) dates.push({ y: +dm[1], m: +dm[2], t: (+dm[1]) * 12 + (+dm[2]) - 1 });
+  for (i = 0; i < lines.length; i++) {
+    var ln = lines[i];
+    var mm = ln.match(/월\s*([0-9][0-9,]*)\s*회/), md = ln.match(/하루\s*([0-9][0-9,]*)\s*회/);
+    if (mm && md && !keys.daily) {
+      var mo = v42rc6NumOf(mm[1]), dy = v42rc6NumOf(md[1]);
+      if (mo > 0 && dy > 0) {
+        var calc = mo / 30;
+        if (Math.abs(calc - dy) >= 0.5) {
+          keys.daily = 1;
+          var calc1 = Math.round(calc * 10) / 10;
+          out.push({ key: 'daily', title: '월 한도↔하루 사용량 환산', quote: snip(ln),
+            from: '월 ' + mo + '회 = 하루 ' + dy + '회',
+            calc: mo + '회 ÷ 30일 = 하루 ' + calc1 + '회 (하루 ' + dy + '회면 월 ' + (dy * 30) + '회)',
+            verdict: '원문 모순 — 하루 ' + calc1 + '회가 맞음' });
+        }
+      }
+    }
+    var mr = ln.match(/시장가\s*([0-9]+(?:\.[0-9]+)?)\s*[~–-]\s*([0-9]+(?:\.[0-9]+)?)\s*배/);
+    if (mr && !keys.ratio) {
+      var mrg = ln.match(/월\s*([0-9]+(?:\.[0-9]+)?)\s*[~–-]\s*([0-9]+(?:\.[0-9]+)?)\s*만\s*원/);
+      var mref = ln.match(/VAT\s*포함\s*([0-9][0-9,]*)\s*원/) || ln.match(/([0-9][0-9,]{3,})\s*원\s*단일가/)
+        || ctx.match(/VAT\s*포함\s*([0-9][0-9,]*)\s*원/) || ctx.match(/([0-9][0-9,]{3,})\s*원\s*단일가/) || ctx.match(/Lv\.?\s*1\s*([0-9][0-9,]*)\s*원/);
+      if (mrg && mref) {
+        var lo = v42rc6NumOf(mrg[1]) * 10000, hi = v42rc6NumOf(mrg[2]) * 10000, ref = v42rc6NumOf(mref[1]);
+        if (ref > 0) {
+          var rlo = lo / ref, rhi = hi / ref, slo = Number(mr[1]), shi = Number(mr[2]);
+          if (Math.abs(rlo - slo) / rlo > 0.15 || Math.abs(rhi - shi) / rhi > 0.15) {
+            keys.ratio = 1;
+            var mfr = ln.match(/1\/([0-9]+(?:\.[0-9]+)?)\s*[~–-]\s*1\/([0-9]+(?:\.[0-9]+)?)/);
+            var rlo1 = Math.round(rlo * 10) / 10, rhi1 = Math.round(rhi * 10) / 10;
+            out.push({ key: 'ratio', title: '시장가 배수↔가격 비율', quote: snip(ln),
+              from: '월 ' + v42rc6FmtNum(lo) + '~' + v42rc6FmtNum(hi) + '원 = 시장가 ' + slo + '~' + shi + '배',
+              calc: v42rc6FmtNum(lo) + '÷' + v42rc6FmtNum(ref) + '=' + rlo1 + '배 · ' + v42rc6FmtNum(hi) + '÷' + v42rc6FmtNum(ref) + '=' + rhi1 + '배' + (mfr ? ' (같은 줄 1/' + Math.round(rlo) + '~1/' + Math.round(rhi) + '가 맞음)' : ''),
+              verdict: '원문 모순 — ' + rlo1 + '~' + rhi1 + '배가 맞음' });
+          }
+        }
+      }
+    }
+    var mmonth = ln.match(/(20\d{2})\.(\d{1,2})\s*출시[^\n]{0,16}?([0-9]+)\s*개월/);
+    if (mmonth && !keys.months) {
+      var sy = +mmonth[1], sm = +mmonth[2], stated = +mmonth[3], st = sy * 12 + sm - 1, best = null;
+      for (var d = 0; d < dates.length; d++) {
+        var diff = dates[d].t - st;
+        if (diff <= 0) continue;
+        if (!best || Math.abs(diff - stated) < Math.abs(best.diff - stated)) best = { diff: diff, y: dates[d].y, m: dates[d].m };
+      }
+      if (best && Math.abs(best.diff - stated) >= 1) {
+        keys.months = 1;
+        var tgt = st + stated, ty = Math.floor(tgt / 12), tm = (tgt % 12) + 1;
+        var sm2 = sm < 10 ? '0' + sm : '' + sm, bm2 = best.m < 10 ? '0' + best.m : '' + best.m, tm2 = tm < 10 ? '0' + tm : '' + tm;
+        out.push({ key: 'months', title: '출시 연월→개월 수', quote: snip(ln),
+          from: sy + '.' + sm2 + ' 출시 → ' + stated + '개월',
+          calc: sy + '.' + sm2 + ' → ' + best.y + '.' + bm2 + ' = ' + best.diff + '개월 (' + stated + '개월이면 ' + ty + '.' + tm2 + ')',
+          verdict: '원문 모순 — ' + best.diff + '개월이 맞음' });
+      }
+    }
+  }
+  if (!keys.contrib) {
+    var mnet = ctx.match(/실수령\s*([0-9][0-9,]*)\s*원/);
+    var munit = ctx.match(/검수\s*([0-9][0-9,]*)\s*원\s*(?:\/회|÷|=)/);
+    var plans = {}, pre = /\|\s*(BASIC|STANDARD|PREMIUM|VIP)\s*\|\s*([0-9][0-9,]*)\s*원\s*\|\s*([0-9]+)\s*회/g, pm;
+    while ((pm = pre.exec(ctx))) plans[pm[1]] = { price: v42rc6NumOf(pm[2]), count: +pm[3] };
+    if (mnet && munit && Object.keys(plans).length) {
+      var net = v42rc6NumOf(mnet[1]), unit = v42rc6NumOf(munit[1]);
+      var tiers = Object.keys(plans);
+      for (var ti = 0; ti < tiers.length && !keys.contrib; ti++) {
+        var tier = tiers[ti], pl = plans[tier];
+        var estNet = pl.price / 1.1 * 0.967;
+        if (Math.abs(estNet - net) / net > 0.03) continue;
+        var cre = new RegExp(tier + '\\s*([0-9][0-9,]*)\\s*원', 'g'), cm;
+        while ((cm = cre.exec(ctx))) {
+          var stated2 = v42rc6NumOf(cm[1]);
+          if (!(stated2 > 0) || stated2 === pl.price) continue;
+          var expected = net - pl.count * unit;
+          if (expected > 0 && Math.abs(stated2 - expected) > 100) {
+            var used = Math.round((net - stated2) / unit);
+            keys.contrib = 1;
+            out.push({ key: 'contrib', title: tier + ' 기여이익(포함 ' + pl.count + '회 기준)', quote: tier + ' ' + v42rc6FmtNum(stated2) + '원',
+              from: tier + ' 기여이익 ' + v42rc6FmtNum(stated2) + '원 (포함 ' + pl.count + '회)',
+              calc: v42rc6FmtNum(net) + ' − ' + pl.count + '×' + v42rc6FmtNum(unit) + ' = ' + v42rc6FmtNum(expected) + '원 (원문은 ' + used + '회×' + v42rc6FmtNum(unit) + '=' + v42rc6FmtNum(used * unit) + '원 차감 기준) — ' + v42rc6FmtNum(Math.abs(stated2 - expected)) + '원 과대',
+              verdict: '원문 모순 — ' + pl.count + '회 포함 기준 ' + v42rc6FmtNum(expected) + '원' });
+            break;
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+function v42rc6ApplyArithAudit(doc, context, agenda) {
+  var src = String(doc == null ? '' : doc);
+  var out = { text: src, changed: 0, count: 0, findings: [] };
+  var findings = v42rc6ArithAudit(context);
+  out.findings = findings;
+  if (!findings.length) return out;
+  if (src.indexOf(V42RC6_ARITH_HEADING) >= 0) return out;
+  var rows = [V42RC6_ARITH_HEADING, '', '| # | 항목 | 원문 표기 | 재계산 결과 | 판정 |', '|---|---|---|---|---|'];
+  for (var i = 0; i < findings.length; i++) {
+    var f = findings[i];
+    rows.push('| ' + (i + 1) + ' | ' + f.title + ' | ' + f.from + ' | ' + f.calc + ' | ' + f.verdict + ' |');
+  }
+  rows.push('');
+  var block = rows.join('\n');
+  var lines = src.replace(/\r/g, '').split('\n');
+  var at = -1, i2;
+  for (i2 = 0; i2 < lines.length; i2++) if (/^##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(lines[i2])) { at = i2; break; }
+  if (at < 0) for (i2 = 0; i2 < lines.length; i2++) if (/^##\s*(?:\d+[.)]\s*)?바로\s*실행/.test(lines[i2])) { at = i2; break; }
+  if (at < 0) { out.text = (src + '\n\n' + block).trim(); out.changed = 1; out.count = findings.length; return out; }
+  var outLines = lines.slice(0, at).concat(block.split('\n'), [''], lines.slice(at));
+  out.text = outLines.join('\n').replace(/\n{3,}/g, '\n\n');
+  out.changed = 1; out.count = findings.length;
+  return out;
+}
+
+/* ③-b 가격 범위 최소·최대 컷오프 방지 */
+function v42rc6PricePairs(context) {
+  var ctx = String(context == null ? '' : context), set = {}, list = [], lines = ctx.replace(/\r/g, '').split('\n');
+  var num = '(?:\\d{1,3}(?:,\\d{3})+|\\d{4,})';
+  var reRange = new RegExp('(' + num + ')\\s*원?\\s*[~–-]\\s*(' + num + ')\\s*원', 'g');
+  var reList = new RegExp('((?:' + num + ')(?:\\s*\\/\\s*' + num + ')+)\\s*원', 'g');
+  var m, i, j;
+  for (i = 0; i < lines.length; i++) {
+    while ((m = reRange.exec(lines[i]))) {
+      var a = v42rc6NumOf(m[1]), b = v42rc6NumOf(m[2]);
+      if (a > 0 && b > a) { var k = a + '-' + b; if (!set[k]) { set[k] = 1; list.push({ min: a, max: b }); } }
+    }
+    while ((m = reList.exec(lines[i]))) {
+      var parts = m[1].split('/'), vals = [];
+      for (j = 0; j < parts.length; j++) { var v = v42rc6NumOf(parts[j]); if (v > 0) vals.push(v); }
+      if (vals.length >= 2) {
+        var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+        if (mx > mn) { var k2 = mn + '-' + mx; if (!set[k2]) { set[k2] = 1; list.push({ min: mn, max: mx }); } }
+      }
+    }
+  }
+  return { set: set, list: list };
+}
+function v42rc6PriceRangeGuard(doc, context) {
+  var src = String(doc == null ? '' : doc);
+  var out = { text: src, changed: 0, items: [], remain: [] };
+  if (!context) return out;
+  var pp = v42rc6PricePairs(context);
+  if (!pp.list.length) return out;
+  var num = '(?:\\d{1,3}(?:,\\d{3})+|\\d{4,})';
+  var re = new RegExp('(' + num + ')\\s*[~–-]\\s*(' + num + ')\\s*원', 'g');
+  var lines = src.split('\n'), changed = 0, i, j;
+  for (i = 0; i < lines.length; i++) {
+    var ln = lines[i];
+    if (!/가격|요금|판매가|제안|단가/.test(ln)) continue;
+    var m2, nl = ln;
+    re.lastIndex = 0;
+    while ((m2 = re.exec(ln))) {
+      var a = v42rc6NumOf(m2[1]), b = v42rc6NumOf(m2[2]);
+      if (!(a > 0 && b > a)) continue;
+      if (pp.set[a + '-' + b]) continue;
+      var cand = null;
+      for (j = 0; j < pp.list.length; j++) if (pp.list[j].min === a) { cand = pp.list[j]; break; }
+      if (!cand) for (j = 0; j < pp.list.length; j++) if (pp.list[j].max === b) { cand = pp.list[j]; break; }
+      if (!cand) { out.remain.push(m2[0]); continue; }
+      var fixed = v42rc6FmtNum(cand.min) + '~' + v42rc6FmtNum(cand.max) + '원';
+      nl = nl.replace(m2[0], fixed);
+      changed++;
+      out.items.push(m2[0] + ' → ' + fixed);
+    }
+    if (nl !== ln) lines[i] = nl;
+  }
+  if (changed) { out.text = lines.join('\n'); out.changed = changed; }
+  return out;
+}
+function v42rc6PriceRangeCutoffs(doc, context) {
+  var g = v42rc6PriceRangeGuard(doc, context);
+  return { changed: g.changed, items: g.items, remain: g.remain };
+}
+
+/* ③-c 한 줄 결론·조건부 Go/No-Go 를 제목 직후(첫 300자 안)로 끌어올림 */
+function v42rc6HasRefsHeading(s) { return /^##\s*(?:\d+[.)]\s*)?참고\s*출처/m.test(String(s == null ? '' : s)); }
+function v42rc6DecisionSummaryLate(s) {
+  var src = String(s == null ? '' : s);
+  var lines = src.split('\n'), off = 0, best = -1;
+  for (var i = 0; i < lines.length; i++) {
+    if (/^#{2,4}\s*(?:한\s*줄\s*결론|조건부\s*Go\s*\/\s*No[-\s]?Go|조건부\s*(?:Go|No[-\s]?Go))/i.test(lines[i])) { if (best < 0) best = off; break; }
+    off += lines[i].length + 1;
+  }
+  return { found: best >= 0, offset: best, late: best > 300 };
+}
+function v42rc6HoistDecisionSummary(doc) {
+  var src = String(doc == null ? '' : doc);
+  var out = { text: src, changed: 0 };
+  var lines = src.replace(/\r/g, '').split('\n');
+  var reH = /^#{2,4}\s*(?:한\s*줄\s*결론|조건부\s*Go\s*\/\s*No[-\s]?Go|조건부\s*(?:Go|No[-\s]?Go))/i;
+  var i, secs = [], cut = {};
+  for (i = 0; i < lines.length; i++) {
+    if (!reH.test(lines[i])) continue;
+    var j = i + 1;
+    while (j < lines.length && !/^#{1,4}\s/.test(lines[j])) j++;
+    var body = lines.slice(i + 1, j);
+    while (body.length && body[0].trim() === '') body.shift();
+    while (body.length && body[body.length - 1].trim() === '') body.pop();
+    secs.push({ head: lines[i].trim(), body: body, start: i, end: j });
+    for (var q = i; q < j; q++) cut[q] = 1;
+    i = j - 1;
+  }
+  if (!secs.length) return out;
+  var one = null, go = null;
+  for (i = 0; i < secs.length; i++) {
+    if (/한\s*줄\s*결론/.test(secs[i].head)) { if (!one) one = secs[i]; }
+    else if (!go) go = secs[i];
+  }
+  var rest = [];
+  for (i = 0; i < lines.length; i++) if (!cut[i]) rest.push(lines[i]);
+  while (rest.length && rest[rest.length - 1].trim() === '') rest.pop();
+  var h1 = -1;
+  for (i = 0; i < Math.min(rest.length, 6); i++) if (/^#\s+\S/.test(rest[i])) { h1 = i; break; }
+  if (h1 < 0) return out;
+  var head = rest.slice(0, h1 + 1), after = rest.slice(h1 + 1);
+  while (after.length && after[0].trim() === '') after.shift();
+  var blk = [];
+  if (one) { blk.push(one.head, ''); for (i = 0; i < one.body.length; i++) blk.push(one.body[i]); blk.push(''); }
+  if (go) { blk.push(go.head, ''); for (i = 0; i < go.body.length; i++) blk.push(go.body[i]); blk.push(''); }
+  var rebuilt = head.concat([''], blk, after).join('\n').replace(/\n{3,}/g, '\n\n');
+  if (rebuilt !== src.replace(/\r/g, '')) { out.text = rebuilt; out.changed = 1; }
+  return out;
+}
 /* ── ⑥ 결정적(비LLM) 품질 검증 게이트 ── */
 function v40qCheckDoc(doc, opts) {
   var o = opts || {};
@@ -26142,6 +26593,19 @@ function v40qCheckDoc(doc, opts) {
   var _adm = v42rc5ActionDeadlineMismatch(s); if (_adm.length) fails.push('action_deadline_mismatch:' + _adm.length);
   var _aph = v42rc5ActionPlaceholderHits(s); if (_aph.length) fails.push('action_placeholder:' + _aph.length);
   if (o.searchZero) { var _pch = v42rc5ProgressClaimHits(s); if (_pch.length) fails.push('progress_claim:' + _pch.length); }
+  /* v4.2-rc6-local — 출처 반영·결론 위치·가격 범위 컷오프 잔존 검사 */
+  if (o.expectSources) {
+    if (!v42rc6HasRefsHeading(s)) fails.push('refs_section_missing');
+    if (/확인된\s*출처\s*없음/.test(s)) fails.push('sources_not_reflected');
+  }
+  if (v42rc5RequiresDecisionSummary(o.agenda)) {
+    var _dsl6 = v42rc6DecisionSummaryLate(s);
+    if (_dsl6.found && _dsl6.late) fails.push('decision_summary_late:' + _dsl6.offset);
+  }
+  if (o.context) {
+    var _prc6 = v42rc6PriceRangeGuard(s, o.context);
+    if (_prc6.changed > 0) fails.push('price_range_cutoff:' + _prc6.changed);
+  }
   return { ok: fails.length === 0, fails: fails, brLiteral: brN, placeholders: ph.length, faqMismatch: fc.length };
 }
 function v40qRunQualityGate(doc, opts) {
@@ -26198,7 +26662,22 @@ function v40qRunQualityGate(doc, opts) {
   var _ds = v42rc5EnsureDecisionSummary(text, { agenda: o.agenda, conclusion: o.conclusion, unresolvedCritical: uc, searchZero: o.searchZero });
   if (_ds.changed) { text = _ds.text; rc5.decision = _ds.changed; log.push((_ds.log || []).join(' · ')); }
   ch.rc5 = rc5;
-  var checks = v40qCheckDoc(text, { agenda: o.agenda, searchZero: o.searchZero, unresolvedCritical: uc });
+  /* ══ v4.2-rc6-local — 출처 배선 · 산술 재검산 · 가격 범위 컷오프 · 결론 끌어올림 ══ */
+  var rc6 = { srcWired: 0, srcDropped: 0, srcTable: 0, arith: 0, priceCut: 0, hoist: 0 };
+  var _sw6 = v42rc6ApplySourceWiring(text, { agenda: o.agenda, context: _mctx, sources: o.sources, searchSources: o.searchSources, factSources: o.factSources });
+  rc6.srcDropped = _sw6.dropped || 0;
+  if (_sw6.changed) {
+    text = _sw6.text; rc6.srcWired = _sw6.kept; rc6.srcTable = _sw6.table || 0;
+    log.push('실시간 검색·팩트체커 인용 ' + _sw6.kept + '건을 참고 출처·외부 1차 출처 대조표에 반영' + ((_sw6.dropped || 0) ? (' (무관 출처 ' + _sw6.dropped + '건 제외)') : ''));
+  }
+  var _ar6 = v42rc6ApplyArithAudit(text, _mctx, o.agenda);
+  if (_ar6.changed) { text = _ar6.text; rc6.arith = _ar6.count; log.push('원문 산술 재검산 ' + _ar6.count + '건 → 원문 산술 재검산 섹션 반영'); }
+  var _pr6 = v42rc6PriceRangeGuard(text, _mctx);
+  if (_pr6.changed) { text = _pr6.text; rc6.priceCut = _pr6.changed; log.push('가격 범위 컷오프 교정 ' + _pr6.changed + '건(' + ((_pr6.items || [])[0] || '') + ')'); }
+  var _hs6 = v42rc6HoistDecisionSummary(text);
+  if (_hs6.changed) { text = _hs6.text; rc6.hoist = 1; log.push('한 줄 결론·조건부 Go/No-Go 를 제목 직후(첫 300자 안)로 끌어올림'); }
+  ch.rc6 = rc6;
+  var checks = v40qCheckDoc(text, { agenda: o.agenda, searchZero: o.searchZero, unresolvedCritical: uc, expectSources: rc6.srcWired > 0, context: _mctx });
   return { text: text, changed: log.length > 0, changes: ch, log: log, conclusion: conclusion, chairChanged: !!c.conclusionChanged || !!c.changed, checks: checks };
 }
 
@@ -26222,7 +26701,13 @@ if (typeof globalThis !== 'undefined') {
     v42rc5FixActionDeadlines: v42rc5FixActionDeadlines, v42rc5ActionDeadlineMismatch: v42rc5ActionDeadlineMismatch,
     v42rc5FixActionPlaceholders: v42rc5FixActionPlaceholders, v42rc5ActionPlaceholderHits: v42rc5ActionPlaceholderHits,
     v42rc5StripProgressClaims: v42rc5StripProgressClaims, v42rc5ProgressClaimHits: v42rc5ProgressClaimHits,
-    v42rc5ContextMisreadGuard: v42rc5ContextMisreadGuard
+    v42rc5ContextMisreadGuard: v42rc5ContextMisreadGuard,
+    v42rc6NormSources: v42rc6NormSources, v42rc6SetGateSources: v42rc6SetGateSources, v42rc6DomainTokens: v42rc6DomainTokens,
+    v42rc6SourceVerdict: v42rc6SourceVerdict, v42rc6FilterSources: v42rc6FilterSources, v42rc6FactFocus: v42rc6FactFocus,
+    v42rc6ApplySourceWiring: v42rc6ApplySourceWiring, v42rc6ArithAudit: v42rc6ArithAudit, v42rc6ApplyArithAudit: v42rc6ApplyArithAudit,
+    v42rc6PriceRangeGuard: v42rc6PriceRangeGuard, v42rc6PriceRangeCutoffs: v42rc6PriceRangeCutoffs,
+    v42rc6HoistDecisionSummary: v42rc6HoistDecisionSummary, v42rc6DecisionSummaryLate: v42rc6DecisionSummaryLate, v42rc6HasRefsHeading: v42rc6HasRefsHeading,
+    V42RC6_SRC_HEADING: V42RC6_SRC_HEADING, V42RC6_ARITH_HEADING: V42RC6_ARITH_HEADING
   };
 }
 /* ==== JARVIS_V400_QUALITY_END ==== */
