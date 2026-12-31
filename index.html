@@ -76,10 +76,10 @@
 <link rel="icon" type="image/png" href="assets/icon-512.png" sizes="512x512">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<link rel="preload" as="image" href="assets/hero-creme.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/hero-hanbok-2027.webp?v=24h" type="image/webp">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/legacy.css?v=20261223a">
-<link rel="stylesheet" href="styles.css?v=20261223c">
+<link rel="stylesheet" href="styles.css?v=20270101a">
 <link rel="stylesheet" href="assets/menu-to-reality.css?v=20261220v4d">
 
 <!-- Schema.org : Restaurant / WebSite / FAQ -->
@@ -312,16 +312,18 @@
         <li><b data-i18n="ny.metaRev">네이버 리뷰 5,111건</b><span>★ 4.82 · <i class="ny-asof" data-i18n="ny.asof">2026.12.31 기준</i></span></li>
       </ul>
     </div>
-    <figure class="hero-photo hero-photo--carousel" aria-roledescription="carousel" aria-label="2027 신년 브런치나인 히어로 사진" data-i18n-attr="aria-label:ny.carAria">
-      <span class="ny-seal" aria-hidden="true"><span class="ny-seal-year">2027</span><span class="ny-seal-ko">붉은 양</span><span class="ny-seal-en">NEW YEAR</span></span>
+    <figure class="hero-photo hero-photo--carousel" aria-label="2027 신년 브런치나인 히어로 사진" data-i18n-attr="aria-label:ny.carAria">
+      <span class="ny-seal" aria-hidden="true"><span class="ny-seal-year">2027</span><span class="ny-seal-ko">정미년</span><span class="ny-seal-en">NEW YEAR</span></span>
+      <!-- 2027-01-01 단일 한복 이미지 고정: 크렘 브륄레 슬라이드·7초 자동 전환·2점 인디케이터 숨김 (hero-creme.webp 파일은 유지)
       <img class="hero-img hero-img--a" src="assets/hero-creme.webp" width="968" height="1210" alt="직접 만든 크렘브릴레 크림과 계절 과일을 올린 크렘 브릴레 프렌치 토스트" fetchpriority="high">
-      <img class="hero-img hero-img--b" src="assets/hero-hanbok-2027.webp?v=24h" width="895" height="1120" alt="2027 붉은 양의 해, 한복을 입고 새해 인사를 전하는 브런치나인 캐릭터들" loading="lazy" decoding="async" fetchpriority="low" data-i18n-attr="alt:ny.charAlt">
       <figcaption class="hero-cap hero-cap--a"><span>Crème Brûlée French Toast</span><b>21,900</b></figcaption>
-      <div class="hero-cap hero-cap--b"><span data-i18n="ny.charCap">한복 입은 브런치나인 친구들</span><b>2027</b></div>
       <div class="ny-slide-dots" role="group" aria-label="히어로 사진 전환" data-i18n-attr="aria-label:ny.dotsAria">
         <button type="button" class="ny-dot is-on" data-ny-slide="a" aria-pressed="true" aria-label="크렘 브륄레 프렌치 토스트" data-i18n-attr="aria-label:ny.dotA"></button>
         <button type="button" class="ny-dot" data-ny-slide="b" aria-pressed="false" aria-label="한복 입은 브런치나인 캐릭터" data-i18n-attr="aria-label:ny.dotB"></button>
       </div>
+      -->
+      <img class="hero-img hero-img--b" src="assets/hero-hanbok-2027.webp?v=24h" width="895" height="1120" alt="2027 붉은 양의 해, 한복을 입고 새해 인사를 전하는 브런치나인 캐릭터들" decoding="async" fetchpriority="high" data-i18n-attr="alt:ny.charAlt">
+      <div class="hero-cap hero-cap--b"><span data-i18n="ny.charCap">한복 입은 브런치나인 친구들</span><b>2027</b></div>
     </figure>
   </section>
 
@@ -1604,28 +1606,6 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn]'), function (b) {
     b.addEventListener('click', function () { setTimeout(sync, 60); });
   });
-})();
-</script>
-<script>
-/* 2027 신년 히어로 — 한복 캐릭터 슬라이드 수동 전환 (자동 크로스페이드는 CSS) */
-(function () {
-  var fig = document.querySelector(".hero-photo--carousel");
-  if (!fig) return;
-  var dots = fig.querySelectorAll(".ny-dot");
-  function pick(k) {
-    fig.classList.add("is-manual");
-    fig.setAttribute("data-ny-slide", k);
-    for (var i = 0; i < dots.length; i++) {
-      var on = dots[i].getAttribute("data-ny-slide") === k;
-      dots[i].classList.toggle("is-on", on);
-      dots[i].setAttribute("aria-pressed", on ? "true" : "false");
-    }
-  }
-  for (var i = 0; i < dots.length; i++) {
-    (function (btn) {
-      btn.addEventListener("click", function () { pick(btn.getAttribute("data-ny-slide")); });
-    })(dots[i]);
-  }
 })();
 </script>
 </body>

@@ -834,7 +834,7 @@ body{ background:var(--cream); color:var(--ink); letter-spacing:0; }
   border:1px solid rgba(233,194,135,.34); pointer-events:none;
 }
 .ny-seal{
-  position:absolute; left:clamp(14px,2vw,26px); top:clamp(14px,2vw,26px); z-index:3;
+  position:absolute; right:clamp(14px,2vw,26px); top:clamp(14px,2vw,26px); z-index:3;
   width:clamp(82px,6.8vw,106px); aspect-ratio:1; border-radius:50%;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
   background:radial-gradient(circle at 32% 24%, rgba(23,72,56,.88), rgba(6,24,18,.92));
@@ -881,7 +881,7 @@ body{ background:var(--cream); color:var(--ink); letter-spacing:0; }
 @media (max-width:680px){
   .hero .ny-kicker{ font-size:.62rem; letter-spacing:.2em; gap:8px; }
   .hero .ny-kicker::before, .hero .ny-kicker::after{ width:16px; }
-  .ny-seal{ width:74px; }
+  .ny-seal{ width:70px; }
   .ny-seal-year{ font-size:1.2rem; }
   .ny-hero-meta{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; font-size:.7rem; }
   .ny-hero-meta li{ padding:0; border-left:0; }
@@ -889,84 +889,26 @@ body{ background:var(--cream); color:var(--ink); letter-spacing:0; }
   .ny-hero-meta li:nth-child(3){ padding-left:14px; border-left:1px solid rgba(233,194,135,.20); }
 }
 
-/* 7) 히어로 캐러셀 (v2.1) — 크렘 브륄레 프렌치 토스트 ↔ 2027 정미년 한복 입은 브런치나인 캐릭터
-      7초 주기 자동 전환(딥그린으로 잠겨 넘어가는 페이드 스루) · 우상단 알약 인디케이터 클릭 시 수동 고정 */
+/* 7) 히어로 단일 이미지 고정 (2027-01-01) — 한복 친구들 + 2번 붉은 양(v2.4-H)만 항상 표시
+      크렘 브륄레 슬라이드·7초 자동 전환(nyHero*)·2점 인디케이터 제거 (hero-creme.webp 파일은 유지) */
 .hero .hero-photo--carousel{ background:radial-gradient(75% 65% at 50% 42%, #163A2C 0%, #0B2A20 58%, #07150F 100%); }
-.hero-photo--carousel img.hero-img--a{ opacity:1; animation:nyHeroImgA 7s ease-in-out infinite; }
-.hero-photo--carousel img.hero-img--b{ opacity:0; object-position:50% 72%; animation:nyHeroImgB 7s ease-in-out infinite; }
-.hero-photo--carousel .hero-cap--a{ animation:nyHeroCapA 7s ease-in-out infinite; }
+.hero-photo--carousel img.hero-img--a,
+.hero-photo--carousel .hero-cap--a,
+.hero-photo--carousel .ny-slide-dots{ display:none; }
+.hero-photo--carousel img.hero-img--b{ opacity:1; object-position:50% 72%; }
 .hero-photo--carousel .hero-cap--b{
   position:absolute; right:clamp(16px,2.6vw,32px); bottom:clamp(16px,2.6vw,32px); z-index:2; margin:0;
   display:flex; align-items:baseline; gap:10px;
   padding:10px 16px; background:rgba(8,26,20,.62);
   -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   border:1px solid rgba(233,194,135,.36); border-radius:2px;
-  color:var(--cream); opacity:0; pointer-events:none;
-  animation:nyHeroCapB 7s ease-in-out infinite;
+  color:var(--cream); opacity:1; pointer-events:none;
 }
 .hero-photo--carousel .hero-cap--b span{ font-family:var(--display); font-size:.86rem; letter-spacing:.06em; }
 .hero-photo--carousel .hero-cap--b b{ font-family:var(--display); font-size:1.05rem; color:var(--champagne); }
-.hero-photo--carousel .ny-seal{ animation:nyHeroImgA 7s ease-in-out infinite; }
-
-.ny-slide-dots{
-  position:absolute; right:clamp(16px,2.6vw,32px); top:clamp(16px,2.6vw,32px); z-index:3;
-  display:inline-flex; align-items:center; gap:2px; padding:4px 6px;
-  background:rgba(8,26,20,.62); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-  border:1px solid rgba(233,194,135,.36); border-radius:999px;
-}
-.ny-slide-dots .ny-dot{
-  -webkit-appearance:none; appearance:none; border:0; background:none; padding:0; margin:0;
-  width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
-  border-radius:999px;
-}
-.ny-slide-dots .ny-dot::before{
-  content:""; display:block; width:7px; height:7px; border-radius:999px; background:rgba(246,241,229,.45);
-  transition:width .3s ease, background .3s ease;
-}
-.ny-slide-dots .ny-dot[data-ny-slide="a"]::before{ animation:nyHeroDotA 7s ease-in-out infinite; }
-.ny-slide-dots .ny-dot[data-ny-slide="b"]::before{ animation:nyHeroDotB 7s ease-in-out infinite; }
-.ny-slide-dots .ny-dot:hover::before{ background:rgba(246,241,229,.78); }
-.ny-slide-dots .ny-dot:focus-visible{ outline:2px solid #FFE9BF; outline-offset:2px; }
-
-@keyframes nyHeroImgA{ 0%,40%{opacity:1} 47%,93%{opacity:0} 100%{opacity:1} }
-@keyframes nyHeroImgB{ 0%,47%{opacity:0} 54%,86%{opacity:1} 93%,100%{opacity:0} }
-@keyframes nyHeroCapA{ 0%,38%{opacity:1} 43%,95%{opacity:0} 100%{opacity:1} }
-@keyframes nyHeroCapB{ 0%,50%{opacity:0} 55%,84%{opacity:1} 89%,100%{opacity:0} }
-@keyframes nyHeroDotA{ 0%,38%{width:22px;background:#F6DFAE} 46%,95%{width:7px;background:rgba(246,241,229,.45)} 100%{width:22px;background:#F6DFAE} }
-@keyframes nyHeroDotB{ 0%,48%{width:7px;background:rgba(246,241,229,.45)} 56%,84%{width:22px;background:#F6DFAE} 92%,100%{width:7px;background:rgba(246,241,229,.45)} }
-
-/* 수동 고정 (인디케이터 클릭) */
-.hero-photo--carousel.is-manual img.hero-img--a,
-.hero-photo--carousel.is-manual img.hero-img--b,
-.hero-photo--carousel.is-manual .hero-cap--a,
-.hero-photo--carousel.is-manual .hero-cap--b,
-.hero-photo--carousel.is-manual .ny-seal,
-.hero-photo--carousel.is-manual .ny-slide-dots .ny-dot::before{ animation:none; }
-.hero-photo--carousel.is-manual[data-ny-slide="a"] img.hero-img--a{ opacity:1; }
-.hero-photo--carousel.is-manual[data-ny-slide="a"] img.hero-img--b{ opacity:0; }
-.hero-photo--carousel.is-manual[data-ny-slide="b"] img.hero-img--a{ opacity:0; }
-.hero-photo--carousel.is-manual[data-ny-slide="b"] img.hero-img--b{ opacity:1; }
-.hero-photo--carousel.is-manual[data-ny-slide="a"] .hero-cap--a{ opacity:1; }
-.hero-photo--carousel.is-manual[data-ny-slide="a"] .hero-cap--b{ opacity:0; }
-.hero-photo--carousel.is-manual[data-ny-slide="b"] .hero-cap--a{ opacity:0; }
-.hero-photo--carousel.is-manual[data-ny-slide="b"] .hero-cap--b{ opacity:1; }
-.hero-photo--carousel.is-manual[data-ny-slide="a"] .ny-seal{ opacity:1; }
-.hero-photo--carousel.is-manual[data-ny-slide="b"] .ny-seal{ opacity:0; }
-.hero-photo--carousel.is-manual .ny-slide-dots .ny-dot.is-on::before{ width:22px; background:#F6DFAE; }
-
-/* 모션 최소화 — 자동 전환 정지(첫 장 = 메뉴 사진), 인디케이터 클릭 전환은 유지 */
-@media (prefers-reduced-motion: reduce){
-  .hero-photo--carousel img.hero-img--a,
-  .hero-photo--carousel img.hero-img--b,
-  .hero-photo--carousel .hero-cap--a,
-  .hero-photo--carousel .hero-cap--b,
-  .hero-photo--carousel .ny-seal,
-  .hero-photo--carousel .ny-slide-dots .ny-dot::before{ animation:none; }
-  .hero-photo--carousel .ny-slide-dots .ny-dot.is-on::before{ width:22px; background:#F6DFAE; }
-}
+.hero-photo--carousel .ny-seal{ opacity:1; }
 
 @media (max-width:680px){
-  .ny-slide-dots{ right:16px; top:16px; }
   .hero-photo--carousel .hero-cap--b{ right:16px; bottom:16px; gap:8px; padding:9px 12px; }
   .hero-photo--carousel .hero-cap--b span{ font-size:.8rem; }
   .hero-photo--carousel .hero-cap--b b{ font-size:.95rem; }
