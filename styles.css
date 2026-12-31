@@ -913,3 +913,16 @@ body{ background:var(--cream); color:var(--ink); letter-spacing:0; }
   .hero-photo--carousel .hero-cap--b span{ font-size:.8rem; }
   .hero-photo--carousel .hero-cap--b b{ font-size:.95rem; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   2027 NEW YEAR · 한복 에디션 통일 (2027-01-01)
+   프렌즈 카드 fx-hanbok 표시 · FOOH 고정 배지
+   (기본 fx-base · 크리스마스 fx-xmas picture와 원본 파일은 보존)
+   ══════════════════════════════════════════════════════════════ */
+.friends-grid[data-season="hanbok"] .fx-hanbok{ display:block; }
+.friends-grid[data-season="hanbok"] .fx-base,
+.friends-grid[data-season="hanbok"] .fx-xmas{ display:none; }
+.fooh-teaser-count--fixed{
+  border-style:solid; background:rgba(233,194,135,.22);
+  color:#FFE8B4; font-weight:600; letter-spacing:.04em;
+}

@@ -79,7 +79,7 @@
 <link rel="preload" as="image" href="assets/hero-hanbok-2027.webp?v=24h" type="image/webp">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/legacy.css?v=20261223a">
-<link rel="stylesheet" href="styles.css?v=20270101a">
+<link rel="stylesheet" href="styles.css?v=20270101b">
 <link rel="stylesheet" href="assets/menu-to-reality.css?v=20261220v4d">
 
 <!-- Schema.org : Restaurant / WebSite / FAQ -->
@@ -686,15 +686,11 @@
             베리토스트 · 크림뇨끼 · 라떼퍼피, 그리고 셋이 모인 마스코트 패밀리까지.<br>
             브런치나인의 메뉴에서 태어난 작은 친구들입니다.
           </p>
-          <!-- YEAR-END(12/26~12/31): 크리스마스 에디션 내림 · 1/1 신년에 '한복 신년 에디션 / 기본' 스위치 복귀 예정
-          <div class="season-switch reveal" role="group" aria-label="캐릭터 버전 선택" data-i18n-attr="aria-label:friends.swLabel">
-            <button type="button" data-set="xmas" aria-pressed="true" data-i18n="friends.sw1">크리스마스 에디션</button>
-            <button type="button" data-set="base" aria-pressed="false" data-i18n="friends.sw2">☕ 기본</button>
-          </div> -->
+          <!-- 2027-01-01 신년 한복 에디션 적용: friends-grid data-season="hanbok" → fx-hanbok 표시. 기본(fx-base)·크리스마스(fx-xmas) picture와 원본 파일은 그대로 보존 -->
         </div>
       </div>
 
-      <ul class="friends-grid" id="friendsGrid" data-season="base">
+      <ul class="friends-grid" id="friendsGrid" data-season="hanbok">
         <li class="friend-card reveal">
           <span class="friend-no" aria-hidden="true">01</span>
           <figure class="friend-photo">
@@ -705,6 +701,10 @@
             <picture class="fx-xmas">
               <source srcset="assets/characters/berry-toast-xmas.webp" type="image/webp">
               <img src="assets/characters/berry-toast-xmas.jpg" width="760" height="760" alt="산타 모자와 빨간 망토를 입은 베리토스트 크리스마스 에디션" data-i18n-attr="alt:f1x.alt" loading="lazy">
+            </picture>
+            <picture class="fx-hanbok">
+              <source srcset="assets/characters/berry-toast-hanbok.webp" type="image/webp">
+              <img src="assets/characters/berry-toast-hanbok.jpg" width="760" height="760" alt="파스텔 색동 저고리와 연분홍 한복 치마를 입고 두 손을 모은 베리토스트 2027 한복 에디션" data-i18n-attr="alt:f1h.alt" loading="lazy">
             </picture>
           </figure>
           <h3 data-i18n="f1.name">베리토스트</h3>
@@ -722,6 +722,10 @@
               <source srcset="assets/characters/cream-nyokki-xmas.webp" type="image/webp">
               <img src="assets/characters/cream-nyokki-xmas.jpg" width="760" height="760" alt="산타 모자와 빨간 니트 목도리를 한 크림뇨끼 크리스마스 에디션" data-i18n-attr="alt:f2x.alt" loading="lazy">
             </picture>
+            <picture class="fx-hanbok">
+              <source srcset="assets/characters/cream-nyokki-hanbok.webp" type="image/webp">
+              <img src="assets/characters/cream-nyokki-hanbok.jpg" width="760" height="760" alt="연분홍 한복과 전통 흑립 갓을 쓰고 나무 포크를 든 크림뇨끼 2027 한복 에디션" data-i18n-attr="alt:f2h.alt" loading="lazy">
+            </picture>
           </figure>
           <h3 data-i18n="f2.name">크림뇨끼</h3>
           <p class="friend-role">CREAM GNOCCHI</p>
@@ -738,6 +742,10 @@
               <source srcset="assets/characters/latte-puppy-xmas.webp" type="image/webp">
               <img src="assets/characters/latte-puppy-xmas.jpg" width="760" height="760" alt="산타 모자를 쓰고 캔디케인 옆에 앉은 라떼퍼피 크리스마스 에디션" data-i18n-attr="alt:f3x.alt" loading="lazy">
             </picture>
+            <picture class="fx-hanbok">
+              <source srcset="assets/characters/latte-puppy-hanbok.webp" type="image/webp">
+              <img src="assets/characters/latte-puppy-hanbok.jpg" width="760" height="760" alt="연분홍 한복을 입고 라떼 머그에 앉은 라떼퍼피 2027 한복 에디션" data-i18n-attr="alt:f3h.alt" loading="lazy">
+            </picture>
           </figure>
           <h3 data-i18n="f3.name">라떼퍼피</h3>
           <p class="friend-role">LATTE PUPPY</p>
@@ -753,6 +761,10 @@
             <picture class="fx-xmas">
               <source srcset="assets/characters/family-group-xmas.webp" type="image/webp">
               <img src="assets/characters/family-group-xmas.jpg" width="1000" height="1000" alt="산타 모자와 크리스마스 트리, 선물 상자와 함께한 브런치나인 마스코트 패밀리" data-i18n-attr="alt:game.photoAlt" loading="lazy">
+            </picture>
+            <picture class="fx-hanbok">
+              <source srcset="assets/characters/family-group-hanbok.webp" type="image/webp">
+              <img src="assets/characters/family-group-hanbok.jpg" width="1000" height="1000" alt="한복을 입은 베리토스트·크림뇨끼·라떼퍼피와 붉은 양이 함께한 마스코트 패밀리 2027 한복 에디션" data-i18n-attr="alt:f4h.alt" loading="lazy">
             </picture>
           </figure>
           <h3 data-i18n="f4.name">마스코트 패밀리</h3>
@@ -852,57 +864,57 @@
           <li class="dl-card">
             <figure class="dl-thumb">
               <picture>
-                <source srcset="assets/characters/berry-toast.webp" type="image/webp">
-                <img src="assets/characters/berry-toast.jpg" width="300" height="300" alt="딸기와 블루베리를 얹은 프렌치토스트 후드를 쓴 베리토스트 기본 에디션 (무료 다운로드)" loading="lazy">
+                <source srcset="assets/characters/berry-toast-hanbok.webp" type="image/webp">
+                <img src="assets/characters/berry-toast-hanbok.jpg" width="300" height="300" alt="파스텔 색동 저고리와 연분홍 한복 치마를 입은 베리토스트 2027 한복 에디션 (무료 다운로드)" loading="lazy">
               </picture>
             </figure>
             <div class="dl-body">
               <p class="dl-tag">PNG · 760px</p>
               <h4 data-i18n="dl1">베리토스트</h4>
-              <p class="dl-desc" data-i18n="dl1.desc">기본 에디션 전신 컷</p>
-              <a class="dl-btn" href="assets/downloads/brunch9-berry-toast-2d.png" download="brunch9-berry-toast-2d.png" data-download-item="berry-toast-2d" data-i18n="dl.btn">PNG 저장</a>
+              <p class="dl-desc" data-i18n="dl1.desc">한복 에디션 전신 컷</p>
+              <a class="dl-btn" href="assets/downloads/brunch9-berry-toast-hanbok-2027.png" download="brunch9-berry-toast-hanbok-2027.png" data-download-item="berry-toast-hanbok-2027" data-i18n="dl.btn">PNG 저장</a>
             </div>
           </li>
           <li class="dl-card">
             <figure class="dl-thumb">
               <picture>
-                <source srcset="assets/characters/cream-nyokki.webp" type="image/webp">
-                <img src="assets/characters/cream-nyokki.jpg" width="300" height="300" alt="머리 위에 파슬리 새싹이 난 크림뇨끼 기본 에디션 (무료 다운로드)" loading="lazy">
+                <source srcset="assets/characters/cream-nyokki-hanbok.webp" type="image/webp">
+                <img src="assets/characters/cream-nyokki-hanbok.jpg" width="300" height="300" alt="연분홍 한복과 흑립 갓을 쓰고 나무 포크를 든 크림뇨끼 2027 한복 에디션 (무료 다운로드)" loading="lazy">
               </picture>
             </figure>
             <div class="dl-body">
               <p class="dl-tag">PNG · 760px</p>
               <h4 data-i18n="dl2">크림뇨끼</h4>
-              <p class="dl-desc" data-i18n="dl2.desc">파슬리 새싹 전신 컷</p>
-              <a class="dl-btn" href="assets/downloads/brunch9-cream-nyokki-2d.png" download="brunch9-cream-nyokki-2d.png" data-download-item="cream-nyokki-2d" data-i18n="dl.btn">PNG 저장</a>
+              <p class="dl-desc" data-i18n="dl2.desc">흑립 갓·파슬리 새싹 한복 컷</p>
+              <a class="dl-btn" href="assets/downloads/brunch9-cream-nyokki-hanbok-2027.png" download="brunch9-cream-nyokki-hanbok-2027.png" data-download-item="cream-nyokki-hanbok-2027" data-i18n="dl.btn">PNG 저장</a>
             </div>
           </li>
           <li class="dl-card">
             <figure class="dl-thumb">
               <picture>
-                <source srcset="assets/characters/latte-puppy.webp" type="image/webp">
-                <img src="assets/characters/latte-puppy.jpg" width="300" height="300" alt="라떼 거품에서 올라온 크림색 강아지 라떼퍼피 기본 에디션 (무료 다운로드)" loading="lazy">
+                <source srcset="assets/characters/latte-puppy-hanbok.webp" type="image/webp">
+                <img src="assets/characters/latte-puppy-hanbok.jpg" width="300" height="300" alt="연분홍 한복을 입고 라떼 머그에 앉은 라떼퍼피 2027 한복 에디션 (무료 다운로드)" loading="lazy">
               </picture>
             </figure>
             <div class="dl-body">
               <p class="dl-tag">PNG · 760px</p>
               <h4 data-i18n="dl3">라떼퍼피</h4>
-              <p class="dl-desc" data-i18n="dl3.desc">라떼 머그에 앉은 전신 컷</p>
-              <a class="dl-btn" href="assets/downloads/brunch9-latte-puppy-2d.png" download="brunch9-latte-puppy-2d.png" data-download-item="latte-puppy-2d" data-i18n="dl.btn">PNG 저장</a>
+              <p class="dl-desc" data-i18n="dl3.desc">라떼 머그에 앉은 한복 컷</p>
+              <a class="dl-btn" href="assets/downloads/brunch9-latte-puppy-hanbok-2027.png" download="brunch9-latte-puppy-hanbok-2027.png" data-download-item="latte-puppy-hanbok-2027" data-i18n="dl.btn">PNG 저장</a>
             </div>
           </li>
           <li class="dl-card">
             <figure class="dl-thumb">
               <picture>
-                <source srcset="assets/characters/family-group.webp" type="image/webp">
-                <img src="assets/characters/family-group.jpg" width="300" height="300" alt="베리토스트·크림뇨끼·라떼퍼피가 나란히 웃는 마스코트 패밀리 기본 단체 컷 (무료 다운로드)" loading="lazy">
+                <source srcset="assets/characters/family-group-hanbok.webp" type="image/webp">
+                <img src="assets/characters/family-group-hanbok.jpg" width="300" height="300" alt="한복을 입은 베리토스트·크림뇨끼·라떼퍼피와 붉은 양이 함께한 마스코트 패밀리 2027 한복 에디션 (무료 다운로드)" loading="lazy">
               </picture>
             </figure>
             <div class="dl-body">
               <p class="dl-tag">PNG · 1000px</p>
               <h4 data-i18n="dl4">마스코트 패밀리</h4>
-              <p class="dl-desc" data-i18n="dl4.desc">셋이 모인 단체 컷</p>
-              <a class="dl-btn" href="assets/downloads/brunch9-family-2d.png" download="brunch9-family-2d.png" data-download-item="family-2d" data-i18n="dl.btn">PNG 저장</a>
+              <p class="dl-desc" data-i18n="dl4.desc">붉은 양과 함께한 한복 단체 컷</p>
+              <a class="dl-btn" href="assets/downloads/brunch9-family-hanbok-2027.png" download="brunch9-family-hanbok-2027.png" data-download-item="family-hanbok-2027" data-i18n="dl.btn">PNG 저장</a>
             </div>
           </li>
         </ul>
@@ -1058,49 +1070,28 @@
         </p>
       </div>
 
-      <!-- YEAR-END FOOH TEASER (2026-12-26~12-31) · 1/1 신년 FOOH 「토스트 위 해돋이」 교체 예정 -->
+      <!-- 2027 NEW YEAR FOOH · 한복 에디션 (2027-01-01 공개) -->
       <article class="fooh-xmas fooh-teaser reveal" id="foohNewyear" aria-labelledby="foohTitle">
         <div class="fooh-xmas-media fooh-teaser-media">
-          <span class="fooh-xmas-tag" data-i18n="nyf.tag">COMING · 2027 NEW YEAR</span>
+          <span class="fooh-xmas-tag" data-i18n="nyf.tag">2027 NEW YEAR</span>
           <picture>
-            <source srcset="assets/characters/family-group.webp" type="image/webp">
-            <img loading="lazy" decoding="async" src="assets/characters/family-group.jpg" width="1000" height="1000" alt="2027 신년 FOOH를 기다리는 브런치나인 마스코트 패밀리 — 베리토스트·크림뇨끼·라떼퍼피" data-i18n-attr="alt:nyf.alt">
+            <img loading="lazy" decoding="async" src="assets/hero-hanbok-2027.webp?v=24h" width="895" height="1120" alt="한복을 입고 2027 신년 인사를 전하는 브런치나인 친구들 — 베리토스트·크림뇨끼·라떼퍼피와 붉은 양" data-i18n-attr="alt:nyf.alt">
           </picture>
           <span class="fooh-teaser-badge" aria-hidden="true">2027</span>
         </div>
         <div class="fooh-xmas-body">
-          <p class="fooh-xmas-eyebrow" data-i18n="nyf.eyebrow">NEW YEAR FOOH · 2027.01.01 00:00</p>
+          <p class="fooh-xmas-eyebrow" data-i18n="nyf.eyebrow">NEW YEAR FOOH · 2027.01.01</p>
           <h3 class="fooh-xmas-title" id="foohTitle" data-i18n="nyf.title">2027년 첫 해는,<br>토스트 위에서 뜹니다</h3>
-          <p class="fooh-xmas-text" data-i18n="nyf.text">12월 31일 밤 12시, 마곡 큰대로변. 2027 붉은 양의 해 신년 FOOH가 공개됩니다. 한복 입은 친구들이 첫인사를 준비하고 있어요.</p>
+          <p class="fooh-xmas-text" data-i18n="nyf.text">12월 31일 밤 12시, 마곡 큰대로변. 2027 붉은 양의 해 신년 FOOH가 공개되었습니다. 한복 입은 친구들이 첫인사를 전합니다.</p>
           <div class="fooh-xmas-meta">
             <span class="fooh-xmas-pill" data-i18n="nyf.pill1">1/1(금) 10:00~21:00</span>
             <span class="fooh-xmas-pill" data-i18n="nyf.pill2">라스트오더 20:00</span>
             <span class="fooh-xmas-pill" data-i18n="nyf.pill3">큰대로변 위치</span>
           </div>
-          <p class="fooh-teaser-count" id="nyCountdown" role="timer" aria-live="off"><span data-i18n="nyf.cdLabel">2027.01.01 00:00까지</span> <b id="nyCountdownValue">D-5 · 00:00:00</b></p>
-          <p class="fooh-xmas-note" data-i18n="nyf.note">카운트다운은 2027년 1월 1일 0시(한국시간) 기준입니다</p>
+          <p class="fooh-teaser-count fooh-teaser-count--fixed" id="nyPremiere"><span data-i18n="nyf.premiere">2027.01.01 공개</span></p>
         </div>
       </article>
-      <script>
-      /* 신년 FOOH 카운트다운 — 2027-01-01 00:00 KST = 2026-12-31T15:00:00Z */
-      (function () {
-        var el = document.getElementById('nyCountdownValue');
-        if (!el) return;
-        var target = Date.UTC(2026, 11, 31, 15, 0, 0);
-        function pad(n) { return (n < 10 ? '0' : '') + n; }
-        function tick() {
-          var d = target - Date.now();
-          if (d <= 0) { el.textContent = '00:00:00'; el.classList.add('is-now'); return; }
-          var s = Math.floor(d / 1000), day = Math.floor(s / 86400);
-          var h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-          el.textContent = (day > 0 ? 'D-' + day + ' · ' : '') + pad(h) + ':' + pad(m) + ':' + pad(sec);
-        }
-        tick();
-        var t = setInterval(tick, 1000);
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { clearInterval(t); }
-      })();
-      </script>
-      <!-- YEAR-END FOOH TEASER END -->
+      <!-- 2027 NEW YEAR FOOH END -->
 
       <article class="news-lead reveal" aria-labelledby="newsLeadTitle">
         <div class="news-lead-copy">
