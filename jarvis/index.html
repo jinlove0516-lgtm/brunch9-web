@@ -834,7 +834,7 @@
   body.modal-open{overflow:hidden}
   #afPrev.af-modal{position:fixed;inset:0;z-index:88;margin:0;border-radius:0;border:0;background:#fff;display:flex;flex-direction:column}
   #afPrev.af-modal .af-prev-h{flex:none;padding:10px 14px;font-size:13px;font-family:var(--f-body);letter-spacing:0}
-  #afPrev.af-modal #afFrame{flex:1;height:auto;min-height:0}
+  #afPrev.af-modal #afFrame{flex:1 1 auto;height:auto;min-height:60vh;width:100%}   /* v4.2-rc8-local — 높이 보장(min-height:60vh): flex 계산이 0 이 되어도 iframe 이 60vh 이상 차지한다 */
   #afPrev .af-prev-links{display:inline-flex;align-items:center;gap:12px}
   #afPrev .af-prev-h a{font-size:13px}
   .af-close{border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-family:var(--f-body);font-size:13px;font-weight:700;border-radius:8px;padding:6px 10px;cursor:pointer}
@@ -11207,8 +11207,18 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       document.getElementById('afPrevK').textContent = '완성품 미리보기 · ' + (a.levelName || '') + ' (' + Number(a.build.html.length).toLocaleString() + '자)';
     }
     closePreview();
-    document.getElementById('afFrame').srcdoc = '';
-    previewVer = null;
+    /* v4.2-rc8-local — 미리보기 iframe 예열: 카드가 그려질 때 srcdoc 를 미리 넣어 둔다(클릭 직후 첫 프레임 백지 방지).
+       srcdoc 을 ''로 비우지 않는다 — 같은 완성품이면 이미 로드된 문서를 그대로 보여 준다. */
+    try{
+      if(hasBuild && typeof previewHtml === 'function'){
+        document.getElementById('afFrame').srcdoc = previewHtml(a.build.html);
+        previewVer = a.ver;
+        try{ if (typeof JV310 !== 'undefined' && JV310.invalidatePreviewKey) JV310.invalidatePreviewKey(); }catch(e0){}
+      }else{
+        document.getElementById('afFrame').srcdoc = '';
+        previewVer = null;
+      }
+    }catch(e){ try{ document.getElementById('afFrame').srcdoc = ''; previewVer = null; }catch(e2){} }
     try{ JV310.renderRealBar(m, a); }catch(e){}
     try{ if(typeof JV420_UI !== 'undefined') JV420_UI.onShowArt(m, a); }catch(e){}
   }
@@ -11224,6 +11234,9 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       + 'try{Object.defineProperty(window,"localStorage",{configurable:true,get:function(){return fake;}});}catch(e2){window.localStorage=fake;}'
       + 'try{Object.defineProperty(window,"sessionStorage",{configurable:true,get:function(){return fake;}});}catch(e3){}'
       + '}})();<\/script>';
+    /* v4.2-rc8-local — 주입 스크립트는 <meta charset> 뒤에 넣는다(앞에 넣으면 charset 이 1024바이트 밖으로 밀린다) */
+    const _cm = s.match(/<meta[^>]+charset[^>]*>/i);
+    if(_cm){ const _ci = s.indexOf(_cm[0]); if(_ci >= 0 && _ci < 2048) return s.slice(0, _ci + _cm[0].length) + inject + s.slice(_ci + _cm[0].length); }
     if(/<head[^>]*>/i.test(s)) return s.replace(/<head[^>]*>/i, m => m + inject);
     if(/<body[^>]*>/i.test(s)) return s.replace(/<body[^>]*>/i, m => m + inject);
     return inject + s;
@@ -11235,8 +11248,16 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
     const a = ((m.artifacts) || []).find(x => String(x.ver) === String(ver));
     if(!a || !a.build || !a.build.html) return;
     const box = document.getElementById('afPrev');
+    const fr = document.getElementById('afFrame');
     try{ if (typeof JV310 !== 'undefined' && JV310.restorePreviewFrame) JV310.restorePreviewFrame(); }catch(e){}
-    if(previewVer !== a.ver){ document.getElementById('afFrame').srcdoc = previewHtml(a.build.html); previewVer = a.ver; }
+    /* v4.2-rc8-local — srcdoc 타이밍·높이 방어(로컬 하네스 실측: 닫았다 재열면 첫 프레임이 백지, 30ms 안에 그려짐).
+       ① 모달을 먼저 연다 ② srcdoc 은 비어 있을 때만 채운다(showArt 예열분은 그대로) ③ 두 프레임 뒤 + 250ms 뒤
+       한 번 더 확인해 srcdoc 이 비면 다시 넣고, 높이가 120px 미만이면 min-height:60vh 를 건다. */
+    let _need8 = 0;
+    try{
+      fr.style.minHeight = '60vh';
+      if(previewVer !== a.ver || !fr.getAttribute('srcdoc')){ previewVer = a.ver; _need8 = 1; }
+    }catch(e){}
     box.hidden = false;
     box.classList.add('af-modal');
     try{ document.body.classList.add('modal-open'); }catch(e){}
@@ -11246,6 +11267,21 @@ r22 남은 보완 2건은 오탐/누락으로 원인을 확정: ① 출처 표�
       previewUrl = URL.createObjectURL(new Blob([a.build.html], {type: 'text/html;charset=utf-8'}));
       document.getElementById('afOpen').href = previewUrl;
     }catch(e){}
+    if(_need8){
+      try{
+        fr.srcdoc = previewHtml(a.build.html);
+        try{ if (typeof JV310 !== 'undefined' && JV310.invalidatePreviewKey) JV310.invalidatePreviewKey(); }catch(e0){}
+      }catch(e){}
+    }
+    const _reassert8 = function(){
+      try{
+        if(box.hidden || !box.classList.contains('af-modal')) return;
+        if(!fr.getAttribute('srcdoc')){ fr.srcdoc = previewHtml(a.build.html); previewVer = a.ver; }
+        if(fr.getBoundingClientRect().height < 120) fr.style.minHeight = '60vh';
+      }catch(e){}
+    };
+    try{ if(typeof requestAnimationFrame === 'function') requestAnimationFrame(function(){ requestAnimationFrame(_reassert8); }); }catch(e){}
+    try{ setTimeout(_reassert8, 250); }catch(e){}
   }
 
   function downloadHtml(ver){
@@ -19215,6 +19251,8 @@ function selfCheckReal1DiffMd(md) {
        ════════════════════════════════════════════════════════════════════════ */
     const V310_SNAP_MAX = 24576;
     let v310DocKey = null;
+    /* v4.2-rc8-local — 완성품 미리보기가 srcdoc 을 바꿔 넣으면 실물 미리보기 키를 무효화한다(서로 다른 문서가 남는 교차 오염 방지) */
+    function invalidatePreviewKey() { v310DocKey = null; }
 
     function v310SnapBytes(o) {
       try { return byteLen(JSON.stringify(o)); } catch (e) { return 1e9; }
@@ -19505,6 +19543,10 @@ function selfCheckReal1DiffMd(md) {
       box.hidden = false;
       box.classList.add('af-modal');
       try { document.body.classList.add('modal-open'); } catch (e) {}
+      /* v4.2-rc8-local — 실물 미리보기도 같은 방어: 두 프레임 뒤 srcdoc 이 비면 다시 넣고 높이 60vh 보장.
+         그리고 완성품 미리보기의 previewVer 를 무효화한다(실물 문서를 본 뒤 완성품 미리보기를 열면 예전 문서가 남지 않게). */
+      try { previewVer = null; } catch (e0) {}
+      try { if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { requestAnimationFrame(function () { try { if (box.hidden || !box.classList.contains('af-modal')) return; if (!frame.getAttribute('srcdoc')) { frame.srcdoc = src; v310DocKey = key; } if (frame.getBoundingClientRect().height < 120) frame.style.minHeight = '60vh'; } catch (e) {} }); }); } catch (e) {}
     }
 
     function downloadRealFile(name, text, mime) {
@@ -19599,7 +19641,7 @@ function selfCheckReal1DiffMd(md) {
              buildReal2Html: buildReal2Html, selfCheckReal2Html: selfCheckReal2Html, buildReal1Fixed: buildReal1Fixed,
              buildReal1DiffMd: buildReal1DiffMd, selfCheckReal1DiffMd: selfCheckReal1DiffMd,
              v310Snapshot: v310Snapshot, v310Meta: v310Meta, attachReal: attachReal, renderRealBar: renderRealBar,
-             previewRealDoc: previewRealDoc, restorePreviewFrame: restorePreviewFrame, downloadRealFile: downloadRealFile, realFileName: realFileName, mdShell: mdShell };
+             previewRealDoc: previewRealDoc, restorePreviewFrame: restorePreviewFrame, invalidatePreviewKey: invalidatePreviewKey, downloadRealFile: downloadRealFile, realFileName: realFileName, mdShell: mdShell };
   })();
   /* ==== JARVIS_V310_REAL_END ==== */
   /* ==== JARVIS_V400_APP_START ==== */
@@ -26677,7 +26719,7 @@ function v42rc7FindTableAfterHeading(lines, headRe) {
   if (tEnd - j < 2) return null;
   return { head: H, start: j, end: tEnd, header: v42rc7SplitRow(lines[j]) };
 }
-function v42rc7LinkSourcesToRows(doc, keptList, context, agenda) {
+function v42rc7LinkSourcesToRows_LegacyLoose(doc, keptList, context, agenda) {   /* rc7 구 링커(느슨한 매칭 — 오매칭 원인 · rc8 부터 호출 0, 이력 참조용). 같은 이름 v42rc7LinkSourcesToRows 는 rc8 블록에서 rc8 링커로 위임한다. */
   var src = String(doc == null ? '' : doc);
   var out = { text: src, changed: 0, linked: 0, unlinked: 0, items: [] };
   var list = Array.isArray(keptList) ? keptList : [];
@@ -27138,8 +27180,10 @@ function v42rc7RunFinalize(doc, opts) {
   var text = String(doc == null ? '' : doc);
   var ch = { srcLink: 0, srcUnlinked: 0, priceRange: 0, dupRisk: 0, claimStrip: 0, phTable: 0, actionSync: 0, hoist: 0 };
   var log = [];
-  var _lk = v42rc7LinkSourcesToRows(text, o.keptList || [], o.context || '', o.agenda || '');
-  if (_lk.changed) { text = _lk.text; ch.srcLink = _lk.linked; ch.srcUnlinked = _lk.unlinked; log.push('외부 출처 ' + _lk.linked + '건을 검증표 해당 주장 행에 직접 연결' + (_lk.unlinked ? (' (미연결 ' + _lk.unlinked + '건은 대조표에만)') : '')); }
+  /* v4.2-rc8-local — 출처→주장 행 연결은 정밀 링커(회사·제품명 + 지표명 동시 일치)만한다 · 조건 불일치면 연결 0(대조표에만) */
+  var _lk = v42rc8LinkSourcesToRows(text, o.keptList || [], o.context || '', o.agenda || '');
+  ch.srcUnlinked = _lk.unlinked || 0; ch.srcRejected = (_lk.rejected || []).length;
+  if (_lk.changed) { text = _lk.text; ch.srcLink = _lk.linked; log.push('외부 출처 ' + _lk.linked + '건을 검증표 해당 주장 행에 직접 연결(회사·제품명+지표명 일치)' + (_lk.unlinked ? (' · 미연결 ' + _lk.unlinked + '건은 대조표에만') : '')); }
   var _pr = v42rc7RestorePriceRanges(text, o.context || '');
   if (_pr.changed) { text = _pr.text; ch.priceRange = _pr.changed; log.push('원문 가격 범위 복원 ' + _pr.changed + '건(' + ((_pr.items || [])[0] || '') + ')'); }
   var _dr = v42rc7DedupRiskSections(text, o.context || '');
@@ -27162,6 +27206,201 @@ function v42rc7RefsSectionBody(doc) {
   var out = [];
   for (i = hi + 1; i < lines.length; i++) { if (/^##\s+/.test(lines[i])) break; out.push(lines[i]); }
   return out.join('\n');
+}
+/* ══ v4.2-rc8-local — ① 1차 출처 → 주장 행 연결 정밀화: 회사·제품명 + 지표명 '동시 일치'만 연결 ══
+   rc7 실측 결함: v42rc7LinkSourcesToRows 는 토큰 2점 또는 주제군 1점만으로 미확인 행에 '외부 참고 1차'를 붙였다
+   → docs.tossplace.com(플러그인 이용료 / 토스플레이스 안내) 이 '도도포인트 누적 가입' 행에 붙는 오매칭.
+   rc8 은 두 조건을 모두 만족할 때만 연결한다:
+     (a) 회사·제품명(고유명사) 일치 — 출처 제목·URL·호스트의 이름 토큰이 그 주장 행 본문에 있어야 한다.
+     (b) 지표명 일치 — 출처와 주장 행이 같은 지표군(가입·회원 / 매출·손실 / 요금·가격 …)을 말해야 한다.
+   둘 중 하나라도 안 맞으면 연결하지 않는다 — 그 행은 '미확인 · 확인된 출처 없음' 그대로 두고, 출처는 대조표·참고 출처에만 남는다.
+   (미확인 행 아무 데나 붙이던 rc7 의 '미확인 행 폴백' 은 없앴다.) */
+
+var V42RC8_GENERIC_KO = ['서비스', '가이드', '공식', '연동', '블로그', '기사', '페이지', '정리', '비교', '안내', '방법', '이용', '정보', '사이트', '관련', '확인', '내용', '소개', '회사', '무엇', '어디', '남을까', '벌까', '돈을', '위한', '대한', '때문', '통해', '위해', '한국', '월별', '년도', '시작', '문서', '자료', '항목', '여부', '기준', '정도', '부분', '전체',
+  '번호', '바꾸기', '어디에', '무엇으로', '경우', '때문', '그리고', '하지만', '그러나', '또한', '가장', '매우', '최대', '최소', '평균', '이상', '이하', '미만', '초과', '약', '전', '후', '중', '내', '외', '말', '쪽', '줄', '면', '점', '측', '형', '식', '별', '상', '하', '신', '구', '총', '제', '데', '건', '원', '명', '곳', '개', '년', '월', '일', '시', '분', '초',
+  /* 주제어(테마) — 회사·제품명이 아니다 */
+  '포인트', '적립', '단골', '스탬프', '쿠폰', '리워드', 'pos', '포스', '결제', '단말기', '플러그인', '키오스크', '요금', '가격', '이용료', '단가', '정액', '구독료', '과금', '요금제', '매출', '손실', '영업이익', '순이익', '이익', '실적', '회원', '가입', '이용자', '고객', '누적', '매장', '점포', '가맹점', '지점', '검수', '회의', '회의실', '자동화', '개인정보', '정보통신망법', '동의', '약관', '암호화', '특허', '선행특허', '청구항', '상표', '캘린더', '일정', '시간표', '예약',
+  /* 지표어(메트릭) — 이름이 아니다 */
+  '가입', '활성', '매출액', '원가', '비용', '기능', '구현', '미구현', '알림톡', '웨이팅', '패키지', '테스트', '회수', '검증', '블라인드', '법령', '법적', '로드맵', '목표', '개월', '출시', '성장', '점유율', '순위', '타임라인'];
+
+var V42RC8_GENERIC_LATIN = ['docs', 'guide', 'getting', 'started', 'pricing', 'price', 'html', 'http', 'https', 'www', 'com', 'co', 'kr', 'net', 'org', 'blog', 'news', 'info', 'article', 'report', 'review', 'best', 'top', 'more', 'model', 'revenue', 'how', 'what', 'page', 'post', 'view', 'main', 'index', 'search', 'data', 'file', 'files', 'docs', 'help', 'support', 'about', 'login', 'signup'];
+
+/* 지표군 — 출처와 주장 행이 '같은 지표'를 말하는지 판정한다(지표명 일치 조건) */
+var V42RC8_METRIC_GROUPS = [
+  { id: 'member', words: ['누적 가입', '가입', '회원', '이용자', '활성', '단골', '고객 수', '회원 수'] },
+  { id: 'store', words: ['매장', '가맹점', '점포', '지점', '설치'] },
+  { id: 'revenue', words: ['매출', '손실', '영업이익', '순이익', '이익', '실적', '매출액', 'revenue'] },
+  { id: 'price', words: ['요금', '가격', '이용료', '단가', '정액', '구독료', '과금', 'pricing', 'price', '제안가', '판매가', '책정', '무료'] },
+  { id: 'cost', words: ['원가', '비용'] },
+  { id: 'feature', words: ['기능', '구현', '미구현', '스탬프', '쿠폰', '알림톡', '웨이팅', '패키지'] },
+  { id: 'test', words: ['테스트', '회수', '검증', '블라인드'] },
+  { id: 'legal', words: ['특허', '상표', '청구항', '약관', '동의', '개인정보', '법령', '정보통신망법', '법적'] },
+  { id: 'roadmap', words: ['로드맵', '일정', '분기', '목표', '개월'] },
+  { id: 'growth', words: ['출시', '성장', '점유율', '순위', '타임라인'] },
+  { id: 'ai', words: ['검수', '회의', '회의실', '자동화'] },
+  { id: 'calendar', words: ['캘린더', '시간표'] }
+];
+
+function v42rc8Has(list, v) { for (var i = 0; i < list.length; i++) if (list[i] === v) return true; return false; }
+function v42rc8Words(text) { return String(text == null ? '' : text).toLowerCase().split(/[^0-9a-z가-힣]+/); }
+function v42rc8StripKo(tok) {
+  var s = String(tok || '');
+  var re = /(?:에서는|으로는|에서도|에도|에게|에는|으로|까지|부터|보다|처럼|라고|이며|이고|이나|라도|은|는|이|가|을|를|의|에|로|와|과|도|만)$/;
+  for (var k = 0; k < 2; k++) {
+    var n = s.replace(re, '');
+    if (n === s || n.length < 2) break;
+    s = n;
+  }
+  return s;
+}
+/* 출처 → 회사·제품명(고유명사) 후보 토큰: 제목 + URL 경로 + 호스트 라벨 */
+function v42rc8EntityTerms(src) {
+  var title = String((src && src.title) || ''), url = String((src && src.url) || '');
+  var dec = (typeof v42rc7DecodeUri === 'function') ? v42rc7DecodeUri(url) : url;
+  var host = (typeof v42rc7HostOf === 'function') ? v42rc7HostOf(url) : '';
+  var arr = v42rc8Words(title).concat(v42rc8Words(dec)).concat(v42rc8Words(host));
+  var out = [], seen = {};
+  for (var i = 0; i < arr.length; i++) {
+    var w = String(arr[i] || '').trim();
+    if (!w || w.length < 2) continue;
+    if (/^[0-9]/.test(w)) continue;                                  /* 숫자·금액·연도는 이름이 아니다 */
+    if (/[0-9]/.test(w)) continue;                                    /* '3,329' '40만' 같은 수치 토큰 제외 */
+    var isKo = /[가-힣]/.test(w);
+    var term = isKo ? v42rc8StripKo(w) : w;
+    if (term.length < 2) continue;
+    if (isKo) { if (v42rc8Has(V42RC8_GENERIC_KO, term)) continue; }
+    else { if (term.length < 3 || v42rc8Has(V42RC8_GENERIC_LATIN, term)) continue; }
+    if (seen[term]) continue;
+    seen[term] = 1; out.push(term);
+    if (out.length >= 16) break;
+  }
+  return out;
+}
+/* 텍스트가 속한 지표군 id 목록 */
+function v42rc8MetricIds(text) {
+  var s = String(text == null ? '' : text).toLowerCase(), out = [];
+  for (var i = 0; i < V42RC8_METRIC_GROUPS.length; i++) {
+    var g = V42RC8_METRIC_GROUPS[i];
+    for (var j = 0; j < g.words.length; j++) if (s.indexOf(g.words[j]) >= 0) { out.push(g.id); break; }
+  }
+  return out;
+}
+/* 출처 1건 ↔ 주장 행 1개:  회사·제품명 일치 AND 지표명 일치  →  ok */
+function v42rc8QualifySource(src, rowText) {
+  var title = String((src && src.title) || ''), url = String((src && src.url) || '');
+  var dec = (typeof v42rc7DecodeUri === 'function') ? v42rc7DecodeUri(url) : url;
+  var host = (typeof v42rc7HostOf === 'function') ? v42rc7HostOf(url) : '';
+  var rt = String(rowText == null ? '' : rowText).toLowerCase();
+  var terms = v42rc8EntityTerms(src), eh = [], i;
+  for (i = 0; i < terms.length; i++) if (rt.indexOf(terms[i]) >= 0) eh.push(terms[i]);
+  var sm = v42rc8MetricIds(title + ' ' + dec + ' ' + host), rm = v42rc8MetricIds(rowText), mh = [];
+  for (i = 0; i < sm.length; i++) if (rm.indexOf(sm[i]) >= 0) mh.push(sm[i]);
+  var ok = eh.length > 0 && mh.length > 0;
+  return { ok: ok, entity: eh, metric: mh, terms: terms, reason: ok ? '' : (eh.length ? 'no_metric' : 'no_entity') };
+}
+
+/* ── ①-b 출처 → 주장 행 연결(정밀) — rc7 v42rc7LinkSourcesToRows 를 대체한다 ── */
+function v42rc8LinkSourcesToRows(doc, keptList, context, agenda) {
+  var src = String(doc == null ? '' : doc);
+  var out = { text: src, changed: 0, linked: 0, unlinked: 0, items: [], rejected: [] };
+  var list = Array.isArray(keptList) ? keptList : [];
+  if (!list.length) return out;
+  var lines = src.replace(/\r/g, '').split('\n');
+  var tb = v42rc7FindTableAfterHeading(lines, /^#{2,4}\s*.*(?:핵심\s*주장\s*검증표|주장\s*검증표)/);
+  if (!tb) return out;
+  var header = tb.header;
+  var cVerdict = -1, cOrigin = -1, cCite = header.length - 1, ci, cClaim = 0;
+  for (ci = 0; ci < header.length; ci++) {
+    var h = String(header[ci]).replace(/\s+/g, '');
+    if (cVerdict < 0 && /판정/.test(h)) cVerdict = ci;
+    if (cOrigin < 0 && /원출처/.test(h)) cOrigin = ci;
+    if (/인용/.test(h)) cCite = ci;
+  }
+  for (ci = 0; ci < header.length; ci++) if (/주장|항목|claim/i.test(String(header[ci]))) { cClaim = ci; break; }
+  var rows = [];
+  for (var r = tb.start + 1; r < tb.end; r++) {
+    if (v42rc7IsSepRow(lines[r])) continue;
+    rows.push({ idx: r, cells: v42rc7SplitRow(lines[r]) });
+  }
+  if (!rows.length) return out;
+  var ordered = list.slice().sort(function (a, b) { return (v42rc7IsPrimarySource(b) ? 1 : 0) - (v42rc7IsPrimarySource(a) ? 1 : 0); });
+  var linkCount = {}, changed = 0;
+  for (var si = 0; si < ordered.length; si++) {
+    var s = ordered[si];
+    if (!s || !s.url) continue;
+    var url = String(s.url), title = String(s.title || url);
+    var already = false, k;
+    for (k = 0; k < rows.length; k++) if (rows[k].cells.join(' ').indexOf(url) >= 0) { already = true; break; }
+    if (already) continue;                                        /* 이미 그 URL 이 표에 있다 — 멱등 */
+    /* 자격 판정은 '주장값' 칸만 본다 — 인용 칸(다른 출처의 제목·URL)이 섞이면 다른 출처 제목의 이름·지표가 튀어 오매칭된다.
+       자격 있는 행만 후보: 회사·제품명 AND 지표명 일치. 점수 = 이름 일치×2 + 지표군 일치, 동점이면 위 행. */
+    var best = null, bestScore = 0, bestQ = null;
+    var anyEntity = false, anyMetric = false;
+    for (k = 0; k < rows.length; k++) {
+      if ((linkCount[rows[k].idx] || 0) >= 2) continue;
+      var kClaim = String(rows[k].cells[cClaim] || '').trim();
+      if (!kClaim) kClaim = String(rows[k].cells[0] || '').trim();
+      var q = v42rc8QualifySource(s, kClaim);
+      if (q.entity.length) anyEntity = true;
+      if (q.entity.length && q.metric.length) anyMetric = true;
+      if (!q.ok) continue;
+      var sc = q.entity.length * 2 + q.metric.length;
+      if (sc > bestScore) { bestScore = sc; best = rows[k]; bestQ = q; }
+    }
+    if (!best) {
+      /* 조건 불일치 — 연결하지 않는다(대조표·참고 출처에만). 미확인 행에 붙이지 않는다. */
+      out.unlinked++;
+      out.rejected.push({ title: title.slice(0, 40), reason: anyEntity ? (anyMetric ? 'row_full' : 'no_metric') : 'no_entity' });
+      continue;
+    }
+    var prim = v42rc7IsPrimarySource(s);
+    var citeAdd = '외부 출처(' + (prim ? '1차' : '2차') + '): ' + title.replace(/\|/g, '/') + ' — ' + url;
+    var cur = String(best.cells[cCite] || '').trim();
+    best.cells[cCite] = (!cur || cur === '-' || cur === '—') ? citeAdd : (cur + ' / ' + citeAdd);
+    if (cOrigin >= 0 && /확인된\s*출처\s*없음/.test(String(best.cells[cOrigin] || ''))) {
+      best.cells[cOrigin] = String(best.cells[cOrigin]).replace(/확인된\s*출처\s*없음/, '확인된 출처 없음 · 외부 참고 ' + (prim ? '1차: ' : '') + v42rc7HostOf(url));
+    }
+    lines[best.idx] = v42rc7JoinRow(best.cells);
+    linkCount[best.idx] = (linkCount[best.idx] || 0) + 1;
+    changed++; out.linked++;
+    out.items.push(title.slice(0, 40) + ' → 검증표 ' + (rows.indexOf(best) + 1) + '행(' + bestQ.entity.join(',') + ' × ' + bestQ.metric.join(',') + ')');
+  }
+  if (changed) { out.text = lines.join('\n'); out.changed = changed; }
+  return out;
+}
+
+/* rc7 구 링커(느슨한 매칭)는 rc8 링커로 위임 — 같은 이름으로 호출되면 rc8 규칙(정밀 매칭)이 적용된다 */
+function v42rc7LinkSourcesToRows(doc, keptList, context, agenda) {
+  return v42rc8LinkSourcesToRows(doc, keptList, context, agenda);
+}
+
+/* 감사용 — 검증표 행에 붙은 외부 출처 URL 이 '회사·제품명 + 지표명' 조건을 만족하는지 검사한다.
+   rc7 산출물(오매칭 포함)에 돌리면 위반 건수가 잡히고, rc8 산출물은 0 이어야 한다. */
+function v42rc8RowLinkAudit(doc, keptList) {
+  var src = String(doc == null ? '' : doc);
+  var out = { links: 0, qualified: 0, unqualified: 0, violations: [] };
+  var list = Array.isArray(keptList) ? keptList : [];
+  if (!list.length) return out;
+  var lines = src.replace(/\r/g, '').split('\n');
+  var tb = v42rc7FindTableAfterHeading(lines, /^#{2,4}\s*.*(?:핵심\s*주장\s*검증표|주장\s*검증표)/);
+  if (!tb) return out;
+  var cClaim8 = 0, cj;
+  for (cj = 0; cj < tb.header.length; cj++) if (/주장|항목|claim/i.test(String(tb.header[cj]))) { cClaim8 = cj; break; }
+  for (var r = tb.start + 1; r < tb.end; r++) {
+    if (v42rc7IsSepRow(lines[r])) continue;
+    var rc8cells = v42rc7SplitRow(lines[r]);
+    var rt = rc8cells.join(' ');
+    var claim8 = String(rc8cells[cClaim8] || rc8cells[0] || '').trim();
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      if (!s || !s.url || rt.indexOf(String(s.url)) < 0) continue;
+      out.links++;
+      var q = v42rc8QualifySource(s, claim8);
+      if (q.ok) out.qualified++;
+      else { out.unqualified++; out.violations.push({ row: r + 1, title: String(s.title || '').slice(0, 40), reason: q.reason }); }
+    }
+  }
+  return out;
 }
 /* ── ⑥ 결정적(비LLM) 품질 검증 게이트 ── */
 function v40qCheckDoc(doc, opts) {
@@ -27329,7 +27568,9 @@ if (typeof globalThis !== 'undefined') {
     v42rc7RiskDuplicateCount: v42rc7RiskDuplicateCount, v42rc7DedupRiskSections: v42rc7DedupRiskSections,
     v42rc7FixPlaceholderTables: v42rc7FixPlaceholderTables, v42rc7PlaceholderTableHits: v42rc7PlaceholderTableHits,
     v42rc7SyncActionTable: v42rc7SyncActionTable, v42rc7ActionTableMismatch: v42rc7ActionTableMismatch,
-    v42rc7HoistDecision: v42rc7HoistDecision, v42rc7RunFinalize: v42rc7RunFinalize, v42rc7RefsSectionBody: v42rc7RefsSectionBody
+    v42rc7HoistDecision: v42rc7HoistDecision, v42rc7RunFinalize: v42rc7RunFinalize, v42rc7RefsSectionBody: v42rc7RefsSectionBody,
+    v42rc8LinkSourcesToRows: v42rc8LinkSourcesToRows, v42rc8QualifySource: v42rc8QualifySource, v42rc8EntityTerms: v42rc8EntityTerms,
+    v42rc8MetricIds: v42rc8MetricIds, v42rc8RowLinkAudit: v42rc8RowLinkAudit
   };
 }
 /* ==== JARVIS_V400_QUALITY_END ==== */
