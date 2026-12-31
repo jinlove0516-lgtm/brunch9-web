@@ -1108,6 +1108,20 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
 .statbar .st.stbtn.has{border-color:var(--gold);background:rgba(216,178,106,.26);box-shadow:0 0 0 2px rgba(216,178,106,.18)}
 .statbar .st.stbtn.has b{color:var(--gold)}
 @media(max-width:560px){.statbar .st.stbtn{flex:0 0 auto;margin:1px 2px 1px 6px;padding:2px 9px}}
+/* ---------- v1.3.2 + wait-alert (2026-12-31 로컬 패치) — 새 웨이팅 팀 알림: 골드 펄스 6초 · 알림 바 · 제목 깜빡임 ---------- */
+.waitbar.waitalert{animation:waitAlertPulse 1s ease-in-out 0s 6}
+@keyframes waitAlertPulse{
+  0%,100%{border-color:rgba(216,178,106,.55);box-shadow:0 0 0 1px rgba(216,178,106,.18),0 16px 34px -22px #000}
+  50%{border-color:#ffd98a;box-shadow:0 0 0 3px rgba(255,217,138,.62),0 0 24px 3px rgba(255,196,84,.45)}
+}
+.waitbar.waitalert.static{border-color:#ffd98a;box-shadow:0 0 0 3px rgba(255,217,138,.62),0 0 24px 3px rgba(255,196,84,.45)}
+@media(prefers-reduced-motion:reduce){.waitbar.waitalert{animation:none}}
+.walertbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0 2px}
+.walertbar .wab-note{flex:1 1 90px;min-width:0;font-size:10.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.walertbar .wab{flex:0 0 auto;border:1px solid rgba(216,178,106,.42);border-radius:999px;padding:3px 10px;color:var(--gold);background:rgba(216,178,106,.10);font-family:inherit;font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap;cursor:pointer}
+.walertbar .wab:hover,.walertbar .wab:focus-visible{background:rgba(216,178,106,.22);border-color:var(--gold);outline:none}
+.walertbar .wab.off{color:var(--muted);border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+.walertbar .wab.test{border-style:dashed}
 </style>
 </head>
 <body>
@@ -1298,6 +1312,12 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
             <span class="wlg-main"><b>호출 안내</b> 1·2차 화면 호출 → 3차 마지막 카톡 1회 · 3회 후 미입장 시 자동 취소</span>
             <span><b>호출</b> 손님 폰 화면만 갱신</span>
             <span><b>카톡 호출</b> 3차 최종 1회만 · <span id="waitTalkState">꺼짐</span></span>
+          </div>
+          <!-- wait-alert (2026-12-31 로컬 패치) — 새 대기 팀 소리·진동 알림 토글 + 현장 테스트 버튼(대기열·카톡 호출과 무관) -->
+          <div class="walertbar" id="waitAlertBar">
+            <span class="wab-note">새 대기 도착 알림</span>
+            <button type="button" class="wab" id="waitSndBtn" aria-pressed="true" title="새 웨이팅 알림음 켜기/끄기 — 이 기기에 저장">🔊 알림음 ON</button>
+            <button type="button" class="wab test" id="waitTestBtn" title="소리·진동 테스트 — 실제 대기열·카톡 호출과 무관">🔔 테스트</button>
           </div>
           <div class="wlist" id="waitList"><div class="qempty">대기 중인 팀이 없습니다 · 2초마다 자동 확인</div></div>
         </div>
@@ -2519,6 +2539,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     if(ownerIdleTimer){ clearTimeout(ownerIdleTimer); ownerIdleTimer = null; }
     paintTabs();
     $('#adminMain').classList.add('hidden'); $('#pinGate').classList.remove('hidden');
+    waitAlertReset();                        // wait-alert — 잠금 시 제목 깜빡임·펄스 정리
     stopQueue();
   }
 
@@ -2527,6 +2548,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   function startQueue(){
     stopQueue();
     waitManual = null; waitClosedSig = '';   // v1.3.2 — 로그인 때마다 웨이팅 패널 자동 모드로 시작
+    waitAlertReset();                        // wait-alert — 로그인 직후 첫 응답은 기준선(이미 있던 팀으로 울리지 않음)
     pollQueue(); pollWait();
     qTimer = setInterval(function(){ if(!document.hidden){ pollQueue(); pollWait(); } }, 2000);
   }
@@ -2593,6 +2615,132 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   /* waitManual: null = 자동(대기 ≥ 1팀이면 펼침 · 0팀이면 1줄 접힘) / true = 펼쳐 둠 / false = 직원이 접음(목록이 바뀌면 다시 자동)
      waitClosedSig: 직원이 접은 시점의 대기 id 목록 — 새 팀이 들어오면 자동으로 다시 펼친다. */
   var waitData = null, waitManual = null, waitClosedSig = '';
+  /* ---------- v1.3.2 + wait-alert (2026-12-31 로컬 패치) — 새 웨이팅 팀 도착 알림 (0원 · 브라우저 내장 API만) ----------
+     · pollWait() 가 '이전에 없던 waiting 팀 id'를 처음 감지했을 때만 발동 (첫 응답은 기준선만 · 호출/취소/패스/입장완료는 무시)
+     · ① WebAudio "딩동!" 2음 차임(외부 음원 0) ② 진동 ③ waitbar 골드 펄스 6초 ④ 탭 제목 깜빡임 "🔔 대기 N팀"
+     · 🔊 알림음 ON/OFF 는 이 기기의 localStorage('b9WaitSnd') 에 저장 (기본 ON · OFF 여도 진동·시각 알림은 유지) */
+  var WA_SND_KEY = 'b9WaitSnd';
+  var waitSndOn = LS(WA_SND_KEY) !== '0';
+  var waitSeenIds = null;      // null = 아직 첫 응답 전(기준선 없음)
+  var waitAlertOn = false, waitAlertReduce = false, waitAlertTimer = null;
+  var waitTitleTimer = null, waitTitleFlip = false, waitTitleCount = 0;
+  var waitAudioCtx = null, waitAudioBound = false;
+  function waitAlertBindAudio(){
+    if(waitAudioBound) return;
+    waitAudioBound = true;
+    var un = function(){ waitAudioUnlock(); };
+    document.addEventListener('pointerdown', un, true);   // 첫 터치·클릭(키패드 PIN 포함)에서 AudioContext 잠금 해제
+    document.addEventListener('touchstart', un, true);
+    document.addEventListener('keydown', un, true);
+  }
+  function waitAudioUnlock(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      if(!waitAudioCtx) waitAudioCtx = new AC();
+      if(waitAudioCtx.state === 'suspended' && waitAudioCtx.resume){
+        var p = waitAudioCtx.resume(); if(p && p.catch) p.catch(function(){});
+      }
+      return waitAudioCtx;
+    }catch(e){ return null; }
+  }
+  function waitChime(){
+    var ac = waitAudioCtx;
+    try{
+      if(!ac || ac.state !== 'running') ac = waitAudioUnlock();
+      if(!ac) return false;
+      var play = function(){
+        try{
+          var t0 = ac.currentTime + 0.03;
+          [[880.00, 0], [1174.66, 0.17]].forEach(function(note){      // 딩(A5) → 동(D6)
+            var f = note[0], st = t0 + note[1];
+            [1, 2].forEach(function(h){                               // 배음을 살짝 섞어 맑은 종소리
+              var o = ac.createOscillator(), g = ac.createGain();
+              o.type = 'sine'; o.frequency.setValueAtTime(f * h, st);
+              g.gain.setValueAtTime(0.0001, st);
+              g.gain.exponentialRampToValueAtTime(h === 1 ? 0.26 : 0.06, st + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.0001, st + (h === 1 ? 0.52 : 0.28));
+              o.connect(g); g.connect(ac.destination);
+              o.start(st); o.stop(st + 0.56);
+            });
+          });
+        }catch(e){}
+      };
+      if(ac.state === 'running'){ play(); return true; }
+      if(ac.resume){ var rp = ac.resume(); if(rp && rp.then) rp.then(function(){ if(ac.state === 'running') play(); }).catch(function(){}); }
+      return true;
+    }catch(e){ return false; }
+  }
+  function waitBuzz(){
+    try{ if(navigator.vibrate) navigator.vibrate([180, 90, 180]); }catch(e){}
+  }
+  function waitAlertPulseStart(){
+    var bar = $('#waitbar'); if(!bar) return;
+    waitAlertOn = true;
+    try{ waitAlertReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ waitAlertReduce = false; }
+    if(waitAlertTimer) clearTimeout(waitAlertTimer);
+    waitAlertTimer = setTimeout(function(){ waitAlertTimer = null; waitAlertOn = false; paintWaitBar(); }, 6000);
+    bar.classList.remove('waitalert', 'static');
+    void bar.offsetWidth;                                         // 애니메이션 처음부터 다시 시작
+    bar.classList.add('waitalert');
+    bar.classList.toggle('static', waitAlertReduce);
+  }
+  function waitAlertReset(){
+    waitSeenIds = null;
+    waitAlertOn = false;
+    if(waitAlertTimer){ clearTimeout(waitAlertTimer); waitAlertTimer = null; }
+    waitTitleStop();
+    var b = $('#waitbar'); if(b) b.classList.remove('waitalert', 'static');
+  }
+  function waitTitleBase(){
+    return document.body.classList.contains('is-popup') ? '브런치나인 포인트 · POS' : '브런치나인 포인트';
+  }
+  function waitTitlePaint(){
+    if(waitTitleTimer) document.title = waitTitleFlip ? ('🔔 대기 ' + waitTitleCount + '팀') : waitTitleBase();
+    else document.title = waitTitleBase();
+  }
+  function waitTitleBlink(n){
+    waitTitleCount = Math.max(1, Number(n) || 1);
+    if(!waitTitleTimer){
+      waitTitleTimer = setInterval(function(){ waitTitleFlip = !waitTitleFlip; waitTitlePaint(); }, 900);
+    }
+    waitTitleFlip = true; waitTitlePaint();
+  }
+  function waitTitleStop(){
+    if(!waitTitleTimer) return;
+    clearInterval(waitTitleTimer); waitTitleTimer = null; waitTitleFlip = false;
+    document.title = waitTitleBase();
+  }
+  function fireWaitAlert(){
+    if(waitSndOn) waitChime();
+    waitBuzz();
+    waitAlertPulseStart();
+  }
+  function waitAlertNew(n){                                       // 새 waiting 팀 감지 시: 소리·진동·펄스 + 제목 깜빡임
+    fireWaitAlert();
+    waitTitleBlink(n);
+  }
+  function paintWaitSndBtn(){
+    var b = $('#waitSndBtn'); if(!b) return;
+    b.textContent = waitSndOn ? '🔊 알림음 ON' : '🔇 알림음 OFF';
+    b.classList.toggle('off', !waitSndOn);
+    b.setAttribute('aria-pressed', waitSndOn ? 'true' : 'false');
+  }
+  function toggleWaitSnd(){
+    waitSndOn = !waitSndOn;
+    try{ LS(WA_SND_KEY, waitSndOn ? '1' : '0'); }catch(e){}
+    paintWaitSndBtn();
+    if(waitSndOn) waitChime();
+    toast(waitSndOn ? '새 웨이팅 알림음을 켰습니다.' : '새 웨이팅 알림음을 껐습니다. 진동·깜빡임은 그대로 알려 줍니다.');
+  }
+  function waitTestAlert(){                                      // 🔔 테스트 — 실제 대기열·카톡 호출과 무관(서버 요청 0)
+    var snd = waitSndOn ? waitChime() : false;
+    waitBuzz();
+    waitAlertPulseStart();
+    if(!waitSndOn) toast('🔔 테스트 — 알림음이 꺼져 있어 진동·깜빡임만 확인했습니다.');
+    else if(!snd) toast('🔔 테스트 — 이 브라우저에서는 소리를 낼 수 없어 진동·깜빡임만 확인했습니다.', true);
+    else toast('🔔 테스트 — 소리·진동·깜빡임을 바로 확인합니다.');
+  }
   function waitItems(){ return (waitData && waitData.items) || []; }
   function waitSig(items){ return (items || []).map(function(it){ return it.id; }).join(','); }
   function waitShouldShow(){
@@ -2613,7 +2761,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     var bar = $('#waitbar'); if(!bar) return;
     var items = waitItems();
     var show = waitShouldShow();
-    bar.className = 'qbar waitbar' + (items.length ? ' hot' : '') + (show ? ' open' : '');
+    bar.className = 'qbar waitbar' + (items.length ? ' hot' : '') + (show ? ' open' : '') + (waitAlertOn ? ' waitalert' + (waitAlertReduce ? ' static' : '') : '');
     var body = $('#waitBody'); if(body) body.classList.toggle('hidden', !show);
     var head = bar.querySelector('.qhead'), tg = $('#waitToggle');
     if(head) head.setAttribute('aria-expanded', show ? 'true' : 'false');
@@ -2624,12 +2772,30 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     api('/api/admin/wait', {admin:true}).then(function(j){
       if(!j.ok){ if(j._status === 401) lock(); return; }
       var prev = waitItems().length;
-      waitData = { items: j.items || [], counts: j.counts || {waiting:0, called:0, total:(j.items || []).length} };
+      var list = j.items || [];
+      var counts = j.counts || {waiting:0, called:0, total:list.length};
+      /* wait-alert — 이전 폴링에서 없던 'waiting' 팀 id 만 신규로 센다.
+         첫 응답은 기준선만 기록(이미 있던 팀으로 울리지 않음) · called(호출)·취소·패스·입장완료는 waiting 이 아니라서 제외 */
+      var fresh = 0;
+      if(waitSeenIds === null){
+        waitSeenIds = {};
+        for(var wa = 0; wa < list.length; wa++) waitSeenIds[list[wa].id] = 1;
+      } else {
+        for(var wb = 0; wb < list.length; wb++){
+          var wit = list[wb];
+          if(waitSeenIds[wit.id]) continue;
+          waitSeenIds[wit.id] = 1;
+          if(wit.status === 'waiting') fresh++;
+        }
+      }
+      waitData = { items: list, counts: counts };
       var items = waitData.items, n = items.length, sig = waitSig(items);
       if(waitManual === false && sig !== waitClosedSig) waitManual = null;   // 새 팀이 들어오면 자동 펼침으로 복귀
       if(waitManual === true && prev > 0 && n === 0) waitManual = null;     // 마지막 팀 처리 후엔 1줄로 조용히 접힘
       renderWait();
       paintWaitChip();
+      if(fresh > 0) waitAlertNew(Number(counts.waiting || 0) || fresh);     // wait-alert — 새 대기 팀 도착: 소리·진동·펄스·제목 깜빡임
+      if(waitTitleTimer && !(Number(counts.waiting || 0) > 0)) waitTitleStop();   // 대기 0팀 → 제목 즉시 원복
     }).catch(function(){});
   }
   function paintWaitChip(){
@@ -2647,6 +2813,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
   function openWaitPanel(show){
     var bar = $('#waitbar'); if(!bar) return;
+    waitTitleStop();   // wait-alert — 대기 화면을 열어 확인하면 제목 깜빡임 원복
     var items = waitItems();
     if(show === false){ waitManual = false; waitClosedSig = waitSig(items); }
     else { waitManual = true; }
@@ -2726,6 +2893,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
   function waitTalkGo(id, btn){
     if(btn && btn.disabled) return;
+    waitTitleStop();   // wait-alert — 호출 확인 → 제목 깜빡임 원복
     if(!cfg.alimtalkOn){ toast('카카오 알림톡이 꺼져 있습니다. 사장님 설정 › 카카오 알림톡에서 켜면 사용할 수 있습니다.', true); return; }
     var it = null, items = (waitData && waitData.items) || [];
     for(var i = 0; i < items.length; i++){ if(String(items[i].id) === String(id)){ it = items[i]; break; } }
@@ -2736,6 +2904,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
   function waitAction(id, act, btn, sendTalk){
     if(btn && btn.disabled) return;
+    waitTitleStop();   // wait-alert — 호출·입장·취소 처리로 확인 → 제목 깜빡임 원복
     if(btn) btn.disabled = true;
     var body = { id: Number(id) };
     if(act === 'call') body.sendTalk = sendTalk === true;   // false: [호출] 손님 폰 화면만 · true: [카톡 호출] 3차 최종 1회
@@ -2836,6 +3005,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       {sel:'#uPhone', label:'휴대폰 번호', max:11, fmt:'phone'},
       {sel:'#uPoints', label:'사용 포인트', max:9, fmt:'comma'}
     ]);
+    waitAlertBindAudio(); paintWaitSndBtn();   // wait-alert — 첫 터치·PIN 입력에서 AudioContext unlock · 저장된 알림음 설정 반영
   }
   var lastDash = null;
   function loadDash(){
@@ -5090,6 +5260,11 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   /* ---------- events ---------- */
   document.addEventListener('click', function(e){
     var t = e.target;
+    var wsb = t && t.closest ? t.closest('#waitSndBtn') : null;
+    if(wsb){ toggleWaitSnd(); return; }                                   // wait-alert — 🔊 알림음 ON/OFF
+    var wtb = t && t.closest ? t.closest('#waitTestBtn') : null;
+    if(wtb){ waitTestAlert(); return; }                                   // wait-alert — 🔔 테스트(서버 요청 0)
+    if(t && t.closest && t.closest('#waitbar, #waitStatBtn, #tabs button[data-tab="wait"]')) waitTitleStop();   // 대기 화면 확인 → 제목 깜빡임 원복
     var wop = t && t.closest ? t.closest('[data-waitopen]') : null;
     if(wop){ openWaitPanel(true); return; }
     var wtg = t && t.closest ? t.closest('[data-waittoggle]') : null;
@@ -5430,6 +5605,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   $('#padGo').addEventListener('click', padGo);
 
   document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) waitTitleStop();   // wait-alert — 화면으로 돌아와 확인하면 제목 깜빡임 원복
     if(!document.hidden && pin && qTimer) pollQueue();
   });
 
@@ -5581,7 +5757,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     var on = isAdmin && !fullParam && (popupParam || popupFit());
     $('body').classList.toggle('is-popup', on);
     /* POS 위젯이 창을 찾을 때 쓰는 제목 — 일반 창(브런치나인 포인트)과 겹치지 않게 */
-    document.title = on ? '브런치나인 포인트 · POS' : '브런치나인 포인트';
+    waitTitlePaint();   // wait-alert — 제목 깜빡임 중이면 깜빡임 유지, 아니면 현재 모드 제목
   }
   applyPopup();
   if(!popupParam) window.addEventListener('resize', applyPopup);
@@ -5599,7 +5775,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     loadCfg();
     var last = LS('b9last');
     if(last){ $('#cPhone').value = fmtPhone(last); }
-    if(isAdmin) showAdmin();
+    if(isAdmin){ waitAlertBindAudio(); showAdmin(); }   // wait-alert — PIN 입력(첫 터치)부터 AudioContext unlock
   }
 })();
 </script>
