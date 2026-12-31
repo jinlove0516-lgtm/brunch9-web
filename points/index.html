@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="modern_white">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -593,7 +593,7 @@ body.is-popup .cards,body.is-popup #tab-stats,body.is-popup #tab-set{overflow:vi
 .padfoot{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
 .pad-foot-note{font-size:11.5px;color:#5f756c;text-align:center;margin-top:14px;line-height:1.6}
 .privacy-link{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--gold);text-decoration:underline;cursor:pointer}
-body.is-pad .privacy-link{color:#235d6b}
+body.is-pad .privacy-link{color:var(--accent)}
 .privacy-box{text-align:left;font-size:13px;line-height:1.75;color:var(--cream)}
 .privacy-box div{margin:0 0 8px}
 .privacy-box b{color:var(--gold)}
@@ -605,10 +605,10 @@ body.is-pad .privacy-link{color:#235d6b}
 .consent-state{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:#5c6f74;margin-top:8px;text-align:left}
 .pad-consent{margin-top:10px}
 .pad-consent .consent-check{margin-top:0;border-color:rgba(255,255,255,.10)}
-body.is-pad .consent-check{color:#17323c;border-color:#cfe1e1;background:#f2f8f7}
-body.is-pad .consent-check b{color:#235d6b}
-body.is-pad .consent-note{color:#5c6f74}
-body.is-pad .consent-check input{accent-color:#235d6b}
+body.is-pad .consent-check{color:var(--text);border-color:var(--panel-bd);background:var(--card-bg)}
+body.is-pad .consent-check b{color:var(--accent)}
+body.is-pad .consent-note{color:var(--muted)}
+body.is-pad .consent-check input{accent-color:var(--accent)}
 .padside-link{position:absolute;right:14px;bottom:10px;font-size:11px;color:#4f6459;text-decoration:none;z-index:2}
 
 @media (orientation:portrait){
@@ -728,70 +728,355 @@ body.is-pad .consent-check input{accent-color:#235d6b}
   .padfoot{margin-top:clamp(2px,.7dvh,7px);font-size:clamp(11px,min(.85vw,1.55dvh),14px)}
 }
 
-/* ---------- 패드 모드 라이트 테마: 화이트/아이보리 바탕 + 브런치나인 청록 ---------- */
-body.is-pad{
-  background:#fafaf8;
+/* ============================================================
+   RC2 — 매장 화면 테마 4종 (손님 적립 화면 body.is-pad = /points/?pad=1 전용)
+   - RC1 미리보기 페이지(points-saas/themes)의 팔레트와 토큰 값 100% 동일
+   - 저장·API 정규 id: modern_white | wood_cream | deep_green | dark_modern
+     (RC1 미리보기 URL 값 modern-white / wood-cream / deepgreen-gold / dark-modern 은 별칭으로만 허용)
+   - html[data-theme] 하나만 바꾸면 body.is-pad 안의 변수 세트가 통째로 바뀐다.
+   - 기본값 data-theme="modern_white" (요금제 A 기본 1종)
+   ============================================================ */
+html[data-theme="modern_white"] body.is-pad{
   color-scheme:light;
-  background-image:radial-gradient(75% 60% at 0% 0%,#edf4f3 0%,rgba(237,244,243,0) 62%),
-                   radial-gradient(70% 55% at 100% 100%,#f4efe4 0%,rgba(244,239,228,0) 60%);
-  color:#17323c;
+  --page-solid:#EDF0F4;
+  --page-bg:radial-gradient(900px 420px at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 62%), linear-gradient(180deg,#FAFBFD 0%,#EDF0F4 100%);
+  --text:#1B2129;
+  --muted:#5F6977;
+  --accent:#232A33;
+  --num-zero:#C6CDD7;
+  --slot-bd:#C2C9D3;
+  --slot-fg:#5E6876;
+  --slot-bg:rgba(255,255,255,.55);
+  --key-bg:#FFFFFF;
+  --key-bd:#E0E5EB;
+  --key-fg:#1B2129;
+  --key-sh:0 4px 10px rgba(25,35,50,.07), inset 0 1px 0 #FFFFFF;
+  --fn-bg:#F0F3F7;
+  --fn-fg:#566170;
+  --btn1:#2B333E;
+  --btn2:#171D25;
+  --btn-fg:#FFFFFF;
+  --btn-sh:0 14px 28px rgba(20,28,40,.26);
+  --panel-bg:linear-gradient(165deg,#FFFFFF 0%,#FCFDFE 50%,#F3F5F8 100%);
+  --panel-solid:#F3F5F8;
+  --panel-bd:#E0E5EB;
+  --card-bg:#FFFFFF;
+  --card-bd:#E0E5EB;
+  --card-sh:0 4px 10px rgba(25,35,50,.06);
+  --bi-bg:#F0F3F7;
+  --bi-bd:#C2C9D3;
+  --bi-fg:#232A33;
+  --num-bd:#D5DBE3;
+  --bar-bg:rgba(255,255,255,.88);
+  --bar-solid:#FFFFFF;
+  --bar-bd:#E0E5EB;
+  --bar-fg:#1B2129;
+  --bar-muted:#5F6977;
+  --chip-bg:#F0F3F7;
+  --chip-bd:#E0E5EB;
+  --chip-fg:#1B2129;
+  --chip-tag-bg:#E1E6EC;
+  --chip-tag-fg:#3A4452;
+  --chip-on-bg:#232A33;
+  --chip-on-bd:#232A33;
+  --chip-on-fg:#FFFFFF;
+  --chip-on-tag-bg:#FFFFFF;
+  --chip-on-tag-fg:#232A33;
+  --toast-bg:#171D25;
+  --toast-bd:#171D25;
+  --toast-fg:#FFFFFF;
+  --dialog-bg:#FFFFFF;
+  --dialog-bd:#E0E5EB;
+  --focus:#1B2129;
+  --ok-fg:#1E6B4A;
+  --err-fg:#9B2C2C;
+  --frame1:transparent;
+  --frame2:transparent;
+}
+html[data-theme="wood_cream"] body.is-pad{
+  color-scheme:light;
+  --page-solid:#EAD7BA;
+  --page-bg:radial-gradient(900px 460px at 50% 0%, #FFF9EC 0%, rgba(255,249,236,0) 60%), linear-gradient(180deg,#F8EFDF 0%,#EAD7BA 100%);
+  --text:#3A291C;
+  --muted:#6B5540;
+  --accent:#6A472E;
+  --num-zero:#CDB596;
+  --slot-bd:#BD9B71;
+  --slot-fg:#6F5235;
+  --slot-bg:rgba(255,251,243,.55);
+  --key-bg:#FFFBF3;
+  --key-bd:#E2CFB2;
+  --key-fg:#3A291C;
+  --key-sh:0 4px 10px rgba(90,60,35,.10), inset 0 1px 0 #FFFFFF;
+  --fn-bg:#F2E5D0;
+  --fn-fg:#73533A;
+  --btn1:#6E4A30;
+  --btn2:#4B301E;
+  --btn-fg:#FFF7E9;
+  --btn-sh:0 14px 28px rgba(74,46,26,.30);
+  --panel-bg:linear-gradient(165deg,#FFFBF3 0%,#F8EFDF 55%,#F2E5D0 100%);
+  --panel-solid:#F2E5D0;
+  --panel-bd:#D9C3A2;
+  --card-bg:#FFFBF3;
+  --card-bd:#E2CFB2;
+  --card-sh:0 4px 10px rgba(90,60,35,.08);
+  --bi-bg:#F2E5D0;
+  --bi-bd:#D3BC99;
+  --bi-fg:#6A472E;
+  --num-bd:#C9AE88;
+  --bar-bg:rgba(255,251,243,.90);
+  --bar-solid:#FFFBF3;
+  --bar-bd:#E2CFB2;
+  --bar-fg:#3A291C;
+  --bar-muted:#6B5540;
+  --chip-bg:#FFFBF3;
+  --chip-bd:#E2CFB2;
+  --chip-fg:#3A291C;
+  --chip-tag-bg:#F2E5D0;
+  --chip-tag-fg:#5A3B24;
+  --chip-on-bg:#6A472E;
+  --chip-on-bd:#6A472E;
+  --chip-on-fg:#FFF7E9;
+  --chip-on-tag-bg:#FFF7E9;
+  --chip-on-tag-fg:#6A472E;
+  --toast-bg:#3A291C;
+  --toast-bd:#3A291C;
+  --toast-fg:#FFF7E9;
+  --dialog-bg:#FFFBF3;
+  --dialog-bd:#E2CFB2;
+  --focus:#3A291C;
+  --ok-fg:#2F5D3A;
+  --err-fg:#8C2F22;
+  --frame1:transparent;
+  --frame2:transparent;
+}
+html[data-theme="deep_green"] body.is-pad{
+  color-scheme:dark;
+  --page-solid:#1A4436;
+  --page-bg:radial-gradient(820px 440px at 50% 0%, #1A4436 0%, rgba(26,68,54,0) 62%), linear-gradient(180deg,#123329 0%,#0A211A 100%);
+  --text:#F6F1E5;
+  --muted:#9DB0A7;
+  --accent:#D4B476;
+  --num-zero:#3E594D;
+  --slot-bd:rgba(212,180,118,.62);
+  --slot-fg:#D4B476;
+  --slot-bg:rgba(212,180,118,.05);
+  --key-bg:rgba(255,255,255,.055);
+  --key-bd:rgba(212,180,118,.30);
+  --key-fg:#F3EDDD;
+  --key-sh:0 6px 14px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.07);
+  --fn-bg:rgba(212,180,118,.10);
+  --fn-fg:#D4B476;
+  --btn1:#E2C488;
+  --btn2:#C4A167;
+  --btn-fg:#0E2A22;
+  --btn-sh:0 16px 32px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.35);
+  --panel-bg:linear-gradient(165deg,#123329 0%,#0E2A22 55%,#0A211A 100%);
+  --panel-solid:#123329;
+  --panel-bd:rgba(212,180,118,.20);
+  --card-bg:rgba(255,255,255,.055);
+  --card-bd:rgba(212,180,118,.22);
+  --card-sh:none;
+  --bi-bg:rgba(212,180,118,.10);
+  --bi-bd:rgba(212,180,118,.35);
+  --bi-fg:#D4B476;
+  --num-bd:rgba(212,180,118,.30);
+  --bar-bg:rgba(10,33,26,.88);
+  --bar-solid:#0A211A;
+  --bar-bd:rgba(212,180,118,.30);
+  --bar-fg:#F6F1E5;
+  --bar-muted:#9DB0A7;
+  --chip-bg:rgba(255,255,255,.055);
+  --chip-bd:rgba(212,180,118,.30);
+  --chip-fg:#F3EDDD;
+  --chip-tag-bg:#254031;
+  --chip-tag-fg:#D4B476;
+  --chip-on-bg:#D4B476;
+  --chip-on-bd:#D4B476;
+  --chip-on-fg:#0E2A22;
+  --chip-on-tag-bg:#0E2A22;
+  --chip-on-tag-fg:#D4B476;
+  --toast-bg:#0E2A22;
+  --toast-bd:#D4B476;
+  --toast-fg:#F6F1E5;
+  --dialog-bg:#123329;
+  --dialog-bd:rgba(212,180,118,.35);
+  --focus:#D4B476;
+  --ok-fg:#7FD4A6;
+  --err-fg:#F2A08F;
+  --frame1:rgba(212,180,118,.30);
+  --frame2:rgba(212,180,118,.12);
+}
+html[data-theme="dark_modern"] body.is-pad{
+  color-scheme:dark;
+  --page-solid:#20252E;
+  --page-bg:radial-gradient(860px 460px at 50% 0%, #20252E 0%, rgba(32,37,46,0) 60%), linear-gradient(180deg,#14171D 0%,#0B0D11 100%);
+  --text:#F2F4F7;
+  --muted:#8A93A1;
+  --accent:#DDE1E7;
+  --num-zero:#454E5B;
+  --slot-bd:#3C4350;
+  --slot-fg:#97A0AE;
+  --slot-bg:rgba(255,255,255,.02);
+  --key-bg:#1B1F27;
+  --key-bd:#2C323D;
+  --key-fg:#F2F4F7;
+  --key-sh:0 6px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+  --fn-bg:#151920;
+  --fn-fg:#9AA3B1;
+  --btn1:#F0F2F5;
+  --btn2:#C5CBD4;
+  --btn-fg:#0E1116;
+  --btn-sh:0 16px 32px rgba(0,0,0,.46), inset 0 1px 0 #FFFFFF;
+  --panel-bg:linear-gradient(165deg,#14171D 0%,#0F1218 55%,#0B0D11 100%);
+  --panel-solid:#14171D;
+  --panel-bd:#2C323D;
+  --card-bg:#1B1F27;
+  --card-bd:#2C323D;
+  --card-sh:none;
+  --bi-bg:#151920;
+  --bi-bd:#2C323D;
+  --bi-fg:#DDE1E7;
+  --num-bd:#2C323D;
+  --bar-bg:rgba(11,13,17,.90);
+  --bar-solid:#0B0D11;
+  --bar-bd:#2C323D;
+  --bar-fg:#F2F4F7;
+  --bar-muted:#8A93A1;
+  --chip-bg:#1B1F27;
+  --chip-bd:#2C323D;
+  --chip-fg:#F2F4F7;
+  --chip-tag-bg:#151920;
+  --chip-tag-fg:#DDE1E7;
+  --chip-on-bg:#F0F2F5;
+  --chip-on-bd:#F0F2F5;
+  --chip-on-fg:#0E1116;
+  --chip-on-tag-bg:#0E1116;
+  --chip-on-tag-fg:#F0F2F5;
+  --toast-bg:#1B1F27;
+  --toast-bd:#8A93A1;
+  --toast-fg:#F2F4F7;
+  --dialog-bg:#1B1F27;
+  --dialog-bd:#3C4350;
+  --focus:#F2F4F7;
+  --ok-fg:#86D6AE;
+  --err-fg:#F0A59A;
+  --frame1:transparent;
+  --frame2:transparent;
+}
+/* RC2 — 딥그린·골드 이중 골드 프레임(RC1 목업과 동일 · 장식 · pointer-events 없음) */
+body.is-pad .padwrap::before,body.is-pad .padwrap::after{content:"";position:absolute;pointer-events:none;z-index:4;display:none}
+html[data-theme="deep_green"] body.is-pad .padwrap::before{display:block;inset:10px;border:1px solid var(--frame1);border-radius:24px}
+html[data-theme="deep_green"] body.is-pad .padwrap::after{display:block;inset:17px;border:1px solid var(--frame2);border-radius:18px}
+
+/* RC2 — 패드 모드 테마 적용 규칙 (기존 하드코딩 색 → 테마 변수. 구조·크기·동작 변경 0) */
+body.is-pad{
+  background-color:var(--page-solid);
+  background-image:var(--page-bg);
+  color:var(--text);
 }
 body.is-pad::before{display:none}
 
 body.is-pad .padside{
-  background:linear-gradient(165deg,#ffffff 0%,#fbf9f3 50%,#f4f0e5 100%);
-  border-right:1px solid #e7e1d4;
+  background:var(--panel-bg);
+  border-right:1px solid var(--panel-bd);
 }
-body.is-pad .padside h1{color:#12303a}
-body.is-pad .padside .lead{color:#5c6f74}
-body.is-pad .padside .lead b{color:#235d6b!important}
+body.is-pad .padside h1{color:var(--text)}
+body.is-pad .padside .lead{color:var(--muted)}
+body.is-pad .padside .lead b{color:var(--accent)!important}
 body.is-pad .benefits li{
-  background:#ffffff;border:1px solid #e7e1d4;
-  box-shadow:0 1px 2px rgba(23,50,60,.04),0 12px 26px -22px rgba(23,50,60,.6);
+  background:var(--card-bg);border:1px solid var(--card-bd);
+  box-shadow:var(--card-sh);
 }
-body.is-pad .benefits .bi{color:#235d6b;border-color:#cfe1e1;background:#eef5f4}
-body.is-pad .benefits .bt b{color:#17323c}
-body.is-pad .benefits .bt span{color:#74868a}
-body.is-pad .benefits .bv{color:#235d6b}
-body.is-pad .padside .foot{color:#8c8578}
-body.is-pad .padbranch{color:#235d6b}
+body.is-pad .benefits .bi{color:var(--bi-fg);border-color:var(--bi-bd);background:var(--bi-bg)}
+body.is-pad .benefits .bt b{color:var(--text)}
+body.is-pad .benefits .bt span{color:var(--muted)}
+body.is-pad .benefits .bv{color:var(--accent)}
+body.is-pad .padside .foot{color:var(--muted)}
+body.is-pad .padbranch{color:var(--accent)}
+
+/* 매장 로고 — 기본(브런치나인) · 사장님이 올린 로고(검증 통과한 data-url만) */
+body.is-pad .padlogo{max-width:100%;object-fit:contain}
+body.is-pad .padlogo.hidden{display:none!important}
+html[data-theme="deep_green"] body.is-pad .padlogo-def,
+html[data-theme="dark_modern"] body.is-pad .padlogo-def{filter:brightness(0) invert(1);opacity:.94}
 
 body.is-pad .padmain{background:transparent}
-body.is-pad .padlabel{color:#8b9b9d}
-body.is-pad .padnum{color:#17323c;border-bottom-color:#d6e2e1}
-body.is-pad .padnum .pre{color:#235d6b}
-body.is-pad .padnum .num{color:#142a32;font-weight:700}
-body.is-pad .padnum .ph{color:#b8c2c4}
+body.is-pad .padlabel{color:var(--muted)}
+body.is-pad .padnum{color:var(--text);border-bottom-color:var(--num-bd)}
+body.is-pad .padnum .pre{color:var(--accent)}
+body.is-pad .padnum .num{color:var(--text);font-weight:700}
+body.is-pad .padnum .ph{color:var(--num-zero)}
 body.is-pad .keys-pad button{
-  background:#ffffff;border:1px solid #e3ded3;color:#17323c;
-  box-shadow:0 1px 0 #fff inset,0 2px 0 #ece7dc,0 14px 24px -20px rgba(23,50,60,.55);
+  background:var(--key-bg);border:1px solid var(--key-bd);color:var(--key-fg);
+  box-shadow:var(--key-sh);
 }
-body.is-pad .keys-pad button:active{background:#e9f2f1;border-color:#bdd6d7;transform:scale(.985)}
-body.is-pad .keys-pad button.fn{color:#235d6b;background:#f3f7f6;border-color:#dce8e7}
+body.is-pad .keys-pad button:active{filter:brightness(.95);transform:scale(.985)}
+body.is-pad .keys-pad button.fn{color:var(--fn-fg);background:var(--fn-bg);border-color:var(--key-bd)}
 body.is-pad .pad-go{
-  background:linear-gradient(180deg,#2e7381 0%,#235d6b 48%,#1b4d3e 100%);
-  color:#ffffff;border:none;
-  box-shadow:0 12px 26px -16px rgba(27,77,62,.8);
+  background:linear-gradient(180deg,var(--btn1) 0%,var(--btn2) 100%);
+  color:var(--btn-fg);border:none;
+  box-shadow:var(--btn-sh);
 }
-body.is-pad .pad-go:active{background:linear-gradient(180deg,#255f6d 0%,#1b4d3e 100%)}
+body.is-pad .pad-go:active{filter:brightness(.95)}
 body.is-pad .pad-go[disabled]{opacity:1;box-shadow:none}
-body.is-pad .padfoot{color:#7d8d90}
-body.is-pad .pad-foot-note{color:#9aa5a3}
+body.is-pad .padfoot{color:var(--muted)}
+body.is-pad .pad-foot-note{color:var(--muted)}
 
-body.is-pad .toast{background:#ffffff;border-color:#cfe1e1;color:#17323c;box-shadow:0 20px 44px -22px rgba(23,50,60,.5)}
-body.is-pad .toast.err{border-color:#dcb2ab;background:#fdf5f3;color:#7c3b34}
+body.is-pad .toast{background:var(--toast-bg);border-color:var(--toast-bd);color:var(--toast-fg);box-shadow:0 20px 44px -22px rgba(0,0,0,.45)}
+body.is-pad .toast.err{background:var(--dialog-bg);border-color:var(--err-fg);color:var(--err-fg)}
 
-body.is-pad .padok{background:radial-gradient(80% 60% at 50% 40%,rgba(35,93,107,.10),transparent 70%),#fafaf8}
-body.is-pad .padok .ck{border-color:#235d6b;background:#eef5f4;color:#1b4d3e}
-body.is-pad .padok.done{background:radial-gradient(80% 65% at 50% 42%,rgba(35,93,107,.14),transparent 72%),#fafaf8}
-body.is-pad .padok.done .ck{border-color:#235d6b;background:#235d6b;color:#ffffff}
-body.is-pad .padok h2{color:#12303a}
-body.is-pad .padok .big{color:#1b4d3e}
-body.is-pad .padok p{color:#5c6f74}
-body.is-pad .padok.done p{color:#235d6b}
-body.is-pad .padok .q{color:#235d6b}
-body.is-pad .padok .bar{background:#e3e8e5}
-body.is-pad .padok .bar i{background:#235d6b}
+/* 확인 시트 · 개인정보 안내 (패드에서 [적립] 후 뜨는 대화상자) */
+body.is-pad .overlay{background:rgba(8,12,16,.55)}
+body.is-pad .sheet{background-color:var(--panel-solid);background-image:var(--panel-bg);border:1px solid var(--panel-bd);color:var(--text);box-shadow:0 30px 80px -30px rgba(0,0,0,.55)}
+body.is-pad .sheet .t1{color:var(--muted)}
+body.is-pad .sheet .t2{color:var(--text)}
+body.is-pad .sheet .big{color:var(--accent)}
+body.is-pad .sheet .btn{background:linear-gradient(180deg,var(--btn1) 0%,var(--btn2) 100%);color:var(--btn-fg);box-shadow:var(--btn-sh)}
+body.is-pad .sheet .btn.ghost{background:transparent;border:1px solid var(--panel-bd);color:var(--text);box-shadow:none}
+body.is-pad .numconf{border-color:var(--num-bd);background:var(--bi-bg)}
+body.is-pad .numconf .np{color:var(--text)}
+body.is-pad .numconf .nm{color:var(--muted)}
+body.is-pad .numconf .nn{color:var(--accent)}
+body.is-pad .delwarn{color:var(--muted)}
+body.is-pad .privacy-box{color:var(--text)}
+body.is-pad .privacy-box b{color:var(--accent)}
+
+/* 적립 완료 화면 */
+body.is-pad .padok{background-color:var(--page-solid);background-image:var(--page-bg);color:var(--text)}
+body.is-pad .padok .ck{border-color:var(--accent);background:var(--bi-bg);color:var(--bi-fg)}
+body.is-pad .padok.done{background-color:var(--page-solid);background-image:var(--page-bg)}
+body.is-pad .padok.done .ck{border-color:var(--accent);background:var(--accent);color:var(--btn-fg)}
+body.is-pad .padok h2{color:var(--text)}
+body.is-pad .padok .big{color:var(--accent)}
+body.is-pad .padok p{color:var(--muted)}
+body.is-pad .padok.done p{color:var(--accent)}
+body.is-pad .padok .q{color:var(--accent)}
+body.is-pad .padok .bar{background:var(--panel-solid)}
+body.is-pad .padok .bar i{background:var(--accent)}
+
+/* ---------- RC2 — 사장님 설정 > 매장 화면 테마 · 매장 로고 ---------- */
+.themepick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:460px){.themepick{grid-template-columns:1fr}}
+.themebtn{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid rgba(216,178,106,.28);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.03);color:var(--cream);font-family:inherit;font-size:13px;cursor:pointer;min-height:58px;min-width:0}
+.themebtn:hover{border-color:rgba(216,178,106,.55)}
+.themebtn.on{border-color:var(--gold);background:rgba(216,178,106,.14);box-shadow:0 0 0 1px rgba(216,178,106,.35)}
+.themebtn .tsw{display:flex;flex:none;width:42px;height:30px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.20)}
+.themebtn .tsw i{flex:1;display:block}
+.themebtn .tt{flex:1;min-width:0}
+.themebtn .tt b{display:block;font-size:13px;font-weight:700;line-height:1.3;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.themebtn .tt span{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.themebtn .tlock{flex:none;font-size:10px;border:1px solid rgba(255,255,255,.20);border-radius:999px;padding:1px 6px;color:var(--muted);white-space:nowrap}
+.themebtn.on .tlock{display:none}
+.themebtn .tcheck{display:none;flex:none;color:var(--gold);font-weight:800;font-size:15px}
+.themebtn.on .tcheck{display:block}
+.themebtn.locked{opacity:.5}
+.themebtn.locked .tt b{color:var(--muted)}
+.themebtn.locked .tlock{color:#e7c88c;border-color:rgba(216,178,106,.5)}
+.logobox{display:flex;align-items:center;gap:10px;min-height:58px;border:1px dashed rgba(216,178,106,.32);border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.02);margin-top:8px}
+.logobox img{max-height:44px;max-width:180px;width:auto;height:auto;object-fit:contain;display:block}
+.logobox img.hidden{display:none!important}
+.logobox .lnone{font-size:12px;color:var(--muted)}
 
 /* ---------- 문자발송 ---------- */
 .tabs button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1182,7 +1467,8 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
 <div class="padwrap hidden" id="v-pad">
   <aside class="padside">
     <header class="padbrand">
-      <img class="padlogo" src="/assets/logo-lockup-teal.png" alt="BRUNCH9 브런치나인" width="692" height="246">
+      <img class="padlogo padlogo-def" id="padLogoDef" src="/assets/logo-lockup-teal.png" alt="BRUNCH9 브런치나인" width="692" height="246">
+      <img class="padlogo padlogo-custom hidden" id="padStoreLogo" data-url="" alt="매장 로고" decoding="async">
       <div class="padbranch" id="padBranch">POINT</div>
     </header>
     <h1>적립 받으실<br>휴대폰 번호를<br>눌러 주세요</h1>
@@ -1533,6 +1819,51 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
           <button class="btn" id="setSave">저장</button>
         </div>
 
+        <!-- RC2 — 매장 화면 테마 · 매장 로고 (손님 적립 화면 ?pad=1 적용 · A 기본 1종 / B·C 4종 선택 · 로고 A·B·C) -->
+        <div class="card" id="themeCard" style="margin-top:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <label class="lbl" style="margin:0">매장 화면 테마 · 매장 로고 <span style="color:var(--gold)">· 손님 적립 화면에 적용</span></label>
+            <span class="sms-byte" id="themePlanBadge">요금제 A · 기본 1종</span>
+          </div>
+          <p class="note" style="margin:6px 0 10px">손님용 태블릿 적립 화면(<b>?pad=1</b>)의 색감만 바뀝니다. 버튼·적립률·적립 방식은 그대로입니다. 매장 로고는 <b>A·B·C 모두</b> 넣을 수 있고, 4종 테마 선택은 <b>B·C 요금제</b>에서 열립니다.</p>
+          <div class="themepick" id="themePick" role="radiogroup" aria-label="매장 화면 테마 선택">
+            <button type="button" class="themebtn" data-theme-id="modern_white" role="radio" aria-checked="false">
+              <span class="tsw" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#E0E5EB"></i><i style="background:#232A33"></i></span>
+              <span class="tt"><b>① 모던 화이트</b><span>A 기본 · 깔끔한 화이트</span></span>
+              <span class="tlock">기본</span><span class="tcheck" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="themebtn" data-theme-id="wood_cream" role="radio" aria-checked="false">
+              <span class="tsw" aria-hidden="true"><i style="background:#FFFBF3"></i><i style="background:#E2CFB2"></i><i style="background:#6A472E"></i></span>
+              <span class="tt"><b>② 우드·크림 카페</b><span>따뜻한 원목 카페 톤</span></span>
+              <span class="tlock">B·C</span><span class="tcheck" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="themebtn" data-theme-id="deep_green" role="radio" aria-checked="false">
+              <span class="tsw" aria-hidden="true"><i style="background:#123329"></i><i style="background:#D4B476"></i><i style="background:#F6F1E5"></i></span>
+              <span class="tt"><b>③ 딥그린·골드</b><span>브런치나인 시그니처 딥그린</span></span>
+              <span class="tlock">B·C</span><span class="tcheck" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="themebtn" data-theme-id="dark_modern" role="radio" aria-checked="false">
+              <span class="tsw" aria-hidden="true"><i style="background:#1B1F27"></i><i style="background:#8A93A1"></i><i style="background:#F0F2F5"></i></span>
+              <span class="tt"><b>④ 다크 모던</b><span>어두운 바탕 · 밝은 글자</span></span>
+              <span class="tlock">B·C</span><span class="tcheck" aria-hidden="true">✓</span>
+            </button>
+          </div>
+          <p class="note" id="themeLockNote" style="margin:8px 0 0"></p>
+          <div class="field" style="margin-top:12px">
+            <label class="lbl">매장 로고 <span style="color:var(--gold)">· PNG·JPG·WebP·GIF · 200KB 이하 · SVG 불가</span></label>
+            <input type="file" id="themeLogoFile" accept="image/png,image/jpeg,image/webp,image/gif" style="font-size:13px;color:var(--muted)">
+            <div class="logobox"><img id="themeLogoPrev" alt="매장 로고 미리보기" decoding="async" class="hidden"><span class="lnone" id="themeLogoNone">기본 로고 (브런치나인)</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <span class="note" id="themeLogoState" style="margin:0"></span>
+              <button class="btn sm ghost" id="themeLogoReset" type="button" style="flex:0 0 auto">로고 지우기</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn sm" id="themeSave" type="button">테마·로고 저장</button>
+            <a class="btn sm dark" id="themePreviewLink" href="/points/?pad=1" target="_blank" rel="noopener" style="text-decoration:none">적립 화면 미리보기</a>
+          </div>
+        </div>
+
         <!-- v1.2.0 자동 쿠폰 엔진 (원가 0원 · 첫 방문·재방문 N회·N일 미방문) -->
         <div class="card" id="couponCard" style="margin-top:12px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
@@ -1733,7 +2064,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
 
         <div class="card" style="margin-top:12px">
           <label class="lbl">POS 화면 위 플로팅 버튼 (Windows PC)</label>
-          <p class="note" style="margin:0 0 12px">NICE KPOS가 전체 화면으로 떠 있어도 화면 위에 작은 <b>9 POINT</b> 버튼이 항상 떠 있습니다. 버튼을 누르면 이 적립 창이 KPOS 위에 바로 뜨고, 다시 누르면 접힙니다. 설치나 관리자 권한 없이 내려받아 더블클릭만 하면 됩니다. (Windows 10·11)</p>
+          <p class="note" style="margin:0 0 12px">포스(POS) 프로그램이 전체 화면으로 떠 있어도 화면 위에 작은 <b>9 POINT</b> 버튼이 항상 떠 있습니다. 버튼을 누르면 이 적립 창이 포스 화면 위에 바로 뜨고, 다시 누르면 접힙니다. 설치나 관리자 권한 없이 내려받아 더블클릭만 하면 됩니다. (Windows 10·11)</p>
           <a class="btn" href="%EB%B8%8C%EB%9F%B0%EC%B9%98%EB%82%98%EC%9D%B8_%ED%8F%AC%EC%9D%B8%ED%8A%B8_%EC%9C%84%EC%A0%AF.bat" download="브런치나인_포인트_위젯.bat" style="display:block;text-align:center;text-decoration:none">⬇ POS 플로팅 버튼 다운로드 (.bat)</a>
           <p class="note" style="margin:8px 0 0">브라우저가 파일을 막으면 <a href="brunchnine-points-widget.zip" download style="color:var(--gold)">압축 파일(.zip)로 받기</a> → 압축을 풀고 안의 <b>.bat</b>을 더블클릭하세요.</p>
           <p class="note" style="margin:8px 0 0">처음 실행할 때 <b>Windows의 PC 보호</b> 창이 뜨면 <b>추가 정보 → 실행</b>을 누르면 됩니다. 바탕화면에 두고 쓰세요. 끄려면 버튼을 <b>우클릭 → 종료</b>.</p>
@@ -2010,7 +2341,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   var API = /workers\.dev$/.test(location.hostname) ? '' : 'https://brunch9-points.0516jinlove.workers.dev';
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-  var cfg = {rateCard:1, rateCash:2, minRedeem:5000, queueTtlMin:10, notice:'', shop:'브런치나인', branch:'', useSameDay:true, ownerSeparate:false, pinLen:4, mustChangePin:false, earnMode:'point', stampGoal:10, stampReward:'무료 음료 1잔', waitEnabled:true, waitPartyMax:8, alimtalkOn:false, autoEarnPad:false, appVersion:''};
+  var cfg = {rateCard:1, rateCash:2, minRedeem:5000, queueTtlMin:10, notice:'', shop:'브런치나인', branch:'', useSameDay:true, ownerSeparate:false, pinLen:4, mustChangePin:false, earnMode:'point', stampGoal:10, stampReward:'무료 음료 1잔', waitEnabled:true, waitPartyMax:8, alimtalkOn:false, autoEarnPad:false, appVersion:'', themeId:'modern_white', logoDataUrl:'', planTier:'A'};
   function SS(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){} return null; }
   function SSdel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
   function LS(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; }
@@ -2162,6 +2493,255 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     host.addEventListener('click', host.__tapClick);
   }
 
+
+  /* ---------- RC2 — 매장 화면 테마 4종 · 매장 로고 (A 기본 1종 / B·C 4종 선택 · 로고 A·B·C) ---------- */
+  var THEME_IDS = ['modern_white','wood_cream','deep_green','dark_modern'];
+  var THEME_ALIAS = {'modern-white':'modern_white','wood-cream':'wood_cream','deepgreen-gold':'deep_green','deep-green':'deep_green','dark-modern':'dark_modern'};
+  var DEFAULT_THEME_ID = 'modern_white';
+  var THEME_INFO = {
+    modern_white: {no:1, name:'모던 화이트',    tag:'A 기본',  themeColor:'#EDF0F4'},
+    wood_cream:   {no:2, name:'우드·크림 카페', tag:'B·C 선택', themeColor:'#EAD7BA'},
+    deep_green:   {no:3, name:'딥그린·골드',    tag:'B·C 선택', themeColor:'#1A4436'},
+    dark_modern:  {no:4, name:'다크 모던',      tag:'B·C 선택', themeColor:'#14171D'}
+  };
+  var LOGO_MAX_BYTES = 200 * 1024;                 /* 204,800 bytes (200KB) */
+  var LOGO_ALLOWED_MIME = ['image/png','image/jpeg','image/webp','image/gif'];   /* SVG 불가 */
+  var LOGO_MIME_ALIAS = {'image/jpg':'image/jpeg'};
+  var LOGO_REASON_TEXT = {
+    'empty':'기본 로고로 표시합니다',
+    'not_string':'로고 형식이 올바르지 않습니다',
+    'external_url':'외부 주소(URL)는 사용할 수 없습니다',
+    'not_data_url':'이미지 데이터 형식이 아닙니다',
+    'invalid_format':'이미지 데이터 형식이 올바르지 않습니다',
+    'unsupported_mime':'지원하지 않는 형식입니다 (PNG·JPG·WebP·GIF · SVG 불가)',
+    'too_large':'로고는 200KB 이하만 가능합니다',
+    'invalid_base64':'이미지 데이터를 읽을 수 없습니다',
+    'magic_mismatch':'파일 내용과 이미지 형식이 다릅니다',
+    'decode_error':'깨진 이미지라 기본 로고로 표시합니다'
+  };
+  function normThemeId(v){
+    var raw = String(v == null ? '' : v).trim().toLowerCase();
+    if(!raw) return '';
+    var id = THEME_ALIAS[raw] || raw;
+    return THEME_IDS.indexOf(id) !== -1 ? id : '';
+  }
+  function normPlanTier(v){
+    var p = String(v == null ? '' : v).trim().toUpperCase();
+    return (p === 'B' || p === 'C') ? p : 'A';
+  }
+  function themeAllowed(plan, id){
+    return normPlanTier(plan) !== 'A' || id === DEFAULT_THEME_ID;
+  }
+  function fmtBytes(n){
+    if(typeof n !== 'number' || !isFinite(n) || n < 0) return '-';
+    if(n < 1024) return n + 'B';
+    if(n < 1024 * 1024) return (Math.round(n / 102.4) / 10) + 'KB';
+    return (Math.round(n / (1024 * 102.4)) / 10) + 'MB';
+  }
+  function logoMagicMatches(bytes, mime){
+    if(mime === 'image/png'){
+      return bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47 &&
+             bytes[4] === 0x0D && bytes[5] === 0x0A && bytes[6] === 0x1A && bytes[7] === 0x0A;
+    }
+    if(mime === 'image/jpeg'){
+      return bytes.length >= 3 && bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF;
+    }
+    if(mime === 'image/gif'){
+      return bytes.length >= 6 && bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38 &&
+             (bytes[4] === 0x37 || bytes[4] === 0x39) && bytes[5] === 0x61;
+    }
+    if(mime === 'image/webp'){
+      return bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+             bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50;
+    }
+    return false;
+  }
+  function decodeBase64Bytes(b64){
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  /* 매장 로고 data-url 검증 — 허용: PNG·JPG·WebP·GIF · 200KB 이하 · 매직바이트 일치 · SVG/외부 URL 불가 */
+  function validateLogoDataUrl(value){
+    if(typeof value !== 'string') return {ok:false, reason:'not_string'};
+    var v = value.trim();
+    if(v === '') return {ok:false, reason:'empty'};
+    if(/^(https?:)?\/\//i.test(v) || /^javascript:/i.test(v) || /^blob:/i.test(v)) return {ok:false, reason:'external_url'};
+    if(v.indexOf('data:') !== 0) return {ok:false, reason:'not_data_url'};
+    var dm = /^data:([a-z0-9.+-]+\/[a-z0-9.+-]+)(?:;[^,]*)?,/i.exec(v);
+    if(!dm) return {ok:false, reason:'invalid_format'};
+    var mimeEarly = dm[1].toLowerCase();
+    if(LOGO_MIME_ALIAS[mimeEarly]) mimeEarly = LOGO_MIME_ALIAS[mimeEarly];
+    if(LOGO_ALLOWED_MIME.indexOf(mimeEarly) === -1) return {ok:false, reason:'unsupported_mime', mime:mimeEarly};
+    var m = /^data:([a-z0-9.+-]+\/[a-z0-9.+-]+)(?:;[a-z0-9=.+-]+)*;base64,([A-Za-z0-9+/]+={0,2})$/i.exec(v);
+    if(!m) return {ok:false, reason:'invalid_format'};
+    var mime = m[1].toLowerCase();
+    if(LOGO_MIME_ALIAS[mime]) mime = LOGO_MIME_ALIAS[mime];
+    if(LOGO_ALLOWED_MIME.indexOf(mime) === -1) return {ok:false, reason:'unsupported_mime', mime:mime};
+    var b64 = m[2];
+    if(b64.length % 4 !== 0) return {ok:false, reason:'invalid_base64'};
+    var pad = b64.slice(-2) === '==' ? 2 : (b64.slice(-1) === '=' ? 1 : 0);
+    var predicted = Math.floor(b64.length * 3 / 4) - pad;
+    if(predicted <= 0) return {ok:false, reason:'empty'};
+    if(predicted > LOGO_MAX_BYTES) return {ok:false, reason:'too_large', bytes:predicted, limit:LOGO_MAX_BYTES};
+    var bytes;
+    try { bytes = decodeBase64Bytes(b64); } catch(e){ return {ok:false, reason:'invalid_base64'}; }
+    if(bytes.length === 0) return {ok:false, reason:'empty'};
+    if(bytes.length > LOGO_MAX_BYTES) return {ok:false, reason:'too_large', bytes:bytes.length, limit:LOGO_MAX_BYTES};
+    if(!logoMagicMatches(bytes, mime)) return {ok:false, reason:'magic_mismatch', mime:mime, bytes:bytes.length};
+    return {ok:true, mime:mime, bytes:bytes.length, dataUrl:v};
+  }
+  function applyTheme(id){
+    var tid = normThemeId(id) || DEFAULT_THEME_ID;
+    if(!themeAllowed(cfg.planTier, tid)) tid = DEFAULT_THEME_ID;
+    document.documentElement.setAttribute('data-theme', tid);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta && THEME_INFO[tid] && THEME_INFO[tid].themeColor) meta.setAttribute('content', THEME_INFO[tid].themeColor);
+    return tid;
+  }
+  /* 손님 적립 화면(?pad=1)의 매장 로고 — 검증 통과한 data-url만 src에 넣고, 깨지면 기본 로고로 되돌린다 */
+  var storeLogoSeq = 0;
+  function storeLogoEls(){ return {def: $('#padLogoDef'), cus: $('#padStoreLogo')}; }
+  function fallbackStoreLogo(){
+    var els = storeLogoEls(); if(!els.def || !els.cus) return;
+    els.cus.classList.add('hidden'); els.cus.removeAttribute('src'); els.cus.setAttribute('data-url', '');
+    els.def.classList.remove('hidden');
+  }
+  function applyStoreLogo(dataUrl){
+    var els = storeLogoEls(); if(!els.def || !els.cus) return {ok:false, reason:'no_el'};
+    var res = validateLogoDataUrl(String(dataUrl == null ? '' : dataUrl));
+    var seq = ++storeLogoSeq;
+    if(!res.ok){ fallbackStoreLogo(); return res; }
+    els.cus.onload = function(){
+      if(seq !== storeLogoSeq) return;
+      if(!els.cus.naturalWidth || !els.cus.naturalHeight){ fallbackStoreLogo(); return; }
+      els.cus.classList.remove('hidden'); els.def.classList.add('hidden');
+    };
+    els.cus.onerror = function(){ if(seq === storeLogoSeq) fallbackStoreLogo(); };
+    els.cus.setAttribute('data-url', res.dataUrl);
+    els.cus.classList.add('hidden'); els.def.classList.remove('hidden');
+    els.cus.src = res.dataUrl;
+    return res;
+  }
+  /* 사장님 설정 > 매장 화면 테마 · 매장 로고 */
+  var themeEdit = {themeId: null, logoDataUrl: null, logoMsg: '', logoErr: false};
+  function themeEditReset(){
+    themeEdit.themeId = normThemeId(cfg.themeId) || DEFAULT_THEME_ID;
+    themeEdit.logoDataUrl = String(cfg.logoDataUrl || '');
+    themeEdit.logoMsg = ''; themeEdit.logoErr = false;
+  }
+  function fillThemeSettings(){
+    themeEditReset();
+    paintThemeSettings();
+  }
+  function paintThemeSettings(){
+    var plan = normPlanTier(cfg.planTier);
+    var cur = normThemeId(themeEdit.themeId) || DEFAULT_THEME_ID;
+    var badge = $('#themePlanBadge');
+    if(badge) badge.textContent = plan === 'A' ? '요금제 A · 기본 1종' : ('요금제 ' + plan + ' · 4종 선택');
+    $$('#themePick [data-theme-id]').forEach(function(b){
+      var id = b.getAttribute('data-theme-id');
+      var locked = !themeAllowed(plan, id);
+      var on = (id === cur) && !locked;
+      b.classList.toggle('on', on);
+      b.classList.toggle('locked', locked);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.setAttribute('aria-disabled', locked ? 'true' : 'false');
+    });
+    var ln = $('#themeLockNote');
+    if(ln) ln.innerHTML = plan === 'A'
+      ? '<b>요금제 A</b>는 기본 1종(<b>모던 화이트</b>)만 사용합니다. 4종 테마는 <b>B·C 요금제</b>에서 고를 수 있습니다. 매장 로고는 A·B·C 모두 넣을 수 있습니다.'
+      : '<b>요금제 ' + plan + '</b>는 4종 테마 중 하나를 고를 수 있습니다. 매장 로고는 A·B·C 모두 넣을 수 있습니다.';
+    paintThemeLogo();
+  }
+  var themeLogoSeq = 0;
+  function paintThemeLogo(){
+    var img = $('#themeLogoPrev'), none = $('#themeLogoNone'), st = $('#themeLogoState');
+    if(!img) return;
+    var res = validateLogoDataUrl(String(themeEdit.logoDataUrl || ''));
+    var seq = ++themeLogoSeq;
+    if(!res.ok){
+      img.classList.add('hidden'); img.removeAttribute('src');
+      if(none) none.classList.remove('hidden');
+      if(st){
+        if(themeEdit.logoMsg){ st.textContent = themeEdit.logoMsg; st.style.color = themeEdit.logoErr ? '#f2a08f' : ''; }
+        else { st.textContent = '지금은 기본 로고(브런치나인)가 나옵니다.'; st.style.color = ''; }
+      }
+      return;
+    }
+    if(st){
+      st.textContent = themeEdit.logoMsg || ('매장 로고 적용됨 · ' + res.mime.replace('image/', '').toUpperCase() + ' · ' + fmtBytes(res.bytes) + ' — 저장을 눌러야 반영됩니다.');
+      st.style.color = '';
+    }
+    img.onload = function(){
+      if(seq !== themeLogoSeq) return;
+      if(!img.naturalWidth || !img.naturalHeight){ img.classList.add('hidden'); if(none) none.classList.remove('hidden'); return; }
+      img.classList.remove('hidden'); if(none) none.classList.add('hidden');
+    };
+    img.onerror = function(){
+      if(seq !== themeLogoSeq) return;
+      img.classList.add('hidden'); if(none) none.classList.remove('hidden');
+      if(st){ st.textContent = LOGO_REASON_TEXT.decode_error; st.style.color = '#f2a08f'; }
+    };
+    img.classList.add('hidden'); if(none) none.classList.remove('hidden');
+    img.src = res.dataUrl;
+  }
+  function handleThemeLogoFile(file){
+    if(!file) return;
+    if(typeof file.size === 'number' && file.size > LOGO_MAX_BYTES){
+      themeEdit.logoMsg = '로고는 200KB 이하만 가능합니다 (고른 파일 ' + fmtBytes(file.size) + ')'; themeEdit.logoErr = true;
+      paintThemeLogo(); toast(themeEdit.logoMsg, true); return;
+    }
+    var type = (file.type || '').toLowerCase();
+    if(type && LOGO_ALLOWED_MIME.indexOf(type === 'image/jpg' ? 'image/jpeg' : type) === -1){
+      themeEdit.logoMsg = LOGO_REASON_TEXT.unsupported_mime; themeEdit.logoErr = true;
+      paintThemeLogo(); toast(themeEdit.logoMsg, true); return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(){
+      var res = validateLogoDataUrl(String(reader.result || ''));
+      if(!res.ok){
+        themeEdit.logoMsg = LOGO_REASON_TEXT[res.reason] || '로고를 사용할 수 없습니다'; themeEdit.logoErr = true;
+        paintThemeLogo(); toast(themeEdit.logoMsg, true); return;
+      }
+      themeEdit.logoDataUrl = res.dataUrl;
+      themeEdit.logoMsg = ''; themeEdit.logoErr = false;
+      paintThemeSettings();
+      toast('매장 로고를 골랐습니다. 저장을 누르면 반영됩니다.');
+    };
+    reader.onerror = function(){ themeEdit.logoMsg = '파일을 읽지 못했습니다'; themeEdit.logoErr = true; paintThemeLogo(); toast(themeEdit.logoMsg, true); };
+    reader.readAsDataURL(file);
+  }
+  var themeSaveBusy = false;
+  function saveThemeClick(){
+    if(themeSaveBusy) return;
+    var plan = normPlanTier(cfg.planTier);
+    var tid = normThemeId(themeEdit.themeId) || DEFAULT_THEME_ID;
+    if(!themeAllowed(plan, tid)){ toast('요금제 A는 기본 테마(모던 화이트)만 사용할 수 있습니다. 4종 테마는 B·C 요금제에서 선택할 수 있습니다.', true); return; }
+    var logo = String(themeEdit.logoDataUrl || '');
+    if(logo){ var chk = validateLogoDataUrl(logo); if(!chk.ok){ toast(LOGO_REASON_TEXT[chk.reason] || '로고를 저장할 수 없습니다.', true); return; } }
+    var same = tid === (normThemeId(cfg.themeId) || DEFAULT_THEME_ID) && logo === String(cfg.logoDataUrl || '');
+    if(same){ toast('바뀐 테마·로고가 없습니다.'); return; }
+    askOwnerPin('매장 테마와 로고를 저장합니다.', function(op){ doSaveTheme(op, tid, logo); });
+  }
+  function doSaveTheme(ownerPin, tid, logo){
+    if(themeSaveBusy) return;
+    themeSaveBusy = true;
+    api('/api/admin/appearance', {admin:true, ownerPin:ownerPin, body:{themeId:tid, logoDataUrl:logo}}).then(function(j){
+      themeSaveBusy = false;
+      if(!j.ok){
+        if(j.code === 'owner_setup'){ askOwnerSetup('테마·로고를 바꾸려면 사장님 비밀번호가 필요합니다.', function(v){ doSaveTheme(v, tid, logo); }); return; }
+        if(j.code === 'plan_locked' || j.code === 'logo_invalid' || j.code === 'invalid_theme'){ toast(j.error || '저장할 수 없습니다.', true); return; }
+        fail(j); return;
+      }
+      applyCfg(j);
+      fillSettings();
+      setSaveHold = Date.now() + 1500;
+      ownerLockAfterSave('매장 테마·로고를 저장했습니다.');
+    }).catch(function(){ themeSaveBusy = false; toast('저장에 실패했습니다.', true); });
+  }
+
   /* ---------- config ---------- */
   function ruleText(){
     if(cfg.earnMode === 'stamp'){
@@ -2205,6 +2785,11 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     if(j.autoEarnPad !== undefined) cfg.autoEarnPad = !!j.autoEarnPad;   // v1.2.1 — 태블릿 원탭 자동 적립 모드
     if(j.appVersion !== undefined) cfg.appVersion = String(j.appVersion || '');   // v1.2.4 — 무인 자동 업데이트
     if(j.shop) cfg.shop = j.shop;
+    /* RC2 — 매장 화면 테마 · 매장 로고 · 요금제 등급(A 기본 1종 / B·C 4종) */
+    if(j.planTier !== undefined) cfg.planTier = normPlanTier(j.planTier);
+    if(j.themeId !== undefined) cfg.themeId = normThemeId(j.themeId) || DEFAULT_THEME_ID;
+    if(j.themeId !== undefined || j.planTier !== undefined) applyTheme(cfg.themeId);
+    if(j.logoDataUrl !== undefined){ cfg.logoDataUrl = String(j.logoDataUrl || ''); applyStoreLogo(cfg.logoDataUrl); }
   }
   function loadCfg(){
     return api('/api/config').then(function(j){
@@ -3766,6 +4351,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     $$('#setWaitOn button').forEach(function(b){ b.classList.toggle('on', (b.dataset.v === '1') === !!cfg.waitEnabled); });
     $$('#setAutoPad button').forEach(function(b){ b.classList.toggle('on', (b.dataset.v === '1') === !!cfg.autoEarnPad); });
     var wm = $('#setWaitPartyMax'); if(wm) wm.value = Number(cfg.waitPartyMax) || 8;
+    fillThemeSettings();
     paintOwnerState();
   }
   function syncStampBox(){
@@ -5460,6 +6046,29 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   });
 
   $('#setSave').addEventListener('click', saveSettings);
+  /* --- RC2: 매장 화면 테마 · 매장 로고 --- */
+  (function(){
+    var pick = $('#themePick');
+    if(pick) pick.addEventListener('click', function(e){
+      var b = e.target.closest('[data-theme-id]'); if(!b) return;
+      var id = b.getAttribute('data-theme-id');
+      if(!themeAllowed(cfg.planTier, id)){
+        toast('요금제 A는 기본 테마(모던 화이트)만 사용할 수 있습니다. 4종 테마는 B·C 요금제에서 선택할 수 있습니다.', true);
+        return;
+      }
+      themeEdit.themeId = id;
+      paintThemeSettings();
+    });
+    var lf = $('#themeLogoFile');
+    if(lf) lf.addEventListener('change', function(){ handleThemeLogoFile(this.files && this.files[0]); this.value = ''; });
+    var lr = $('#themeLogoReset');
+    if(lr) lr.addEventListener('click', function(){
+      themeEdit.logoDataUrl = ''; themeEdit.logoMsg = '로고 지우기 선택됨 — 저장을 누르면 기본 로고로 돌아갑니다.'; themeEdit.logoErr = false;
+      paintThemeSettings();
+    });
+    var ts = $('#themeSave');
+    if(ts) ts.addEventListener('click', saveThemeClick);
+  })();
   /* --- 문자발송 --- */
   $('#smsTarget').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if(!b) return;
