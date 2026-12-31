@@ -387,7 +387,7 @@ window.B9_DICT.en = {
   "sr.open3d": "Open 3D menu",
   "room02.title": "Brunch Nine points that add up with every visit",
   "room02.r1": "1% on card · 2% on cash",
-  "room02.r2": "Use from 3,000P just like cash",
+  "room02.r2": "Use from 5,000P just like cash",
   "room02.r3": "Earned at the counter, checked online right away",
   "room02.cta": "Check my points →",
   "room02.note": "To request points, please ask the staff at the counter right after paying.",
