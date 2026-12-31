@@ -17,8 +17,8 @@ window.B9_DICT.zh = {
   "a11y.bgmOff": "关闭咖啡厅背景音乐",
   "a11y.toTop": "回到顶部",
 
-  "hs.text": "冬季限定幸运配对游戏 &amp; 即时折扣券",
-  "hs.link": "去玩游戏",
+  "hs.text": "2027丁未年新年快乐，万事如意",
+  "hs.link": "查看菜单",
 
   "nav.story": "品牌故事",
   "nav.friends": "朋友们",
@@ -44,8 +44,8 @@ window.B9_DICT.zh = {
 
   "hero.award": "入选2027 Blue Ribbon Survey 首尔",
   "hero.h1": "把麻谷的早晨，<br><em>盛满一盘</em>。",
-  "hero.coverTitle": "Brunch Nine<br><em>为你摆上</em>的早晨。",
-  "hero.lead": "厚切法式吐司、软糯的玉棋、鲜香的意面。每天清晨直送蔬菜，连每一款酱汁都亲手制作，用这份心意开启麻谷的一天。",
+  "hero.coverTitle": "2027新年，<br>Brunch Nine<br><em>为你摆上</em>的早晨。",
+  "hero.lead": "2027丁未年，新年快乐。厚切法式吐司、软糯的玉棋、鲜香的意面。每天清晨直送蔬菜，连每一款酱汁都亲手制作，用这份心意开启麻谷的一天。",
   "hero.cta1": "查看菜单",
   "hero.cta2": "到店路线",
   "hero.m1": "<strong>麻谷站</strong> 步行10分钟",
@@ -68,7 +68,7 @@ window.B9_DICT.zh = {
   "hero.slide5": "铺上虾与西兰花的香辣玫瑰奶油意面",
 
   "trust.l1": "Blue Ribbon Survey<br>首尔2027",
-  "trust.l2": "NAVER Place<br>评分 4.82 ★ · 5,057+条评价",
+  "trust.l2": "NAVER Place<br>评分 4.82 ★ · 5,111+条评价",
   "trust.l3": "全年无休<br>无休息时间",
   "trust.l4": "免费停车<br>店内1小时 + 大楼15分钟",
 
@@ -326,7 +326,7 @@ window.B9_DICT.zh = {
   "footer.link5": "门店指南",
   "footer.link6": "三种游戏",
   "footer.link7": "NAVER Place",
-  "footer.note": "入选2027 Blue Ribbon Survey 首尔 · 2026 WINTER SEASON",
+  "footer.note": "入选2027 Blue Ribbon Survey 首尔 · 2027 NEW YEAR",
   "mbest.sub": "每天早晨更新真实的门店点单数据，每月1日重新统计。",
   "mbest.updated": "截至 {date}",
 
@@ -387,5 +387,23 @@ window.B9_DICT.zh = {
   "nyf.pill3": "大道边位置",
   "nyf.cdLabel": "距离 2027.01.01 00:00",
   "nyf.note": "倒计时以2027年1月1日0时（韩国时间）为准",
-  "nyf.alt": "等待2027新年FOOH的Brunch Nine吉祥物家族 — 贝瑞吐司、奶油团子、拿铁小狗"
+  "nyf.alt": "等待2027新年FOOH的Brunch Nine吉祥物家族 — 贝瑞吐司、奶油团子、拿铁小狗",
+  "ny.hsLabel": "2027 NEW YEAR · 丁未羊年",
+  "ny.kicker": "2027 NEW YEAR · 丁未羊年",
+  "ny.metaAria": "2027年元旦营业及评价说明",
+  "ny.metaDate": "2027. 1. 1. (周五)",
+  "ny.metaHrs": "正常营业 10:00–21:00",
+  "ny.metaLo": "无休息时间",
+  "ny.metaRev": "NAVER评价 5,111条",
+  "ny.asof": "2026.12.31 基准",
+  "ny.tag": "NOTICE · 2027 NEW YEAR",
+  "ny.aria": "2027年元旦营业通知",
+  "ny.title": "元旦（1月1日）正常营业",
+  "ny.text": "1月1日(周五) 10:00~21:00营业。最后点单20:00 · 无休息时间",
+  "ny.charCap": "身穿韩服的 Brunch Nine 伙伴",
+  "ny.charAlt": "2027年，身穿韩服向大家拜年的 Brunch Nine 角色",
+  "ny.carAria": "Brunch Nine 2027 新年主视觉照片",
+  "ny.dotsAria": "主视觉照片切换",
+  "ny.dotA": "焦糖布丁法式吐司照片",
+  "ny.dotB": "身穿韩服的 Brunch Nine 角色"
 };

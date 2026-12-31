@@ -20,8 +20,8 @@ window.B9_DICT.en = {
   "a11y.toTop": "Back to top",
 
   /* holiday strip */
-  "hs.text": "Winter-only Lucky Match game &amp; instant discount tickets",
-  "hs.link": "Play the game",
+  "hs.text": "Happy New Year 2027 — greetings from Brunch Nine",
+  "hs.link": "View the menu",
 
   /* signature showcase */
   "sigbanner.aria": "Open the signature menu showcase",
@@ -51,8 +51,8 @@ window.B9_DICT.en = {
   /* hero */
   "hero.award": "Listed in the 2027 Blue Ribbon Survey, Seoul",
   "hero.h1": "Mornings in Magok,<br><em>all on one plate</em>.",
-  "hero.coverTitle": "The morning<br><em>Brunch Nine</em> sets the table for.",
-  "hero.lead": "Thick-cut French toast, springy gnocchi, deeply savory pasta. We bring in vegetables every morning and make every sauce ourselves — that is how we start the day in Magok.",
+  "hero.coverTitle": "New year 2027 —<br>the morning <em>Brunch Nine</em><br>sets the table for.",
+  "hero.lead": "Happy New Year 2027 from Brunch Nine. Thick-cut French toast, springy gnocchi, deeply savory pasta. We bring in vegetables every morning and make every sauce ourselves — that is how we start the day in Magok.",
   "hero.cta1": "View the Menu",
   "hero.cta2": "Find Us",
   "hero.m1": "<strong>Magok Station</strong> 10 min on foot",
@@ -76,7 +76,7 @@ window.B9_DICT.en = {
 
   /* trust */
   "trust.l1": "Blue Ribbon Survey<br>Seoul 2027",
-  "trust.l2": "Naver Place<br>Rating 4.82 ★ · 5,057+ reviews",
+  "trust.l2": "Naver Place<br>Rating 4.82 ★ · 5,111+ reviews",
   "trust.l3": "Open 365 days<br>No break time",
   "trust.l4": "Free parking<br>60 min café + 15 min building",
 
@@ -345,7 +345,7 @@ window.B9_DICT.en = {
   "footer.link5": "Visit Us",
   "footer.link6": "All 3 games",
   "footer.link7": "Naver Place",
-  "footer.note": "Listed in the 2027 Blue Ribbon Survey, Seoul · 2026 WINTER SEASON",
+  "footer.note": "Listed in the 2027 Blue Ribbon Survey, Seoul · 2027 NEW YEAR",
   "mbest.sub": "Updated every morning with real orders from our cafe. The ranking starts fresh on the 1st of each month.",
   "mbest.updated": "As of {date}",
 
@@ -406,5 +406,23 @@ window.B9_DICT.en = {
   "nyf.pill3": "Main-road location",
   "nyf.cdLabel": "Until 2027.01.01 00:00",
   "nyf.note": "Countdown is set to midnight, Jan 1, 2027 (Korea time).",
-  "nyf.alt": "The Brunch Nine mascot family waiting for the 2027 New Year FOOH — Berry Toast, Cream Gnocchi and Latte Puppy"
+  "nyf.alt": "The Brunch Nine mascot family waiting for the 2027 New Year FOOH — Berry Toast, Cream Gnocchi and Latte Puppy",
+  "ny.hsLabel": "2027 NEW YEAR · YEAR OF THE SHEEP",
+  "ny.kicker": "2027 NEW YEAR · YEAR OF THE SHEEP",
+  "ny.metaAria": "2027 New Year hours and reviews",
+  "ny.metaDate": "Jan 1, 2027 (Fri)",
+  "ny.metaHrs": "Open 10:00–21:00",
+  "ny.metaLo": "No break time",
+  "ny.metaRev": "Naver reviews 5,111",
+  "ny.asof": "as of 2026.12.31",
+  "ny.tag": "NOTICE · 2027 NEW YEAR",
+  "ny.aria": "2027 New Year opening hours",
+  "ny.title": "Open as usual on New Year’s Day (Jan 1)",
+  "ny.text": "Jan 1 (Fri) 10:00–21:00. Last order 20:00 · no break time.",
+  "ny.charCap": "Brunch Nine Friends in Hanbok",
+  "ny.charAlt": "Brunch Nine characters in hanbok greeting the New Year 2027",
+  "ny.carAria": "Brunch Nine 2027 New Year hero photos",
+  "ny.dotsAria": "Hero photo slides",
+  "ny.dotA": "Crème Brûlée French Toast photo",
+  "ny.dotB": "Brunch Nine characters in hanbok"
 };
