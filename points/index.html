@@ -3933,8 +3933,9 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
   }
   function renderUseChips(balance){
     var el = $('#useChips');
-    var opts = [3000, 5000, 10000].filter(function(v){ return v <= balance; });
-    if(balance >= Number(cfg.minRedeem)) opts.push(balance);
+    var min = Number(cfg.minRedeem) || 5000;
+    var opts = [min, min*2, min*3].filter(function(v){ return v <= balance; });
+    if(balance >= min && opts.indexOf(balance) < 0) opts.push(balance);
     el.innerHTML = opts.length ? opts.map(function(v,i){
       return '<button class="chip" data-use="' + v + '">' + (i===opts.length-1 && v===balance ? '전액 ' : '') + num(v) + 'P</button>';
     }).join('') : '<span class="note">사용할 수 있는 포인트가 없습니다. (최소 ' + num(cfg.minRedeem) + 'P)</span>';
