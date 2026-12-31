@@ -1,0 +1,29 @@
+{
+  "id": "/points/me/",
+  "name": "브런치나인 내 적립",
+  "short_name": "브런치나인 내 적립",
+  "description": "브런치나인 내 적립 — 내 포인트 확인·방문 감사 알림 설정",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/points/me/",
+  "scope": "/points/me/",
+  "display": "browser",
+  "display_override": ["browser"],
+  "orientation": "any",
+  "background_color": "#EDF0F4",
+  "theme_color": "#EDF0F4",
+  "icons": [
+    {
+      "src": "/points/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/points/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

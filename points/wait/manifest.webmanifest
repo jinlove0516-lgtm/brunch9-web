@@ -1,0 +1,29 @@
+{
+  "id": "/points/wait/",
+  "name": "브런치나인 웨이팅",
+  "short_name": "브런치나인 웨이팅",
+  "description": "브런치나인 QR 웨이팅 — 인원과 휴대폰 번호를 넣으면 대기 번호가 바로 발급됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/points/wait/",
+  "scope": "/points/wait/",
+  "display": "browser",
+  "display_override": ["browser"],
+  "orientation": "any",
+  "background_color": "#EDF0F4",
+  "theme_color": "#EDF0F4",
+  "icons": [
+    {
+      "src": "/points/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/points/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
