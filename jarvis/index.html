@@ -11775,6 +11775,11 @@ function sanitizeSourceSection(body, agenda){
   entries.forEach(function(e){
     var r = sourceRelevance(e.title, e.url, agenda);
     if(!r.ok && v40qOfficialSourceUrl(e.url)) r = { ok: true, hits: [], ratio: 1, reason: 'official_domain' };
+    /* v4.2-rc7 — 게이트 출처 배선(v42rc6SourceVerdict)과 같은 기준: 게이트가 통과시킨 인용은 여기서도 유지(참고 출처 ↔ 대조표 100% 일치) */
+    if(!r.ok && typeof v42rc6SourceVerdict === 'function' && typeof V42RC5_GATE_CONTEXT === 'string' && V42RC5_GATE_CONTEXT){
+      var _v7 = v42rc6SourceVerdict({ title: e.title, url: e.url }, V42RC5_GATE_CONTEXT, agenda, '');
+      if(_v7 && _v7.ok) r = { ok: true, hits: [], ratio: 1, reason: 'rc6_verdict' };
+    }
     if(r.ok) kept.push(e); else dropped++;
   });
   if(!dropped && !normed) return { text: src, dropped: 0, kept: kept.length, changed: false };
@@ -17649,6 +17654,33 @@ function renderOrchestratorView(plan, state) {
           }
         }
       }catch(e){}
+      /* ══ v4.2-rc7-local — 최종 게이트 뒤: ① 마지막 정규화 재확인(멱등) ② 완성품 HTML 을 최종 문서로 재빌드 ══ */
+      let rc7Final = {finalize: 0, html: 0, htmlChars: 0, htmlPrev: 0};
+      try{
+        if(typeof v42rc7RunFinalize === 'function'){
+          const _f7 = v42rc7RunFinalize(body, { agenda: agenda, context: (typeof attTxt === 'string' ? attTxt : '') });
+          if(_f7 && _f7.changed){
+            body = _f7.text;
+            rc7Final.finalize = 1;
+            mtg.lines.push({role:'artifact', round:'4단계 · 최종 게이트 뒤 정규화 재확인', text:'· ' + (_f7.log || []).join(' · '), engine:'시스템'});
+          }
+        }
+      }catch(e){}
+      try{
+        if(buildOn && typeof buildLocalFallbackHtml === 'function' && (!build || buildLocal || (v40qGate && v40qGate.changed) || rc7Final.finalize)){
+          const _lf7 = buildLocalFallbackHtml(title, body, agenda, exWords);
+          if(_lf7 && _lf7.ok && _lf7.html){
+            let _h7 = _lf7.html;
+            try{ const _pt7 = (typeof fixBuildPreTables === 'function') ? fixBuildPreTables(_h7) : null; if(_pt7 && _pt7.changed) _h7 = _pt7.html; }catch(e){}
+            try{ const _gh7 = (typeof gateHtml === 'function') ? gateHtml(_h7, exWords) : null; if(_gh7 && _gh7.removed){ _h7 = _gh7.html; exRemoved += _gh7.removed; } }catch(e){}
+            rc7Final.htmlPrev = build ? build.length : 0; rc7Final.htmlChars = _h7.length; rc7Final.html = 1;
+            build = _h7; buildLocal = 1;
+            mtg.lines.push({role:'artifact', round:'4단계 · 완성품 HTML 게이트 뒤 재빌드', text:'· 완성품 HTML ' + Number(rc7Final.htmlPrev).toLocaleString() + '자(게이트 이전 본문) → ' + Number(_h7.length).toLocaleString() + '자(최종 게이트 뒤 최종 문서 ' + body.length + '자 기준) 재빌드 — 대조표·산술 재검산·결론 위치·담당/비용 정합 반영', engine:'시스템'});
+            saveMtgNow(mtg);
+          }
+        }
+      }catch(e){}
+      try{ mtg.rc7Final = rc7Final; }catch(e){}
       const ver = ((mtg.artifacts || []).length) + 1;
       const lv = levelOf(ver);
       const changes = prevArt ? changeLog(prevArt.body, body, note, items) : [];
@@ -26248,7 +26280,7 @@ function v42rc6FactFocus(focus, context, draft, query) {
 function v42rc6ApplySourceWiring(doc, opts) {
   var o = opts || {};
   var src = String(doc == null ? '' : doc);
-  var res = { text: src, changed: 0, kept: 0, dropped: 0, table: 0, items: [] };
+  var res = { text: src, changed: 0, kept: 0, dropped: 0, table: 0, items: [], keptList: [] };
   var context = String(o.context == null ? (typeof V42RC5_GATE_CONTEXT === 'string' ? V42RC5_GATE_CONTEXT : '') : o.context);
   var agenda = String(o.agenda || '');
   var store = o.sources || V42RC6_GATE_SOURCES || {};
@@ -26274,7 +26306,7 @@ function v42rc6ApplySourceWiring(doc, opts) {
     if (v.ok) kept.push(all[i]); else res.dropped++;
   }
   if (!kept.length) return res;
-  res.kept = kept.length;
+  res.kept = kept.length; res.keptList = kept;
   var lines = src.replace(/\r/g, '').split('\n');
 
   /* ①-b 외부 1차 출처 대조표 — 핵심 주장 검증표 바로 뒤(없으면 참고 출처 앞) */
@@ -26562,6 +26594,575 @@ function v42rc6HoistDecisionSummary(doc) {
   if (rebuilt !== src.replace(/\r/g, '')) { out.text = rebuilt; out.changed = 1; }
   return out;
 }
+/* ══ v4.2-rc7-local — 12/31 라이브(v4.2-rc6) 실측 결함 4건 근본 패치 (결정적 · 비LLM · 0원) ══
+   ① 참고 출처 ↔ 외부 1차 출처 대조표 relevance 기준 통일(sanitizeSourceSection 이 rc6 판정과 같은 기준을 쓴다) +
+      1차 원출처 URL 을 핵심 주장 검증표의 해당 주장 행에 직접 연결(v42rc7LinkSourcesToRows)
+   ② 최종 게이트 실행 순서 — 모든 LLM 패치·조립이 끝난 맨 마지막에 결정론 정규화:
+      결론 끌어올림(H1 제목이 없는 본문도) · 행동 표 '담당자' 잔재 0 · 리스크 TOP 5 중복 표 제거 ·
+      표↔바로 실행 담당·비용 정합 (v42rc7HoistDecision · v42rc7DedupRiskSections · v42rc7FixPlaceholderTables · v42rc7SyncActionTable)
+   ④ 원문의 가격 범위(예: 자비스 14,900~219,000원)가 문서에서 빠지지 않게 검증표·불일치 표 가격 행에 복원(v42rc7RestorePriceRanges) */
+
+var V42RC7_STOP_TOKENS = ['서비스', '가이드', '공식', '연동', '블로그', '기사', '페이지', '정리', '비교', '안내', '방법', '이용', '정보', '사이트', '관련', '확인', '내용', '소개', '회사', '무엇', '어디', '남을까', '벌까', '돈을', '위한', '대한', '때문', '통해', '위해', '한국', '월별', '년도', '시작', '가이드', '문서', '자료', '항목', '여부', '기준', '정도', '부분', '전체'];
+var V42RC7_THEME_GROUPS = [
+  { id: 'point', words: ['포인트', '적립', '단골', '스탬프', '쿠폰', '리워드'] },
+  { id: 'pos', words: ['pos', '포스', '결제', '단말기', '플러그인', '키오스크'] },
+  { id: 'price', words: ['요금', '가격', '이용료', '단가', '정액', '구독료', '과금', 'pricing', 'price', '요금제'] },
+  { id: 'finance', words: ['매출', '손실', '영업이익', '순이익', '이익', '벌까', '실적'] },
+  { id: 'member', words: ['회원', '가입', '이용자', '고객', '누적'] },
+  { id: 'store', words: ['매장', '점포', '가맹점', '지점'] },
+  { id: 'ai', words: ['검수', '회의', '회의실', '자동화'] },
+  { id: 'privacy', words: ['개인정보', '정보통신망법', '동의', '약관', '암호화'] },
+  { id: 'patent', words: ['특허', '선행특허', '청구항', '상표'] },
+  { id: 'calendar', words: ['캘린더', '일정', '시간표', '예약'] }
+];
+var V42RC7_PRODUCTS = ['자비스', '키핑', '캘나인'];
+
+function v42rc7DecodeUri(u) { try { return decodeURIComponent(String(u || '')); } catch (e) { return String(u || ''); } }
+function v42rc7HostOf(u) {
+  try { return String(new URL(String(u || '')).hostname || '').replace(/^www\./, ''); } catch (e) { return ''; }
+}
+function v42rc7IsPrimarySource(s) {
+  var url = String((s && s.url) || ''), title = String((s && s.title) || '');
+  if (/docs\.|\.gov|\.go\.kr|law\.go\.kr|pricing|terms|policy|guide/i.test(url)) return true;
+  return /공식|가이드|약관|요금표|정책/.test(title);
+}
+function v42rc7Tokens(text) {
+  var s = String(text == null ? '' : text).toLowerCase();
+  var out = [], seen = {}, m;
+  var re = /[가-힣]{2,}|[a-z][a-z0-9]{2,}|\d{1,3}(?:,\d{3})+|\d{3,}/g;
+  while ((m = re.exec(s))) {
+    var t = m[0];
+    if (t.length < 2) continue;
+    if (V42RC7_STOP_TOKENS.indexOf(t) >= 0) continue;
+    if (seen[t]) continue;
+    seen[t] = 1; out.push(t);
+  }
+  return out;
+}
+function v42rc7SharedToken(a, b) {
+  if (a === b) return true;
+  var ha = /[가-힣]/.test(a), hb = /[가-힣]/.test(b);
+  if (!ha || !hb) return false;
+  if (a.length < 2 || b.length < 2) return false;
+  return a.indexOf(b) >= 0 || b.indexOf(a) >= 0;
+}
+function v42rc7Themes(text) {
+  var s = String(text == null ? '' : text).toLowerCase();
+  var out = [];
+  for (var i = 0; i < V42RC7_THEME_GROUPS.length; i++) {
+    var g = V42RC7_THEME_GROUPS[i];
+    for (var j = 0; j < g.words.length; j++) if (s.indexOf(g.words[j]) >= 0) { out.push(g.id); break; }
+  }
+  return out;
+}
+function v42rc7SplitRow(line) {
+  var p = String(line == null ? '' : line).split('|');
+  if (p.length && p[0].trim() === '') p.shift();
+  if (p.length && p[p.length - 1].trim() === '') p.pop();
+  return p.map(function (x) { return String(x).trim(); });
+}
+function v42rc7JoinRow(cells) { return '| ' + cells.join(' | ') + ' |'; }
+function v42rc7IsSepRow(line) { return /^\s*\|?[\s:|-]+\|?\s*$/.test(String(line || '')) && String(line || '').indexOf('-') >= 0; }
+
+/* ── ①-b 출처 → 주장 행 연결 ── */
+function v42rc7FindTableAfterHeading(lines, headRe) {
+  var i, H = -1;
+  for (i = 0; i < lines.length; i++) if (headRe.test(lines[i])) { H = i; break; }
+  if (H < 0) return null;
+  var j = H + 1;
+  while (j < lines.length && !/^\s*\|/.test(lines[j])) j++;
+  if (j >= lines.length) return null;
+  var tEnd = j;
+  while (tEnd < lines.length && /^\s*\|/.test(lines[tEnd])) tEnd++;
+  if (tEnd - j < 2) return null;
+  return { head: H, start: j, end: tEnd, header: v42rc7SplitRow(lines[j]) };
+}
+function v42rc7LinkSourcesToRows(doc, keptList, context, agenda) {
+  var src = String(doc == null ? '' : doc);
+  var out = { text: src, changed: 0, linked: 0, unlinked: 0, items: [] };
+  var list = Array.isArray(keptList) ? keptList : [];
+  if (!list.length) return out;
+  var lines = src.replace(/\r/g, '').split('\n');
+  var tb = v42rc7FindTableAfterHeading(lines, /^#{2,4}\s*.*(?:핵심\s*주장\s*검증표|주장\s*검증표)/);
+  if (!tb) return out;
+  var header = tb.header;
+  var cClaim = 0, cVerdict = -1, cOrigin = -1, cCite = header.length - 1, ci;
+  for (ci = 0; ci < header.length; ci++) {
+    var h = String(header[ci]).replace(/\s+/g, '');
+    if (cVerdict < 0 && /판정/.test(h)) cVerdict = ci;
+    if (cOrigin < 0 && /원출처/.test(h)) cOrigin = ci;
+    if (/인용/.test(h)) cCite = ci;
+  }
+  var rows = [];   /* 각 행: {idx, cells} — 전체 행 인덱스는 lines 기준 */
+  for (var r = tb.start + 1; r < tb.end; r++) {
+    if (v42rc7IsSepRow(lines[r])) continue;
+    rows.push({ idx: r, cells: v42rc7SplitRow(lines[r]) });
+  }
+  if (!rows.length) return out;
+  /* 1차 출처 먼저 */
+  var ordered = list.slice().sort(function (a, b) { return (v42rc7IsPrimarySource(b) ? 1 : 0) - (v42rc7IsPrimarySource(a) ? 1 : 0); });
+  var linkCount = {};
+  var changed = 0;
+  for (var si = 0; si < ordered.length; si++) {
+    var s = ordered[si];
+    if (!s || !s.url) continue;
+    var url = String(s.url), title = String(s.title || url);
+    var ils = title + ' ' + v42rc7DecodeUri(url) + ' ' + v42rc7HostOf(url);
+    var stoks = v42rc7Tokens(ils), sth = v42rc7Themes(ils);
+    var best = null, bestScore = 0, k, q;
+    for (k = 0; k < rows.length; k++) {
+      var rt = rows[k].cells.join(' ');
+      if (rt.indexOf(url) >= 0) { best = null; bestScore = -1; break; }   /* 이미 연결됨 — 멱등 */
+      var rtoks = v42rc7Tokens(rt), rth = v42rc7Themes(rt);
+      var sc = 0;
+      for (q = 0; q < stoks.length; q++) { for (var w = 0; w < rtoks.length; w++) if (v42rc7SharedToken(stoks[q], rtoks[w])) { sc += 2; break; } }
+      for (q = 0; q < sth.length; q++) if (rth.indexOf(sth[q]) >= 0) sc += 1;
+      if (sc > bestScore) { bestScore = sc; best = rows[k]; }
+    }
+    if (bestScore < 0) continue;   /* 이미 그 URL 이 표에 있다 */
+    var target = null;
+    if (bestScore >= 2 && best && (linkCount[best.idx] || 0) < 2) target = best;
+    else {
+      /* 폴백: 판정 '미확인' + 원출처 '확인된 출처 없음' 인 행(외부 출처가 가장 필요한 행) — 연결 여유(2건) 있는 행만 */
+      for (k = 0; k < rows.length; k++) {
+        var cs = rows[k].cells;
+        var vv = cVerdict >= 0 ? cs[cVerdict] || '' : '';
+        var oo = cOrigin >= 0 ? cs[cOrigin] || '' : '';
+        if (/미확인/.test(vv) && /확인된\s*출처\s*없음/.test(oo) && (linkCount[rows[k].idx] || 0) < 2) { target = rows[k]; break; }
+      }
+    }
+    if (!target) { out.unlinked++; continue; }
+    var lk = target.idx;
+    if ((linkCount[lk] || 0) >= 2) { out.unlinked++; continue; }
+    if (target.cells.join(' ').indexOf(url) >= 0) continue;
+    var prim = v42rc7IsPrimarySource(s);
+    var citeAdd = '외부 출처(' + (prim ? '1차' : '2차') + '): ' + title.replace(/\|/g, '/') + ' — ' + url;
+    var cur = String(target.cells[cCite] || '').trim();
+    target.cells[cCite] = (!cur || cur === '-' || cur === '—') ? citeAdd : (cur + ' / ' + citeAdd);
+    if (cOrigin >= 0 && /확인된\s*출처\s*없음/.test(String(target.cells[cOrigin] || ''))) {
+      target.cells[cOrigin] = String(target.cells[cOrigin]).replace(/확인된\s*출처\s*없음/, '확인된 출처 없음 · 외부 참고 ' + (prim ? '1차: ' : '') + v42rc7HostOf(url));
+    }
+    lines[lk] = v42rc7JoinRow(target.cells);
+    linkCount[lk] = (linkCount[lk] || 0) + 1;
+    changed++; out.linked++;
+    out.items.push(title.slice(0, 40) + ' → 검증표 ' + (rows.indexOf(target) + 1) + '행');
+  }
+  if (changed) { out.text = lines.join('\n'); out.changed = changed; }
+  return out;
+}
+
+/* ── ④ 원문 가격 범위 복원 ── */
+function v42rc7FmtWon(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function v42rc7NumOf(s) { return Number(String(s == null ? '' : s).replace(/[^0-9.]/g, '')) || 0; }
+function v42rc7ProductRanges(context) {
+  var ctx = String(context == null ? '' : context);
+  var out = [], have = {};
+  if (!ctx) return out;
+  var lines = ctx.replace(/\r/g, '').split('\n');
+  var num = '(?:\\d{1,3}(?:,\\d{3})+|\\d{4,})';
+  var reRange = new RegExp('(' + num + ')\\s*원?\\s*[~–-]\\s*(' + num + ')\\s*원', 'g');
+  var reList = new RegExp('((?:' + num + ')(?:\\s*\\/\\s*' + num + ')+)\\s*원', 'g');
+  function nearestName(i) {
+    var k, n;
+    for (n = 0; n < V42RC7_PRODUCTS.length; n++) if (lines[i].indexOf(V42RC7_PRODUCTS[n]) >= 0) return V42RC7_PRODUCTS[n];
+    for (k = i - 1; k >= 0 && k >= i - 12; k--) {
+      for (n = 0; n < V42RC7_PRODUCTS.length; n++) if (lines[k].indexOf(V42RC7_PRODUCTS[n]) >= 0) return V42RC7_PRODUCTS[n];
+    }
+    return '';
+  }
+  for (var i = 0; i < lines.length; i++) {
+    var ln = lines[i];
+    if (!/제안|확정|판매|가격|요금|구독|이용권|정액|월\s*\d/.test(ln)) continue;
+    if (/일회성|건당|원가|인건비|마케팅|세금|환불|손익|기여이익/.test(ln)) continue;
+    var a = 0, b = 0, m;
+    reRange.lastIndex = 0; reList.lastIndex = 0;
+    if ((m = reRange.exec(ln))) { a = v42rc7NumOf(m[1]); b = v42rc7NumOf(m[2]); }
+    else if ((m = reList.exec(ln))) {
+      var parts = m[1].split('/'), vals = [];
+      for (var j = 0; j < parts.length; j++) { var v = v42rc7NumOf(parts[j]); if (v > 0) vals.push(v); }
+      if (vals.length >= 2) { a = Math.min.apply(null, vals); b = Math.max.apply(null, vals); }
+    }
+    if (!(a > 0 && b > a)) continue;
+    var name = nearestName(i);
+    if (!name || have[name]) continue;
+    have[name] = 1;
+    out.push({ name: name, min: a, max: b, text: v42rc7FmtWon(a) + '~' + v42rc7FmtWon(b) + '원' });
+  }
+  return out;
+}
+function v42rc7PriceRowRanges(lines) {
+  /* 검증표·불일치 표의 '|' 행 인덱스 목록 */
+  var idx = {}, tb, i, k;
+  var a = v42rc7FindTableAfterHeading(lines, /^#{2,4}\s*.*(?:핵심\s*주장\s*검증표|주장\s*검증표)/);
+  var b = v42rc7FindTableAfterHeading(lines, /^#{2,4}\s*.*(?:내부\s*불일치|불일치[·\s]*누락)/);
+  var arr = [a, b];
+  for (i = 0; i < arr.length; i++) {
+    tb = arr[i]; if (!tb) continue;
+    for (k = tb.start + 2; k < tb.end; k++) if (!v42rc7IsSepRow(lines[k])) idx[k] = 1;
+  }
+  return idx;
+}
+function v42rc7RowHasRange(text, r) {
+  var s = String(text || '');
+  return s.indexOf(v42rc7FmtWon(r.min)) >= 0 && s.indexOf(v42rc7FmtWon(r.max)) >= 0;
+}
+function v42rc7RestorePriceRanges(doc, context) {
+  var src = String(doc == null ? '' : doc);
+  var out = { text: src, changed: 0, items: [] };
+  var ranges = v42rc7ProductRanges(context);
+  if (!ranges.length) return out;
+  var lines = src.replace(/\r/g, '').split('\n');
+  var idx = v42rc7PriceRowRanges(lines);
+  var changed = 0;
+  for (var k in idx) {
+    if (!Object.prototype.hasOwnProperty.call(idx, k)) continue;
+    var li = Number(k), ln = lines[li];
+    var cells = v42rc7SplitRow(ln);
+    var text = cells.join(' ');
+    if (!/가격|요금|판매가|구독료|책정/.test(text)) continue;
+    if (/원가|산출식|원\s*\/\s*회/.test(text)) continue;
+    var need = [];
+    for (var i = 0; i < ranges.length; i++) {
+      var r = ranges[i];
+      if (text.indexOf(r.name) < 0) continue;
+      if (v42rc7RowHasRange(text, r)) continue;
+      need.push(r);
+    }
+    if (!need.length) continue;
+    var add = '원문 제안가: ' + need.map(function (x) { return x.name + ' ' + x.text; }).join(' · ');
+    var last = cells.length - 1;
+    cells[last] = String(cells[last] || '').trim() + ' / ' + add;
+    lines[li] = v42rc7JoinRow(cells);
+    changed++;
+    out.items.push(need[0].name + ' ' + need[0].text + ' 복원');
+  }
+  if (changed) { out.text = lines.join('\n'); out.changed = changed; }
+  return out;
+}
+function v42rc7PriceRangeMissing(doc, context) {
+  var src = String(doc == null ? '' : doc);
+  var ranges = v42rc7ProductRanges(context);
+  if (!ranges.length) return 0;
+  var lines = src.replace(/\r/g, '').split('\n');
+  var idx = v42rc7PriceRowRanges(lines);
+  var miss = 0;
+  for (var k in idx) {
+    if (!Object.prototype.hasOwnProperty.call(idx, k)) continue;
+    var ln = lines[Number(k)];
+    var text = v42rc7SplitRow(ln).join(' ');
+    if (!/가격|요금|판매가|구독료|책정/.test(text)) continue;
+    if (/원가|산출식|원\s*\/\s*회/.test(text)) continue;
+    for (var i = 0; i < ranges.length; i++) {
+      var r = ranges[i];
+      if (text.indexOf(r.name) < 0) continue;
+      if (!v42rc7RowHasRange(text, r)) miss++;
+    }
+  }
+  return miss;
+}
+
+/* ── ②-a 리스크 TOP 5 중복 표 제거 · 근거 없는 '법적 리스크 차단' 구절 ── */
+function v42rc7Sections(lines, re) {
+  var out = [], i = 0, n = lines.length;
+  while (i < n) {
+    var m = String(lines[i]).match(/^(#{1,4})\s+/);
+    if (!m || !re.test(lines[i])) { i++; continue; }
+    var lv = m[1].length, j = i + 1;
+    while (j < n) {
+      var m2 = String(lines[j]).match(/^(#{1,4})\s+/);
+      if (m2 && m2[1].length <= lv) break;
+      j++;
+    }
+    out.push({ start: i, end: j, head: lines[i] });
+    i = j;
+  }
+  return out;
+}
+function v42rc7RiskRowKeys(lines, sec) {
+  var keys = [];
+  for (var i = sec.start + 1; i < sec.end; i++) {
+    if (!/^\s*\|/.test(lines[i]) || v42rc7IsSepRow(lines[i])) continue;
+    var c = v42rc7SplitRow(lines[i]);
+    if (c.length < 2) continue;
+    var k = String(c[1] || '').replace(/[\s()（）·,.\-–—]/g, '').toLowerCase();
+    if (k && !/^리스크내용$/.test(k)) keys.push(k);
+  }
+  return keys;
+}
+function v42rc7RiskSectionsInfo(doc) {
+  var lines = String(doc == null ? '' : doc).replace(/\r/g, '').split('\n');
+  var secs = v42rc7Sections(lines, /^#{1,4}\s*.*리스크\s*TOP\s*5/i);
+  var out = [];
+  for (var i = 0; i < secs.length; i++) out.push({ start: secs[i].start, end: secs[i].end, head: secs[i].head, keys: v42rc7RiskRowKeys(lines, secs[i]) });
+  return { lines: lines, secs: out };
+}
+function v42rc7RiskDuplicateCount(doc) {
+  var info = v42rc7RiskSectionsInfo(doc), secs = info.secs, dup = 0;
+  for (var i = 0; i < secs.length; i++) for (var j = i + 1; j < secs.length; j++) {
+    var a = secs[i].keys, b = secs[j].keys, hit = 0;
+    for (var q = 0; q < a.length; q++) if (b.indexOf(a[q]) >= 0) hit++;
+    if (hit >= 3 && hit >= Math.min(a.length, b.length) * 0.6) dup++;
+  }
+  return dup;
+}
+function v42rc7DedupRiskSections(doc, context) {
+  var src = String(doc == null ? '' : doc);
+  var out = { text: src, changed: 0, removed: 0, claimStripped: 0 };
+  var lines = src.replace(/\r/g, '').split('\n');
+  var secs = v42rc7RiskSectionsInfo(src).secs;
+  var drop = {};
+  for (var i = 0; i < secs.length; i++) for (var j = i + 1; j < secs.length; j++) {
+    if (drop[j]) continue;
+    var a = secs[i].keys, b = secs[j].keys, hit = 0;
+    for (var q = 0; q < a.length; q++) if (b.indexOf(a[q]) >= 0) hit++;
+    if (hit >= 3 && hit >= Math.min(a.length, b.length) * 0.6) { drop[j] = 1; out.removed++; }
+  }
+  var changed = out.removed > 0;
+  if (out.removed) {
+    var keep = [], i2;
+    for (i2 = 0; i2 < lines.length; i2++) {
+      var inDrop = false;
+      for (var d in drop) if (Object.prototype.hasOwnProperty.call(drop, d)) { var s = secs[Number(d)]; if (i2 >= s.start && i2 < s.end) { inDrop = true; break; } }
+      if (!inDrop) keep.push(lines[i2]);
+    }
+    lines = keep;
+  }
+  /* 근거 없는 단정 구절: 원문(context)에 없는 '법적 리스크 차단' 은 표 안에서 지운다 */
+  var ctx = String(context == null ? '' : context);
+  if (ctx && ctx.indexOf('법적 리스크 차단') < 0) {
+    var reClaim = /\s*(?:으로|로|하여|해)\s*법적\s*리스크\s*차단(?:됨|된다|한다|됩니다|합니다)?/g;
+    for (var li = 0; li < lines.length; li++) {
+      if (!/^\s*\|/.test(lines[li])) continue;
+      if (!/법적\s*리스크\s*차단/.test(lines[li])) continue;
+      var nl = lines[li].replace(reClaim, '').replace(/\s{2,}/g, ' ').replace(/\|\s+\|/g, '| |');
+      if (nl !== lines[li]) { lines[li] = nl; out.claimStripped++; changed = true; }
+    }
+  }
+  if (changed) { out.text = lines.join('\n').replace(/\n{3,}/g, '\n\n'); out.changed = 1; }
+  return out;
+}
+
+/* ── ②-b 행동 표(담당·기한·비용) ↔ ## 바로 실행 ── */
+function v42rc7ActionTables(lines) {
+  var out = [], i = 0, n = lines.length;
+  while (i < n) {
+    if (!/^\s*\|/.test(lines[i])) { i++; continue; }
+    var st = i, blk = [];
+    while (i < n && /^\s*\|/.test(lines[i])) { blk.push(lines[i]); i++; }
+    if (blk.length < 3) continue;
+    var head = v42rc7SplitRow(blk[0]);
+    var ocol = -1, dcol = -1, ccol = -1, k;
+    for (k = 0; k < head.length; k++) {
+      var hs = String(head[k]).replace(/\s+/g, '');
+      if (ocol < 0 && /^(?:담당|담당자|책임자|소유자)$/.test(hs)) ocol = k;
+      if (dcol < 0 && /^(?:기한|마감|마감일|기한일|일정)$/.test(hs)) dcol = k;
+      if (ccol < 0 && /^(?:비용|금액|예산|비용내역)$/.test(hs)) ccol = k;
+    }
+    if (ocol < 0 || dcol < 0) continue;
+    out.push({ start: st, headRow: st, header: head, ocol: ocol, dcol: dcol, ccol: ccol });
+  }
+  return out;
+}
+function v42rc7ActionLineInfo(lines) {
+  /* ## 바로 실행 줄 인덱스(rc5 헬퍼 우선) + 담당·비용 파싱 */
+  var idx = (typeof v42rc5ActionLines === 'function') ? v42rc5ActionLines(lines) : [];
+  var out = [];
+  for (var k = 0; k < idx.length; k++) {
+    var ln = lines[idx[k]];
+    var mo = ln.match(/담당\s*[:：]\s*([^·\n]+?)(?=\s*·|\s*$)/);
+    var mc = ln.match(/비용\s*[:：]\s*([^·\n]+?)(?=\s*·|\s*$)/);
+    out.push({ idx: idx[k], owner: mo ? String(mo[1]).trim() : null, cost: mc ? String(mc[1]).trim() : null });
+  }
+  return out;
+}
+function v42rc7IsPlaceholderOwner(v) { return /^담당자(?:\s*확인\s*후)?$/.test(String(v == null ? '' : v).trim()) || /^-$/.test(String(v == null ? '' : v).trim()); }
+
+function v42rc7FixPlaceholderTables(doc) {
+  var src = String(doc == null ? '' : doc);
+  var out = { text: src, changed: 0, items: [] };
+  var lines = src.replace(/\r/g, '').split('\n');
+  var tabs = v42rc7ActionTables(lines);
+  if (!tabs.length) return out;
+  var acts = v42rc7ActionLineInfo(lines);
+  var changed = 0, k, i;
+  for (i = 0; i < tabs.length; i++) {
+    var tb = tabs[i], rowN = 0;
+    for (k = tb.headRow + 2; k < lines.length && /^\s*\|/.test(lines[k]); k++) {
+      if (v42rc7IsSepRow(lines[k])) { rowN++; continue; }
+      /* rowN: 헤더 다음 데이터 행 순번(0부터) */
+      var cells = v42rc7SplitRow(lines[k]);
+      var cur = cells[tb.ocol] == null ? '' : String(cells[tb.ocol]).trim();
+      var act = acts[rowN] || null;
+      rowN++;
+      if (!v42rc7IsPlaceholderOwner(cur)) continue;
+      var rep = (act && act.owner && !v42rc7IsPlaceholderOwner(act.owner)) ? act.owner : '대표';
+      cells[tb.ocol] = rep;
+      lines[k] = v42rc7JoinRow(cells);
+      changed++;
+      out.items.push('행동 표 ' + rowN + '번 담당자 → ' + rep);
+    }
+  }
+  if (changed) { out.text = lines.join('\n'); out.changed = changed; }
+  return out;
+}
+function v42rc7PlaceholderTableHits(doc) {
+  var lines = String(doc == null ? '' : doc).replace(/\r/g, '').split('\n');
+  var tabs = v42rc7ActionTables(lines), hits = [];
+  for (var i = 0; i < tabs.length; i++) {
+    var tb = tabs[i];
+    for (var k = tb.headRow + 2; k < lines.length && /^\s*\|/.test(lines[k]); k++) {
+      if (v42rc7IsSepRow(lines[k])) continue;
+      var cells = v42rc7SplitRow(lines[k]);
+      if (v42rc7IsPlaceholderOwner(cells[tb.ocol])) hits.push(k + 1);
+    }
+  }
+  return hits;
+}
+function v42rc7SyncActionTable(doc) {
+  var src = String(doc == null ? '' : doc);
+  var out = { text: src, changed: 0, items: [] };
+  var lines = src.replace(/\r/g, '').split('\n');
+  var tabs = v42rc7ActionTables(lines);
+  if (!tabs.length) return out;
+  var acts = v42rc7ActionLineInfo(lines);
+  if (!acts.length) return out;
+  var changed = 0;
+  for (var i = 0; i < tabs.length; i++) {
+    var tb = tabs[i], rowN = 0, k;
+    for (k = tb.headRow + 2; k < lines.length && /^\s*\|/.test(lines[k]); k++) {
+      if (v42rc7IsSepRow(lines[k])) { rowN++; continue; }
+      var act = acts[rowN]; rowN++;
+      if (!act) continue;
+      var cells = v42rc7SplitRow(lines[k]);
+      var oT = String(cells[tb.ocol] == null ? '' : cells[tb.ocol]).trim();
+      var cT = tb.ccol >= 0 ? String(cells[tb.ccol] == null ? '' : cells[tb.ccol]).trim() : null;
+      var lnA = lines[act.idx], lnB = lnA;
+      /* 담당 */
+      if (act.owner != null && act.owner !== oT) {
+        var oTarget;
+        if (v42rc7IsPlaceholderOwner(oT) || !oT) oTarget = act.owner;
+        else oTarget = oT;
+        if (oTarget !== oT) cells[tb.ocol] = oTarget;
+        if (oTarget !== act.owner) lnB = lnB.replace(/(담당\s*[:：]\s*)([^·\n]+?)(?=\s*·|\s*$)/, function (mm, p1) { return p1 + oTarget; });
+        if (cells[tb.ocol] !== oT || lnB !== lnA) { changed++; out.items.push('담당 정합 ' + rowN + '번 ' + oT + '↔' + act.owner + ' → ' + oTarget); }
+      }
+      /* 비용 */
+      if (cT != null && act.cost != null && act.cost !== cT) {
+        var cTarget;
+        if (/대표\s*확인\s*필요/.test(cT) || /대표\s*확인\s*필요/.test(act.cost)) cTarget = '대표 확인 필요';
+        else if (/^[\d,]+\s*원$/.test(cT)) cTarget = cT;
+        else if (/^[\d,]+\s*원$/.test(act.cost)) cTarget = act.cost;
+        else cTarget = '대표 확인 필요';
+        cells[tb.ccol] = cTarget;
+        lnB = lnB.replace(/(비용\s*[:：]\s*)([^·\n]+?)(?=\s*·|\s*$)/, function (mm, p1) { return p1 + cTarget; });
+        changed++; out.items.push('비용 정합 ' + rowN + '번 ' + cT + '↔' + act.cost + ' → ' + cTarget);
+      }
+      var curRow = lines[k];
+      if (cells.join(' | ') !== v42rc7SplitRow(curRow).join(' | ')) lines[k] = v42rc7JoinRow(cells);
+      if (lnB !== lnA) lines[act.idx] = lnB;
+    }
+  }
+  if (changed) { out.text = lines.join('\n'); out.changed = changed; }
+  return out;
+}
+function v42rc7ActionTableMismatch(doc) {
+  var lines = String(doc == null ? '' : doc).replace(/\r/g, '').split('\n');
+  var tabs = v42rc7ActionTables(lines), acts = v42rc7ActionLineInfo(lines);
+  var owner = [], cost = [];
+  for (var i = 0; i < tabs.length; i++) {
+    var tb = tabs[i], rowN = 0, k;
+    for (k = tb.headRow + 2; k < lines.length && /^\s*\|/.test(lines[k]); k++) {
+      if (v42rc7IsSepRow(lines[k])) { rowN++; continue; }
+      var act = acts[rowN]; rowN++;
+      if (!act) continue;
+      var cells = v42rc7SplitRow(lines[k]);
+      var oT = String(cells[tb.ocol] == null ? '' : cells[tb.ocol]).trim();
+      var cT = tb.ccol >= 0 ? String(cells[tb.ccol] == null ? '' : cells[tb.ccol]).trim() : null;
+      if (act.owner != null && act.owner !== oT && !v42rc7IsPlaceholderOwner(oT)) owner.push(rowN + '번 ' + oT + '≠' + act.owner);
+      if (cT != null && act.cost != null && act.cost !== cT) cost.push(rowN + '번 ' + cT + '≠' + act.cost);
+    }
+  }
+  return { owner: owner, cost: cost };
+}
+
+/* ── ②-c 결론 끌어올림 — H1 제목이 없어도(본문만 있는 문서) 문서 맨 앞으로 ── */
+function v42rc7HoistDecision(doc) {
+  var src = String(doc == null ? '' : doc);
+  var out = { text: src, changed: 0, anchored: false, offset: -1 };
+  var lines = src.replace(/\r/g, '').split('\n');
+  var reH = /^#{2,4}\s*(?:\*\*)?(?:\d+[.)]\s*)?(?:한\s*줄\s*결론|조건부\s*Go\s*\/\s*No[-\s]?Go|조건부\s*(?:Go|No[-\s]?Go))/i;
+  var i, secs = [], cut = {};
+  for (i = 0; i < lines.length; i++) {
+    if (!reH.test(lines[i])) continue;
+    var j = i + 1;
+    while (j < lines.length && !/^#{1,4}\s/.test(lines[j])) j++;
+    var body = lines.slice(i + 1, j);
+    while (body.length && body[0].trim() === '') body.shift();
+    while (body.length && body[body.length - 1].trim() === '') body.pop();
+    secs.push({ head: lines[i].trim(), body: body, start: i, end: j });
+    for (var q = i; q < j; q++) cut[q] = 1;
+    i = j - 1;
+  }
+  if (!secs.length) return out;
+  var one = null, go = null;
+  for (i = 0; i < secs.length; i++) {
+    if (/한\s*줄\s*결론/.test(secs[i].head)) { if (!one) one = secs[i]; }
+    else if (!go) go = secs[i];
+  }
+  var rest = [];
+  for (i = 0; i < lines.length; i++) if (!cut[i]) rest.push(lines[i]);
+  while (rest.length && rest[rest.length - 1].trim() === '') rest.pop();
+  var h1 = -1;
+  for (i = 0; i < Math.min(rest.length, 6); i++) if (/^#\s+\S/.test(rest[i])) { h1 = i; break; }
+  var head = [], after;
+  if (h1 >= 0) {
+    head = rest.slice(0, h1 + 1);
+    after = rest.slice(h1 + 1);
+  } else {
+    after = rest.slice();
+  }
+  while (after.length && after[0].trim() === '') after.shift();
+  var blk = [];
+  if (one) { blk.push(one.head, ''); for (i = 0; i < one.body.length; i++) blk.push(one.body[i]); blk.push(''); }
+  if (go) { blk.push(go.head, ''); for (i = 0; i < go.body.length; i++) blk.push(go.body[i]); blk.push(''); }
+  var merged = head.length ? head.concat([''], blk, after) : blk.concat(after);
+  var rebuilt = merged.join('\n').replace(/\n{3,}/g, '\n\n');
+  if (rebuilt !== src.replace(/\r/g, '')) { out.text = rebuilt; out.changed = 1; out.anchored = h1 >= 0; }
+  out.offset = out.text.search(/^#{2,4}\s*(?:\*\*)?(?:\d+[.)]\s*)?한\s*줄\s*결론/m);
+  return out;
+}
+
+/* ── ② 최종 정규화 한 번에(게이트 끝 + index 최종 재확인용 · 멱등) ── */
+function v42rc7RunFinalize(doc, opts) {
+  var o = opts || {};
+  var text = String(doc == null ? '' : doc);
+  var ch = { srcLink: 0, srcUnlinked: 0, priceRange: 0, dupRisk: 0, claimStrip: 0, phTable: 0, actionSync: 0, hoist: 0 };
+  var log = [];
+  var _lk = v42rc7LinkSourcesToRows(text, o.keptList || [], o.context || '', o.agenda || '');
+  if (_lk.changed) { text = _lk.text; ch.srcLink = _lk.linked; ch.srcUnlinked = _lk.unlinked; log.push('외부 출처 ' + _lk.linked + '건을 검증표 해당 주장 행에 직접 연결' + (_lk.unlinked ? (' (미연결 ' + _lk.unlinked + '건은 대조표에만)') : '')); }
+  var _pr = v42rc7RestorePriceRanges(text, o.context || '');
+  if (_pr.changed) { text = _pr.text; ch.priceRange = _pr.changed; log.push('원문 가격 범위 복원 ' + _pr.changed + '건(' + ((_pr.items || [])[0] || '') + ')'); }
+  var _dr = v42rc7DedupRiskSections(text, o.context || '');
+  if (_dr.changed) { text = _dr.text; ch.dupRisk = _dr.removed; ch.claimStrip = _dr.claimStripped; log.push('중복 리스크 TOP 5 섹션 ' + _dr.removed + '건 제거' + (_dr.claimStripped ? (' · 근거 없는 단정 구절 ' + _dr.claimStripped + '건 제거') : '')); }
+  var _pt = v42rc7FixPlaceholderTables(text);
+  if (_pt.changed) { text = _pt.text; ch.phTable = _pt.changed; log.push('행동 표 담당자 잔재 ' + _pt.changed + '건 치환(' + ((_pt.items || [])[0] || '') + ')'); }
+  var _as = v42rc7SyncActionTable(text);
+  if (_as.changed) { text = _as.text; ch.actionSync = _as.changed; log.push('표↔바로 실행 담당·비용 정합 ' + _as.changed + '건(' + ((_as.items || [])[0] || '') + ')'); }
+  var _hs = v42rc7HoistDecision(text);
+  if (_hs.changed) { text = _hs.text; ch.hoist = 1; log.push('한 줄 결론·조건부 Go/No-Go 를 문서 맨 앞(첫 300자 안)으로 끌어올림' + (_hs.anchored ? '' : ' — H1 제목 없는 본문이라 맨 앞에 배치')); }
+  return { text: text, changed: log.length > 0, changes: ch, log: log };
+}
+
+/* 참고 출처 섹션 본문(다음 ## 헤딩 전까지) — sources_not_reflected 검사는 이 본문만 본다 */
+function v42rc7RefsSectionBody(doc) {
+  var lines = String(doc == null ? '' : doc).replace(/\r/g, '').split('\n');
+  var hi = -1, i;
+  for (i = 0; i < lines.length; i++) if (/^##\s*(?:\d+[.)]\s*)?참고\s*출처/.test(lines[i])) { hi = i; break; }
+  if (hi < 0) return null;
+  var out = [];
+  for (i = hi + 1; i < lines.length; i++) { if (/^##\s+/.test(lines[i])) break; out.push(lines[i]); }
+  return out.join('\n');
+}
 /* ── ⑥ 결정적(비LLM) 품질 검증 게이트 ── */
 function v40qCheckDoc(doc, opts) {
   var o = opts || {};
@@ -26596,7 +27197,9 @@ function v40qCheckDoc(doc, opts) {
   /* v4.2-rc6-local — 출처 반영·결론 위치·가격 범위 컷오프 잔존 검사 */
   if (o.expectSources) {
     if (!v42rc6HasRefsHeading(s)) fails.push('refs_section_missing');
-    if (/확인된\s*출처\s*없음/.test(s)) fails.push('sources_not_reflected');
+    /* v4.2-rc7 — 참고 출처 섹션 '본문'에 URL 이 있는지만 본다(검증표 '미확인 | 확인된 출처 없음' 행은 오탐) */
+    var _rb7 = v42rc7RefsSectionBody(s);
+    if (_rb7 != null && !/https?:\/\//.test(_rb7)) fails.push('sources_not_reflected');
   }
   if (v42rc5RequiresDecisionSummary(o.agenda)) {
     var _dsl6 = v42rc6DecisionSummaryLate(s);
@@ -26606,6 +27209,15 @@ function v40qCheckDoc(doc, opts) {
     var _prc6 = v42rc6PriceRangeGuard(s, o.context);
     if (_prc6.changed > 0) fails.push('price_range_cutoff:' + _prc6.changed);
   }
+  /* v4.2-rc7-local — 중복 리스크 표 · 행동 표 담당자 잔재 · 표↔바로 실행 불일치 · 가격 범위 누락 */
+  var _dr7c = v42rc7RiskDuplicateCount(s);
+  if (_dr7c > 0) fails.push('dup_risk_section:' + _dr7c);
+  var _pt7c = v42rc7PlaceholderTableHits(s);
+  if (_pt7c.length) fails.push('action_table_placeholder:' + _pt7c.length);
+  var _am7 = v42rc7ActionTableMismatch(s);
+  if (_am7.owner.length) fails.push('action_owner_mismatch:' + _am7.owner.length);
+  if (_am7.cost.length) fails.push('action_cost_mismatch:' + _am7.cost.length);
+  if (o.context) { var _pm7 = v42rc7PriceRangeMissing(s, o.context); if (_pm7 > 0) fails.push('price_range_missing:' + _pm7); }
   return { ok: fails.length === 0, fails: fails, brLiteral: brN, placeholders: ph.length, faqMismatch: fc.length };
 }
 function v40qRunQualityGate(doc, opts) {
@@ -26677,6 +27289,10 @@ function v40qRunQualityGate(doc, opts) {
   var _hs6 = v42rc6HoistDecisionSummary(text);
   if (_hs6.changed) { text = _hs6.text; rc6.hoist = 1; log.push('한 줄 결론·조건부 Go/No-Go 를 제목 직후(첫 300자 안)로 끌어올림'); }
   ch.rc6 = rc6;
+  /* ══ v4.2-rc7-local — 모든 LLM 패치·조립이 끝난 맨 마지막: 출처→주장 행 연결 · 가격 범위 복원 · 중복/잔재/순서 정규화 ══ */
+  var _rc7 = v42rc7RunFinalize(text, { agenda: o.agenda, context: _mctx, keptList: (_sw6 && _sw6.keptList) || [] });
+  if (_rc7.changed) { text = _rc7.text; for (var _lg7 = 0; _lg7 < _rc7.log.length; _lg7++) log.push(_rc7.log[_lg7]); }
+  ch.rc7 = _rc7.changes;
   var checks = v40qCheckDoc(text, { agenda: o.agenda, searchZero: o.searchZero, unresolvedCritical: uc, expectSources: rc6.srcWired > 0, context: _mctx });
   return { text: text, changed: log.length > 0, changes: ch, log: log, conclusion: conclusion, chairChanged: !!c.conclusionChanged || !!c.changed, checks: checks };
 }
@@ -26707,7 +27323,13 @@ if (typeof globalThis !== 'undefined') {
     v42rc6ApplySourceWiring: v42rc6ApplySourceWiring, v42rc6ArithAudit: v42rc6ArithAudit, v42rc6ApplyArithAudit: v42rc6ApplyArithAudit,
     v42rc6PriceRangeGuard: v42rc6PriceRangeGuard, v42rc6PriceRangeCutoffs: v42rc6PriceRangeCutoffs,
     v42rc6HoistDecisionSummary: v42rc6HoistDecisionSummary, v42rc6DecisionSummaryLate: v42rc6DecisionSummaryLate, v42rc6HasRefsHeading: v42rc6HasRefsHeading,
-    V42RC6_SRC_HEADING: V42RC6_SRC_HEADING, V42RC6_ARITH_HEADING: V42RC6_ARITH_HEADING
+    V42RC6_SRC_HEADING: V42RC6_SRC_HEADING, V42RC6_ARITH_HEADING: V42RC6_ARITH_HEADING,
+    v42rc7LinkSourcesToRows: v42rc7LinkSourcesToRows, v42rc7ProductRanges: v42rc7ProductRanges,
+    v42rc7RestorePriceRanges: v42rc7RestorePriceRanges, v42rc7PriceRangeMissing: v42rc7PriceRangeMissing,
+    v42rc7RiskDuplicateCount: v42rc7RiskDuplicateCount, v42rc7DedupRiskSections: v42rc7DedupRiskSections,
+    v42rc7FixPlaceholderTables: v42rc7FixPlaceholderTables, v42rc7PlaceholderTableHits: v42rc7PlaceholderTableHits,
+    v42rc7SyncActionTable: v42rc7SyncActionTable, v42rc7ActionTableMismatch: v42rc7ActionTableMismatch,
+    v42rc7HoistDecision: v42rc7HoistDecision, v42rc7RunFinalize: v42rc7RunFinalize, v42rc7RefsSectionBody: v42rc7RefsSectionBody
   };
 }
 /* ==== JARVIS_V400_QUALITY_END ==== */
