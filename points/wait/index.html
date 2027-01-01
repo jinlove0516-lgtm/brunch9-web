@@ -335,14 +335,22 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
 .foot{text-align:center;font-size:11px;color:var(--muted);margin-top:20px;line-height:1.6}
 
 /* v1.5 — 손님 호출 알림: 소리 상태 pill · 호출 배너(깜빡임) · 카드 플래시 */
-.sndbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:7px 13px;border-radius:99px;border:1px solid var(--bi-bd);background:var(--bi-bg);color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.2;cursor:pointer;letter-spacing:.01em}
-.sndbtn.on{border-color:var(--ok-fg);color:var(--ok-fg)}
+.sndbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:9px 16px;border-radius:99px;border:1px solid var(--bi-bd);background:var(--bi-bg);color:var(--muted);font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;cursor:pointer;letter-spacing:.01em;width:100%;transition:transform .12s}
+.sndbtn.on{border-color:var(--ok-fg);color:var(--ok-fg);width:auto;padding:8px 14px;font-size:11.5px;font-weight:700}
 .sndbtn:active{transform:scale(.98)}
-.callbanner{margin-top:12px;border-radius:13px;padding:12px 12px;background:var(--bi-bg);border:1px solid var(--ok-fg);color:var(--ok-fg);font-size:14px;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all;animation:callBlink 1s ease-in-out infinite}
-@keyframes callBlink{0%,100%{opacity:1}50%{opacity:.5}}
+/* v1.6 — 소리 알림 꺼짐(첫 제스처 전) 상태는 골드 강조 + 맥박으로 '눌러야 소리가 난다'를 눈에 띄게 */
+.sndbtn.off{border:2px solid #C99200;background:linear-gradient(180deg,#FFE9A6 0%,#FFD45C 100%);color:#2B1D00;box-shadow:0 0 0 3px rgba(255,212,92,.35);animation:sndPulse 1.3s ease-in-out infinite}
+@keyframes sndPulse{0%,100%{box-shadow:0 0 0 3px rgba(255,212,92,.35)}50%{box-shadow:0 0 0 8px rgba(255,212,92,.10)}}
+/* v1.6 — 진동벨급 골드 플래시 호출 배너 + 다시 울리기/확인 */
+.callbanner{margin-top:12px;border-radius:13px;padding:12px 12px;background:linear-gradient(180deg,#FFE082 0%,#F7B500 100%);border:1px solid #B98500;color:#2B1D00;font-size:14px;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all;box-shadow:0 0 0 4px rgba(247,181,0,.32),0 6px 18px rgba(185,133,0,.35);animation:callGold .8s ease-in-out infinite}
+@keyframes callGold{0%,100%{filter:brightness(1.08);box-shadow:0 0 0 4px rgba(247,181,0,.32),0 6px 18px rgba(185,133,0,.35)}50%{filter:brightness(.94);box-shadow:0 0 0 1px rgba(247,181,0,.25),0 2px 8px rgba(185,133,0,.22)}}
+.callacts{display:flex;gap:8px;margin-top:8px}
+.callacts .callact{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--bi-bd);background:var(--bi-bg);color:var(--text);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.callacts .callact.primary{border-color:#B98500;background:linear-gradient(180deg,#FFE082 0%,#F7B500 100%);color:#2B1D00}
+.callacts .callact:active{transform:scale(.98)}
 .card.ticket.callflash{animation:ticketFlash .9s ease-in-out 0s 6}
-@keyframes ticketFlash{0%,100%{box-shadow:var(--card-sh)}45%{box-shadow:0 0 0 4px var(--bi-bd), 0 0 26px var(--accent)}}
-@media (prefers-reduced-motion:reduce){.callbanner{animation:none}.card.ticket.callflash{animation:none}}
+@keyframes ticketFlash{0%,100%{box-shadow:var(--card-sh)}45%{box-shadow:0 0 0 4px rgba(247,181,0,.55), 0 0 26px #F7B500}}
+@media (prefers-reduced-motion:reduce){.callbanner{animation:none}.card.ticket.callflash{animation:none}.sndbtn.off{animation:none}}
 </style>
 </head>
 <body>
@@ -396,8 +404,15 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
       <div class="ahead" id="tAhead">내 앞에 <b>0</b>팀</div>
       <div class="meta" id="tMeta">2명 · 010-****-0000</div>
       <div class="state" id="tState">순서가 되시면 호출 안내를 해 드릴게요.</div>
-      <!-- v1.5 — 호출 배너(호출 중일 때만 표시·깜빡임) -->
+      <!-- v1.5 — 호출 배너(호출 중일 때만 표시·깜빡임) / v1.6 — 골드 플래시 -->
       <div class="callbanner hidden" id="tCallBanner" role="alert"></div>
+      <!-- v1.6 — 호출 중 즉시 다시 울리기 · 확인 -->
+      <div class="callacts hidden" id="tCallActs">
+        <button type="button" class="callact primary" id="wReplay">🔊 소리 다시 울리기</button>
+        <button type="button" class="callact" id="wCallAck">확인</button>
+      </div>
+      <!-- v1.6 — 소리 알림: 꺼짐이면 골드 강조(필수), 켜짐이면 작은 테스트 버튼 -->
+      <button type="button" class="sndbtn off" id="wSndBtn" aria-pressed="false" aria-live="polite">🔔 소리 켜기 (필수 · 탭하세요)</button>
       <!-- v1.2.3 — 3회 안내 박스(대기 중·호출 중 표시) / v1.2.4d — 최종 확정 문구(대표님 22:06 지시) -->
       <div class="callnotice" id="tNotice">
         <b>차례가 되면 총 3번 호출 알림을 드릴게요.</b>
@@ -412,8 +427,7 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
         <div class="prog zero" id="tProg">차례가 가까워지고 있어요.</div>
       </div>
       <div class="bar" id="tBar"><i></i></div>
-      <button type="button" class="sndbtn" id="wSndBtn" aria-pressed="false" aria-live="polite">🔔 소리 알림 켜기 (탭)</button>
-      <p class="note">3초마다 자동으로 순서를 확인합니다.</p>
+      <p class="note">3초마다 자동으로 순서를 확인합니다. 화면이 켜져 있으면 3초 안에 호출음을 울려 드려요.</p>
     </div>
     <!-- v1.2.4 — 기다리는 동안 즐기기 4종(순서 고정 · FUN_LINKS 상수에서 렌더 · 새 창 열기 target=_blank rel=noopener → 3초 폴링 유지) / v1.2.4b — 이모지 0 · 2단 타이포그래피(제목+서브) + 우측 › -->
     <div class="funcard" id="tFun">
@@ -428,6 +442,8 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
 
   <p class="foot">BRUNCH9 브런치나인 · brunch9.kr/points/wait</p>
 </div>
+<!-- v1.6 — 호출음 WAV(약 2.6초 · A5→D6→F#6 3회) · <audio> 우선 재생 + Web Audio 폴백 -->
+<audio id="wChime" src="/points/wait/chime.wav?v=20270101a" preload="auto" playsinline webkit-playsinline aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0"></audio>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -438,8 +454,12 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
   var cfg = { waitEnabled: false, waitPartyMax: 8, shop: '브런치나인', themeId: 'modern_white', logoDataUrl: '', planTier: 'A' };
   var party = 2, busy = false, phone = '', pollTimer = null;
   var state = 'form';
-  /* v1.5 — 손님 호출음·진동·배너(0원 · 브라우저 내장 API만) — 관리자 화면 호출음(2026-12-31 증폭판)과 같은 회로 */
-  var wAudioCtx = null, wAudioBus = null, wAudioBound = false, wChimePending = false, wLastChimeAt = 0;
+  /* v1.5 — 손님 호출음·진동·배너(0원 · 브라우저 내장 API만) — 관리자 화면 호출음(2026-12-31 증폭판)과 같은 회로
+     v1.6 — 이중 오디오 엔진: <audio> chime.wav(약 2.6초 · 3회) 우선 + Web Audio 합성 폴백 · 제스처 unlock · Wake Lock */
+  var wAudioCtx = null, wAudioBus = null, wAudioBound = false, wChimePending = false, wLastChimeAt = 0, wFallbackAt = 0;
+  var wAudioEl = null, wAudioElUnlocked = false, wSilentPlayed = false, wLastKickAt = 0, wLastPrimeAt = 0;
+  var wWakeLock = null, wWakeWanted = false;
+  var callAckCc = 0;          // '확인'으로 닫은 호출 차수(같은 차수 배너는 다시 안 뜨고, 다음 차수 호출은 다시 울린다)
   var lastCallCc = null;      // 마지막으로 확인한 호출 차수(null = 기준선 없음)
   var callFlashTimer = null, callTitleTimer = null, callTitleFlip = false;
   var TITLE_BASE = '브런치나인 웨이팅 — 대기 번호 받기';
@@ -690,31 +710,72 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
     document.addEventListener('keydown', un, true);
     document.addEventListener('click', un, true);
   }
+  function chimeEl(){
+    if(!wAudioEl) wAudioEl = document.getElementById('wChime');
+    return wAudioEl;
+  }
+  /* v1.6 — <audio> 잠금 해제: 제스처 안에서 muted/volume=0 으로 play→pause→currentTime=0 (iOS Safari·Android Chrome·카톡 인앱) */
+  function primeAudioEl(){
+    var a = chimeEl();
+    if(!a) return;
+    var now = Date.now();
+    if(now - wLastPrimeAt < 400) return;   // 한 번의 탭이 pointerdown·touchstart·click 로 3번 들어오는 것을 1회로 합침
+    wLastPrimeAt = now;
+    try{
+      if(audioIsOn() && wAudioElUnlocked) return;   // 이미 둘 다 unlock 됨 → 다시 잠금 해제할 필요 없음
+      var prevVol = 1;
+      try{ prevVol = a.volume || 1; }catch(e){}
+      try{ a.muted = true; }catch(e){}
+      try{ a.volume = 0; }catch(e){}
+      var restore = function(){
+        try{ if(a.muted || a.volume === 0){ a.pause(); a.currentTime = 0; a.muted = false; a.volume = prevVol || 1; } }catch(e){}
+        wAudioElUnlocked = true;
+        paintSndBtn();
+      };
+      var p = a.play();
+      if(p && p.then){ p.then(restore).catch(function(){ try{ a.muted = false; a.volume = prevVol || 1; }catch(e){} }); }
+      else setTimeout(restore, 0);
+    }catch(e){}
+  }
   function unlockAudio(){
     try{
       var AC = window.AudioContext || window.webkitAudioContext;
-      if(!AC) return null;
-      if(!wAudioCtx){
-        wAudioCtx = new AC();
-        try{ wAudioCtx.onstatechange = function(){ paintSndBtn(); }; }catch(e){}
+      if(AC){
+        if(!wAudioCtx){
+          wAudioCtx = new AC();
+          try{ wAudioCtx.onstatechange = function(){ paintSndBtn(); }; }catch(e){}
+        }
+        if(wAudioCtx.state === 'suspended' && wAudioCtx.resume){
+          var p = wAudioCtx.resume();
+          if(p && p.catch) p.catch(function(){});
+          if(p && p.then) p.then(function(){ paintSndBtn(); }).catch(function(){});
+        }
+        /* v1.6 — 제스처 안에서 무음 1샘플 버퍼를 실제로 재생해 iOS/Android 오디오 잠금을 확실히 해제 */
+        var now = Date.now();
+        if(!wSilentPlayed && now - wLastKickAt > 500){
+          wLastKickAt = now;
+          try{
+            var buf = wAudioCtx.createBuffer(1, 1, 22050);
+            var src = wAudioCtx.createBufferSource();
+            src.buffer = buf; src.connect(wAudioCtx.destination);
+            src.onended = function(){ wSilentPlayed = true; };
+            src.start(0);
+          }catch(e){}
+        }
       }
-      if(wAudioCtx.state === 'suspended' && wAudioCtx.resume){
-        var p = wAudioCtx.resume();
-        if(p && p.catch) p.catch(function(){});
-        if(p && p.then) p.then(function(){ paintSndBtn(); }).catch(function(){});
-      }
-      return wAudioCtx;
-    }catch(e){ return null; }
+    }catch(e){}
+    primeAudioEl();
+    paintSndBtn();
+    return wAudioCtx;
   }
-  function playChime(){                       // 2026-12-31 증폭판 그대로 — 컴프레서(-12/6/8/0.003/0.12) + 마스터 1.05 · A5→D6 '딩-동!' 2회(약 1.3초)
+  /* Web Audio 합성 폴백 — <audio> 재생이 막히거나 파일을 못 받았을 때 A5→D6→F#6 3회(약 2.6초) */
+  function playChimeWebAudio(){
     var ac = wAudioCtx;
     try{
       if(!ac || ac.state !== 'running') ac = unlockAudio();
       if(!ac) return false;
       var play = function(){
         try{
-          if(Date.now() - wLastChimeAt < 600) return;   // 같은 순간 중복 재생 방지(unlock 직후 queued play + click play)
-          wLastChimeAt = Date.now();
           var t0 = ac.currentTime + 0.03;
           if(!wAudioBus || wAudioBus.ctx !== ac){
             var master = ac.createGain(); master.gain.value = 1.05;
@@ -728,16 +789,20 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
             wAudioBus = { ctx: ac, input: inNode, master: master };
           }
           var busIn = wAudioBus.input;
-          [[880.00, 0.00], [1174.66, 0.17], [880.00, 0.66], [1174.66, 0.83]].forEach(function(note){
-            var f = note[0], st = t0 + note[1];
-            [[1, 'sine', 0.62, 0.60], [2, 'triangle', 0.34, 0.42], [3, 'triangle', 0.18, 0.30]].forEach(function(L){
-              var h = L[0], o = ac.createOscillator(), g = ac.createGain();
-              o.type = L[1]; o.frequency.setValueAtTime(f * h, st);
-              g.gain.setValueAtTime(0.0001, st);
-              g.gain.exponentialRampToValueAtTime(L[2], st + 0.012);
-              g.gain.exponentialRampToValueAtTime(0.0001, st + L[3]);
-              o.connect(g); g.connect(busIn);
-              o.start(st); o.stop(st + L[3] + 0.04);
+          var notes = [[880.00, 0.00], [1174.66, 0.14], [1479.98, 0.28]];
+          var reps = [0.00, 0.72, 1.44];
+          reps.forEach(function(off){
+            notes.forEach(function(nt){
+              var f = nt[0], st = t0 + off + nt[1];
+              [[1, 'sine', 0.62, 0.55], [2, 'triangle', 0.30, 0.38], [3, 'triangle', 0.16, 0.26], [4.2, 'sine', 0.08, 0.16]].forEach(function(L){
+                var h = L[0], o = ac.createOscillator(), g = ac.createGain();
+                o.type = L[1]; o.frequency.setValueAtTime(f * h, st);
+                g.gain.setValueAtTime(0.0001, st);
+                g.gain.exponentialRampToValueAtTime(L[2], st + 0.012);
+                g.gain.exponentialRampToValueAtTime(0.0001, st + L[3]);
+                o.connect(g); g.connect(busIn);
+                o.start(st); o.stop(st + L[3] + 0.04);
+              });
             });
           });
         }catch(e){}
@@ -752,14 +817,61 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
       return ac.state !== 'closed';
     }catch(e){ return false; }
   }
-  function callBuzz(){
-    try{ if(navigator.vibrate) navigator.vibrate([180, 90, 180]); }catch(e){}
+  /* v1.6 — 호출음: <audio> WAV 우선 재생, 실패/거부 시 Web Audio 합성 폴백 */
+  function playChime(force){
+    try{
+      var now = Date.now();
+      if(!force && now - wLastChimeAt < 600) return true;   // 같은 순간 중복 재생 방지(unlock 직후 queued play + click play)
+      wLastChimeAt = now;
+      var a = chimeEl();
+      if(a && !a.error){
+        try{
+          try{ a.pause(); }catch(e){}
+          try{ a.muted = false; a.volume = 1; }catch(e){}
+          try{ a.currentTime = 0; }catch(e){}
+          var p = a.play();
+          if(p && p.catch){
+            p.catch(function(){
+              if(Date.now() - wFallbackAt > 400){
+                wFallbackAt = Date.now();
+                playChimeWebAudio();
+              }
+            });
+          }
+          return true;
+        }catch(e){}
+      }
+      return playChimeWebAudio();
+    }catch(e){ return false; }
   }
-  function audioIsOn(){ return !!(wAudioCtx && wAudioCtx.state === 'running'); }
+  function callBuzz(){
+    try{ if(navigator.vibrate) navigator.vibrate([220, 100, 220, 100, 300]); }catch(e){}
+  }
+  function audioIsOn(){ return !!((wAudioCtx && wAudioCtx.state === 'running') || wAudioElUnlocked); }
   function paintSndBtn(){
     var b = $('#wSndBtn'); if(!b) return;
-    if(audioIsOn()){ b.textContent = '🔔 소리 알림 켜짐 · 테스트'; b.className = 'sndbtn on'; b.setAttribute('aria-pressed', 'true'); }
-    else { b.textContent = '🔔 소리 알림 켜기 (탭)'; b.className = 'sndbtn'; b.setAttribute('aria-pressed', 'false'); }
+    if(audioIsOn()){ b.textContent = '🔔 소리 알림 켜짐 · 다시 듣기'; b.className = 'sndbtn on'; b.setAttribute('aria-pressed', 'true'); }
+    else { b.textContent = '🔔 소리 켜기 (필수 · 탭하세요)'; b.className = 'sndbtn off'; b.setAttribute('aria-pressed', 'false'); }
+  }
+  /* v1.6 — 화면 꺼짐 방지(Screen Wake Lock · 지원 기기만, 에러 무시) */
+  function requestWakeLock(){
+    try{
+      if(!wWakeWanted) return;
+      if(!('wakeLock' in navigator) || !navigator.wakeLock || !navigator.wakeLock.request) return;
+      if(wWakeLock && !wWakeLock.released) return;
+      navigator.wakeLock.request('screen').then(function(lock){
+        wWakeLock = lock;
+        try{ lock.addEventListener('release', function(){ wWakeLock = null; }); }catch(e){}
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function releaseWakeLock(){
+    try{ if(wWakeLock && wWakeLock.release) wWakeLock.release().catch(function(){}); }catch(e){}
+    wWakeLock = null;
+  }
+  function setWakeWanted(on){
+    wWakeWanted = !!on;
+    if(wWakeWanted) requestWakeLock(); else releaseWakeLock();
   }
   function titlePaintCall(){
     if(callTitleTimer && callTitleFlip) document.title = '🔔 호출! ' + (currentTicketNo || '') + '번';
@@ -781,6 +893,7 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
   function fireCallAlert(cc){
     playChime();
     callBuzz();
+    requestWakeLock();
     var card = document.querySelector('.card.ticket');
     if(card){
       card.classList.remove('callflash');
@@ -797,11 +910,11 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
     var cc = Math.max(0, Math.min(3, Number(t.calledCount || 0)));
     if(lastCallCc === null){
       lastCallCc = cc; saveCallCc(cc);
-      if(t.state === 'called' && cc > 0) fireCallAlert(cc);   // 새 세션에서 호출 중인 티켓을 열었을 때 1회 알림
+      if(t.state === 'called' && cc > 0){ callAckCc = Math.min(callAckCc, cc - 1); fireCallAlert(cc); }   // 새 세션에서 호출 중인 티켓을 열었을 때 1회 알림
       return;
     }
     if(cc > lastCallCc){ lastCallCc = cc; saveCallCc(cc); fireCallAlert(cc); }
-    else if(cc < lastCallCc){ lastCallCc = cc; saveCallCc(cc); }
+    else if(cc < lastCallCc){ lastCallCc = cc; saveCallCc(cc); callAckCc = Math.min(callAckCc, cc); }
   }
   function paintTicket(t){
     show('ticket');
@@ -814,13 +927,17 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
     paintCallProg(t, active);
     var fun = $('#tFun');
     if(fun) fun.classList.toggle('hidden', !active);   // v1.2.4 — 기다리는 동안(대기·호출)에만 즐기기 4종 표시
-    var cbn = $('#tCallBanner');
-    var isCall = (t.state === 'called' && Number(t.calledCount || 0) >= 1);
+    var ccNow = Math.max(0, Math.min(3, Number(t.calledCount || 0)));
+    var isCall = (t.state === 'called' && ccNow >= 1);
+    var callShow = isCall && ccNow > callAckCc;   // '확인'으로 닫은 차수는 다시 안 뜨고, 다음 차수는 다시 뜬다
+    var cbn = $('#tCallBanner'), acts = $('#tCallActs');
     if(cbn){
-      cbn.classList.toggle('hidden', !isCall);
-      if(isCall) cbn.textContent = '🔔 ' + String(t.ticketNo || '') + '번 고객님! 지금 호출 중이에요 — 카운터로 와 주세요.';
+      cbn.classList.toggle('hidden', !callShow);
+      if(callShow) cbn.textContent = '🔔 ' + String(t.ticketNo || '') + '번 고객님! ' + ccNow + '차 호출 중이에요 — 카운터로 와 주세요.';
     }
+    if(acts) acts.classList.toggle('hidden', !callShow);
     if(!isCall) callTitleStop();
+    setWakeWanted(active);
     noteCallCount(t);
     if(t.state === 'called'){
       ahead.innerHTML = '<b style="color:var(--ok-fg)">차례가 되었습니다!</b>';
@@ -857,7 +974,7 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
     api('/api/wait/status', {body:{phone: phone}}).then(function(j){
       if(!j.ok){ return; }
       if(j.state === 'none'){
-        stopPoll(); ss('b9waitphone', null, true);
+        stopPoll(); ss('b9waitphone', null, true); setWakeWanted(false);
         return;
       }
       if(j.state === 'cancelled' || j.state === 'passed' || j.state === 'seated' || j.state === 'expired'){
@@ -881,6 +998,7 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
       phone = ph;
       ss('b9waitphone', ph);
       lastCallCc = 0; saveCallCc(0);   // v1.5 — 새 대기표는 1차 호출부터 알림
+      callAckCc = 0;
       busy = false; b.disabled = false; b.textContent = '대기 번호 받기';
       paintTicket(j);
       paintSndBtn();
@@ -897,7 +1015,7 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
       stopPoll();
       toast(j.cancelled ? '대기를 취소했습니다.' : '이미 처리된 대기입니다.');
       ss('b9waitphone', null, true);
-      ss(ssKeyCall(), null, true); lastCallCc = 0;
+      ss(ssKeyCall(), null, true); lastCallCc = 0; callAckCc = 0;
       phone = '';
       paintTicket({ticketNo: 0, partySize: party, state: j.cancelled ? 'cancelled' : 'none'});
       setTimeout(function(){ if(state !== 'ticket') return; show('form'); }, 2600);
@@ -906,13 +1024,43 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
 
   bindAudioUnlock();
   paintSndBtn();
+  /* v1.6 — 화면으로 돌아오면 즉시 상태 확인 + Wake Lock 재요청(복귀 직후 최대 3초 지연 제거) */
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) return;
+    if(wWakeWanted) requestWakeLock();
+    if(phone && state === 'ticket') pollStatus();
+  });
+  window.addEventListener('pageshow', function(e){
+    if(e && e.persisted){
+      if(wWakeWanted) requestWakeLock();
+      if(phone && state === 'ticket') pollStatus();
+    }
+  });
   var sndBtn = $('#wSndBtn');
   if(sndBtn) sndBtn.addEventListener('click', function(){
     unlockAudio();
-    var ok = playChime();
+    var ok = playChime(true);
     callBuzz();
-    setTimeout(paintSndBtn, 60);
-    toast(ok ? '🔔 호출음 테스트 — 소리와 진동을 확인해 주세요.' : '이 브라우저에서는 소리를 낼 수 없어요. 진동으로 알려 드립니다.', !ok);
+    setTimeout(paintSndBtn, 120);
+    toast(ok ? '🔔 소리 켜짐 — 호출음이 이렇게 울려요. 소리·진동을 확인해 주세요.' : '이 브라우저에서는 소리를 낼 수 없어요. 진동으로 알려 드립니다.', !ok);
+  });
+  var replayBtn = $('#wReplay');
+  if(replayBtn) replayBtn.addEventListener('click', function(){
+    unlockAudio();
+    var ok = playChime(true);
+    callBuzz();
+    setTimeout(paintSndBtn, 120);
+    toast(ok ? '🔊 호출음을 다시 울립니다.' : '이 브라우저에서는 소리를 낼 수 없어요.', !ok);
+  });
+  var ackBtn = $('#wCallAck');
+  if(ackBtn) ackBtn.addEventListener('click', function(){
+    callAckCc = Math.max(callAckCc, lastCallCc || 0);
+    callTitleStop();
+    if(callFlashTimer){ clearTimeout(callFlashTimer); callFlashTimer = null; }
+    var card = document.querySelector('.card.ticket'); if(card) card.classList.remove('callflash');
+    var cbn = $('#tCallBanner'); if(cbn) cbn.classList.add('hidden');
+    var acts = $('#tCallActs'); if(acts) acts.classList.add('hidden');
+    toast('확인했습니다. 다음 호출도 소리와 진동으로 알려 드릴게요.');
   });
   $('#wPhone').addEventListener('input', function(){ this.value = fmtPhone(this.value); });
   $('#wPhone').addEventListener('keydown', function(e){ if(e.key === 'Enter') join(); });
@@ -922,7 +1070,7 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--bi-bg)}
   $('#wJoin').addEventListener('click', join);
   $('#wCancel').addEventListener('click', cancel);
   var rjBtn = $('#wRejoin');
-  if(rjBtn) rjBtn.addEventListener('click', function(){ stopPoll(); ss('b9waitphone', null, true); ss(ssKeyCall(), null, true); lastCallCc = 0; callTitleStop(); phone = ''; show('form'); });
+  if(rjBtn) rjBtn.addEventListener('click', function(){ stopPoll(); ss('b9waitphone', null, true); ss(ssKeyCall(), null, true); lastCallCc = 0; callAckCc = 0; callTitleStop(); setWakeWanted(false); phone = ''; show('form'); });
 
   api('/api/config').then(function(j){
     if(j && j.ok){
