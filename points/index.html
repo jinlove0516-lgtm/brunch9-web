@@ -1326,7 +1326,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
 .winfo s{display:block;text-decoration:none;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .wacts{display:flex;gap:5px;flex:0 0 auto;flex-wrap:wrap}
 .wacts .btn.sm{padding:0 10px;height:34px;font-size:12px}
-/* v1.2.3 — 웨이팅 3회 호출 정책(1·2차 화면 호출 → 3차 마지막 카톡 1회 하드 캡 · 3회 미입장 시 패스)
+/* v1.5 — 웨이팅 3회 호출 정책(1·2·3차 모두 [호출](화면+소리 · 0원) 또는 [카톡 호출](알림톡 1통) · 팀당 카톡 최대 3통 · 3회 미입장 시 패스)
    ※ 이 패널은 홀담당(COUNTER) 화면 — 금액·비용 문구 없이 운영 절차만 표시한다. */
 .wlegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
 .wlegend b{color:var(--cream);font-weight:700}
@@ -1593,11 +1593,11 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
           </div>
         </div>
         <div class="wbody" id="waitBody">
-          <!-- v1.2.3 — 3회 호출 정책: 1·2차 화면 호출 → 3차 마지막 카톡 1회 · 3회 후 미입장 시 자동 취소 (홀담당 화면 — 금액·비용 문구 없음) -->
+          <!-- v1.5 — 3회 호출 정책: 1·2·3차 모두 [호출](화면+소리 · 0원) 또는 [카톡 호출](알림톡 1통) · 3회 후 미입장 시 자동 취소 (홀담당 화면 — 금액·비용 문구 없음) -->
           <div class="wlegend" id="waitLegend">
-            <span class="wlg-main"><b>호출 안내</b> 1·2차 화면 호출 → 3차 마지막 카톡 1회 · 3회 후 미입장 시 자동 취소</span>
-            <span><b>호출</b> 손님 폰 화면만 갱신</span>
-            <span><b>카톡 호출</b> 3차 최종 1회만 · <span id="waitTalkState">꺼짐</span></span>
+            <span class="wlg-main"><b>호출 안내</b> 1·2차 화면+소리+카톡 호출 · 3차 최종 호출 · 3회 후 미입장 시 자동 취소</span>
+            <span><b>호출</b> 손님 폰 화면+소리 (0원)</span>
+            <span><b>카톡 호출</b> 누를 때마다 1통 · 최대 3통 · <span id="waitTalkState">꺼짐</span></span>
           </div>
           <!-- wait-alert (2026-12-31 로컬 패치) — 새 대기 팀 소리·진동 알림 토글 + 현장 테스트 버튼(대기열·카톡 호출과 무관) -->
           <div class="walertbar" id="waitAlertBar">
@@ -1786,8 +1786,8 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
               <div class="field" style="flex:0 0 130px"><label class="lbl">1팀 최대 인원</label><input id="setWaitPartyMax" type="number" min="1" max="20" step="1" value="8"></div>
               <div class="field"><label class="lbl">손님용 웨이팅 주소 (QR)</label><input id="setWaitUrl" type="text" readonly value="https://brunch9.kr/points/wait/" style="font-size:13px"></div>
             </div>
-            <p class="note" style="margin:6px 0 0"><b>기본 켜짐(항상 ON)</b> — 손님이 QR(웨이팅 화면)로 인원·번호·동의를 넣고 대기 번호를 받습니다. 끄고 싶은 매장만 <b>사용 안 함</b>을 누릅니다. 포스 상단 <b>대기</b> 칸을 누르면 대기열 패널이 열리고 <b>1·2차 화면 호출 → 3차 마지막 카톡 1회</b> · 3회 호출 후 미입장 시 자동 취소(패스)로 처리합니다. 알림톡을 켜야 [카톡 호출]이 활성화됩니다.</p>
-            <p class="cost-note" id="waitCostNote">알림톡 발송 건당 13원 (VAT 별도 · 기본료 0원)<small>[호출](1·2차 화면 호출)은 알림톡을 보내지 않아 무료 · [카톡 호출]은 3차 최종 1회만 발송됩니다.</small></p>
+            <p class="note" style="margin:6px 0 0"><b>기본 켜짐(항상 ON)</b> — 손님이 QR(웨이팅 화면)로 인원·번호·동의를 넣고 대기 번호를 받습니다. 끄고 싶은 매장만 <b>사용 안 함</b>을 누릅니다. 포스 상단 <b>대기</b> 칸을 누르면 대기열 패널이 열리고 <b>1·2·3차 모두 [호출](화면+소리 · 0원) 또는 [카톡 호출](알림톡 1통)</b>로 부를 수 있고 · 3회 호출 후 미입장 시 자동 취소(패스)로 처리합니다. 알림톡을 켜야 [카톡 호출]이 활성화됩니다.</p>
+            <p class="cost-note" id="waitCostNote">알림톡 발송 건당 13원 (VAT 별도 · 기본료 0원)<small>[호출]은 알림톡을 보내지 않아 무료(손님 폰 화면+소리) · [카톡 호출]은 누를 때마다 1통 발송됩니다(1·2·3차 각 1통 · 팀당 최대 3통 · 최대 42.9원).</small></p>
           </div>
           <!-- v1.2.1 태블릿 원탭 자동 적립 모드 (태블릿 보유 매장용 · 기본 OFF) -->
           <div class="field" id="setAutoPadField">
@@ -1917,10 +1917,10 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
             <span class="sms-byte" id="alState">기본 OFF · 실제 발송 0건</span>
           </div>
           <div class="switchrow">
-            <div class="sw-t"><b>알림톡 드라이런 켜기</b><span>켜면 적립 완료·대기 호출·쿠폰 발급 때 '보낼 내용'을 <b>로그로만</b> 남깁니다. 실제 카카오 발송은 하지 않습니다(외부 발송 0건 · 추가 비용 0원). 켜면 웨이팅 패널의 <b>[카톡 호출]</b> 버튼이 활성화됩니다 — <b>[호출]</b>은 알림톡 없이 손님 폰 화면만 갱신(무료), 웨이팅은 3회 중 마지막 3차에서만 1회 발송됩니다.</span></div>
+            <div class="sw-t"><b>알림톡 드라이런 켜기</b><span>켜면 적립 완료·대기 호출·쿠폰 발급 때 '보낼 내용'을 <b>로그로만</b> 남깁니다. 실제 카카오 발송은 하지 않습니다(외부 발송 0건 · 추가 비용 0원). 켜면 웨이팅 패널의 <b>[카톡 호출]</b> 버튼이 활성화됩니다 — <b>[호출]</b>은 알림톡 없이 손님 폰 화면+소리만 갱신(무료), 웨이팅은 1·2·3차 각 호출마다 1통씩(팀당 최대 3통) 발송됩니다.</span></div>
             <button type="button" class="sw" id="alOn" role="switch" aria-checked="false" aria-label="알림톡 드라이런"></button>
           </div>
-          <p class="cost-note" id="alCostNote">알림톡 발송 건당 13원 (VAT 별도 · 기본료 0원)<small>카카오 알림톡(정보성) 1건 발송 요금 · 적립 완료·3차 대기 호출·쿠폰 발급 때 발송 · 지금은 드라이런이라 실제 발송 0건</small></p>
+          <p class="cost-note" id="alCostNote">알림톡 발송 건당 13원 (VAT 별도 · 기본료 0원)<small>카카오 알림톡(정보성) 1건 발송 요금 · 적립 완료·대기 호출·쿠폰 발급 때 발송 · 지금은 드라이런이라 실제 발송 0건</small></p>
           <div class="row" style="margin-top:8px">
             <div class="field"><label class="lbl">사장님 명의 비즈채널 이름</label><input id="alChannel" type="text" maxlength="40" placeholder="예) 브런치나인"></div>
             <div class="field"><label class="lbl">발신 프로필 키 (PFID)</label><input id="alPfid" type="text" maxlength="60" placeholder="카카오 채널 발급값 (선택)"></div>
@@ -3420,14 +3420,14 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     if(waitManual){ renderWait(); pollWait(); try { bar.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){} }
   }
   function toggleWaitPanel(){ openWaitPanel(!waitShouldShow()); }
-  /* v1.2.3 — 3회 호출 정책(1·2차 화면 호출 → 3차 마지막 카톡 1회 하드 캡 · 3회 미입장 시 패스)
-     calledCount 0 → 다음 `1/3 호출` · 1 → `2/3 호출` · 2 → `3/3 최종(카톡 1회)` · 3 → 호출 완료 + [패스(취소)] 강조 */
+  /* v1.5 — 3회 호출 정책(1·2·3차 모두 [호출](화면+소리 · 0원) 또는 [카톡 호출](알림톡 1통) · 팀당 카톡 최대 3통 · 3회 미입장 시 패스)
+     calledCount 0 → 다음 `1/3 호출` · 1 → `2/3 호출` · 2 → `3/3 최종` · 3 → `3/3 최종 · 완료` + [패스(취소)] 강조 */
   function waitStepBadge(it){
     var cc = Number(it.calledCount || 0);
     if(cc <= 0) return '<span class="stepbadge" data-step="1">1/3 호출</span>';
     if(cc === 1) return '<span class="stepbadge s2" data-step="2">2/3 호출</span>';
-    if(cc === 2) return '<span class="stepbadge final" data-step="3">3/3 최종(카톡 1회)</span>';
-    return '<span class="stepbadge done" data-step="3" data-done="1">3/3 최종(카톡 1회) · 완료</span>';
+    if(cc === 2) return '<span class="stepbadge final" data-step="3">3/3 최종</span>';
+    return '<span class="stepbadge done" data-step="3" data-done="1">3/3 최종 · 완료</span>';
   }
   function renderWait(){
     var box = $('#waitList'), cnt = $('#waitCount');
@@ -3449,33 +3449,24 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       var isCalled = it.status === 'called';
       var calledCnt = Number(it.calledCount || 0);
       var talkCnt = Number(it.alimtalkCount || 0);
-      var doneAll = calledCnt >= 3;          // 3회 호출 완료 = 1·2차 화면 + 3차 최종 카톡 1회
-      var finalStep = calledCnt === 2;       // 다음이 3차(최종) 자리
-      // 1·2차 [호출/재호출] — 손님 폰 화면만 갱신. 3차 자리는 카톡 최종 1회(알림톡 OFF 매장은 3차도 화면 호출로 마무리)
+      var doneAll = calledCnt >= 3;          // 3회 호출 완료(화면·카톡 어느 조합이든 3회)
+      // [호출/재호출] — 1·2·3차 모두 활성(손님 폰 화면+소리만 갱신 · 알림톡 없음 · 0원)
       var webBtn;
       if(doneAll){
         webBtn = '<button type="button" class="btn sm dark lock" data-waitcall="' + esc(it.id) + '" disabled title="3회 호출이 끝났습니다. 미입장이면 [패스(취소)]로 정리해 주세요.">3회 완료</button>';
-      } else if(finalStep){
-        if(cfg.alimtalkOn){
-          webBtn = '<button type="button" class="btn sm dark lock" data-waitcall="' + esc(it.id) + '" disabled title="3차는 마지막 [카톡 호출] 1회만 보낼 수 있습니다.">2/3 완료</button>';
-        } else {
-          webBtn = '<button type="button" class="btn sm dark" data-waitcall="' + esc(it.id) + '" title="알림톡이 꺼져 있어 3차도 손님 폰 화면으로 호출합니다">3/3 호출</button>';
-        }
+      } else if(calledCnt === 2){
+        webBtn = '<button type="button" class="btn sm dark" data-waitcall="' + esc(it.id) + '" title="3차(최종) 화면 호출 — 손님 폰 화면·소리로 호출합니다 (알림톡 없음 · 0원)">3/3 호출</button>';
       } else {
-        webBtn = '<button type="button" class="btn sm' + (isCalled ? ' dark' : '') + '" data-waitcall="' + esc(it.id) + '" title="손님 폰 웨이팅 화면을 갱신합니다 (알림톡 없음)">' + (isCalled ? '재호출' : '호출') + '</button>';
+        webBtn = '<button type="button" class="btn sm' + (isCalled ? ' dark' : '') + '" data-waitcall="' + esc(it.id) + '" title="손님 폰 웨이팅 화면(소리·진동)을 갱신합니다 (알림톡 없음 · 0원)">' + (isCalled ? '재호출' : '호출') + '</button>';
       }
-      // [카톡 호출] — 팀당 최종 1회 하드 캡. 이미 보냈으면 잠금(`카톡 완료 · 1/1`), 3차 자리에서만 열린다.
+      // [카톡 호출] — 1·2·3차 모두 즉시 활성(누를 때마다 다음 차수 1통 · 팀당 최대 3통). 3회 완료 뒤에는 잠금.
       var talkBtn;
-      if(talkCnt >= 1){
-        talkBtn = '<button type="button" class="btn sm talk off lock" data-waittalk="' + esc(it.id) + '" data-locked="done" disabled title="카톡 알림톡 호출은 팀당 최종 1회만 가능합니다.">카톡 완료 · 1/1</button>';
-      } else if(calledCnt < 2){
-        talkBtn = '<button type="button" class="btn sm talk off lock" data-waittalk="' + esc(it.id) + '" data-locked="wait" disabled title="1·2차 화면 호출 후 3차 최종에만 카톡 1회를 보낼 수 있습니다.">3차 최종에만</button>';
-      } else if(doneAll){
-        talkBtn = '<button type="button" class="btn sm talk off lock" data-waittalk="' + esc(it.id) + '" data-locked="off" disabled title="알림톡이 꺼져 있어 3차도 화면 호출로 마쳤습니다.">카톡 미발송</button>';
+      if(doneAll){
+        talkBtn = '<button type="button" class="btn sm talk off lock" data-waittalk="' + esc(it.id) + '" data-locked="done" disabled title="3회 호출이 끝났습니다.">카톡 완료 · ' + talkCnt + '/3</button>';
       } else if(!cfg.alimtalkOn){
         talkBtn = '<button type="button" class="btn sm talk off" data-waittalk="' + esc(it.id) + '" disabled title="카카오 알림톡이 꺼져 있습니다 — 사장님 설정 › 카카오 알림톡에서 켜면 사용할 수 있습니다">카톡 호출 꺼짐</button>';
       } else {
-        talkBtn = '<button type="button" class="btn sm talk" data-waittalk="' + esc(it.id) + '" title="3차 최종 카톡 알림톡 1회 — 손님 폰으로 카톡 발송">카톡 호출</button>';
+        talkBtn = '<button type="button" class="btn sm talk" data-waittalk="' + esc(it.id) + '" title="' + esc((calledCnt + 1) + '차 카톡 알림톡 1통 — 손님 폰 화면·소리 + 카톡 발송') + '">카톡 호출</button>';
       }
       // 3회 완료 행은 [패스(취소)] 강조(미입장 정리) · 그 전에는 [취소]
       var endBtns = '<button type="button" class="btn sm dark" data-waitseat="' + esc(it.id) + '">입장 완료</button>' +
@@ -3486,7 +3477,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
         '<div class="wtkt"><b>' + esc(it.ticketNo) + '</b><s>번</s></div>' +
         '<div class="winfo"><b>' + esc(it.partySize) + '명' + (it.name ? ' · ' + esc(it.name) : '') + (isCalled ? ' · <span style="color:#8fe0b7">호출됨</span>' : '') +
           (doneAll ? ' · <span style="color:#8fe0b7">미입장 시 패스</span>' : '') + waitStepBadge(it) + '</b>' +
-          '<s>' + esc(it.phoneFmt) + ' · ' + agoText(it.ago) + (!isCalled && it.ahead ? ' · 앞 ' + esc(it.ahead) + '팀' : '') + '</s></div>' +
+          '<s>' + esc(it.phoneFmt) + ' · ' + agoText(it.ago) + (!isCalled && it.ahead ? ' · 앞 ' + esc(it.ahead) + '팀' : '') + (talkCnt > 0 ? ' · 카톡 ' + talkCnt + '회' : '') + '</s></div>' +
         '<div class="wacts">' + webBtn + talkBtn + endBtns + '</div></div>';
     }).join('');
   }
@@ -3496,9 +3487,9 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     if(!cfg.alimtalkOn){ toast('카카오 알림톡이 꺼져 있습니다. 사장님 설정 › 카카오 알림톡에서 켜면 사용할 수 있습니다.', true); return; }
     var it = null, items = (waitData && waitData.items) || [];
     for(var i = 0; i < items.length; i++){ if(String(items[i].id) === String(id)){ it = items[i]; break; } }
-    // 팀당 최종 1회 하드 캡 — 이미 보낸 팀은 요청하지 않는다(서버도 400 으로 막는다)
-    if(it && Number(it.alimtalkCount || 0) >= 1){ toast('카톡 알림톡 호출은 팀당 최종 1회만 가능합니다.', true); return; }
-    if(it && Number(it.calledCount || 0) < 2){ toast('1·2차 화면 호출 후 마지막 3차에만 카톡 호출을 보낼 수 있습니다.', true); return; }
+    // v1.5 — 3회 호출 상한 · 팀당 카톡 최대 3통: 3회 호출이 끝난 팀은 요청하지 않는다(서버도 400 으로 막는다)
+    if(it && Number(it.calledCount || 0) >= 3){ toast('3회 호출이 끝난 팀입니다. 미입장이면 [패스(취소)]로 정리해 주세요.', true); return; }
+    if(it && Number(it.alimtalkCount || 0) >= 3){ toast('카톡 알림톡 호출은 팀당 최대 3회까지 가능합니다.', true); return; }
     waitAction(id, 'call', btn, true);
   }
   function waitAction(id, act, btn, sendTalk){
@@ -3506,14 +3497,14 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
     waitTitleStop();   // wait-alert — 호출·입장·취소 처리로 확인 → 제목 깜빡임 원복
     if(btn) btn.disabled = true;
     var body = { id: Number(id) };
-    if(act === 'call') body.sendTalk = sendTalk === true;   // false: [호출] 손님 폰 화면만 · true: [카톡 호출] 3차 최종 1회
+    if(act === 'call') body.sendTalk = sendTalk === true;   // false: [호출] 손님 폰 화면+소리만 · true: [카톡 호출] 화면+소리+알림톡 1통
     api('/api/admin/wait/' + act, {admin:true, body: body}).then(function(j){
       if(!j.ok){ if(btn) btn.disabled = false; fail(j); return; }
       if(act === 'call'){
         if(sendTalk === true){
-          toast(j.ticketNo + '번 카톡 호출했습니다. (3/3차 최종 · 카톡 1/1)');
+          toast(j.ticketNo + '번 카톡 호출했습니다. (' + (j.stepLabel || ((Number(j.calledCount || 1)) + '/3차 카톡 호출')) + ' · 카톡 ' + Number(j.alimtalkCount || 0) + '/3)');
         } else {
-          toast(j.ticketNo + '번 호출했습니다. (' + (j.stepLabel || ((Number(j.calledCount || 1)) + '/3차 화면 호출')) + ' · 손님 폰 화면 갱신)');
+          toast(j.ticketNo + '번 호출했습니다. (' + (j.stepLabel || ((Number(j.calledCount || 1)) + '/3차 화면 호출')) + ' · 손님 폰 화면·소리 갱신)');
         }
       } else if(act === 'pass'){
         toast(j.ticketNo + '번 패스(취소) — 3회 미입장으로 정리했습니다.');
