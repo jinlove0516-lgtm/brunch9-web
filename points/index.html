@@ -1423,7 +1423,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
 
   <main>
     <h1>내 적립금</h1>
-    <p class="sub" id="custSub">카드 결제 <b>1%</b> · 현금 결제 <b>2%</b> 적립.<br>결제하실 때 휴대폰 번호를 남기시면 다음 방문부터 쌓입니다.</p>
+    <p class="sub" id="custSub">카드 결제 <b>1%</b> · 현금 결제 <b>2%</b> 적립.<br>결제하실 때 휴대폰 번호를 남기시면 바로 적립되고, 적립금은 다음 방문부터 사용하실 수 있습니다.</p>
 
     <div class="field">
       <input id="cPhone" class="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
@@ -2815,7 +2815,7 @@ body.is-popup .reg-sub .rs-recap{font-size:10px}
       ? ('카드 <b>' + cfg.rateCard + '%</b> · 현금 <b>' + cfg.rateCash + '%</b> 포인트 적립 + 결제 1회당 <b>도장 1개</b>.<br>도장 <b>' + goal + '개</b>를 모으면 ' + reward + '.')
       : (em === 'stamp'
         ? ('결제 1회당 <b>도장 1개</b> 적립.<br>도장 <b>' + goal + '개</b>를 모으면 ' + reward + '.')
-        : ('카드 결제 <b>' + cfg.rateCard + '%</b> · 현금 결제 <b>' + cfg.rateCash + '%</b> 적립.<br>결제하실 때 휴대폰 번호를 남기시면 다음 방문부터 쌓입니다.'));
+        : ('카드 결제 <b>' + cfg.rateCard + '%</b> · 현금 결제 <b>' + cfg.rateCash + '%</b> 적립.<br>결제하실 때 휴대폰 번호를 남기시면 바로 적립되고, 적립금은 ' + (cfg.useSameDay ? '당일부터 바로' : '다음 방문부터') + ' 사용하실 수 있습니다.'));
     var pb = $('#padBenefits');
     if(pb){
       pb.innerHTML = both
